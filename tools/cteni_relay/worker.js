@@ -253,14 +253,18 @@ async function prepis(data, env) {
 
 // Kniha indexu (složka v knihy/) nebo odkaz na knihu na portálu archivu, který tools/z_issue.py umí převést.
 const KNIHA_INDEXU = /^[a-z]+\/[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
+const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+// Starší id knihy <počítač>:<běh>:<čas>:<počitadlo> (ZA Opava, SOA Litoměřice), v adrese i s dvojtečkou jako %3A.
+const STARSI_ID = "-?[0-9a-f]+(?:(?::|%3A)-?[0-9a-f]+){3}";
 const PORTALY = [
   /^https:\/\/ebadatelna\.soapraha\.cz\/(?:d\/|pages\/MatrikaPage\/matrikaId\/)\d+/,
   /^https:\/\/www\.mza\.cz\/actapublica\/matrika\/detail\/\d+/,
   /^https:\/\/www\.familysearch\.org\/(?:[a-z]{2}\/)?search\/film\/\d{6,9}/,
   /^https:\/\/www\.portafontium\.eu\/register\/soap-pn\/[a-z0-9]+(?:-[a-z0-9]+)*/,
   /^https:\/\/digi\.ceskearchivy\.cz\/\d+/,
-  /^https:\/\/aron\.vychodoceskearchivy\.cz\/apu\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i,
-  /^https:\/\/digi\.archives\.cz\/da\/(?:permalink\?xid=|permalink\/|vysledekDetail\/)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i,
+  new RegExp(`^https://aron\\.vychodoceskearchivy\\.cz/apu/${UUID}`, "i"),
+  new RegExp(`^https://digi\\.archives\\.cz/da/(?:permalink\\?xid=|permalink/|vysledekDetail/|entityDetail/)(?:${UUID}|${STARSI_ID})`, "i"),
+  new RegExp(`^https://digi\\.soalitomerice\\.cz/digitalnibadatelna/(?:permalink|vysledekDetail)/(?:${UUID}|${STARSI_ID})`, "i"),
   /^https:\/\/(?:digi|katalog)\.ahmp\.cz\/pragapublica\/permalink\?xid=[0-9a-f]{32}/i,
 ];
 export const portalOk = url => typeof url === "string" && url.length <= 300 && !/\s/.test(url) && PORTALY.some(v => v.test(url));
