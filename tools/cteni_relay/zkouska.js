@@ -1,7 +1,7 @@
 // Zkouška prostředníka (worker.js) bez Cloudflare a bez GitHubu: fetch, KV a klíč aplikace jsou podvržené.
 //   node tools/cteni_relay/zkouska.js
 import { generateKeyPairSync, createVerify } from "node:crypto";
-import worker, { jmeno, pkcs8, overPrepis } from "./worker.js";
+import worker, { jmeno, pkcs8, overPrepis, overZapis, portalOk, teloZapisu } from "./worker.js";
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", {
   modulusLength: 2048,
@@ -155,6 +155,21 @@ r = await posli("/zapis", zapisDat([{ ...zapisN, typ: "Z", datum: `${Number(dnes
 over(r.kod === 200, "úmrtí starší než 75 let projde");
 r = await posli("/zapis", zapisDat([{ ...zapisMza, url: "https://jinde.example/kniha/1" }]));
 over(r.kod === 400, "odkaz na neznámý portál se odmítne");
+const uuid = "14324801-c7de-4efa-93ab-e1a46b95a0dd", opava = "29e3f91ac933f2f4:-2641c770:149084a24a7:-7d62",
+  litomerice = "09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0";
+over([`https://aron.vychodoceskearchivy.cz/apu/${uuid}`,
+  ...["permalink?xid=", "permalink/", "vysledekDetail/", "entityDetail/"].flatMap(t =>
+    [uuid, uuid.toUpperCase(), opava, opava.replace(/:/g, "%3A")].map(i => `https://digi.archives.cz/da/${t}${i}`)),
+  ...["permalink/", "vysledekDetail/"].flatMap(t =>
+    [uuid, litomerice, litomerice.replace(/:/g, "%3A")].map(i => `https://digi.soalitomerice.cz/digitalnibadatelna/${t}${i}`)),
+].every(portalOk), "ARON, ZA Opava a SOA Litoměřice: uuid i starší id ve všech tvarech adresy");
+over(!["https://digi.soalitomerice.cz/digitalnibadatelna/", "https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4",
+  `https://jinde.example/digitalnibadatelna/permalink/${litomerice}`, `http://digi.soalitomerice.cz/digitalnibadatelna/permalink/${litomerice}`,
+].some(portalOk), "adresa bez id knihy, z jiného webu nebo bez https se odmítne");
+const zapisLit = overZapis({ ...zapisMza, url: `https://digi.soalitomerice.cz/digitalnibadatelna/permalink/${litomerice}`,
+  nazev: "Roudnice N 1784–1850" }, Number(dnes.slice(0, 4)));
+over(teloZapisu([zapisLit], "Eva Malá", 0).includes(`permalink/${litomerice} Roudnice N 1784–1850\n333L\t`),
+  "zápis z nové knihy SOA Litoměřice: odkaz se starším id je v těle issue celý");
 r = await posli("/zapis", zapisDat([{ ...zapisMza, nazev: "Vacenovice" }]));
 over(r.kod === 400, "nová kniha bez roků v názvu se odmítne");
 r = await posli("/zapis", zapisDat([{ ...zapisN, osoby: "dítě: Jan ```" }]));

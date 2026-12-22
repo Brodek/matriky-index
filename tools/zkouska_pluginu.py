@@ -117,21 +117,42 @@ with tempfile.TemporaryDirectory() as tmp:
     over((projekt / "pracovni" / "do-indexu" / "zapisy.jsonl").read_text(encoding="utf-8") == "",
          "navrh po odeslání: nic znovu")
 
-# ZA Opava: odkazy s xid, složka podle signatury, roky z názvu knihy
+# kniha podle id v adrese: plugin má vlastní vzory, id a složka musí vyjít stejně jako v tools/kontrola.py
+kontrola = modul(ROOT / "tools" / "kontrola.py", "kontrola")
 XID_A = "29e3f91ac933f2f4:-2641c770:149084a24a7:-7f65"
 XID_B = "29e3f91ac933f2f4:-6467383a:14a3e495562:-7f90"
 r1 = z.id_z_odkazu(f"https://digi.archives.cz/da/permalink?xid={XID_A}")
 r2 = z.id_z_odkazu(f"https://digi.archives.cz/da/permalink/{XID_B}/12345")
 r3 = z.id_z_odkazu(f"https://digi.archives.cz/da/entityDetail/{XID_A}?actualDetailTab=attachmentsImg")
 over(r1 and r1[:2] == ("zaopava", XID_A) and r2 and r2[:2] == ("zaopava", XID_B) and r3 and r3[1] == XID_A
-     and r1[2] is None and r1[3] == f"https://digi.archives.cz/da/permalink?xid={XID_A}",
-     "odkaz ZA Opava s xid: id je celé xid, složku id neurčuje")
+     and r1[2] == "149084a24a7--7f65" and r1[3] == f"https://digi.archives.cz/da/permalink?xid={XID_A}",
+     "odkaz ZA Opava se starším id: složka z času a počitadla, minus zůstává")
 over(z.id_z_odkazu("https://digi.archives.cz/da/permalink?xid=be876c18-f13c-102f-8255-0050568c0263")[2] == "be876c18",
      "odkaz ZA Opava s UUID: složka z id")
-over(z.slozka_z_nazvu("Valašské Meziříčí (fara), N, I-N Krhová 1886–1912, sign. VM I 59, inv. č. 11982") == "vm-i-59"
-     and z.slozka_z_nazvu("Rychaltice (fara), N, O, Z 1845–1870, sign. P XI 1 O 3 – opisy pro konzistoř") == "p-xi-1-o-3"
-     and z.slozka_z_nazvu("Lužná O 1864–1949 s indexem (VK VII 19, inv. č. 18344)") == "vk-vii-19"
-     and z.slozka_z_nazvu("Holice N 1880–1900") is None, "složka z názvu knihy: signatura")
+LIT = "09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0"
+LIT_URL = f"https://digi.soalitomerice.cz/digitalnibadatelna/permalink/{LIT}"
+over({z.id_z_odkazu(u) for u in (LIT_URL, LIT_URL.replace("permalink", "vysledekDetail"), LIT_URL.replace(":", "%3A").replace("https%3A", "https:"))}
+     == {("soalitomerice", LIT, "12216bae987--7ce0", LIT_URL)}, "odkaz SOA Litoměřice: složka z id, trvalý odkaz")
+UUID_A = "14324801-C7DE-4efa-93ab-e1a46b95a0dd"
+ADRESY = [("vca", f"https://aron.vychodoceskearchivy.cz/apu/{UUID_A}")] + [
+    ("zaopava", f"https://digi.archives.cz/da/{t}{i}") for t in ("permalink?xid=", "permalink/", "vysledekDetail/", "entityDetail/")
+    for i in (UUID_A, XID_A, XID_B)] + [
+    ("soalitomerice", f"https://digi.soalitomerice.cz/digitalnibadatelna/{t}/{i}") for t in ("permalink", "vysledekDetail")
+    for i in (UUID_A, LIT)]
+over(all((o := z.id_z_odkazu(u)) and o[0] == a and o[1].replace("-", "") == kontrola.id_knihy(a, u).replace("-", "")
+         and o[2] == kontrola.klic_knihy(kontrola.id_knihy(a, u))
+         and kontrola.id_knihy(a, o[3]) == kontrola.id_knihy(a, u) for a, u in ADRESY),
+     "id, složka i trvalý odkaz knihy jako v tools/kontrola.py, ve všech tvarech adresy")
+with tempfile.TemporaryDirectory() as tmp:
+    for slozka, url in (("zaopava/vk-vii-19", f"https://digi.archives.cz/da/entityDetail/{XID_A}?actualDetailTab=attachmentsImg"),
+                        ("vca/sign-120-1", f"https://aron.vychodoceskearchivy.cz/apu/{UUID_A}"), ("soalitomerice/12216bae987--7ce0", LIT_URL)):
+        (Path(tmp) / "knihy" / slozka).mkdir(parents=True)
+        (Path(tmp) / "knihy" / slozka / "kniha.yaml").write_text(f'url: "{url}"\n', encoding="utf-8")
+    znamo = z.knihy_indexu(tmp)
+    over([znamo.get(z.id_z_odkazu(u)[:2]) for u in (f"https://digi.archives.cz/da/permalink?xid={XID_A}",
+                                                     f"https://aron.vychodoceskearchivy.cz/apu/{UUID_A.lower()}",
+                                                     LIT_URL.replace("permalink", "vysledekDetail"))]
+         == ["vk-vii-19", "sign-120-1", "12216bae987--7ce0"], "kniha z indexu podle id, i ve složce podle signatury")
 over(z.roky_knihy("N Nové Veselí 1747–1784, kniha č. 15951") == "1747–1784"
      and z.roky_knihy("Prace, kn. 1598, N 1852–1914 (s indexem)") == "1852–1914"
      and z.roky_knihy("O Brno-Husovice 1919–1928, kniha č. 17485; rejstřík O 1911–1949") == "1919–1928"
@@ -183,19 +204,19 @@ if shutil.which("git"):
         over(r.returncode == 0 and len(zapisy) == 12 and "@@" not in json.dumps(zapisy)
              and zapisy[0]["cetl"] == "Jan Novák + claude-opus-5-5/high 2026-01-05"
              and zapisy[11]["cetl"] == "Jan Novák + claude-opus-5-5/high 2026-03-07", "navrh: cetl s datem čtení z gitu")
-        over(all(d["archiv"] == "zaopava" and d["kniha"] == "vm-i-59" and d["snimek"] == "3" for d in zapisy),
-             "navrh: kniha ZA Opava s xid bez knihy v indexu, složka podle signatury")
+        over(all(d["archiv"] == "zaopava" and d["kniha"] == "149084a24a7--7f65" and d["snimek"] == "3" for d in zapisy),
+             "navrh: nová kniha ZA Opava se starším id, složka z id i při signatuře v názvu")
         for d in zapisy:
             d.update(osoby="dítě: Jan", jistota="vysoká")
         (projekt / "pracovni" / "do-indexu" / "zapisy.jsonl").write_text(
             "".join(json.dumps(d, ensure_ascii=False) + "\n" for d in zapisy), encoding="utf-8")
         r = spust2("zapis", projekt, "--index", klon)
-        ky = klon / "knihy" / "zaopava" / "vm-i-59" / "kniha.yaml"
+        ky = klon / "knihy" / "zaopava" / "149084a24a7--7f65" / "kniha.yaml"
         over(r.returncode == 0 and ky.exists() and 'roky: "1886–1912"' in ky.read_text(encoding="utf-8")
              and f"permalink?xid={XID_A}" in ky.read_text(encoding="utf-8"), "zapis: kniha.yaml s roky z názvu, ne z čísel v něm")
 
         # kniha už v indexu pod složkou podle signatury, url v jiném tvaru: najde se podle url
-        (klon / "knihy" / "zaopava" / "vm-i-59").rename(klon / "knihy" / "zaopava" / "jina-slozka")
+        (klon / "knihy" / "zaopava" / "149084a24a7--7f65").rename(klon / "knihy" / "zaopava" / "jina-slozka")
         (klon / "knihy" / "zaopava" / "jina-slozka" / "kniha.yaml").write_text(
             f'archiv: "zaopava"\nkniha: "jina-slozka"\nurl: "https://digi.archives.cz/da/permalink?xid={XID_A}"\n', encoding="utf-8")
         shutil.rmtree(projekt / "pracovni")
