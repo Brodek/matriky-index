@@ -1,7 +1,7 @@
-snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
-60	1790-07-31	Z	Týnice 6	zemřelá: Mariana; otec: Jakub Zdenovec, sedlák	str. 87; 3/4 roku; příčina a pohřbívající nepřepsáni	vysoká	R. J. + claude-opus-5-6/medium 2026-12-22
-60	1792-05-07	Z	Týnice 6	zemřelá: Veronika Zdenovcová, selka	str. 87; 40 let; „na horkou“; pohřbívající nepřepsán	vysoká	R. J. + claude-opus-5-6/medium 2026-12-22
-60	1792-06-23	Z	Týnice 6	zemřelý: Franc; otec: Jakub Zdenovec, sedlák	str. 87; 18 let; „na horkou“; pohřbívající nepřepsán	vysoká	R. J. + claude-opus-5-6/medium 2026-12-22
-61	1794-10-07	Z	Týnice 7	zemřelý: Josef Král, sedlák	76 let; příčina a pohřbívající nepřepsáni	vysoká	R. J. + claude-opus-5-6/medium 2026-12-22
-61	1794-11-04	Z	Týnice 6	zemřelá: Terezie; otec: Jakub Král, sedlák	3 roky; příčina a pohřbívající nepřepsáni	vysoká	R. J. + claude-opus-5-6/medium 2026-12-22
-61	1794-11-10	Z	Týnice 6	zemřelá: Anna; otec: Jakub Král, sedlák	1 rok; příčina a pohřbívající nepřepsáni	vysoká	R. J. + claude-opus-5-6/medium 2026-12-22
+snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
+60	1790-07-31	Z	Týnice 6	zemřelá: Mariana; otec: Jakub Zdenovec, sedlák	str. 87; 3/4 roku; „Na nesstowicze“ (neštovice); P. Chrisostomus Mungar	vysoká	R. J. + claude-opus-5-6/medium 2026-12-22		1790|July|31.|6|Zdienowczowa Mariana|Dcze. Jakuba Zdienowcze|Sed.|1|1|3/4|Na nesstowicze.|P. Chrisostomus.|Mungar.
+60	1792-05-07	Z	Týnice 6	zemřelá: Veronika Zdenovcová, selka	str. 87; 40 let; „na horkou“; P. Clemens Ziatetzkÿ [?], děkan	vysoká	R. J. + claude-opus-5-6/medium 2026-12-22		Mayi|7|6|Zdienowczowa Weronika Selka|P: Clemens Ziatetzkÿ [?] Decanus|1|1|40|Na horkau|P: Clemens Ziatetzkÿ [?]|Decanus.
+60	1792-06-23	Z	Týnice 6	zemřelý: Franc; otec: Jakub Zdenovec, sedlák	str. 87; 18 let; „na horkou“; P. Paulus Bauman; P. Clemens Ziatetzkÿ [?], děkan	vysoká	R. J. + claude-opus-5-6/medium 2026-12-22		Junÿ|23|6|Zdienowecz Franc Syn|Jakuba Zdienowcze Sedlaka|P: Paulus Bauman|1|1|18|Na horkau|P: Clemens Ziatetzkÿ [?]|Decanus.
+61	1794-10-07	Z	Týnice 7	zemřelý: Josef Král, sedlák	76 let; „Na dussnost“; P. Paulus Baumann; P. Clemens Ziatetzkÿ [?], děkan	vysoká	R. J. + claude-opus-5-6/medium 2026-12-22		Octobris|7.|7|Kral Jozef Sedlak|P: Paulus Baumann|1|1|76|Na dussnost.|P. Clemens Ziatetzkÿ [?]|Decanus.
+61	1794-11-04	Z	Týnice 6	zemřelá: Terezie; otec: Jakub Král, sedlák	3 roky; „Na nesstowicze“ (neštovice); P. Clemens	vysoká	R. J. + claude-opus-5-6/medium 2026-12-22		Novembris|4|6|Kralowa Terezie Dce:|Jakuba Krale Sedlak|1|1|3|Na nesstowicze|P. Clemens.
+61	1794-11-10	Z	Týnice 6	zemřelá: Anna; otec: Jakub Král, sedlák	1 rok; „Na nesstowice“ (neštovice); P. Clemens	vysoká	R. J. + claude-opus-5-6/medium 2026-12-22		10.|6|Kralowa Anna Dce: Jakuba|Krale Sedlaka|1|1|1|Na nesstowice|P. Clemens.
