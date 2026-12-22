@@ -1,6 +1,7 @@
 // Zkouška prostředníka (worker.js) bez Cloudflare a bez GitHubu: fetch, KV a klíč aplikace jsou podvržené.
 //   node tools/cteni_relay/zkouska.js
 import { generateKeyPairSync, createVerify } from "node:crypto";
+import { readFileSync } from "node:fs";
 import worker, { jmeno, pkcs8, overPrepis, overZapis, portalOk, teloZapisu } from "./worker.js";
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", {
@@ -157,12 +158,23 @@ r = await posli("/zapis", zapisDat([{ ...zapisMza, url: "https://jinde.example/k
 over(r.kod === 400, "odkaz na neznámý portál se odmítne");
 const uuid = "14324801-c7de-4efa-93ab-e1a46b95a0dd", opava = "29e3f91ac933f2f4:-2641c770:149084a24a7:-7d62",
   litomerice = "09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0";
-over([`https://aron.vychodoceskearchivy.cz/apu/${uuid}`,
+const adresySId = [`https://aron.vychodoceskearchivy.cz/apu/${uuid}`,
   ...["permalink?xid=", "permalink/", "vysledekDetail/", "entityDetail/"].flatMap(t =>
     [uuid, uuid.toUpperCase(), opava, opava.replace(/:/g, "%3A")].map(i => `https://digi.archives.cz/da/${t}${i}`)),
   ...["permalink/", "vysledekDetail/"].flatMap(t =>
     [uuid, litomerice, litomerice.replace(/:/g, "%3A")].map(i => `https://digi.soalitomerice.cz/digitalnibadatelna/${t}${i}`)),
-].every(portalOk), "ARON, ZA Opava a SOA Litoměřice: uuid i starší id ve všech tvarech adresy");
+];
+over(adresySId.every(portalOk), "ARON, ZA Opava a SOA Litoměřice: uuid i starší id ve všech tvarech adresy");
+// Stránka má pro kontrolu před odesláním vlastní, volnější vzor: co přijme prostředník, nesmí odmítnout.
+const cist = readFileSync(new URL("../../web/cist.html", import.meta.url), "utf-8").match(/^const PORTAL = \/(.+)\/;\r?$/m);
+const PORTAL = new RegExp(cist ? cist[1] : "(?!)");
+const adresy = [...adresySId, "https://ebadatelna.soapraha.cz/d/4478", "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4478",
+  "https://www.mza.cz/actapublica/matrika/detail/5136", "https://www.familysearch.org/search/film/005686811",
+  "https://www.familysearch.org/en/search/film/005686811", "https://www.portafontium.eu/register/soap-pn/lhota-03",
+  "https://digi.ceskearchivy.cz/12345", "https://digi.ahmp.cz/pragapublica/permalink?xid=0123456789ABCDEF0123456789ABCDEF",
+  "https://katalog.ahmp.cz/pragapublica/permalink?xid=0123456789abcdef0123456789abcdef"];
+over(adresy.every(portalOk) && adresy.filter(u => !PORTAL.test(u)).length === 0,
+  "web/cist.html pustí každou adresu, kterou přijme prostředník");
 over(!["https://digi.soalitomerice.cz/digitalnibadatelna/", "https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4",
   `https://jinde.example/digitalnibadatelna/permalink/${litomerice}`, `http://digi.soalitomerice.cz/digitalnibadatelna/permalink/${litomerice}`,
 ].some(portalOk), "adresa bez id knihy, z jiného webu nebo bez https se odmítne");
