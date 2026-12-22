@@ -8,3 +8,31 @@ obsah: "narození 1796–1828; rejstřík N 1796–1828; snímek = pořadové č
 url: "https://digi.archives.cz/da/permalink?xid=be87e88c-f13c-102f-8255-0050568c0263"
 mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/za-opava/be87e88c-f13c-102f-8255-0050568c0263.json"
 poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+ocr:
+- soubor: "ocr-trocr-vs-iv-2-anton.tsv"
+  nastroj: "TrOCR v knihovně transformers 5.12.1 spuštěný lokálně na procesoru, čtení bez paprsků; řádky z rozložení TužkaOCR 1.13.1"
+  model: "trocr-vs-iv-2-anton: TrOCR dh-unibe/trocr-kurrent (Hugging Face, MIT; kurent 19. století) doladěný na jedné ruce této knihy; soubor modelu sha256 4eaae41c82d9ea12"
+  nastaveni: "doladěno na 40 řádcích (strany 8R, 17L, 25L; 33 k tréninku, 7 k výběru epochy; přepis strbackatomas + claude-opus-5-5/high) od modelu sha256 7752d0843f90ff19, nejlepší 6. epocha; na 16 kontrolních řádcích přesnost znaků 70,0 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-21"
+  snimky: "1–30"
+  stranek: 30
+  radku: 11068
+  poznamka: "jen úseky jedné ruky (1R – 30L); souřadnice v pixelech obrázku (viz stranky-trocr-vs-iv-2-anton.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-trocr-vs-iv-2-hajek.tsv"
+  nastroj: "TrOCR v knihovně transformers 5.12.1 spuštěný lokálně na procesoru, čtení bez paprsků; řádky z rozložení TužkaOCR 1.13.1"
+  model: "trocr-vs-iv-2-hajek: TrOCR dh-unibe/trocr-kurrent (Hugging Face, MIT; kurent 19. století) doladěný na jedné ruce této knihy; soubor modelu sha256 65df8e53bc6dfdba"
+  nastaveni: "doladěno na 36 řádcích (strany 36L, 44R, 65L; 29 k tréninku, 7 k výběru epochy; přepis strbackatomas + claude-opus-5-5/high) od modelu sha256 7752d0843f90ff19, nejlepší 7. epocha; na 14 kontrolních řádcích přesnost znaků 71,2 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-22"
+  snimky: "31–80"
+  stranek: 50
+  radku: 18334
+  poznamka: "jen úseky jedné ruky (31R – 80L); souřadnice v pixelech obrázku (viz stranky-trocr-vs-iv-2-hajek.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-trocr-vs-iv-2-karlw.tsv"
+  nastroj: "TrOCR v knihovně transformers 5.12.1 spuštěný lokálně na procesoru, čtení bez paprsků; řádky z rozložení TužkaOCR 1.13.1"
+  model: "trocr-vs-iv-2-karlw: TrOCR dh-unibe/trocr-kurrent (Hugging Face, MIT; kurent 19. století) doladěný na jedné ruce této knihy; soubor modelu sha256 3e5b95a4ae208daf"
+  nastaveni: "doladěno na 38 řádcích (strany 93R, 102L, 107L; 31 k tréninku, 7 k výběru epochy; přepis strbackatomas + claude-opus-5-5/high) od modelu sha256 7752d0843f90ff19, nejlepší 3. epocha; na 16 kontrolních řádcích přesnost znaků 74,8 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-22"
+  snimky: "80–110"
+  stranek: 31
+  radku: 14071
+  poznamka: "jen úseky jedné ruky (80R – 110R); souřadnice v pixelech obrázku (viz stranky-trocr-vs-iv-2-karlw.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
