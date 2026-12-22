@@ -2,9 +2,9 @@
 
 Stav k 22. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **4524 knih** (matrika 4373, sčítání lidu 73, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **4525 knih** (matrika 4374, sčítání lidu 73, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **29 818 stran** převedených strojově (PERO OCR), **6 133 733 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **165 529 zápisů přečtených očima**: narození 69097, sňatky 28710, úmrtí 59451, převody gruntů 173, soupisy 5779, katastrální mapy 42, jiné 2277
+- **165 581 zápisů přečtených očima**: narození 69097, sňatky 28710, úmrtí 59503, převody gruntů 173, soupisy 5779, katastrální mapy 42, jiné 2277
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -606,7 +606,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žihobce 08, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/zihobce-08) | matrika |  |  |  | 1 (Z 1) |
 | [Žinkovy 02](https://www.portafontium.eu/register/soap-pn/zinkovy-02) | matrika | 1683–1715 | 152 | 13262 | 1 (N 1) |
 
-## SOA Zámrsk – Východočeské archivy (ARON) (1228)
+## SOA Zámrsk – Východočeské archivy (ARON) (1229)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -1374,6 +1374,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Sbírka matrik Východočeského kraje, sign.: 214 (poř.č. 2653), 1664-1725](https://aron.vychodoceskearchivy.cz/apu/a26fd8fa-a66c-4bfb-87f5-192949f153f5) | matrika | 1664–1725 |  |  | 9 (N 5 O 3 Z 1) |
 | [Okresní úřad Rychnov nad Kněžnou I, inv. č.: 2279, 1869 – Voděrady čp. 1-46](https://aron.vychodoceskearchivy.cz/apu/a27291fd-b841-47eb-b74b-ea9ed1627d5b) | sčítání lidu | 1869 |  |  | 2 (S 2) |
 | [Sbírka matrik Východočeského kraje, sign.: 164-7 (poř.č. 11448), 1803-1868 – římskokatolická matrika NAROZENÝCH, Újezdec (1803-1868), Bědovice (1803-1848), Běleč nad Orlicí (1803-1851), Blešno (1803-11.1842), Jeníkovice (1803-7.1837), Krňovice (1803-6.1864), Ledce (1803-1860)](https://aron.vychodoceskearchivy.cz/apu/a2be571a-f540-49fb-af60-4ad276df292a) | matrika | 1803–1868 |  |  | 5 (N 5) |
+| [Sbírka matrik Východočeského kraje, sign.: 7581 – Dolní Újezd Z 1852–1904](https://aron.vychodoceskearchivy.cz/apu/a2f2e820-5fe1-45c5-b314-467ab4a191a9) | matrika | 1852–1904 |  |  | 52 (Z 52) |
 | [Sbírka matrik Východočeského kraje, sign.: 20-4092 (poř.č. 1141), 1843-1877](https://aron.vychodoceskearchivy.cz/apu/a316366a-455e-4cbe-891d-a327db0dc01d) | matrika |  |  |  | 2 (O 2) |
 | [Sbírka matrik Východočeského kraje, sign.: 1327 (poř.č. 6509), 5.1784-1795](https://aron.vychodoceskearchivy.cz/apu/a4632f95-0a25-47f7-8bc6-d104daea55c3) | matrika | 1784–1795 |  |  | 1 (Z 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 167-6 (poř.č. 11751), 1760-1.1785](https://aron.vychodoceskearchivy.cz/apu/a47d6fe4-0c0c-46a7-a32c-1d0e83283df0) | matrika |  |  |  | 1 (N 1) |
