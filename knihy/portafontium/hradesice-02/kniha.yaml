@@ -1,0 +1,21 @@
+archiv: "portafontium"
+kniha: "hradesice-02"
+nazev: "Hradešice 02"
+farnost: "Hradešice"
+roky: "1689–1709"
+obsah: "N, O a Z v jedné knize (O = snímky 104–131); strojově čtené jen oddané"
+url: "https://www.portafontium.eu/register/soap-pn/hradesice-02"
+import:
+  prefix: "hradesice-02"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "c8a4d098-4663-48cf-b238-9bfc9042a942"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-22"
+  export: "pf-hradesice-02-o.pagexml.zip"
+  snimky: "104–131"
+  stranek: 28
+  radku: 2407
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

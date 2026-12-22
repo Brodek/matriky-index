@@ -3,5 +3,19 @@ kniha: "hradesice-01"
 nazev: "Hradešice 01"
 farnost: "Hradešice"
 roky: "1663–1689"
-obsah: "N, O a Z v jedné knize; O snímky 84–108 a 125–127 (oddaní 11/1663 – 4/1689, česky); z oddaných přepsány jen zápisy ze vsí kolem Malého Boru"
+obsah: "N, O a Z v jedné knize (O = snímky 84–108;125–127); strojově čtené jen oddané"
 url: "https://www.portafontium.eu/register/soap-pn/hradesice-01"
+import:
+  prefix: "hradesice-01"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "f9166d9d-7416-46e0-a9d6-4c387b0bdf5a"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-22"
+  export: "pf-hradesice-01-o.pagexml.zip"
+  snimky: "84–108, 125–127"
+  stranek: 28
+  radku: 2231
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
