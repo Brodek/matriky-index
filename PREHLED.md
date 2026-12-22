@@ -2,9 +2,9 @@
 
 Stav k 22. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **4520 knih** (matrika 4369, sčítání lidu 73, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
-- **29 708 stran** převedených strojově (PERO OCR), **6 090 260 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **165 525 zápisů přečtených očima**: narození 69093, sňatky 28710, úmrtí 59451, převody gruntů 173, soupisy 5779, katastrální mapy 42, jiné 2277
+- **4524 knih** (matrika 4373, sčítání lidu 73, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **29 818 stran** převedených strojově (PERO OCR), **6 133 733 řádků** strojového textu – nekontrolovaný, slouží k hledání
+- **165 529 zápisů přečtených očima**: narození 69097, sňatky 28710, úmrtí 59451, převody gruntů 173, soupisy 5779, katastrální mapy 42, jiné 2277
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3875,7 +3875,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [596](http://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=596&folium=258) | policejní přihlášky |  |  |  | 4 (S 4) |
 | [Konskripce pražského policejního ředitelství 1850–1914, karton 735 (Národní archiv, Policejní ředitelství Praha I)](https://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=735&folium=84) | policejní přihlášky |  |  |  | 4 (S 4) |
 
-## FamilySearch – digitalizované fondy českých archivů (189)
+## FamilySearch – digitalizované fondy českých archivů (193)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -3953,7 +3953,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Palkovice (fara), O Palkovice 1784–1815, vol. 1749 – snímky ZA Opava na FamilySearch, film DGS 005388298](https://www.familysearch.org/search/film/005388298) | matrika | 1784–1815 |  |  | 1 (O 1) |
 | [Staříč (fara), N Stará Staříč 1784–1857, vol. 1791, sign. M XII 3 – snímky ZA Opava na FamilySearch, film DGS 005388340](https://www.familysearch.org/search/film/005388340) | matrika | 1784–1857 |  |  | 1 (N 1) |
 | [Staříč (fara), Z Nová a Stará Staříč 1784–1876, vol. 1792 – snímky ZA Opava na FamilySearch, film DGS 005388341](https://www.familysearch.org/search/film/005388341) | matrika | 1784–1876 |  |  | 6 (Z 6) |
+| [Evangelická matrika Návsí u Jablunkova, křty 1864–1883 (vol. 3844)](https://www.familysearch.org/search/film/005389289) | matrika | 1864–1883 |  |  | 1 (N 1) |
 | [N 1899–1905, evangelická fara a. v. Orlová](https://www.familysearch.org/search/film/005389297) | matrika | 1899–1905 |  |  | 1 (N 1) |
+| [Evangelická matrika Těšín, křty 1897 (vol. 3868; FamilySearch popisuje jako 1896)](https://www.familysearch.org/search/film/005389321) | matrika | 1897 |  |  | 1 (N 1) |
 | [Uničov (fara), Z Uničov 1895–1926, sign. U I 28, inv. č. 10053 – snímky ZA Opava na FamilySearch, film DGS 005389792](https://www.familysearch.org/search/film/005389792) | matrika | 1895–1926 |  |  | 5 (Z 5) |
 | [Uničov (fara), Z Uničov 1895–1926, sign. U I 28, inv. č. 10053 – druhá část – snímky ZA Opava na FamilySearch, film DGS 005389793](https://www.familysearch.org/search/film/005389793) | matrika | 1895–1926 |  |  | 1 (Z 1) |
 | [Zá IX 1, inv. č. 8425, narození, oddaní, zemřelí 1659–1706](https://www.familysearch.org/search/film/005390152) | matrika | 1659–1706 |  |  | 11 (N 5 O 6) |
@@ -3965,6 +3967,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Jablunkov (fara), O 1753–1813, FS vol. 2921 – snímky ZA Opava na FamilySearch, film DGS 005390191](https://www.familysearch.org/search/film/005390191) | matrika | 1753–1813 |  |  | 3241 (J 29 O 3212) |
 | [Matrika oddaných Jablunkov 1814–1869 (vol. 2922, Ja I 16), FamilySearch DGS 5390193](https://www.familysearch.org/search/film/005390193) | matrika | 1814–1869 |  |  | 248 (O 248) |
 | [Jablunkov (fara), Z po obcích – oddíly Hrádek 1792–1869 a Návsí 1798–1870 – FamilySearch, film DGS 005390197](https://www.familysearch.org/search/film/005390197) | matrika | 1792–1870 |  |  | 2696 (Z 2696) |
+| [Římskokatolická matrika Košařiska, křty 1824–1903 (vol. 2929)](https://www.familysearch.org/search/film/005390200) | matrika | 1824–1903 |  |  | 1 (N 1) |
 | [N, O, Z fary Valašské Meziříčí 1670–1711, vol. 2165 (inv. č. 2165), 1. část – snímky ZA Opava na FamilySearch, film DGS 005390402](https://www.familysearch.org/search/film/005390402) | matrika | 1670–1711 |  |  | 5 (N 2 O 2 Z 1) |
 | [N, Z fary Valašské Meziříčí 1714–1723, vol. 2166 (inv. č. 2166) – snímky ZA Opava na FamilySearch, film DGS 005390404](https://www.familysearch.org/search/film/005390404) | matrika | 1714–1723 |  |  | 1 (Z 1) |
 | [N, O fary Valašské Meziříčí 1712–1769, inv. č. 2167 (vol. 2167, 1. část – křty do II/1769), latinsky – snímky ZA Opava na FamilySearch, film DGS 005390405](https://www.familysearch.org/search/film/005390405) | matrika | 1712–1769 |  |  | 13 (N 13) |
@@ -3988,6 +3991,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Slezská Ostrava (fara), N Slezská Ostrava a okolí 1875–1881, Tom. V, vol. 3096 – snímky ZA Opava na FamilySearch, film DGS 005392478](https://www.familysearch.org/search/film/005392478) | matrika | 1875–1881 |  |  | 1 (N 1) |
 | [Slezská Ostrava (fara), O, I-O Slezská Ostrava a okolí 1859–1884, vol. 3098 = SO VII 18, Tom. III – snímky ZA Opava na FamilySearch, film DGS 005392480](https://www.familysearch.org/search/film/005392480) | matrika | 1859–1884 |  |  | 1 (O 1) |
 | [Slezská Ostrava (fara), N Slezská Ostrava a okolí 1894–1896, vol. 3101, Tom. IX – snímky ZA Opava na FamilySearch, film DGS 005392483](https://www.familysearch.org/search/film/005392483) | matrika | 1894–1896 |  |  | 2 (N 2) |
+| [Římskokatolická matrika Slezská Ostrava, křty 1897–1899 (vol. 3102)](https://www.familysearch.org/search/film/005392485) | matrika | 1897–1899 |  |  | 1 (N 1) |
 | [Slezská Ostrava (fara), O Slezská Ostrava a okolí 1892–1900, vol. 3106, Tom. V – snímky ZA Opava na FamilySearch, film DGS 005392490](https://www.familysearch.org/search/film/005392490) | matrika | 1892–1900 |  |  | 1 (O 1) |
 | [Slezská Ostrava (fara), Z, I-Z Františkov, Hladnov, Hranečník, Křivec, Kunčičky, Lipina, Michálkovice, Muglinov, Radvanice, Slezská Ostrava, Švrkl, Zámostí 1871–1893, sign. SO VII 28, inv. č. 3108, německy – snímky ZA Opava na FamilySearch, film DGS 005392492](https://www.familysearch.org/search/film/005392492) | matrika | 1871–1893 |  |  | 2 (Z 2) |
 | [Šenov (fara), N Šenov, Bartovice, Petřvald, Řepiště, Václavovice 1740–1771 (celá fara chronologicky, latinsky, bez rejstříku), FS vol. 3113 – snímky ZA Opava na FamilySearch, film DGS 005392496](https://www.familysearch.org/search/film/005392496) | matrika | 1740–1771 |  |  | 3 (N 3) |
@@ -4493,7 +4497,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z + I-Z Hovězí 1853–1894, ř.-kat. fara Hovězí, sign. Vs IV 15, inv. č. 2426](https://digi.archives.cz/da/permalink?xid=be87eecc-f13c-102f-8255-0050568c0263) | matrika | 1853–1894 |  |  | 9 (Z 9) |
 | [O Hovězí 1856–1917, sign. Vs IV 17, inv. č. 8792](https://digi.archives.cz/da/permalink?xid=be8f04b4-f13c-102f-8255-0050568c0263) | matrika | 1856–1917 |  |  | 4 (O 4) |
 | [Z + I-Z Hovězí 1856–1917, sign. Vs IV 18, inv. č. 8793 (Kn. III)](https://digi.archives.cz/da/permalink?xid=be8f0522-f13c-102f-8255-0050568c0263) | matrika | 1856–1917 |  |  | 15 (Z 15) |
-| [N + I-N Halenkov, Hovězí 1796–1828, ř.-kat. fara Hovězí, sign. Vs IV 2, inv. č. 2413](https://digi.archives.cz/da/permalink?xid=be87e88c-f13c-102f-8255-0050568c0263) | matrika | 1796–1828 |  |  | 16 (N 16) |
+| [N + I-N Halenkov, Hovězí 1796–1828, ř.-kat. fara Hovězí, sign. Vs IV 2, inv. č. 2413](https://digi.archives.cz/da/permalink?xid=be87e88c-f13c-102f-8255-0050568c0263) | matrika | 1796–1828 | 110 | 43473 | 16 (N 16) |
 | [O Hovězí 1878–1936, ř.-kat. fara Hovězí, sign. Vs IV 22 (rejstřík Vs IV 23)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7e9c) | matrika | 1878–1936 |  |  | 7 (O 7) |
 | [Z + I-Z Hovězí 1895–1949, ř.-kat. fara Hovězí, sign. Vs IV 25, inv. č. 16113](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7e99) | matrika | 1895–1949 |  |  | 13 (Z 13) |
 | [N + I-N Hovězí 1829–1864, ř.-kat. fara Hovězí, sign. Vs IV 3, inv. č. 2414](https://digi.archives.cz/da/permalink?xid=be87e8fa-f13c-102f-8255-0050568c0263) | matrika | 1829–1864 |  |  | 10 (N 10) |
@@ -4592,13 +4596,6 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
-## soalitomerice (2)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
-
 ## matricula (4)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -4607,3 +4604,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
 | [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
 | [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
+
+## soalitomerice (2)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
