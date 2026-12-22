@@ -2,9 +2,9 @@
 
 Stav k 22. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **4525 knih** (matrika 4374, sčítání lidu 73, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **4532 knih** (matrika 4381, sčítání lidu 73, pozemková kniha 31, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **29 818 stran** převedených strojově (PERO OCR), **6 133 733 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **165 581 zápisů přečtených očima**: narození 69097, sňatky 28710, úmrtí 59503, převody gruntů 173, soupisy 5779, katastrální mapy 42, jiné 2277
+- **165 606 zápisů přečtených očima**: narození 69109, sňatky 28712, úmrtí 59514, převody gruntů 173, soupisy 5779, katastrální mapy 42, jiné 2277
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -1951,7 +1951,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kolín, židovská matrika Z 1847–1865 (NA HBMa inv. 835)](https://zayt.org/collections/jewish-registers-1784-1949/z-835) | matrika | 1847–1865 |  |  | 5 (J 2 Z 3) |
 | [Kolín, židovská matrika Z 1866–1915, 1917–1949, NA HBMa inv. 836](https://zayt.org/collections/jewish-registers-1784-1949/z-836) | matrika | 1866–1915 |  |  | 1 (Z 1) |
 
-## SOA Praha – eBadatelna (479)
+## SOA Praha – eBadatelna (482)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2269,6 +2269,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Klučenice 05, N 1818–1840](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6506) | matrika |  |  |  | 2 (N 2) |
 | [Kněževes 02, narození 1735–1809](https://ebadatelna.soapraha.cz/d/6567/) | matrika |  |  |  | 5 (J 1 N 4) |
 | [Kněževes 03 (eBadatelna 6568)](https://ebadatelna.soapraha.cz/d/6568/) | matrika | 1735–1810 | 42 | 9474 |  |
+| [Kostelec nad Černými lesy 09 (N 1770–1825)](https://ebadatelna.soapraha.cz/d/6881/) | matrika | 1770–1825 |  |  | 1 (N 1) |
+| [Kostelec nad Černými lesy 20 (O 1784–1854)](https://ebadatelna.soapraha.cz/d/6892/) | matrika | 1784–1854 |  |  | 1 (O 1) |
+| [Kostelec nad Černými lesy 22 (Z 1766–1828)](https://ebadatelna.soapraha.cz/d/6894/) | matrika | 1766–1828 |  |  | 1 (Z 1) |
 | [Kounice 10, O 1800–1867](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7073) | matrika |  |  |  | 1 (O 1) |
 | [Kovanice 05 – N 1826–1847](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7145) | matrika | 1826–1847 |  |  | 10 (N 10) |
 | [Kovanice 08 – O 1845–1904](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7148) | matrika | 1845–1904 |  |  | 2 (O 2) |
@@ -3876,7 +3879,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [596](http://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=596&folium=258) | policejní přihlášky |  |  |  | 4 (S 4) |
 | [Konskripce pražského policejního ředitelství 1850–1914, karton 735 (Národní archiv, Policejní ředitelství Praha I)](https://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=735&folium=84) | policejní přihlášky |  |  |  | 4 (S 4) |
 
-## FamilySearch – digitalizované fondy českých archivů (193)
+## FamilySearch – digitalizované fondy českých archivů (197)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -4008,10 +4011,14 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Radomyšl, křty, sňatky, pohřby 1733–1768 (Baptisms, marriages, burials v. 3; SOA Třeboň, Radomyšl 3)](https://www.familysearch.org/search/catalog/film?dgs=005686811&i=0) | matrika | 1733–1768 |  |  | 10 (N 8 O 2) |
 | [Matrika narozených Radomyšl, sv. 7, 1824–1841](https://www.familysearch.org/search/film/005686815) | matrika | 1824–1841 |  |  | 1 (N 1) |
 | [Matrika narozených Radomyšl, sv. 8a, 1842–1853](https://www.familysearch.org/search/film/005686819) | matrika | 1842–1853 |  |  | 1 (N 1) |
+| [Šebířov, Z 1784–1887 (kniha 12) – snímky SOA Třeboň na FamilySearch, film DGS 005687729](https://www.familysearch.org/search/film/005687729) | matrika | 1784–1887 |  |  | 4 (Z 4) |
+| [Šebířov, N, O, Z 1743–1761 (kniha 4) – snímky SOA Třeboň na FamilySearch, film DGS 005687732](https://www.familysearch.org/search/film/005687732) | matrika | 1743–1761 |  |  | 3 (N 3) |
+| [Šebířov, N, O, Z 1761–1784 (kniha 5) – snímky SOA Třeboň na FamilySearch, film DGS 005687733](https://www.familysearch.org/search/film/005687733) | matrika | 1761–1784 |  |  | 4 (N 3 O 1) |
 | [Lukavec, N 1784–1831 (kniha 6) – snímky SOA Třeboň na FamilySearch, film DGS 005692112](https://www.familysearch.org/search/film/005692112) | matrika | 1784–1831 |  |  | 1 (N 1) |
 | [Milevsko, O 1749–1784 (kniha 19) – snímky SOA Třeboň na FamilySearch, film DGS 005695572](https://www.familysearch.org/search/film/005695572) | matrika | 1749–1784 |  |  | 1 (O 1) |
+| [Milevsko, Z 1784–1799 (kniha 28) – snímky SOA Třeboň na FamilySearch, film DGS 005695585](https://www.familysearch.org/search/film/005695585) | matrika | 1784–1799 |  |  | 6 (Z 6) |
 | [Milevsko, Z 1814–1832 (kniha 32) – snímky SOA Třeboň na FamilySearch, film DGS 005695590](https://www.familysearch.org/search/film/005695590) | matrika | 1814–1832 |  |  | 2 (Z 2) |
-| [Milevsko, N 1746–1784 (kniha 5) – snímky SOA Třeboň na FamilySearch, film DGS 005695612](https://www.familysearch.org/search/film/005695612) | matrika | 1746–1784 |  |  | 3 (N 3) |
+| [Milevsko, N 1746–1784 (kniha 5) – snímky SOA Třeboň na FamilySearch, film DGS 005695612](https://www.familysearch.org/search/film/005695612) | matrika | 1746–1784 |  |  | 6 (N 6) |
 | [Mirovice, křty, sňatky, pohřby 1708–1742 (Baptisms, marriages, burials v. 2; SOA Třeboň, Mirovice 2)](https://www.familysearch.org/search/catalog/film?dgs=005695647&cat=3041160&i=0) | matrika | 1708–1742 |  |  | 20 (N 8 O 3 Z 9) |
 | [Mirovice, křty, sňatky, pohřby 1743–1760 (v. 3; SOA Třeboň, Mirovice 3)](https://www.familysearch.org/search/catalog/film?dgs=005695648&cat=3041160&i=0) | matrika | 1743–1760 |  |  | 9 (O 5 Z 4) |
 | [Mirovice, křty 1751–1784 (Baptisms v. 4; SOA Třeboň, Mirovice 4)](https://www.familysearch.org/search/catalog/film?dgs=005695649&cat=3041160&i=0) | matrika | 1751–1784 |  |  | 15 (N 15) |
@@ -4045,7 +4052,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Pozemková (gruntovní) kniha Mnetěš a Krabčice 1576–1782, inv. č. 204, FamilySearch DGS 101043301](https://www.familysearch.org/search/film/101043301) | matrika |  |  |  | 1 (P 1) |
 | [Pozemková (gruntovní) kniha Vesce a Rovné 1583–1782, inv. č. 234, FamilySearch DGS 101043348](https://www.familysearch.org/search/film/101043348) | matrika |  |  |  | 2 (P 2) |
 | [Pozemková (gruntovní) kniha Vesce a Rovné 1729–1882, inv. č. 235, FamilySearch DGS 101043350](https://www.familysearch.org/search/film/101043350) | matrika |  |  |  | 1 (P 1) |
-| [Chroustovice N 1845–1879 (Městec, Turov, Ostrov), SOA Zámrsk sign. 3756, film DGS 101371395](https://www.familysearch.org/search/film/101371395) | matrika | 1845–1879 |  |  | 2 (N 2) |
+| [Chroustovice N 1845–1879 (Městec, Turov, Ostrov), SOA Zámrsk sign. 3756, film DGS 101371395](https://www.familysearch.org/search/film/101371395) | matrika | 1845–1879 |  |  | 4 (N 4) |
 | [Sčítání lidu 1869, Svatobořice (okres Kyjov), MZA HO0592, DGS 101584011](https://www.familysearch.org/search/film/101584011) | matrika |  |  |  | 7 (S 7) |
 | [Sčítání lidu 1880, Skoronice (okres Kyjov), čp. 1–87, MZA/SOkA Hodonín HO0636, DGS 101606864](https://www.familysearch.org/search/film/101606864) | matrika |  |  |  | 1 (S 1) |
 | [Sčítání lidu 1880, Svatobořice (okres Kyjov), MZA HO0648, DGS 101606874](https://www.familysearch.org/search/film/101606874) | matrika |  |  |  | 4 (S 4) |
