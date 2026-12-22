@@ -550,8 +550,13 @@ over({_odkaz(u)[:3] for u in (ARON, ARON.upper(), f"{ARON}/dao/1215ac03-cbfc-4b1
      "odkaz ARON: id, složka a trvalý odkaz z kontrola.py, i velkými písmeny a s cestou k souboru")
 over({_odkaz(f"https://digi.archives.cz/da/{t}") for t in (f"permalink?xid={XID}", f"permalink/{XID}/12345",
                                                             f"vysledekDetail/{XID}", f"entityDetail/{XID}?actualDetailTab=x")}
-     == {("zaopava", XID.replace("-", ""), "be930f8c", f"https://digi.archives.cz/da/permalink?xid={XID}")},
-     "odkaz ZA Opava s uuid: permalink?xid=, permalink/, vysledekDetail/ i entityDetail/ dají tutéž knihu")
+     == {("zaopava", XID.replace("-", ""), "be930f8c", f"https://digi.archives.cz/da/permalink/{XID}")},
+     "odkaz ZA Opava s uuid: permalink?xid=, permalink/, vysledekDetail/ i entityDetail/ dají tutéž knihu a "
+     "trvalý odkaz /permalink/<uuid>")
+BEZ_POMLCEK = "1df393a386fb467e8617b664c57b13b3"
+over(_odkaz(f"https://digi.archives.cz/da/vysledekDetail/{BEZ_POMLCEK}?tab=1.")
+     == ("zaopava", BEZ_POMLCEK, "1df393a3", f"https://digi.archives.cz/da/permalink/{BEZ_POMLCEK}"),
+     "odkaz ZA Opava s uuid bez pomlček: trvalý odkaz má id tak, jak ho píše adresa")
 over({_odkaz(f"https://digi.archives.cz/da/{t}") for t in (f"permalink?xid={STARSI}", f"entityDetail/{STARSI}",
                                                             "permalink/" + STARSI.replace(":", "%3A"))}
      == {("zaopava", STARSI, "149084a24a7--7d62", f"https://digi.archives.cz/da/permalink?xid={STARSI}")},
@@ -600,6 +605,38 @@ with tempfile.TemporaryDirectory() as _t:
              is None, "žádost o knihu: kniha z indexu podle id, i ve složce podle signatury")
     finally:
         z_issue.KNIHY, cteni_issue.KNIHY = _puvodni_z, _puvodni_c
+
+# kontrola.py: adresu vysledekDetail ZA Opava hlásí u nově zakládané knihy a v přidaných řádcích
+import kontrola  # noqa: E402
+
+VD = f"https://digi.archives.cz/da/vysledekDetail/{XID}"
+with tempfile.TemporaryDirectory() as _t:
+    _d = Path(_t) / "knihy" / "zaopava" / "be930f8c"
+    _d.mkdir(parents=True)
+    (_d / "kniha.yaml").write_text(f'archiv: "zaopava"\nkniha: "be930f8c"\nnazev: "Lhota N 1800"\nurl: "{VD}"\n',
+                                   encoding="utf-8")
+    (_d / "precteno.tsv").write_text(
+        "\t".join(kontrola.HLAVICKY["precteno.tsv"][:9]) + "\n"
+        + f"1\t1800-01-01\tN\t\tdítě: Jan\t\tvysoká\tEva 2026-12-22\t{VD}\n", encoding="utf-8")
+    _puvodni = kontrola.ROOT, kontrola.KNIHY, kontrola._URLS
+    kontrola.ROOT, kontrola.KNIHY, kontrola._URLS = Path(_t), Path(_t) / "knihy", None
+
+    def _chyby_kontroly(nova, radky):
+        h = kontrola.Hlaseni()
+        kontrola.kontrola_knihy(_d, h, prisne=True, pridane={"knihy/zaopava/be930f8c/precteno.tsv": radky}, nova=nova)
+        return h.chyby
+
+    try:
+        _nove = _chyby_kontroly(True, {2})
+        over(len(_nove) == 2 and all(f"https://digi.archives.cz/da/permalink/{XID}" in c for c in _nove),
+             "kontrola: vysledekDetail v url nové knihy i v přidaném řádku je chyba s funkčním odkazem")
+        over(_chyby_kontroly(False, set()) == [], "kontrola: dřívější knihu a řádky s vysledekDetail nehlásí")
+    finally:
+        kontrola.ROOT, kontrola.KNIHY, kontrola._URLS = _puvodni
+over(kontrola.url_zaopava(f"https://digi.archives.cz/da/vysledekDetail/{STARSI.replace(':', '%3A')}")
+     == f"https://digi.archives.cz/da/permalink?xid={STARSI}"
+     and kontrola.url_zaopava("https://digi.archives.cz/da/vysledekDetail/") is None,
+     "kontrola: starší id ZA Opava má trvalý odkaz jako xid, adresa bez id žádný")
 
 print(f"\n{'všechno prošlo' if not chyby else f'{len(chyby)} chyb'}")
 sys.exit(1 if chyby else 0)

@@ -198,6 +198,20 @@ def id_knihy(archiv, url):
     return i if STARSI_ID.fullmatch(i) else None
 
 
+# Adresu …/da/vysledekDetail/<id> badatelna ZA Opava v nové relaci neotevře („Nebyl nalezen žádný záznam“).
+VYSLEDEK_ZAOPAVA = re.compile(r"digi\.archives\.cz/da/vysledekDetail/", re.I)
+
+
+def url_zaopava(url):
+    """Trvalý odkaz na knihu ZA Opava z kterékoli její adresy: uuid v cestě, starší id jako xid. Id zůstává, jak ho
+    adresa píše – novější knihy mají uuid bez pomlček. None, když v adrese id není."""
+    m = ID_V_URL["zaopava"].search(str(url or "").lower())
+    if not m or not id_knihy("zaopava", url):
+        return None
+    i = m[1].replace("%3a", ":")
+    return f"https://digi.archives.cz/da/permalink{'?xid=' if ':' in i else '/'}{i}"
+
+
 def klic_knihy(id_):
     """Složka knihy z id (formát v docs/FORMAT.md): u uuid prvních 8 znaků, u staršího id čas a počitadlo.
 
@@ -260,6 +274,9 @@ def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
         if ((archiv == "soalitomerice" or (nova and archiv in ARCHIVY_S_ID)) and (i := id_knihy(archiv, url))
                 and kniha != (klic := klic_knihy(i))):
             h.chyba(rel(ky), f"složka knihy má být klíč z id v url ({klic}), ne „{kniha}“ (docs/FORMAT.md, Archivy)")
+        if nova and VYSLEDEK_ZAOPAVA.search(str(url or "")):
+            h.chyba(rel(ky), "url s vysledekDetail badatelna ZA Opava neotevře – použijte "
+                             f"{url_zaopava(url) or 'https://digi.archives.cz/da/permalink/<id>'}")
         if meta.get("archiv") not in (None, archiv):
             h.chyba(rel(ky), f"archiv „{meta.get('archiv')}“ nesouhlasí se složkou „{archiv}“")
         if meta.get("kniha") not in (None, kniha):
@@ -589,6 +606,10 @@ def kontrola_tsv(p, hlavicka, h, pridane=None):
             h.varuj(kde, "prázdné osoby")
         if i in pridane:
             kontrola_pridaneho(kde, typ, datum, obec, jistota, h)
+            odkaz = r[8] if len(r) > 8 else ""
+            if VYSLEDEK_ZAOPAVA.search(odkaz):
+                h.chyba(kde, "odkaz s vysledekDetail badatelna ZA Opava neotevře – použijte "
+                             f"{url_zaopava(odkaz) or 'https://digi.archives.cz/da/permalink/<id>'}")
             text = r[9] if len(r) > 9 else ""
             # Jen u přidaných řádků: většina zápisů v indexu doslovný text nemá a celý index by touto kontrolou neprošel.
             if not text.strip() and cetl_model(cetl):

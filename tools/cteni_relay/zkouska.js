@@ -2,7 +2,7 @@
 //   node tools/cteni_relay/zkouska.js
 import { generateKeyPairSync, createVerify } from "node:crypto";
 import { readFileSync } from "node:fs";
-import worker, { jmeno, pkcs8, overPrepis, overZapis, portalOk, teloZapisu } from "./worker.js";
+import worker, { funkcniOdkaz, jmeno, pkcs8, overPrepis, overZapis, portalOk, teloZapisu } from "./worker.js";
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", {
   modulusLength: 2048,
@@ -178,6 +178,17 @@ over(adresy.every(portalOk) && adresy.filter(u => !PORTAL.test(u)).length === 0,
 over(!["https://digi.soalitomerice.cz/digitalnibadatelna/", "https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4",
   `https://jinde.example/digitalnibadatelna/permalink/${litomerice}`, `http://digi.soalitomerice.cz/digitalnibadatelna/permalink/${litomerice}`,
 ].some(portalOk), "adresa bez id knihy, z jiného webu nebo bez https se odmítne");
+const bezPomlcek = "1df393a386fb467e8617b664c57b13b3", vd = "https://digi.archives.cz/da/vysledekDetail/";
+over(portalOk(vd + bezPomlcek) && [uuid, bezPomlcek, `${uuid}?tab=1`].every(i =>
+    funkcniOdkaz(vd + i) === `https://digi.archives.cz/da/permalink/${i.split("?")[0]}`)
+  && funkcniOdkaz(vd + opava.replace(/:/g, "%3A")) === `https://digi.archives.cz/da/permalink?xid=${opava}`
+  && funkcniOdkaz(`https://digi.soalitomerice.cz/digitalnibadatelna/vysledekDetail/${uuid}`)
+    === `https://digi.soalitomerice.cz/digitalnibadatelna/vysledekDetail/${uuid}`,
+  "ZA Opava: vysledekDetail se přepíše na trvalý odkaz, i s uuid bez pomlček; jiný portál beze změny");
+const zapisOpava = overZapis({ ...zapisMza, url: vd + bezPomlcek, nazev: "Lhota N 1800–1850" }, Number(dnes.slice(0, 4)));
+over(teloZapisu([zapisOpava], "Eva Malá", 0).includes(
+  `https://digi.archives.cz/da/permalink/${bezPomlcek} Lhota N 1800–1850\n`),
+  "zápis z nové knihy ZA Opava: v těle issue je trvalý odkaz");
 const zapisLit = overZapis({ ...zapisMza, url: `https://digi.soalitomerice.cz/digitalnibadatelna/permalink/${litomerice}`,
   nazev: "Roudnice N 1784–1850" }, Number(dnes.slice(0, 4)));
 over(teloZapisu([zapisLit], "Eva Malá", 0).includes(`permalink/${litomerice} Roudnice N 1784–1850\n333L\t`),

@@ -81,7 +81,10 @@ matrik, ne číslo souboru obrázku – soubory mají mezery i vložené listy, 
 `https://digi.soalitomerice.cz/digitalnibadatelna/permalink/<id>`, jak ho badatelna dává pod „Přímý odkaz na záznam“;
 kniha viz níže), `vca` (ARON, `url` = `https://aron.vychodoceskearchivy.cz/apu/<uuid>`; kniha viz níže), `zayt`, `nacr`,
 `mza` (Acta Publica, kniha = id z adresy matrika/detail/<id>; kolizi čísla se sčítací sadou řeší přípona, např. `10024-matrika`), `ahmp`, `familysearch` (kniha = číslo DGS),
-`zaopava` (digitální badatelna ZA Opava, `url` = `https://digi.archives.cz/da/permalink?xid=<id>`; kniha viz níže),
+`zaopava` (digitální badatelna ZA Opava, `url` = `https://digi.archives.cz/da/permalink/<id>`, u staršího id
+s dvojtečkami `https://digi.archives.cz/da/permalink?xid=<id>`; adresu `…/da/vysledekDetail/<id>` badatelna v nové
+relaci neotevře – nástroje ji při zápisu přepíšou a `tools/kontrola.py` ji u nové knihy a v přidaném sloupci `odkaz`
+hlásí jako chybu; kniha viz níže),
 `konskripce` (policejní přihlášky NA), `cuzk` (indikační skici stabilního katastru, kniha = id rastru
 z adresy ags.cuzk.gov.cz/archiv/openmap.html?typ=skicic&idrastru=<id>; čtou se v prohlížeči archivu map ČÚZK),
 `ndk` (Národní digitální knihovna, noviny; kniha = titul a ročník, snímek = strana ročníku), `zob` (fotodokumentace

@@ -37,6 +37,8 @@ MODEL = re.compile(r"^[a-z][a-z0-9.-]+/(none|minimal|low|medium|high|xhigh|max|n
 UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 # starší id knihy <počítač>:<běh>:<čas>:<počitadlo> v badatelnách ZA Opava a SOA Litoměřice
 STARSI_ID = r"-?[0-9a-f]+:-?[0-9a-f]+:[0-9a-f]+:-?[0-9a-f]+"
+# novější knihy ZA Opava mají v adrese uuid bez pomlček
+UUID_ZAOPAVA = r"[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}"
 
 
 def slozka_z_id(i):
@@ -61,8 +63,8 @@ PORTALY = [
     ("vca", re.compile(rf"aron\.vychodoceskearchivy\.cz/apu/({UUID})", re.I),
      slozka_z_id, "https://aron.vychodoceskearchivy.cz/apu/{}"),
     ("zaopava", re.compile(rf"digi\.archives\.cz/da/(?:permalink\?xid=|permalink/|vysledekDetail/|entityDetail/)"
-                           rf"({UUID}|{STARSI_ID})", re.I),
-     slozka_z_id, "https://digi.archives.cz/da/permalink?xid={}"),
+                           rf"({UUID_ZAOPAVA}|{STARSI_ID})", re.I),
+     slozka_z_id, "https://digi.archives.cz/da/permalink/{}"),
     ("soalitomerice", re.compile(rf"digi\.soalitomerice\.cz/digitalnibadatelna/(?:permalink|vysledekDetail)/"
                                  rf"({UUID}|{STARSI_ID})", re.I),
      slozka_z_id, "https://digi.soalitomerice.cz/digitalnibadatelna/permalink/{}"),
@@ -82,8 +84,21 @@ def id_z_odkazu(text):
     for archiv, vzor, slozka, url in PORTALY:
         if m := vzor.search(text):
             ident = m[1].zfill(9) if archiv == "familysearch" else m[1].lower()
-            return archiv, ident, slozka(m[1]), url.format(ident)
+            adresa = url.format(ident)
+            if archiv == "zaopava":
+                if ":" in ident:   # starší id badatelna najde jen jako xid
+                    adresa = adresa.replace("permalink/", "permalink?xid=")
+                else:
+                    ident = ident.replace("-", "")   # tatáž kniha s pomlčkami i bez nich
+            return archiv, ident, slozka(m[1]), adresa
     return None
+
+
+def funkcni_odkaz(odkaz):
+    """Odkaz ZA Opava s vysledekDetail, který badatelna neotevře, na trvalý odkaz; jiný text beze změny."""
+    if re.search(r"digi\.archives\.cz/da/vysledekDetail/", odkaz, re.I) and (z := id_z_odkazu(odkaz)):
+        return z[3]
+    return odkaz
 
 
 def roky_knihy(nazev, roky=None):
@@ -316,6 +331,7 @@ def pripravene(projekt):
 
 
 def radek(d):
+    d = {**d, "odkaz": funkcni_odkaz(str(d.get("odkaz") or ""))}
     return "\t".join(" ".join(str(d.get(s) or "").split()) for s in HLAVICKA)
 
 

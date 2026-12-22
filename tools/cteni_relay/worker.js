@@ -256,6 +256,8 @@ const KNIHA_INDEXU = /^[a-z]+\/[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 // Starší id knihy <počítač>:<běh>:<čas>:<počitadlo> (ZA Opava, SOA Litoměřice), v adrese i s dvojtečkou jako %3A.
 const STARSI_ID = "-?[0-9a-f]+(?:(?::|%3A)-?[0-9a-f]+){3}";
+// Novější knihy ZA Opava mají v adrese uuid bez pomlček.
+const UUID_ZAOPAVA = "[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}";
 const PORTALY = [
   /^https:\/\/ebadatelna\.soapraha\.cz\/(?:d\/|pages\/MatrikaPage\/matrikaId\/)\d+/,
   /^https:\/\/www\.mza\.cz\/actapublica\/matrika\/detail\/\d+/,
@@ -263,11 +265,17 @@ const PORTALY = [
   /^https:\/\/www\.portafontium\.eu\/register\/soap-pn\/[a-z0-9]+(?:-[a-z0-9]+)*/,
   /^https:\/\/digi\.ceskearchivy\.cz\/\d+/,
   new RegExp(`^https://aron\\.vychodoceskearchivy\\.cz/apu/${UUID}`, "i"),
-  new RegExp(`^https://digi\\.archives\\.cz/da/(?:permalink\\?xid=|permalink/|vysledekDetail/|entityDetail/)(?:${UUID}|${STARSI_ID})`, "i"),
+  new RegExp(`^https://digi\\.archives\\.cz/da/(?:permalink\\?xid=|permalink/|vysledekDetail/|entityDetail/)(?:${UUID_ZAOPAVA}|${STARSI_ID})`, "i"),
   new RegExp(`^https://digi\\.soalitomerice\\.cz/digitalnibadatelna/(?:permalink|vysledekDetail)/(?:${UUID}|${STARSI_ID})`, "i"),
   /^https:\/\/(?:digi|katalog)\.ahmp\.cz\/pragapublica\/permalink\?xid=[0-9a-f]{32}/i,
 ];
 export const portalOk = url => typeof url === "string" && url.length <= 300 && !/\s/.test(url) && PORTALY.some(v => v.test(url));
+// Adresu …/da/vysledekDetail/<id> badatelna ZA Opava v nové relaci neotevře; do issue jde trvalý odkaz.
+const VYSLEDEK_ZAOPAVA = new RegExp(`^https://digi\\.archives\\.cz/da/vysledekDetail/(${UUID_ZAOPAVA}|${STARSI_ID}).*$`, "i");
+export const funkcniOdkaz = url => url.replace(VYSLEDEK_ZAOPAVA, (_, id) => {
+  const i = id.replace(/%3A/gi, ":").toLowerCase();
+  return `https://digi.archives.cz/da/permalink${i.includes(":") ? "?xid=" : "/"}${i}`;
+});
 const TYPY = "NOZPSKJ";
 const JISTOTY = ["vysoká", "střední", "nízká"];
 const LHUTA = { N: 100, S: 100, O: 75, Z: 75 };
@@ -312,7 +320,8 @@ export function overZapis(z, letos) {
   if (text) radek.push(text);
   const nazev = kniha && KNIHA_INDEXU.test(kniha) ? "" : bunka(z.nazev, 150, "název knihy");
   if (!KNIHA_INDEXU.test(kniha) && !/1\d{3}/.test(nazev)) throw new Chyba(400, "u knihy, která v indexu není, napište název a roky");
-  return { kniha: KNIHA_INDEXU.test(kniha) ? kniha : "", url: KNIHA_INDEXU.test(kniha) ? "" : url, nazev, radek };
+  return { kniha: KNIHA_INDEXU.test(kniha) ? kniha : "", url: KNIHA_INDEXU.test(kniha) ? "" : funkcniOdkaz(url),
+    nazev, radek };
 }
 
 // Tělo issue ve tvaru, jaký dává formulář „Nové čtení“ na GitHubu; převede ho tools/z_issue.py (cteni-z-issue.yml).
@@ -388,7 +397,7 @@ export function overProsbu(d, letos) {
   if (LHUTA[typ] && Number(rok) > letos - LHUTA[typ]) {
     throw new Chyba(400, `zápis z roku ${rok} je mladší než ${LHUTA[typ]} let; o jeho přečtení tu nejde žádat`);
   }
-  const p = { kniha: vIndexu ? kniha : "", url: vIndexu ? "" : url, nazev: vIndexu ? "" : textProsby(d.nazev, 150, "název knihy"),
+  const p = { kniha: vIndexu ? kniha : "", url: vIndexu ? "" : funkcniOdkaz(url), nazev: vIndexu ? "" : textProsby(d.nazev, 150, "název knihy"),
     snimek, typ, rok };
   for (const [pole, vzor, popis] of [["poradi", /^\d{1,3}$/, "pořadí zápisu"], ["radek", /^\d{1,4}$/, "řádek"],
     ["ram", /^\d{1,5},\d{1,5},\d{1,5},\d{1,5}$/, "obdélník řádku"], ["soubor", /^[A-Za-z0-9._-]{1,80}$/, "soubor snímku"],
@@ -452,7 +461,7 @@ export function overZadostKnihy(d, letos) {
   if (!d || typeof d !== "object") throw new Chyba(400, "žádost nemá správný tvar");
   const kniha = String(d.kniha || ""), url = String(d.url || ""), vIndexu = KNIHA_INDEXU.test(kniha);
   if (!vIndexu && !portalOk(url)) throw new Chyba(400, "kniha: vyberte knihu z indexu, nebo vložte odkaz na knihu na portálu archivu");
-  const z = { kniha: vIndexu ? kniha : "", url: vIndexu ? "" : url, nazev: vIndexu ? "" : textProsby(d.nazev, 150, "název knihy") };
+  const z = { kniha: vIndexu ? kniha : "", url: vIndexu ? "" : funkcniOdkaz(url), nazev: vIndexu ? "" : textProsby(d.nazev, 150, "název knihy") };
   const roky = String(d.roky || "").trim().replace(/\s*[-–]\s*/, "–");
   if (roky && !/^1\d{3}(–1\d{3})?$/.test(roky)) throw new Chyba(400, "roky: rok nebo rozsah, např. 1750–1800");
   if (roky && Number(roky.slice(0, 4)) > letos - 75) {

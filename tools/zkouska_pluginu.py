@@ -129,6 +129,17 @@ over(r1 and r1[:2] == ("zaopava", XID_A) and r2 and r2[:2] == ("zaopava", XID_B)
      "odkaz ZA Opava se starším id: složka z času a počitadla, minus zůstává")
 over(z.id_z_odkazu("https://digi.archives.cz/da/permalink?xid=be876c18-f13c-102f-8255-0050568c0263")[2] == "be876c18",
      "odkaz ZA Opava s UUID: složka z id")
+BEZ_POMLCEK = "1df393a386fb467e8617b664c57b13b3"
+UUID_Z = "be876c18-f13c-102f-8255-0050568c0263"
+VD = "https://digi.archives.cz/da/vysledekDetail/"
+over([z.id_z_odkazu(VD + i)[1:] for i in (UUID_Z, BEZ_POMLCEK)]
+     == [(UUID_Z.replace("-", ""), "be876c18", f"https://digi.archives.cz/da/permalink/{UUID_Z}"),
+         (BEZ_POMLCEK, "1df393a3", f"https://digi.archives.cz/da/permalink/{BEZ_POMLCEK}")],
+     "odkaz ZA Opava vysledekDetail, uuid s pomlčkami i bez: trvalý odkaz /permalink/<uuid>")
+over(z.radek({"odkaz": VD + XID_A}).split("\t")[8] == f"https://digi.archives.cz/da/permalink?xid={XID_A}"
+     and z.radek({"odkaz": VD + BEZ_POMLCEK}).split("\t")[8] == f"https://digi.archives.cz/da/permalink/{BEZ_POMLCEK}"
+     and z.radek({"odkaz": "https://jinde.example/zaznam/1"}).split("\t")[8] == "https://jinde.example/zaznam/1",
+     "zapis: sloupec odkaz s vysledekDetail se přepíše, jiný odkaz zůstane")
 LIT = "09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0"
 LIT_URL = f"https://digi.soalitomerice.cz/digitalnibadatelna/permalink/{LIT}"
 over({z.id_z_odkazu(u) for u in (LIT_URL, LIT_URL.replace("permalink", "vysledekDetail"), LIT_URL.replace(":", "%3A").replace("https%3A", "https:"))}
