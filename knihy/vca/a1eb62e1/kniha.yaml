@@ -1,0 +1,45 @@
+archiv: "vca"
+kniha: "a1eb62e1"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 1375 (poř.č. 5880), 1716-1747"
+farnost: "Rohovládova Bělá"
+roky: "1716–1747"
+url: "https://aron.vychodoceskearchivy.cz/apu/a1eb62e1-5a4c-4f06-877d-446616425dd7"
+obsah: "snímek = číslo snímku na portálu"
+poznamka: "filiální obvod Rohovládova Bělá; přečtené jen snímky 95–135 (křty) a 160–192 (svatby), ne celá kniha"
+ocr:
+- soubor: "ocr-pp6start-a1eb62e1-r4.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6start-a1eb62e1-r4: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) bez doladění; soubor modelu sha256 3108259779f5abfe"
+  nastaveni: "startovní model bez doladění; úsek ruky určený podle stylu písma"
+  datum: "2026-12-23"
+  snimky: "112–116"
+  stranek: 5
+  radku: 1038
+  poznamka: "jen úseky jedné ruky (112L – 116R); souřadnice v pixelech obrázku (viz stranky-pp6start-a1eb62e1-r4.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-a1eb62e1-r3.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-a1eb62e1-r3: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 dcd58dc8a99eb0a6"
+  nastaveni: "doladěno na 42 řádcích (strany 120R, 126R, 132L; přepis chalda + claude-opus-5-6/medium) od modelu sha256 3108259779f5abfe, 20 epoch; na 17 kontrolních řádcích přesnost znaků 79,0 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-24"
+  snimky: "117–135"
+  stranek: 19
+  radku: 4490
+  poznamka: "jen úseky jedné ruky (117L – 122R; 122R – 135R); souřadnice v pixelech obrázku (viz stranky-pp6-a1eb62e1-r3.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-a1eb62e1-r5.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-a1eb62e1-r5: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 4fd759a69cdd8466"
+  nastaveni: "doladěno na 49 řádcích (strany 163R, 168R, 173R; přepis chalda + claude-opus-5-6/medium) od modelu sha256 3108259779f5abfe, 20 epoch; na 18 kontrolních řádcích přesnost znaků 89,0 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-24"
+  snimky: "160–177"
+  stranek: 18
+  radku: 853
+  poznamka: "jen úseky jedné ruky (160L – 177L); souřadnice v pixelech obrázku (viz stranky-pp6-a1eb62e1-r5.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-a1eb62e1-r1.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-a1eb62e1-r1: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 0a7bb6cb0c6fdce1"
+  nastaveni: "doladěno na 69 řádcích (strany 101R, 111L, 186L; přepis chalda + claude-opus-5-6/medium) od modelu sha256 3108259779f5abfe, 20 epoch; na 30 kontrolních řádcích přesnost znaků 91,1 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-24"
+  snimky: "95–112, 177–192"
+  stranek: 34
+  radku: 4081
+  poznamka: "jen úseky jedné ruky (95L – 103L; 103R – 112L; 177L – 192R); souřadnice v pixelech obrázku (viz stranky-pp6-a1eb62e1-r1.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

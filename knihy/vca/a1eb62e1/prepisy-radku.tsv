@@ -1,0 +1,226 @@
+snimek	soubor	strana	x	y	sirka	vyska	sirka_obrazku	vyska_obrazku	text	jistota	ucel	ruka	prepsal	poznamka
+101	a1eb62e1_0101	R	1538	105	1342	92	3043	2227	z bielij 9 Aprilis V Sty Marzymagdaleny pokrztieno gest ditie Magdalena Ote	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	konec slova Otecz přes okraj
+101	a1eb62e1_0101	R	1629	144	1269	95	3043	2227	Jyrzik Czernik, Matka Anna Subditj Cæs: Levans Anna Manzelka Jakuba	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	první slovo zčásti pod okrajem
+101	a1eb62e1_0101	R	1623	218	976	106	3043	2227	wssichny z biely baptis Josephus Podhaisky Capel: boh:	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1544	270	628	109	3043	2227	z Wyssenowicz 9 April V Sty Mařzymagdale	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1763	320	1123	109	3043	2227	Czernik, a Anna Manzelka Matiege Czernika wssichny Z wysseno	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1550	405	1342	163	3043	2227	z Wyssenowicz 10 Aprilis V Sty Marzymagmagdaleny pokrztieno gest ditie Lydmil	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1660	475	1165	141	3043	2227	Lydmilla Manzelka Jana Czernika, Adstantes Weruna Manzelka	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1818	504	1050	125	3043	2227	Kozenniho a Petr Horyna wssychny Z Wyssenowicz baptis	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1562	605	1306	140	3043	2227	z bielij 18 April: V Sty Mařzymagdalenij pokřztieno gest ditie Magdalena, Otecz Wacz	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1666	639	1171	129	3043	2227	law Kosstial, Matka Magdalena Subditj Cæs: Levans Magdalena	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1611	680	1244	126	3043	2227	bauslawska, Adstant: Katerzina Manzelka Rudolffa Bacha, a P: Wa	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1550	819	1348	152	3043	2227	z Wolcze 3 Mage V Sty Mařzijmagdaleny pokrztieno gest ditie Jakub, Otecz Waczlaw	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1672	912	555	107	3043	2227	tes Waczlaw Taussek z Zarawicze	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1678	935	885	121	3043	2227	tka z wolcze baptis Josephus Podhaisky Capel: boh:	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1550	977	1269	147	3043	2227	z Kasalicz 10 Mage V Sty Marzymagdaleny pokřztieno gest ditie Anna, Otecz	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1672	1014	1171	128	3043	2227	Waczlaw Klapka, Matka Lydmilla Subditj Cæs: Levans Anna	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1672	1062	1214	117	3043	2227	Manželka Jana wondraka z Kasalicz Adstantes Alina Manzelka	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	Alina/Elina/Anna
+101	a1eb62e1_0101	R	1684	1135	1123	129	3043	2227	kata z dobrzenicz baptisavit Josephus Podhaisky Capel: boh:	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1599	1196	1269	141	3043	2227	Kasalicz 16 Mage V Sty Mařzymagdalenij pokrztieno gest ditie Jan Nepo	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+101	a1eb62e1_0101	R	1666	1228	1214	139	3043	2227	muczky, Otecz Jakub Krpata, Matka Lydmilla Subditj Cæs: Levans	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	689	118	556	75	3043	2227	Nomina Levantis et Testium	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	683	220	586	61	3043	2227	Levans Anna Manzelka Jana	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	683	259	604	58	3043	2227	ssarawicze testes Katerzina Man	nejistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	počáteční písmeno ss/N/Z
+111	a1eb62e1_0111	L	683	294	623	66	3043	2227	zelka Jana Kratochwile a Jan	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	677	336	482	61	3043	2227	ffyala wssichny z Wolcze	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	683	389	629	63	3043	2227	Levans Lydmilla Manzelka Jyrzika	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	683	427	623	67	3043	2227	Tausska, testes Katerzina Manzel	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	689	463	611	74	3043	2227	ka Jakuba Krunka wssichny	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	689	586	623	74	3043	2227	Levans Waczlaw Maress z Wyssenowi	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	696	631	610	72	3043	2227	testes Pawel Mrsstik z Wolcze a	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	696	673	604	73	3043	2227	Magdalena Wdowa po Neb: Jyřzim	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	689	722	440	66	3043	2227	dolywkowy ze Zarawicze	nejistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	příjmení dolywkowy/dolynkowy
+111	a1eb62e1_0111	L	696	773	622	77	3043	2227	in Suppletis post jam domi	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	696	817	622	75	3043	2227	baptisatum infantem Cære	nejistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	přepisovaná písmena
+111	a1eb62e1_0111	L	696	866	622	76	3043	2227	monijs Levans. Anna	nejistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	Levans přepisované
+111	a1eb62e1_0111	L	702	909	622	69	3043	2227	Manzelka Waczslawa	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	708	946	622	68	3043	2227	Kuczery testes Anna	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	702	983	622	73	3043	2227	Manzelka Jana Smoly	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	702	1242	634	90	3043	2227	Levans Jakub Panchartek, testes	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	708	1284	628	84	3043	2227	Waczlaw Zalaudek, a Anna Manzel	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	702	1332	634	73	3043	2227	ka Jana bažanta wssychny ze Soprcze	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	702	1395	604	76	3043	2227	Levans Lydmilla manzelka Jyrzyho	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	702	1432	634	81	3043	2227	Czernika, testes Lydmilla Manzelka Ma	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	702	1467	628	84	3043	2227	rtina Czernika a Waczlaw Maress	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+111	a1eb62e1_0111	L	702	1521	378	73	3043	2227	wssichny z Wyssenowycz	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	580	146	500	127	3043	2227	September Mensis	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	403	274	1019	104	3043	2227	dne 12 7bris po trogim ohlasseni genž se Stalo	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	409	334	1019	104	3043	2227	prwni w Nedielij dewatau po Swatem duchu	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	403	392	1019	99	3043	2227	druha w Nediely desatatau po Swatem duchu	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	397	441	988	104	3043	2227	trzeti na Swateho bartolomiege V Sty Mařzij	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	397	495	1037	99	3043	2227	magdaleny Rzadnie w Staw Steho Manželstwy	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	390	542	1032	108	3043	2227	potwrzeny gest Waczlaw Syn po Neb: Klymen	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	397	603	1031	108	3043	2227	towy Jyrkowy, Sausedu wsy dolan S Ka	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	397	658	1061	114	3043	2227	terzinau dczerau Mykulasse Czernika Sauseda	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	397	713	1006	120	3043	2227	wsy bielij Subditj Cæsarei. druzba Matieg	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	390	763	1050	118	3043	2227	Swatoň z podussan. Swiedek Mykolass Kosstial	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	Swaton, nad n snad háček
+186	a1eb62e1_0186	L	433	820	1013	116	3043	2227	dolan. a Anna dczera Waczlawa Zawozdy	nejistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	příjmení Zawozdy na okraji
+186	a1eb62e1_0186	L	384	869	1056	110	3043	2227	biely Copul: V: D: Curatus Loci Frant: Ant:	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	452	976	555	82	3043	2227	Scharff October caret	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	311	1070	1135	110	3043	2227	salicz dne 14 9bris, po trogim ohlasseni genž se Stalo prwni	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	384	1116	1068	100	3043	2227	19 8bris. druha 28, 8bris. trzetj 31 8bris V Sty Mařzijmag	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	342	1160	1104	104	3043	2227	daleny Rzadnie w Staw Steho Manzelstwy potwrzeny gest	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	348	1190	1013	123	3043	2227	Mychal Syn po Neb: Waczlawowy Hledikowy Sausedu	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	506	1225	934	112	3043	2227	S dorotau dczerau Jyřzika Klapky Sauseda	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	342	1280	1086	125	3043	2227	Kasalicz Subditj Cæsarei. druzba Waczlaw byžowsky	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	616	1462	629	116	3043	2227	Annus Domini 1735	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	360	1572	1104	114	3043	2227	dne 8 Januarij po trogim ohlasseni genž se Stalo prwni 26 10bris	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	348	1623	1122	99	3043	2227	druha 2 Januarij, trzeti 6 Januarij V Sty Mařzymagdaleny Rzadnie	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+186	a1eb62e1_0186	L	342	1667	1086	104	3043	2227	w Staw Steho Manželstwy potwrzeny gest Sstiepan Syn	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	781	70	305	66	3043	2227	October Mensis	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	696	116	543	56	3043	2227	Nomina Levantis et testiu	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	683	201	568	68	3043	2227	Levans Jan Heneberk, Adstante	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	683	244	562	67	3043	2227	Jan dassek, a Anna Manzel	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	683	287	556	68	3043	2227	ka Jana Horyny wssichnij	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	689	387	550	84	3043	2227	Levans Jan Hlasney. Adstantes	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	683	426	556	80	3043	2227	Jan Syn, Jana Chwogkij a	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	683	461	556	83	3043	2227	dorota manželka Jakuba Nedo	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	683	503	446	78	3043	2227	bijtiho wssichny ze Soprcze	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	683	582	574	78	3043	2227	Levans Kateřzina Manželka Jana	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	689	620	562	76	3043	2227	ffyalij testes Katerzina Man	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	689	656	562	83	3043	2227	zelka Jakuba Krunka, a Jakub	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	683	705	446	77	3043	2227	Hagek wssichny z Wolcze	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	830	864	427	72	3043	2227	Jijřzyk Wlczek z Wa	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+106	a1eb62e1_0106	L	696	909	561	81	3043	2227	pna, testes Sstiepan Kra	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1763	112	1050	121	3043	2227	Pardubicz. Testes Waczlaw bijžowskij	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1818	170	983	130	3043	2227	bielij, Jan bednařz z wijssenowicz a	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1757	234	1031	138	3043	2227	Rozina dczera Pawla Hrona z Wij	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1763	288	1074	145	3043	2227	ssenowicz Copulavit Venerabilis D: Curatus	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1751	353	1080	161	3043	2227	Bohdanecensis Franciscus An: Scharff	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	v prvním slově vynechané s?
+181	a1eb62e1_0181	R	1837	469	414	105	3043	2227	Martius caret	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1824	543	452	91	3043	2227	Aprilis Mensis	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1544	580	1281	176	3043	2227	z Wijssenowicz dne 25 Aprilis po trogim ohlasseni genž se	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1782	639	1067	128	3043	2227	stalo prwni w pondielij Welykonoczni, druha	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1775	688	1062	145	3043	2227	w Nediely prowodni, trzetj w Nediely druhau	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1775	743	1080	157	3043	2227	po Welyke noczij Rzadnie w Staw Steho Manžel	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1775	803	1019	146	3043	2227	stwi potwrzeni gest Waczlaw Syn Matiege	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1763	862	1062	143	3043	2227	Czernika obitneho wsy Wyssenowicz S Mařzenau	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1757	930	1080	136	3043	2227	dczerau Waczlawa Lymburskyho obitneho wsy	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+181	a1eb62e1_0181	R	1757	992	1037	128	3043	2227	Habřzini Wlčzij Oba Poddani J: M: C: Panstwi	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2148	74	427	78	3043	2227	Levans et Testes	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2154	250	555	71	3043	2227	Lidmila dczera Jana Kmoničzka.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2160	466	580	84	3043	2227	Jan Nypl Saused Mniestyss Bohdančzie	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	Miestys/Mniestys
+120	a1eb62e1_0120	R	2160	523	573	81	3043	2227	Waczlaw Gičzinsky obytny Wsy Bu	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2160	611	549	84	3043	2227	Anna Manzielka Jana Benesse	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2166	664	415	79	3043	2227	Sauseda Wsy Habrzinky.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2142	1108	378	81	3043	2227	Matieg horyna Kowařz.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2142	1171	482	72	3043	2227	Sstiepan Kratochwile Saused	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2142	1226	543	72	3043	2227	Marzi Magdalena Manzielka Ja	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2142	1283	524	69	3043	2227	henneberka; wssichni ze Wsy	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2129	1442	568	62	3043	2227	Alzbieta Manzielka Waczlawa	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2135	1530	519	65	3043	2227	Anna dczera Jana hlasnyho.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2135	1585	580	76	3043	2227	Tomass Chwogka; wssichni Sausedi	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2123	1801	568	77	3043	2227	Waczlaw Maress obytny Wsy Wisseniowicz.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+120	a1eb62e1_0120	R	2135	1846	440	75	3043	2227	Jirzi Prokupek Saused Wsy Wolčzi	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+126	a1eb62e1_0126	R	2331	107	354	73	3043	2227	Levans et Testes.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+126	a1eb62e1_0126	R	1995	366	336	70	3043	2227	Pardubskeho poddani.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	škrt přes zápis
+126	a1eb62e1_0126	R	2001	416	324	69	3043	2227	Jakub Mazanek	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+126	a1eb62e1_0126	R	2361	423	354	59	3043	2227	L. Jakub Wostradowsky	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+126	a1eb62e1_0126	R	2355	464	360	62	3043	2227	Saused Mniestyss Bohdančzie	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+126	a1eb62e1_0126	R	2361	576	354	64	3043	2227	Anna Manzielka Jana	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+126	a1eb62e1_0126	R	1983	589	336	73	3043	2227	Pardubskeho poddani.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+126	a1eb62e1_0126	R	2349	619	366	58	3043	2227	Břzezyny Sauseda Wsy	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+126	a1eb62e1_0126	R	2349	710	360	64	3043	2227	L: Anna Manzielka	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+126	a1eb62e1_0126	R	2001	712	305	80	3043	2227	Jiřzi Brandegskeg	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+126	a1eb62e1_0126	R	2349	744	305	74	3043	2227	Jozefa Kopaczie.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+126	a1eb62e1_0126	R	2349	786	342	63	3043	2227	T. Anna Manzielka	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+132	a1eb62e1_0132	L	866	80	397	70	3043	2227	Levans et Testes.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+132	a1eb62e1_0132	L	860	155	433	72	3043	2227	L. dorota Manzielka Jana	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+132	a1eb62e1_0132	L	872	209	415	73	3043	2227	T. Katerzina Manzielka	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+132	a1eb62e1_0132	L	927	461	373	87	3043	2227	Ssymon Hybuczek obytn	nejistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	první písmeno R/L/Z
+132	a1eb62e1_0132	L	927	512	379	85	3043	2227	Jakub Nedobyteg Saus	nejistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	přepisované
+132	a1eb62e1_0132	L	927	567	379	76	3043	2227	lžbieta Manž: Jakuba	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+132	a1eb62e1_0132	L	909	611	378	81	3043	2227	mladečzka obytnyho	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+132	a1eb62e1_0132	L	555	624	305	82	3043	2227	Gmsti Kral: Panstw	nejistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	první slovo zkratka
+132	a1eb62e1_0132	L	927	666	330	74	3043	2227	Ssyczknj ze Soprčze	nejistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	první slovo nejisté
+132	a1eb62e1_0132	L	549	755	311	87	3043	2227	Jan Nedobiteg obytny	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+132	a1eb62e1_0132	L	934	784	372	75	3043	2227	Matieg diwiss; oba ze Wsy	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+132	a1eb62e1_0132	L	909	843	409	76	3043	2227	Alzbieta pozustala dczera po Neb	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	nahoře předchozí řádek
+132	a1eb62e1_0132	L	891	895	427	65	3043	2227	Janowi Kalussowi z Mniestyss	nejistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+132	a1eb62e1_0132	L	561	898	305	70	3043	2227	Pardubskeho poddani.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+132	a1eb62e1_0132	L	555	974	311	81	3043	2227	Jan Bidziowsky obytny	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+124	a1eb62e1_0124	L	964	92	378	65	3043	2227	Levans et Testes.	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+124	a1eb62e1_0124	L	964	180	378	73	3043	2227	L. Anna dczera Martina	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+124	a1eb62e1_0124	L	647	190	305	70	3043	2227	Waczlaw danihelka	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+124	a1eb62e1_0124	L	970	266	372	66	3043	2227	T. Katerzina dczera Mar	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+124	a1eb62e1_0124	L	635	376	329	80	3043	2227	Pardubskeho poddani.	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+124	a1eb62e1_0124	L	995	581	341	68	3043	2227	Martina Kwasniczky	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+124	a1eb62e1_0124	L	647	647	305	84	3043	2227	J. Mil Kral Panstwi	nejistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	nahoře předchozí řádek
+124	a1eb62e1_0124	L	1031	660	317	68	3043	2227	Katerzina Manzielka	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+129	a1eb62e1_0129	L	818	115	384	73	3043	2227	Levans et Testes.	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+129	a1eb62e1_0129	L	604	259	696	75	3043	2227	Dauda obytny L: Jakub Nedobyteg Saused.	nejistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	dvě buňky
+129	a1eb62e1_0129	L	854	313	439	68	3043	2227	Giřzi Kučzera Saused.	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+129	a1eb62e1_0129	L	555	362	751	74	3043	2227	Gmsti Kral: Pan: Katerzina dczera pozustala po	nejistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	první slovo zkratka
+129	a1eb62e1_0129	L	525	411	787	74	3043	2227	stwi Pards: podd: Nebl: Giřzim Kopačzog Sause:	nejistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	příjmení nejisté
+129	a1eb62e1_0129	L	811	447	501	86	3043	2227	du, wssechni ze wsy Soprčze	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+129	a1eb62e1_0129	L	543	581	677	93	3043	2227	Waczlaw horyna L. Waczlaw Zahwozda.	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	příjmení Zahwozda, srov. sn. 186L Zawozdy
+129	a1eb62e1_0129	L	537	670	787	102	3043	2227	Anna Anna Manzielka Jakuba Hag	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	dole další řádek
+129	a1eb62e1_0129	L	702	715	585	69	3043	2227	Panstwi ka; wssichni ze Wsy Wolčzie.	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1556	223	1202	105	3043	2227	z Habřzyny Wlčzy dne 26 dito Potrogim Ohlassenj genž se,	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1702	293	1092	88	3043	2227	staly, prwnj dne 8vo: Druhe d 15to: Trzetj d 22 April:	nejistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	nadepsaná písmena
+163	a1eb62e1_0163	R	1696	357	1098	90	3043	2227	genž byly 1 2 a 3ti Nediele po Welykonoczj rzadnie	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1696	415	1074	100	3043	2227	w stawu So: Manželstwj Potwrzen gest Mikolass	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1690	482	1086	107	3043	2227	Syn Po Nebo-Janowj Horynowj z Habřzyny Wlczj	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1690	550	1092	100	3043	2227	S annau Zustalau Wdowau, po Nebo=Lukassowj	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1684	616	1110	101	3043	2227	Nowakowj Sausedu Z lohenicz, Poddanj J M Cz: Panstwj	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1678	677	1049	101	3043	2227	Pardubskeho T: Jan Lymbursky z Lohenicz Jan	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1678	741	1104	105	3043	2227	Blažeg, Marzena dczera Jana Blažege wssyczknj	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1775	936	934	100	3043	2227	Majus Junius Julius Avgustus	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1879	998	568	92	3043	2227	et September carent	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1586	1118	1227	132	3043	2227	z Bukaučky dne 24 dit: Potrogim Ohlassenj genž se staly Prwnj	nejistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	Bukaučky/Bukaužky
+163	a1eb62e1_0163	R	1672	1196	1153	107	3043	2227	dne 9 Druhe dne 16 Třzetj dne 23 dito genž byly 16. 17	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1678	1267	1141	98	3043	2227	a 18 Nediele po S: Duchu rzadnie w Stawu So Manželstwa	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1678	1327	1123	106	3043	2227	gest potwrzen Jakub Syn Jana Kmoničzka, S Annau	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+163	a1eb62e1_0163	R	1666	1401	1153	105	3043	2227	dczerau Jakuba Salawcze oba Poddanj J M Cz: Panstwj	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1934	95	775	114	3043	2227	Julius et Avgustus vacant	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1525	198	1300	114	3043	2227	z Wissenowicz dne 21 Septb: Potrogim Ohlassenj, genž se staly Prwnj	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	nahoře cizí nadpis
+168	a1eb62e1_0168	R	1794	276	1025	87	3043	2227	dne 31 Avgst Druhe 7 Septb Třzetj 14 dito genž byly	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1794	337	1043	87	3043	2227	13 14 15 Nediele po S Duchu, řzadnie w Stawu So	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1800	399	1001	91	3043	2227	Manželstwa potwrzen gest Ferdinand Syn po	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1794	465	1043	93	3043	2227	Nebl Jakubowj Lybalowj, s Annau dczerau po Nebl	nejistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1794	539	1049	79	3043	2227	Pawlowj Noheglowj + T: Girzj Zaczek Kateřzyna dczera	nejistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	křížek odkazuje na vložku
+168	a1eb62e1_0168	R	1800	602	1043	83	3043	2227	Jana Panchartka ze Zarawicze. + Poddanj J M Cz: Panst: Pard	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	křížek je v rukopisu
+168	a1eb62e1_0168	R	1824	651	909	101	3043	2227	Copulavit P: Josephus Podhaiskij Capel:	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1788	738	1019	95	3043	2227	dne 28 Septb Potrogim Ohlassenj genž se staly, Prwnj	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1800	807	994	86	3043	2227	dne 7 Druhe dne 14 Třzetj dne 21 Septb genž	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1806	874	970	86	3043	2227	byly 14 15 16 Nediele po S: Duchu, rzadne w	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1794	937	1007	84	3043	2227	Stawu So Manželstwa potwrzen gest Matieg Syn	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1800	1004	1037	84	3043	2227	po Nebl Waczlawowj Kučzerowj, s Magdalenau dczerau	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	příjmení Kučzerowj, jiné zápisy knihy Kučzera
+168	a1eb62e1_0168	R	1794	1071	1037	84	3043	2227	Jana Bednařze z Wissenowicz Poddanj J M Cz: Panstwj	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1788	1139	1043	83	3043	2227	Pardubl + T: Waczlaw Bidzausky z Biely Matieg horyna	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+168	a1eb62e1_0168	R	1794	1199	1037	84	3043	2227	z Wissenowicz Kateřzyna dczera Waczlawa Zalabskyho	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1757	113	305	127	3043	2227	Majus.	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1763	211	964	133	3043	2227	Junius, Julius, et Avgustus	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	2105	360	372	93	3043	2227	September.	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1544	406	1287	110	3043	2227	z Wlčzy Habřzyny dne 4 Septembr. Potrogim Ohlassenj genž se	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1739	466	1086	109	3043	2227	staly, Prwnj dne 21 Avg genž byla gedenaczta Nediele	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1745	528	1098	113	3043	2227	po Swatem duchu, Druhe 24 dito, genž byl Swatek	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1696	597	1092	105	3043	2227	So Bartolomiege, Třzetj 28 dito genž byla dwanaczta	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1708	653	1086	109	3043	2227	Nediele po S. Duchu skrz Dwogj Czt. Hodneho Pana	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1727	696	1067	134	3043	2227	Jozeffa Podhaiskyho ten czas Kaplana rzadnie w stawu	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1733	768	1092	111	3043	2227	So Manželstwa potwrzen gest, Jan Syn Waczla	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1727	827	1067	120	3043	2227	wa Bečzky, s Kateřzinau dczerau Jakuba Salawcze	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1721	889	1055	118	3043	2227	oba z Wlczy Habřzyny, Poddanj J M Cz: Panstwj	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1721	950	1086	119	3043	2227	Pardubl: Testes Waczlaw Diwiss z tyž Wsy Jan	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1714	1009	1111	121	3043	2227	Gičzynsky z Bukaučky Anna dczera po Nebl Waczla	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1727	1075	1049	123	3043	2227	wowj Diwissowj Tež z Habřzyny. Copulavit Adm	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+173	a1eb62e1_0173	R	1727	1152	799	114	3043	2227	Rdus Dnus Josephus Podhaisky Capell	jistá	trenink	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+166	a1eb62e1_0166	L	159	133	1208	134	3043	2227	z Kasalycz dne 27 Avg: Potrogim Ohlassenj genž se staly Prwnj	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+166	a1eb62e1_0166	L	336	201	1019	125	3043	2227	dne 15 Avg: genž byl Swatek Na Nebe wzetj Panny Marye.	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+166	a1eb62e1_0166	L	342	265	1043	121	3043	2227	Druhe 18 dito Třzetj 25 dito, genž byly 10 a 11 Nediele po	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+166	a1eb62e1_0166	L	342	327	1055	114	3043	2227	S: Duchu, řzadnie w stawu So Manželstwa potwrzen gest	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+166	a1eb62e1_0166	L	323	382	1080	132	3043	2227	Girzj Prowaznik Wdowecz s Dorotau Wdowau po Nebl Lu	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+166	a1eb62e1_0166	L	750	581	653	107	3043	2227	P Jacobus Ant: Setunsky Capellanus	nejistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	podpis Setunsky/Setuesky
+166	a1eb62e1_0166	L	689	734	312	108	3043	2227	September:	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+166	a1eb62e1_0166	L	378	793	1001	127	3043	2227	dne 7 dito Potrogim ohlassenj genž se staly Prwnj dne	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+171	a1eb62e1_0171	L	1330	258	549	207	6085	4453	Julius	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+171	a1eb62e1_0171	L	342	404	2562	279	6085	4453	z Biely dne 21 Julij po Trogim Ohlassenj genž se staly, Prwnj	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+171	a1eb62e1_0171	L	744	560	2086	252	6085	4453	dne 4 Julij genž byla sedma Nediele po S: Duchu	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+171	a1eb62e1_0171	L	732	698	2245	260	6085	4453	Druhe 11 dito genž byla Osma Nediele po S: Duchu, Trzetj	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+171	a1eb62e1_0171	L	756	857	2062	235	6085	4453	dne 18 dito genž byla dewata Nediele po S: Duchu	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+171	a1eb62e1_0171	L	756	980	2209	245	6085	4453	řzadnie w stawu So Manželstwa potwrzen gest Matieg	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+171	a1eb62e1_0171	L	756	1114	2160	246	6085	4453	Syn Matiege Malyho z Lytietin, s Kateřzynau dcze	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+171	a1eb62e1_0171	L	769	1249	2110	245	6085	4453	rau Waczlawa Benesse z Biely Poddanj J M Cz: Pan	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+171	a1eb62e1_0171	L	769	1383	2135	257	6085	4453	stwj Pardubl: Testes Frantissek Kosstial Jan Ma	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
+171	a1eb62e1_0171	L	781	1505	2123	269	6085	4453	lyna Sausedj Miestys Bohdančze Rozalye dczera po Ne	jistá	kontrola	r5	chalda + claude-opus-5-6/medium 2026-12-23	
