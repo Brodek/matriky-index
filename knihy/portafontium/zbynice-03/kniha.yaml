@@ -6,3 +6,13 @@ roky: "1726–1767"
 obsah: "Čejkovy (Cejkow, Čejkov), Čermná (Cermna), Hrádek (Hradek, Hrádek u Sušice), Tedražice (Tedrazitz), Zbynice (Zbinitz); Matricula parochiae Zbinicensis ab anno 1726 usque 1767; snímek = číslo snímku na portálu"
 url: "https://www.portafontium.eu/register/soap-pn/zbynice-03"
 poznamka: "vybrané zápisy přečtené při práci na rodokmenu (předkové), ne celá kniha; přepisy ověřené druhým čtením a porovnáním se snímkem"
+ocr:
+- soubor: "ocr-spolecny-1223.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "společný model best_0.7737 (PP-OCRv6 small, Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na přepsaných řádcích více knih Porta fontium (kolo spolecny-model 2026-12-23); na odložených řádcích 80,4 % znaků"
+  nastaveni: "bez doladění na této knize; řádek vyrovnaný podle účaří"
+  datum: "2026-12-23"
+  snimky: "319–401"
+  stranek: 83
+  radku: 7354
+  poznamka: "souřadnice v pixelech obrázku (viz stranky-spolecny-1223.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
