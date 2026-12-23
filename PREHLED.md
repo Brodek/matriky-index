@@ -4,7 +4,7 @@ Stav k 23. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **4777 knih** (matrika 4621, sčítání lidu 73, pozemková kniha 33, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **31 943 stran** převedených strojově (PERO OCR), **6 477 537 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **201 866 zápisů přečtených očima**: narození 85420, sňatky 36049, úmrtí 69910, převody gruntů 1315, soupisy 5888, katastrální mapy 42, jiné 3242
+- **201 920 zápisů přečtených očima**: narození 85420, sňatky 36049, úmrtí 69964, převody gruntů 1315, soupisy 5888, katastrální mapy 42, jiné 3242
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4356,7 +4356,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Zubří 1866–1881, sign. VM XIII 4](https://digi.archives.cz/da/permalink?xid=be87cc30-f13c-102f-8255-0050568c0263) | matrika | 1866–1881 |  |  | 39 (N 39) |
 | [O Zubří 1807–1868, sign. VM XIII 5, inv. č. 2360](https://digi.archives.cz/da/permalink?xid=be87ccb2-f13c-102f-8255-0050568c0263) | matrika | 1807–1868 |  |  | 126 (O 126) |
 | [Z Zubří 1807–1865, sign. VM XIII 6, inv. č. 2361](https://digi.archives.cz/da/permalink?xid=be87cd34-f13c-102f-8255-0050568c0263) | matrika | 1807–1865 |  |  | 967 (Z 967) |
-| [Z Zubří 1866–1891, sign. VM XIII 10, inv. č. 2365](https://digi.archives.cz/da/permalink?xid=be87cf00-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 2 (Z 2) |
+| [Z Zubří 1866–1891, sign. VM XIII 10, inv. č. 2365](https://digi.archives.cz/da/permalink?xid=be87cf00-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 56 (Z 56) |
 | [N Bruzovice, Kaňovice, Nové Dvory, Pazderna, Sedliště, Žermanice 1791–1862, ř.-kat. farní úřad Bruzovice, sign. Fr III 4, inv. č. 2828](https://digi.archives.cz/da/permalink?xid=be88c5b8-f13c-102f-8255-0050568c0263) | matrika | 1791–1862 |  |  | 2 (N 2) |
 | [O Bruzovice, Kaňovice, Nové Dvory, Pazderna, Sedliště, Žermanice 1744–1872, ř.-kat. farní úřad Bruzovice, sign. Fr III 6, inv. č. 2830](https://digi.archives.cz/da/permalink?xid=be88c6ee-f13c-102f-8255-0050568c0263) | matrika | 1744–1872 |  |  | 1 (O 1) |
 | [O Bukovice, Dolní a Horní Domaslavice, Dolní a Horní Tošanovice, Kocurovice, Pitrov, Soběšovice, Šprochovice, Volovec, Zavadovice 1773–1868, ř.-kat. farní úřad Domaslavice, sign. Fr VI 4, inv. č. 2854](https://digi.archives.cz/da/permalink?xid=be88d51c-f13c-102f-8255-0050568c0263) | matrika | 1773–1868 |  |  | 1 (O 1) |
