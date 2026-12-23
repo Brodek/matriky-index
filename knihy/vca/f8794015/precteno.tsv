@@ -124,3 +124,22 @@ snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
 104R	1723	N	Němčice	rejstřík: 1723 Kolarze Waczlawa – Jakub – 251	rejstřík narozených K (otec Václav Kolář), pag. 251	vysoká	claude-opus-5-6/high 2026-12-23		Kolarze Waczlawa – Jakub Niemczicze 251
 105L	1723	N	Němčice	rejstřík: 1723 Kolarze Jana – Frantz – 257	rejstřík narozených K (otec Jan Kolář), pag. 257	vysoká	claude-opus-5-6/high 2026-12-23		Kolarze Jana – Frantz Niemczicze 257
 105R	1724	N	Nedošín	rejstřík: 1724 Kolarze Jozefa – Justina – 290	rejstřík narozených K (otec Josef Kolář), pag. 290	vysoká	claude-opus-5-6/high 2026-12-23		Kolarze Jozefa – Justina Nedossin 290
+63L	1625	J	Litomyšl (Benátky)	dítě: Řehoř Kheller	rejstřík narozených K; kniha A (sign. 1295), pag. 44	vysoká	claude-opus-5-6/high 2026-12-23		Kheller Rzehorz — Benatka. 44.|
+63R	1626	J	Janov	dítě: Eva Khillarová	rejstřík narozených K; kniha A (sign. 1295), pag. 64	vysoká	claude-opus-5-6/high 2026-12-23		Khillarowa Ewa — Jansstorf. 64.|
+64L	1628	J	Janov	dítě: Benedikt Khirer	rejstřík narozených K; kniha A (sign. 1295), pag. 95	vysoká	claude-opus-5-6/high 2026-12-23		Khirer Benedikt — Jansstorf. 95.|
+64R	1628	J	Janov	dítě: Jiří Kheller	rejstřík narozených K; kniha A (sign. 1295), pag. 97	vysoká	claude-opus-5-6/high 2026-12-23		Kheller Girzj — Jansstorf. 97.|
+64R	1629	J	Litomyšl (Benátky)	dítě: Barbora Khellerová	rejstřík narozených K; kniha A (sign. 1295), pag. 132	vysoká	claude-opus-5-6/high 2026-12-23		Khellerowa Barbora — Benatka. 132.|
+65L	1630	J		dítě: Ondřej Khiller	rejstřík narozených K; kniha A (sign. 1295), pag. 162	vysoká	claude-opus-5-6/high 2026-12-23		Khiller Ondrzeg — 162.|
+66L	1632	J	Janov	dítě: Martin Khiller	rejstřík narozených K; kniha A (sign. 1295), pag. 192	vysoká	claude-opus-5-6/high 2026-12-23		Khiller Martin — Jansstorf. 192.|
+66R	1633	J	Zahájí	dítě: Jan Khillar	rejstřík narozených K; kniha A (sign. 1295), pag. 212; místo „detto“, tj. jako o řádek výš	vysoká	claude-opus-5-6/high 2026-12-23		Khillar Jan — detto 212.|
+66R	1634	J	Janov	dítě: Eva Khillarová	rejstřík narozených K; kniha A (sign. 1295), pag. 221	vysoká	claude-opus-5-6/high 2026-12-23		Khillarowa Ewa — Jansstorf. 221.|
+66R	1634	J	Janov	dítě: Wolp[?]f[?]ra Khillarová	rejstřík narozených K; kniha A (sign. 1295), pag. 225; křestní jméno nejisté	střední (jméno)	claude-opus-5-6/high 2026-12-23		Khillarowa Wolp[?]f[?]ra — Jansstorf. 225.|
+66R	1634	J	Litomyšl (Benátky)	dítě: Vít Kellar	rejstřík narozených K; kniha A (sign. 1295), pag. 228	vysoká	claude-opus-5-6/high 2026-12-23		Kellar Wit — Benatka. 228.|
+67L	1634	J	Chmelík	dítě: Tomáš Kilir	rejstřík narozených K; kniha A (sign. 1295), pag. 239	vysoká	claude-opus-5-6/high 2026-12-23		Kilir Tomass — Chmelik. 239.|
+67L	1635	J	Janov	dítě: Adam Kel	rejstřík narozených K; kniha A (sign. 1295), pag. 249	vysoká	claude-opus-5-6/high 2026-12-23		Kel Adam — Jansstorf. 249.|
+67L	1635	J	Němčice	dítě: Kateřina Khillarová	rejstřík narozených K; kniha A (sign. 1295), pag. 255	vysoká	claude-opus-5-6/high 2026-12-23		Khillarowa Katerzina — Niemczicze. 255.|
+67R	1636	J	Němčice	dítě: Tomáš Keller	rejstřík narozených K; kniha A (sign. 1295), pag. 277	vysoká	claude-opus-5-6/high 2026-12-23		Keller Tomass — Niemczicze. 277.|
+67R	1637	J	Janov	dítě: Mariana Khellerová	rejstřík narozených K; kniha A (sign. 1295), pag. 283	vysoká	claude-opus-5-6/high 2026-12-23		Khellerowa Mariana — Jansstorf. 283.|
+77L	1659	J	Litomyšl (Benátky)	dítě: Kateřina Kellerová	rejstřík narozených K; kniha A (sign. 1295), pag. 778	vysoká	claude-opus-5-6/high 2026-12-23		Kellerowa Katerzina — Benatka. 778.|
+77L	1660	J	Litomyšl	dítě: Kašpar Kyller	rejstřík narozených K; kniha A (sign. 1295), pag. 780; místo zapsáno „Zahradem“	vysoká	claude-opus-5-6/high 2026-12-23		Kyller Kasspar — Zahradem. 780.|
+77R	1661	J	Litomyšl	dítě: Alžběta Killerová	rejstřík narozených K; kniha A (sign. 1295), pag. 807; místo zapsáno „Zahradem“	vysoká	claude-opus-5-6/high 2026-12-23		Killerowa Alzbieta — Zahradem. 807.|
