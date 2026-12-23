@@ -1,0 +1,21 @@
+archiv: "portafontium"
+kniha: "budetice-02"
+nazev: "Budětice 02"
+farnost: "Budětice"
+roky: "1677–1701"
+obsah: "N, O a Z v jedné knize (O = snímky 48–57); strojově čtené jen oddané"
+url: "https://www.portafontium.eu/register/soap-pn/budetice-02"
+import:
+  prefix: "budetice-02"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "50d1ba03-d07a-4436-9e5b-0e4c53cc2944"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-22"
+  export: "pf-budetice-02-o.pagexml.zip"
+  snimky: "48–57"
+  stranek: 10
+  radku: 696
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

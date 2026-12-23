@@ -1,0 +1,21 @@
+archiv: "portafontium"
+kniha: "hradesice-03"
+nazev: "Hradešice 03"
+farnost: "Hradešice"
+roky: "1710–1740"
+obsah: "N, O a Z v jedné knize (O = snímky 130–160); strojově čtené jen oddané"
+url: "https://www.portafontium.eu/register/soap-pn/hradesice-03"
+import:
+  prefix: "hradesice-03"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "7ec455ce-73a0-45d6-93c3-2ca10008722c"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-22"
+  export: "pf-hradesice-03-o.pagexml.zip"
+  snimky: "130–160"
+  stranek: 31
+  radku: 3489
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
