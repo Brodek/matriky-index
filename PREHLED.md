@@ -2,9 +2,9 @@
 
 Stav k 23. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **4686 knih** (matrika 4534, sčítání lidu 73, pozemková kniha 32, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **4692 knih** (matrika 4540, sčítání lidu 73, pozemková kniha 32, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **31 411 stran** převedených strojově (PERO OCR), **6 422 514 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **195 228 zápisů přečtených očima**: narození 83715, sňatky 33037, úmrtí 68583, převody gruntů 1304, soupisy 5812, katastrální mapy 42, jiné 2735
+- **195 269 zápisů přečtených očima**: narození 83744, sňatky 33049, úmrtí 68583, převody gruntů 1304, soupisy 5812, katastrální mapy 42, jiné 2735
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3072,7 +3072,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žižkov, sv. Prokop, ŽKP Z4 (1906–1915)](https://katalog.ahmp.cz/pragapublica/permalink?xid=F88B2F66CDCE438E9CBB66DA29BBF7CC) | matrika |  |  |  | 4 (J 2 Z 2) |
 | [DEJ N7 O4 Z3 1800–1840 – fara Dejvice, Lysolaje](https://katalog.ahmp.cz/pragapublica/permalink?xid=FD11D92A50274F529AC18A0202EB7AD4) | matrika | 1800–1840 |  |  | 1 (N 1) |
 
-## Moravský zemský archiv – Acta Publica (909)
+## Moravský zemský archiv – Acta Publica (915)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -3494,7 +3494,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Vlachovice, kniha č. 4946 – N 1784–1833 (celá fara)](https://www.mza.cz/actapublica/matrika/detail/4810) | matrika | 1784–1833 |  |  | 2 (N 2) |
 | [O Jasenná a. v. 1796–1858, kniha 5056 (evangelická fara Jasenná), oddíly po vsích](https://www.mza.cz/actapublica/matrika/detail/4866) | matrika | 1796–1858 |  |  | 2 (O 2) |
 | [N Archlebov 1784–1804, kniha č. 5098 (kód B10002, 49 snímků; tištěný formulář „Geburtsbuch“, stránkováno; sn. 17 = str. 28–29 (1791), sn. 18 = str. 30–31 (1791–IV/1792), sn. 28 = str. 50–51 (1796); sn](https://www.mza.cz/actapublica/matrika/detail/4884) | matrika | 1000–1804 |  |  | 1 (N 1) |
+| [Blatnice – N 1694–1785 (Blatnice, Blatnička, do 1766 i Ostrožská Lhota), latinsky, kniha č. 5114](https://www.mza.cz/actapublica/matrika/detail/4894) | matrika | 1694–1785 |  |  | 13 (N 13) |
 | [Blatnice, římskokatolická fara – N 1785–1830, O a Z 1785–1846, kniha č. 5115](https://www.mza.cz/actapublica/matrika/detail/4895) | matrika | 1785–1846 |  |  | 37 (N 15 O 17 Z 5) |
+| [Blatnice, římskokatolická fara – N 1830–1860 s indexem, kniha č. 5116 (250 snímků)](https://www.mza.cz/actapublica/matrika/detail/4896) | matrika | 1830–1860 |  |  | 9 (N 9) |
+| [Blatnice, římskokatolická fara – N 1861–1890 s indexem, kniha č. 5117 (277 snímků)](https://www.mza.cz/actapublica/matrika/detail/4897) | matrika | 1861–1890 |  |  | 5 (N 5) |
+| [Blatnice – O 1719–1785 (Blatnice, Blatnička, Ostrožská Lhota), latinsky, kniha č. 5126](https://www.mza.cz/actapublica/matrika/detail/4901) | matrika | 1719–1785 |  |  | 8 (O 8) |
 | [Blatnice, římskokatolická fara – O 1847–1899 s indexem, kniha č. 5127 (186 snímků)](https://www.mza.cz/actapublica/matrika/detail/4902) | matrika | 1847–1899 |  |  | 12 (O 12) |
 | [Blatnice – Z 1719–1785 (Blatnice, Blatnička, do ~1765 i Ostrožská Lhota), latinsky, od 1784 německy, kniha č. 5132](https://www.mza.cz/actapublica/matrika/detail/4904) | matrika | 1719–1785 |  |  | 9 (Z 9) |
 | [Blatnice, římskokatolická fara – Z 1847–1902, kniha č. 5133 (224 snímků)](https://www.mza.cz/actapublica/matrika/detail/4905) | matrika | 1847–1902 |  |  | 1 (Z 1) |
@@ -3546,12 +3550,14 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O Bukovany, Boršov, Nětčice, Sobůlky 1863–1889, kniha č. 5526 (rejstřík v knize č. 5549)](https://www.mza.cz/actapublica/matrika/detail/5086) | matrika | 1863–1889 |  |  | 3 (O 3) |
 | [Matriky, kniha č. 15540 (fara Doubravník), 1858-1928](https://www.mza.cz/actapublica/matrika/detail/509) | matrika |  |  |  | 1 (O 1) |
 | [Z fara Kyjov 1834–1860 (Kyjov, Boršov, Bukovany, Nětčice, Sobůlky), kniha č. 5537, s rejstříkem](https://www.mza.cz/actapublica/matrika/detail/5090) | matrika | 1834–1860 |  |  | 5 (Z 5) |
+| [Lipov, římskokatolická fara – N, O, Z 1785–1840 pro obec Lipov, kniha č. 5551](https://www.mza.cz/actapublica/matrika/detail/5098) | matrika | 1785–1840 |  |  | 1 (O 1) |
 | [Lipov, římskokatolická fara – N 1841–1873 pro obec Lipov, s indexem, kniha č. 5552 (239 snímků)](https://www.mza.cz/actapublica/matrika/detail/5099) | matrika | 1841–1873 |  |  | 1 (N 1) |
 | [N Nové Veselí 1874–1906, kniha č. 15954 (po obcích; Nové Veselí sn. 1–108)](https://www.mza.cz/actapublica/matrika/detail/510) | matrika | 1874–1906 |  |  | 1 (N 1) |
-| [Lipov, římskokatolická fara – N 1874–1899 pro obec Lipov, s indexem, kniha č. 5553 (203 snímků)](https://www.mza.cz/actapublica/matrika/detail/5100) | matrika | 1874–1899 |  |  | 2 (N 2) |
+| [Lipov, římskokatolická fara – N 1874–1899 pro obec Lipov, s indexem, kniha č. 5553 (203 snímků)](https://www.mza.cz/actapublica/matrika/detail/5100) | matrika | 1874–1899 |  |  | 3 (N 3) |
 | [Lipov, římskokatolická fara – N, O, Z 1785–1840 pro obec Louka, kniha č. 5555](https://www.mza.cz/actapublica/matrika/detail/5101) | matrika | 1785–1840 |  |  | 10 (N 4 O 6) |
-| [Lipov, římskokatolická fara – N 1841–1874 pro obec Louka, s indexem, kniha č. 5556 (151 snímků)](https://www.mza.cz/actapublica/matrika/detail/5102) | matrika | 1841–1874 |  |  | 3 (N 3) |
+| [Lipov, římskokatolická fara – N 1841–1874 pro obec Louka, s indexem, kniha č. 5556 (151 snímků)](https://www.mza.cz/actapublica/matrika/detail/5102) | matrika | 1841–1874 |  |  | 4 (N 4) |
 | [Lipov, římskokatolická fara – O 1841–1867 pro obec Lipov, s indexem, kniha č. 5559 (94 snímků)](https://www.mza.cz/actapublica/matrika/detail/5103) | matrika | 1841–1867 |  |  | 6 (O 6) |
+| [Lipov, římskokatolická fara – O 1841–1881 pro obec Louka, s indexem, kniha č. 5562 (76 snímků)](https://www.mza.cz/actapublica/matrika/detail/5104) | matrika | 1841–1881 |  |  | 3 (O 3) |
 | [Lipov, římskokatolická fara – Z 1841–1903 pro obec Louka, kniha č. 5567](https://www.mza.cz/actapublica/matrika/detail/5106) | matrika | 1841–1903 |  |  | 6 (Z 6) |
 | [N/O/Z Lovčice 1740–1781, kniha č. 5571 (narození sn. 2–167, oddaní 168–220, zemřelí 221–330; obce Lovčice, Nechvalín, Ostrovánky, Věteřov)](https://www.mza.cz/actapublica/matrika/detail/5109) | matrika | 1740–1781 |  |  | 2 (N 2) |
 | [N Lovčice 1782–1856, kniha č. 5572 (192 sn.; obce Lovčice, Nechvalín, Ostrovánky, do 1788 i Věteřov)](https://www.mza.cz/actapublica/matrika/detail/5110) | matrika | 1782–1856 |  |  | 2 (N 2) |
@@ -4758,6 +4764,13 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
+## soalitomerice (2)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
+
 ## matricula (4)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -4766,10 +4779,3 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
 | [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
 | [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
-
-## soalitomerice (2)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
