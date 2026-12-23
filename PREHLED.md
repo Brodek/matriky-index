@@ -3494,7 +3494,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Vlachovice, kniha č. 4946 – N 1784–1833 (celá fara)](https://www.mza.cz/actapublica/matrika/detail/4810) | matrika | 1784–1833 |  |  | 2 (N 2) |
 | [O Jasenná a. v. 1796–1858, kniha 5056 (evangelická fara Jasenná), oddíly po vsích](https://www.mza.cz/actapublica/matrika/detail/4866) | matrika | 1796–1858 |  |  | 2 (O 2) |
 | [N Archlebov 1784–1804, kniha č. 5098 (kód B10002, 49 snímků; tištěný formulář „Geburtsbuch“, stránkováno; sn. 17 = str. 28–29 (1791), sn. 18 = str. 30–31 (1791–IV/1792), sn. 28 = str. 50–51 (1796); sn](https://www.mza.cz/actapublica/matrika/detail/4884) | matrika | 1000–1804 |  |  | 1 (N 1) |
-| [Blatnice, římskokatolická fara – N 1785–1830, O a Z 1785–1846, kniha č. 5115](https://www.mza.cz/actapublica/matrika/detail/4895) | matrika | 1785–1830 |  |  | 37 (N 15 O 17 Z 5) |
+| [Blatnice, římskokatolická fara – N 1785–1830, O a Z 1785–1846, kniha č. 5115](https://www.mza.cz/actapublica/matrika/detail/4895) | matrika | 1785–1846 |  |  | 37 (N 15 O 17 Z 5) |
 | [Blatnice, římskokatolická fara – O 1847–1899 s indexem, kniha č. 5127 (186 snímků)](https://www.mza.cz/actapublica/matrika/detail/4902) | matrika | 1847–1899 |  |  | 12 (O 12) |
 | [Blatnice – Z 1719–1785 (Blatnice, Blatnička, do ~1765 i Ostrožská Lhota), latinsky, od 1784 německy, kniha č. 5132](https://www.mza.cz/actapublica/matrika/detail/4904) | matrika | 1719–1785 |  |  | 9 (Z 9) |
 | [Blatnice, římskokatolická fara – Z 1847–1902, kniha č. 5133 (224 snímků)](https://www.mza.cz/actapublica/matrika/detail/4905) | matrika | 1847–1902 |  |  | 1 (Z 1) |
@@ -3956,7 +3956,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z Nivnice 1711–1787, kniha č. 11756](https://www.mza.cz/actapublica/matrika/detail/9604) | matrika | 1711–1787 |  |  | 9 (Z 9) |
 | [Z Nivnice 1830–1864, kniha č. 11759](https://www.mza.cz/actapublica/matrika/detail/9607) | matrika | 1830–1864 |  |  | 3 (Z 3) |
 | [Ostrožská Lhota (fara Ostrožská Nová Ves) – N, O, Z 1766–1785, latinsky, kniha č. 11762](https://www.mza.cz/actapublica/matrika/detail/9608) | matrika | 1766–1785 |  |  | 2 (N 2) |
-| [Ostrožská Lhota, římskokatolická fara – N 1785–1833, O 1785–1858, Z 1785–1866, kniha č. 11763 (402 snímků)](https://www.mza.cz/actapublica/matrika/detail/9609) | matrika | 1785–1833 |  |  | 14 (N 6 O 7 Z 1) |
+| [Ostrožská Lhota, římskokatolická fara – N 1785–1833, O 1785–1858, Z 1785–1866, kniha č. 11763 (402 snímků)](https://www.mza.cz/actapublica/matrika/detail/9609) | matrika | 1785–1866 |  |  | 14 (N 6 O 7 Z 1) |
 | [O Osvětimany 1827–1863, kniha 11808 (fara Osvětimany; oddíl Stupava sn. 88–107); rejstřík kniha 11818](https://www.mza.cz/actapublica/matrika/detail/9630) | matrika | 1827–1863 |  |  | 1 (O 1) |
 | [Z Osvětimany 1865–1895 (Osvětimany, Medlovice, Újezdec, Vřesovice, Hostějov), sign. 11814](https://www.mza.cz/actapublica/matrika/detail/9632) | matrika | 1865–1895 |  |  | 1 (Z 1) |
 | [N Starý Hrozenkov 1816–1856, kniha 11950](https://www.mza.cz/actapublica/matrika/detail/9700) | matrika |  |  |  | 1 (N 1) |
