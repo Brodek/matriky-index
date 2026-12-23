@@ -6,6 +6,6 @@ farnost: "Malý Bor"
 roky: "1644–1681"
 obsah: "N 1644–1648 (snímky 4–18), N 1669–1681 (28–187), Z 1669–1681 (189–223), O 1645–1648 (226 P–228 P, latinsky, 11 sňatků a 1 křest; 226 L česká poznámka o knize z 1671); N 1649–1668 se nedochovalo; snímek = pořadí snímku na portálu"
 url: "https://www.portafontium.eu/register/soap-pn/maly-bor-01"
-poznamka: "sn. 108–187 (20. 4. 1676 – 28. 12. 1681) přečteny celé zápis po zápisu; z ostatních snímků jen vybrané zápisy. Začátky let: 1677 sn. 114 P, 1678 sn. 129 L, 1679 sn. 143 P, 1680 sn. 160 P, 1681 sn. 172 P"
+poznamka: "sn. 108–187 (20. 4. 1676 – 28. 12. 1681) přečteny celé zápis po zápisu; sn. 28–107 (30. 5. 1669 – 16. 4. 1676) přečteny očima celé, ale zápis s celým textem je v precteno.tsv jen u zápisů s vybranými příjmeními a ze vsi Týnec, z ostatních zápisů (asi 450) se četla jen jména (ves, otec, matka, kmotři); z ostatních snímků jen vybrané zápisy. Začátky let: 1677 sn. 114 P, 1678 sn. 129 L, 1679 sn. 143 P, 1680 sn. 160 P, 1681 sn. 172 P"
 import:
   prefix: "maly-bor-01"
