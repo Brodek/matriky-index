@@ -19,3 +19,14 @@ ocr:
   stranek: 10
   radku: 696
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-n.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "35cdd7fe-3417-45c9-9c6a-ca73f67cf94b"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-23"
+  export: "pf-budetice-02-n.pagexml.zip"
+  snimky: "3–47, 58–63"
+  stranek: 51
+  radku: 3297
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-n.tsv); text je strojový, nekontrolovaný"
