@@ -30,7 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          # base.sha je u staršího pull requestu stará verze main; nástroje musí být aktuální.
+          ref: main
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
