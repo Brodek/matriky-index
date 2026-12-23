@@ -36,7 +36,7 @@ snimek	soubor	strana	x	y	sirka	vyska	sirka_obrazku	vyska_obrazku	text	jistota	uc
 26	8f45062a_0026	R	1432	208	1083	64	2818	2227	nio Pardubicensj hac die natus, ejus levans fuit Jacobus Konwalyna, testes David Hron	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
 26	8f45062a_0026	R	1426	285	1089	72	2818	2227	Annô 1768 die 22da Maji in Ecclesia Parochiali S: Mariæ Magdalenæ â me Præsbitero	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
 26	8f45062a_0026	R	1426	324	1089	67	2818	2227	Ignatio Roczek ejusdem Ecclesiæ Parocho babtisatus est Mathias filius legitimus Adal	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
-26	8f45062a_0026	R	1432	357	1077	74	2818	2227	berti Kuczera et uxoris ejus Ludmillæ parentum ex pago Ziwanicz Subditorum	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+26	8f45062a_0026	R	1432	357	1077	74	2818	2227	berti Kuczera et Uxoris ejus Ludmillæ parentum ex pago Ziwanicz Subditorum	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
 26	8f45062a_0026	R	1432	390	1071	75	2818	2227	Dominio Pardubicensj hac die natus, ejus levans fuit Mathias Walenta, testes Jacobus	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
 26	8f45062a_0026	R	1426	428	897	77	2818	2227	Pawelka, et Ludmilla uxor Mathiæ Chwogka, omnes ex pago Ziwanicz	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
 26	8f45062a_0026	R	1432	565	1094	70	2818	2227	Annô 1768 die 10ma Junij in Ecclesia Parochiali S: Mariæ Magdalenæ â Præsbiter	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-23	
@@ -141,7 +141,7 @@ snimek	soubor	strana	x	y	sirka	vyska	sirka_obrazku	vyska_obrazku	text	jistota	uc
 79	8f45062a_0079	L	310	304	1083	66	2818	2227	inqvilini ætatis 1 anni in domo Mathiæ Sura in Com̅unione S: Matris	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
 79	8f45062a_0079	L	304	348	1089	73	2818	2227	Ecclesiæ animam Deo reddidit, cujus Corpus 27mâ hujus Sepultum est more	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
 79	8f45062a_0079	L	299	390	581	57	2818	2227	Catholico in Capella Ziwanicensi.	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
-79	8f45062a_0079	L	299	428	1105	60	2818	2227	Annô 1766 die 27mâ Februarij Georgius Morawek ex pago Kassaliczinqvilinus	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+79	8f45062a_0079	L	299	428	1105	60	2818	2227	Annô 1766 die 27mâ Februarij Georgius Morawek ex pago Kassalicz inqvilinus	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
 79	8f45062a_0079	L	304	473	1100	66	2818	2227	ætatis 40 annorum in gasa com̅unitatis in Com̅unione S: Matris Ecclesiæ	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
 22	8f45062a_0022	L	265	126	1111	62	2818	2227	Annô 1767 die 18va Octobris in Ecclesia Parochiali S: Mariæ Magdalenæ â Præsbitero	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
 22	8f45062a_0022	L	141	160	1229	61	2818	2227	Wischenowicz Romedio Tessanek ejusdem Ecclesiæ Capellano babtisatus est Joannes filius legitimus	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
