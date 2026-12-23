@@ -5,6 +5,7 @@ farnost: "Horažďovice"
 roky: "1699–1747"
 obsah: "OCR jen N 1699–1747 (snímky 5–185 a 255–268); Z (186–253) a O (270–323) bez OCR; snímky 134–185 a 255–268 i druhé čtení modelem Kurrent (ocr-pero-kurrent.tsv)"
 url: "https://www.portafontium.eu/register/soap-pn/horazdovice-05"
+poznamka: "N: hlavní (městský) oddíl 1708–1717 na snímcích 35–66, od sn. 78 druhý oddíl od roku 1717; očima zapsány křty 3. 10. 1708 – 23. 12. 1714 (sn. 35–64)"
 import:
   prefix: "horazdovice-05"
 ocr:
