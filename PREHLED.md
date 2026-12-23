@@ -2,9 +2,9 @@
 
 Stav k 23. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **4682 knih** (matrika 4530, sčítání lidu 73, pozemková kniha 32, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **4685 knih** (matrika 4533, sčítání lidu 73, pozemková kniha 32, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **31 411 stran** převedených strojově (PERO OCR), **6 422 514 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **195 184 zápisů přečtených očima**: narození 83677, sňatky 33031, úmrtí 68583, převody gruntů 1304, soupisy 5812, katastrální mapy 42, jiné 2735
+- **195 193 zápisů přečtených očima**: narození 83680, sňatky 33037, úmrtí 68583, převody gruntů 1304, soupisy 5812, katastrální mapy 42, jiné 2735
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3072,7 +3072,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žižkov, sv. Prokop, ŽKP Z4 (1906–1915)](https://katalog.ahmp.cz/pragapublica/permalink?xid=F88B2F66CDCE438E9CBB66DA29BBF7CC) | matrika |  |  |  | 4 (J 2 Z 2) |
 | [DEJ N7 O4 Z3 1800–1840 – fara Dejvice, Lysolaje](https://katalog.ahmp.cz/pragapublica/permalink?xid=FD11D92A50274F529AC18A0202EB7AD4) | matrika | 1800–1840 |  |  | 1 (N 1) |
 
-## Moravský zemský archiv – Acta Publica (906)
+## Moravský zemský archiv – Acta Publica (909)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -3529,6 +3529,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O Trstěnice 1864–1927 (tom IX), kniha č. 14740 (218 sn., soubor = n*10; části: Trstěnice 1864 – 4. 2. 1920 sn. 1–69, Višňové 1864–1869 sn. 69–79, Trstěnice 1920–1927 sn. 80–97, Morašice, Džbánice; rej](https://www.mza.cz/actapublica/matrika/detail/502) | matrika | 1474–1927 |  |  | 2 (O 2) |
 | [N fara Ježov (MZA kniha id 5020, č. 5386)](https://www.mza.cz/actapublica/matrika/detail/5020) | matrika |  |  |  | 1 (N 1) |
 | [Z 1790 - 1884, kniha č. 5413, původce Ježov](https://www.mza.cz/actapublica/matrika/detail/5033) | matrika |  |  |  | 1 (Z 1) |
+| [Kněždub, římskokatolická fara – N, O, Z 1755–1785, kniha č. 5419](https://www.mza.cz/actapublica/matrika/detail/5039) | matrika | 1755–1785 |  |  | 1 (O 1) |
 | [N fara Kostelec u Kyjova (MZA kniha id 5045, č. 5439)](https://www.mza.cz/actapublica/matrika/detail/5045) | matrika |  |  |  | 5 (N 5) |
 | [N fara Kostelec u Kyjova (MZA kniha id 5046, č. 5440)](https://www.mza.cz/actapublica/matrika/detail/5046) | matrika |  |  |  | 1 (N 1) |
 | [N 1781 - 1856, kniha č. 5441, sv. IV, původce Kostelec u Kyjova](https://www.mza.cz/actapublica/matrika/detail/5047) | matrika |  |  |  | 2 (N 2) |
@@ -3592,6 +3593,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Šardice N, O 1791–1833 (kniha 5866)](https://www.mza.cz/actapublica/matrika/detail/5256) | matrika | 1791–1833 |  |  | 1 (N 1) |
 | [Šardice O 1791–1840 (kniha 5876)](https://www.mza.cz/actapublica/matrika/detail/5261) | matrika | 1791–1840 |  |  | 2 (O 2) |
 | [Z Šardice 1791–1854, kniha č. 5880 (Šardice do 1828 sn. 1–90, Karlín sn. 90–130, rejstřík sn. 131–156)](https://www.mza.cz/actapublica/matrika/detail/5263) | matrika | 1791–1854 |  |  | 2 (Z 2) |
+| [Velká nad Veličkou, římskokatolická fara – N 1709–1739, O 1710–1740, Z 1727–1740, kniha č. 5895](https://www.mza.cz/actapublica/matrika/detail/5304) | matrika | 1709–1739 |  |  | 6 (N 1 O 5) |
+| [Velká nad Veličkou, římskokatolická fara – N, O, Z 1741–1756, kniha č. 5896](https://www.mza.cz/actapublica/matrika/detail/5306) | matrika | 1741–1756 |  |  | 2 (N 2) |
 | [N/O/Z Věteřov 1789–1856, kniha č. 5947 (oddaní sn. 1–61, narození 62–197, zemřelí 198–291; rejstřík v kn. 5957)](https://www.mza.cz/actapublica/matrika/detail/5354) | matrika | 1789–1856 |  |  | 6 (N 3 O 2 Z 1) |
 | [N 1759 - 1829, O 1759 - 1829, Z 1759 - 1829, kniha č. 5961, sv. I, původce Vlkoš u Kyjova](https://www.mza.cz/actapublica/matrika/detail/5357) | matrika |  |  |  | 9 (N 8 O 1) |
 | [N Vlkoš 1830–1878 (s rejstříkem), kniha č. 5962](https://www.mza.cz/actapublica/matrika/detail/5358) | matrika | 1830–1878 |  |  | 2 (N 2) |
