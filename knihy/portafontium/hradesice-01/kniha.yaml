@@ -5,6 +5,7 @@ farnost: "Hradešice"
 roky: "1663–1689"
 obsah: "N, O a Z v jedné knize (O = snímky 84–108;125–127); strojově čtené jen oddané"
 url: "https://www.portafontium.eu/register/soap-pn/hradesice-01"
+poznamka: "křty 1668 – 1/1670 (snímky 17–27) přečteny očima zápis po zápisu; s celým textem jsou v precteno.tsv jen křty ze vsí fary Malý Bor a okolí (20), z ostatních (asi 140) se četla jen jména"
 import:
   prefix: "hradesice-01"
 ocr:
