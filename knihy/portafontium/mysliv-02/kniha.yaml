@@ -6,3 +6,13 @@ roky: "1685–1727"
 obsah: "N členěné po obcích, ne chronologicky: Myslív 0040–, Nehodiv 0230–, Štipoklasy 0370–, Loužná 0480–, Kovčín 0610–, Milčice 0730–, Polánka 0850–, Pohoří 0940– aj."
 url: "https://www.portafontium.eu/register/soap-pn/mysliv-02"
 poznamka: "zápisy přečtené očima: N 1690–1705 ve všech oddílech kromě Strážovic, Neuraz a mlýnů; v Pohoří zápisy 1692–1701 chybějí; 0070 a 0100 část zápisů zakrytá proužky"
+ocr:
+- soubor: "ocr-spolecny-1223.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "společný model best_0.7737 (PP-OCRv6 small, Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na přepsaných řádcích více knih Porta fontium (kolo spolecny-model 2026-12-23); na odložených řádcích 80,4 % znaků"
+  nastaveni: "bez doladění na této knize; řádek vyrovnaný podle účaří"
+  datum: "2026-12-23"
+  snimky: "17–185"
+  stranek: 58
+  radku: 3307
+  poznamka: "souřadnice v pixelech obrázku (viz stranky-spolecny-1223.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
