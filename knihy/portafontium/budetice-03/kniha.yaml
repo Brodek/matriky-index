@@ -1,0 +1,21 @@
+archiv: "portafontium"
+kniha: "budetice-03"
+nazev: "Budětice 03"
+farnost: "Budětice"
+roky: "1701–1748"
+obsah: "N, O a Z v jedné knize (O = snímky 3–28); strojově čtené jen oddané"
+url: "https://www.portafontium.eu/register/soap-pn/budetice-03"
+import:
+  prefix: "budetice-03"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "ca0aacab-a0e2-4136-be39-5a52dd2dd9c0"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-22"
+  export: "pf-budetice-03-o.pagexml.zip"
+  snimky: "3–28"
+  stranek: 26
+  radku: 2245
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

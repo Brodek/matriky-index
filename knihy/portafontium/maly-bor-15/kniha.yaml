@@ -4,3 +4,17 @@ nazev: "Malý Bor 15"
 farnost: "Malý Bor"
 obsah: "snímek = pořadí snímku na portálu; zatím jen jednotlivé zápisy"
 url: "https://www.portafontium.eu/register/soap-pn/maly-bor-15"
+import:
+  prefix: "maly-bor-15"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "9c3d2934-1362-4498-9892-ab4b65ae50e1"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-23"
+  export: "maly-bor-15.pagexml.zip"
+  snimky: "1–352"
+  stranek: 352
+  radku: 112562
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
