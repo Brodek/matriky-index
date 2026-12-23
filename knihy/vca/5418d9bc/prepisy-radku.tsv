@@ -55,7 +55,7 @@ snimek	soubor	strana	x	y	sirka	vyska	sirka_obrazku	vyska_obrazku	text	jistota	uc
 200	5418d9bc_0200	L	783	713	1779	176	5589	4453	Splozene, a ten den Narozene ditie gmenem Barbora,	jistá	kontrola	r1	chalda + claude-opus-5-6/high 2026-12-22	
 200	5418d9bc_0200	L	783	783	1813	182	5589	4453	kterežto přzy Křztu Swatym na Rukauch držela Mařzena	jistá	kontrola	r1	chalda + claude-opus-5-6/high 2026-12-22	
 200	5418d9bc_0200	L	783	872	1824	172	5589	4453	Manžl Karla Kratochwile, Swiedkowe byly Mařzena Manžl	jistá	kontrola	r1	chalda + claude-opus-5-6/high 2026-12-22	
-200	5418d9bc_0200	L	783	948	1802	165	5589	4453	Gyřzyho Panchartka obie z Přzelowicz a Pan Pawel Nahlyk	nejistá	kontrola	r1	chalda + claude-opus-5-6/high 2026-12-22	příjmení Panchartka nejasné (Panch-/Pauch-/Tanch-, -artka/-arska)
+200	5418d9bc_0200	L	783	948	1802	165	5589	4453	Gyřzyho Panchartka obie z Přzelowicz a Pan Pawel Nahlyk	jistá	kontrola	r1	chalda + claude-opus-5-6/high 2026-12-22	
 200	5418d9bc_0200	L	783	1080	772	135	5589	4453	Radny z Bohdancze.	jistá	kontrola	r1	chalda + claude-opus-5-6/high 2026-12-22	Radny/Radnj
 340	5418d9bc_0340	L	392	168	940	65	2795	2227	Po trogym dle Spusobu Czyrkewniho Prohlassenj kterese stalo	jistá	kontrola	r1	chalda + claude-opus-5-6/high 2026-12-22	vlevo do P zasahuje konec okrajového z Raudnicze
 340	5418d9bc_0340	L	397	212	946	59	2795	2227	na den Swatyho Jana Ewangelystu 27ho Decembris poprwe w Biely	nejistá	kontrola	r1	chalda + claude-opus-5-6/high 2026-12-22	začátek a konec slova Ewangelystu nejasný (Evang-, -ysty)
@@ -65,216 +65,216 @@ snimek	soubor	strana	x	y	sirka	vyska	sirka_obrazku	vyska_obrazku	text	jistota	uc
 340	5418d9bc_0340	L	397	363	912	59	2795	2227	Kaplana w Staw Swatyho Manželstwa potwrzeny byly	jistá	kontrola	r1	chalda + claude-opus-5-6/high 2026-12-22	
 340	5418d9bc_0340	L	397	429	929	72	2795	2227	Pulpan wdowecz z Raudnicze, a Katřzyna wdowa po +	jistá	kontrola	r1	chalda + claude-opus-5-6/high 2026-12-22	+ je křížek u zemřelého; u v Pulpan sporné
 340	5418d9bc_0340	L	386	527	823	64	2795	2227	Pawelka, a Katřzyna Kuczerowa, oba z Sopřze	jistá	kontrola	r1	chalda + claude-opus-5-6/high 2026-12-22	Kuczerowa/Kunzerowa
-170	5418d9bc_0170	L	425	222	2014	273	5589	4453	26 dito od ctihodneho kněze Jana Rozin, ten	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-170	5418d9bc_0170	L	582	351	1700	232	5589	4453	žas fararze bohdanezkyho, w farnjm	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	spřežka rz ve fararze bez háčku
-170	5418d9bc_0170	L	459	456	1835	260	5589	4453	Chramu Paně bohdanezkym pokržtěne bylo	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-170	5418d9bc_0170	L	503	626	661	178	5589	4453	zpoctiweho lože	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-170	5418d9bc_0170	L	448	757	637	160	5589	4453	bohdanezkyho,	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	nahoře zasahuje značka NB z vpisku
-170	5418d9bc_0170	L	448	862	827	165	5589	4453	zene, a 25 dito	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-170	5418d9bc_0170	L	425	858	1958	281	5589	4453	wazlaw, ktere pržy kržtu S. na rukouch	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-170	5418d9bc_0170	L	425	1197	1768	232	5589	4453	Matěg weyrowskey soused . Dorota	nejistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	začátek příjmení nejasný (weyrowskey / negrowskey); 170R má totéž jméno s velkým W
-170	5418d9bc_0170	L	425	1305	1790	216	5589	4453	Manželka Jana Köpla souseda.	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-170	5418d9bc_0170	L	503	1449	806	184	5589	4453	wssyckj z bohdanže	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	y nebo i ve wssyckj sporné
-170	5418d9bc_0170	L	1164	1575	447	188	5589	4453	October.	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-170	5418d9bc_0170	L	515	1839	1723	220	5589	4453	rity, wfarnjm chramu Paně bohdanezkym	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-170	5418d9bc_0170	L	515	1947	1711	223	5589	4453	pokržtěne bylo, wten den narozene, zpocti	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-178	5418d9bc_0178	R	3267	279	1913	208	5589	4453	pokržtěne bylo, zpoctiweho lože Jana žažka	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	příjmení žažka (Žáčka), háček nad druhým z
-178	5418d9bc_0178	R	3267	367	1947	221	5589	4453	wsy Soprž obiwatele, a Marženy Manželky /:Panstwj	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	w v Panstwj zkrácené
-178	5418d9bc_0178	R	3256	434	1891	254	5589	4453	Pardubskemu poddanych:/ zplozene, a ten den	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-178	5418d9bc_0178	R	3278	534	1925	233	5589	4453	narozene djtě gmenem Katržyna, Ktere pržy	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-178	5418d9bc_0178	R	3245	608	1958	261	5589	4453	S. kržtu na rukouch držela: Anna Manželka	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-178	5418d9bc_0178	R	3256	719	1924	239	5589	4453	Gjržjka chwogky souseda. Swědkowe bylj: Jan	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-178	5418d9bc_0178	R	3245	821	1958	248	5589	4453	Antoch obiwatel, a Rozyna Manželka Waz	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	n/u v Antoch nerozlišitelné
-178	5418d9bc_0178	R	3289	950	1612	222	5589	4453	lawa ssewžjka, wssyckj ze Soprže.	nejistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	začátek příjmení nejasný (ssewžjka / stewžjka); čárka za ním sporná
-178	5418d9bc_0178	R	3323	1184	1913	290	5589	4453	minority pokržtěne bylo zpoctiweho lože wazlawa	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-178	5418d9bc_0178	R	3289	1285	1880	300	5589	4453	Kužery, wsy žjwanjz obiwatele, a Alžbity Man	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	i nebo ě v Alžbity sporné
-178	5418d9bc_0178	R	3289	1396	1835	279	5589	4453	želky /: Panstwj Pard: poddanych:/ zplozene, a	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-178	5418d9bc_0178	R	3256	1611	973	175	5589	4453	ten den narozene djtě,	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-331	5418d9bc_0331	L	380	127	812	74	2795	2227	Po trogjm dle spusobu prohlassenj, ktere se	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-331	5418d9bc_0331	L	386	169	795	76	2795	2227	stalo wNeděly druhou po welykonocy,	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-331	5418d9bc_0331	L	386	217	728	78	2795	2227	dne 5 Aprilis wfarnjm chramu Paně	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-331	5418d9bc_0331	L	386	264	716	75	2795	2227	ponayprw . wNeděly tržetj, 12 dito	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-331	5418d9bc_0331	L	375	308	733	87	2795	2227	podruhy . wNeděly ztwrtou 19 dito	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	ztwrtou / ztwertou sporné
-331	5418d9bc_0331	L	380	353	789	92	2795	2227	potržetj . Na to na den S. wogtěcha	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-331	5418d9bc_0331	L	369	402	739	82	2795	2227	totjž 23 praweneho Měsyce, wfarnjm	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	svislý tah před 23 patří k řádku nad ním
-331	5418d9bc_0331	L	380	452	817	89	2795	2227	chramu Paně wstawu S. Manželstwa	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	w ve wstawu sporné (n)
-331	5418d9bc_0331	L	375	505	727	79	2795	2227	potwrzene bylj tyto osoby Panstwj	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	potwrzene / potwerzene sporné
-331	5418d9bc_0331	L	375	548	794	81	2795	2227	Pardubskemu poddane, totjž: Matěg	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	možná Mattěg
-331	5418d9bc_0331	L	380	599	689	80	2795	2227	Bileg, wdoweg, a wsy Neratowa	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	koncové písmeno ve wdoweg sporné (g/z)
-331	5418d9bc_0331	L	375	640	739	84	2795	2227	obiwatel, Anna pozustala wdowa	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	wdowa opravované, w rozpité
-331	5418d9bc_0331	L	380	695	711	74	2795	2227	po + wazlawowy Vrbanowy ze wsy	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	křížek (zemřelý) psán jako +
-331	5418d9bc_0331	L	375	737	716	78	2795	2227	Prželowyz obiwatelowy . Swědkowe	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	y nebo i v Prželowyz sporné
-331	5418d9bc_0331	L	392	963	682	71	2795	2227	Po trogjm dle spusobu Cyrkewnjho	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-331	5418d9bc_0331	L	386	1005	705	73	2795	2227	prohlassenj ktere se stalo wednech	jistá	trenink	r3	chalda + claude-opus-5-6/high 2026-12-22	
-174	5418d9bc_0174	R	3110	142	2059	212	5589	4453	27 od P. Pius Samuelis minority wfarnjm chramu	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	
-174	5418d9bc_0174	R	3133	226	2036	229	5589	4453	Paně bohdanezkym pokržtěne bylo djtě, zpoctiweho	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	
-174	5418d9bc_0174	R	3155	307	2104	236	5589	4453	lože Matěge Zemana obiwatele wsy Mělez, a Ma	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	Mělez / Mělcz sporné
-174	5418d9bc_0174	R	3178	397	1946	246	5589	4453	rženy Manželky /: Panstwj Pardubskem poddanych	nejistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	konec slova Pardubskem přepisovaný (Pardubskemu)
-174	5418d9bc_0174	R	3189	464	1924	312	5589	4453	zplozene, a ten den narozene, gmenem	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	
-174	5418d9bc_0174	R	4039	538	1242	207	5589	4453	S. kržtu na rukouch držela.	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	na konci možná dvojtečka
-174	5418d9bc_0174	R	3189	657	839	190	5589	4453	dorota, Ktere pržy	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	
-174	5418d9bc_0174	R	3189	677	2058	282	5589	4453	dorota Manželka Frantisska harwanka souseda	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	harwanka; na 170R jiný zápis má hawranka
-174	5418d9bc_0174	R	3211	769	2036	278	5589	4453	Swědkowe: Katržyna Manželka Matěge Sury	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	
-182	5418d9bc_0182	R	3267	130	1835	191	5589	4453	23 wfarnjm chramu Paně od P. Gjndržicha Jarossky	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	
-182	5418d9bc_0182	R	3289	203	1824	206	5589	4453	Kapl. pokržtěne bylo, zpoctiweho lože Jana	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	
-182	5418d9bc_0182	R	3301	270	1745	217	5589	4453	wobornjka obiwatele, a Barbory Manželky	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	r ve wobornjka sporné
-182	5418d9bc_0182	R	3278	392	1813	196	5589	4453	/: Panstwj Pard. poddanych:/ zplozene a ten	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	
-182	5418d9bc_0182	R	3289	505	1175	182	5589	4453	den narozene djtě gmenem	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	
-182	5418d9bc_0182	R	3278	515	1824	274	5589	4453	Ktere pržy S. kržtu na rukouch držela	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	
-182	5418d9bc_0182	R	3278	603	1857	287	5589	4453	dorota Manželka Jana Köpla soused	nejistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	konec slova souseda stlačený u okraje, poslední písmeno nečitelné
-182	5418d9bc_0182	R	4095	703	1052	209	5589	4453	Katržyna Manželka	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	
-182	5418d9bc_0182	R	3278	824	705	155	5589	4453	Swědkowe bylj	jistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	
-182	5418d9bc_0182	R	3278	800	1880	280	5589	4453	Matěge Ptažka souseda, a Gjržj Malyna	nejistá	kontrola	r3	chalda + claude-opus-5-6/high 2026-12-22	konec příjmení Ptažka překrytý tahem řádku nad ním
-40	5418d9bc_0040	R	4699	259	369	88	5589	4453	baptisans	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	koncové s psané jako smyčka podobná y
-40	5418d9bc_0040	R	4017	258	604	101	5589	4453	Levans et testes	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	koncové s psané jako smyčka podobná y; et je značka
-40	5418d9bc_0040	R	3301	260	302	101	5589	4453	nomen prolis	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	konec prolis/prolij sporný
-40	5418d9bc_0040	R	3670	264	313	96	5589	4453	Parentes	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-40	5418d9bc_0040	R	4028	416	604	100	5589	4453	Katrzyna manzelka	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-40	5418d9bc_0040	R	3636	426	325	90	5589	4453	Matieg Zorzij	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné, počáteční Z nebo H; za okrajem výřezu ještě k
-40	5418d9bc_0040	R	4017	476	604	93	5589	4453	Matiege Dwozaka	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	háček nad z (ř/ž), psáno z
-40	5418d9bc_0040	R	4744	488	313	93	5589	4453	Joannes	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-40	5418d9bc_0040	R	4005	532	482	93	5589	4453	Kowaze z bily	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	háček nad z (ř/ž), psáno z
-40	5418d9bc_0040	R	4755	555	302	81	5589	4453	Rosin	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-40	5418d9bc_0040	R	4005	584	593	109	5589	4453	wazlaw Kozazk	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné, Kozazk/Kozaik, nad z háček
-40	5418d9bc_0040	R	4005	643	593	105	5589	4453	mlinaz . Dorota	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	mlinaz/mlinay, nad z háček
-40	5418d9bc_0040	R	3994	710	616	94	5589	4453	manzelka Martina	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	Martina/Martine
-40	5418d9bc_0040	R	3983	777	515	95	5589	4453	Wany souseda	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	první slovo nejasné, Wany/awany
-40	5418d9bc_0040	R	4005	835	459	109	5589	4453	wssickj z bily	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-108	5418d9bc_0108	R	2199	84	431	63	2795	2227	Levans et testes baptisans	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	koncové s psané jako smyčka podobná y; dvě buňky záhlaví
-108	5418d9bc_0108	R	2199	152	302	57	2795	2227	Dorota manzelka	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-108	5418d9bc_0108	R	2193	194	325	59	2795	2227	Matiege Sauchartka	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	počáteční písmeno příjmení S/F/P nejasné
-108	5418d9bc_0108	R	2193	223	437	68	2795	2227	lichtaze . Zuzana Augustinus	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	Augustinus se zkratkou -us; Zuzana nejisté; nad z háček
-108	5418d9bc_0108	R	2193	507	308	61	2795	2227	Mazena manzelka	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	háček nad z (ř/ž), psáno z
-108	5418d9bc_0108	R	2193	550	303	68	2795	2227	S. Pawla Nassyta	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	úvodní S. dlouhé s; Nassyta/Nasyta
-108	5418d9bc_0108	R	2188	601	302	56	2795	2227	ka Dejsho . Barbora	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	začátek řádku nejasný
-108	5418d9bc_0108	R	2193	1481	308	65	2795	2227	Kogo podruha z Hab.	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	první slovo nejasné
-108	5418d9bc_0108	R	2193	1525	308	66	2795	2227	rzinky . Katrzyna	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	pokračování z Hab-rzinky, začátek nejasný
-108	5418d9bc_0108	R	2188	1661	302	58	2795	2227	wazlaw Kozaik	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné, viz 0040R_17
-112	5418d9bc_0112	L	727	249	303	67	2795	2227	Jozeffa Sauchartka	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	počáteční písmeno příjmení nejasné, přes řádek tahy shora
-112	5418d9bc_0112	L	727	330	303	64	2795	2227	manzelka wazlawa	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-112	5418d9bc_0112	L	733	524	302	66	2795	2227	Mazena manzelka	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	háček nad z (ř/ž), psáno z
-112	5418d9bc_0112	L	733	562	313	73	2795	2227	Matiege wotruby souseda.	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	wotruby, w/o sporné
-112	5418d9bc_0112	L	733	657	313	68	2795	2227	Jozeffa Zorzicka souseda	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	počáteční Z/H nejasné
-112	5418d9bc_0112	L	739	702	313	68	2795	2227	Matieg Syra Martina	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	Syra nejasné
-112	5418d9bc_0112	L	739	792	313	67	2795	2227	wssickj z Oppozinka	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	háček nad z nepsán, ruka jím značí ř/ž; Opočínek
-112	5418d9bc_0112	L	744	1019	308	69	2795	2227	Zijzka z Pochty obi:	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	snad Žižka; z Pochty a obi: nejasné
-112	5418d9bc_0112	L	750	1307	302	66	2795	2227	Mazlyka souseda a	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné
-112	5418d9bc_0112	L	767	1385	307	66	2795	2227	awaru Sladek . wssetcy	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	začátek a konec nejasný
-112	5418d9bc_0112	L	761	1513	313	67	2795	2227	Frantissek Kodray sousd	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné, do sousd zasahuje tah shora
-69	5418d9bc_0069	R	4856	177	335	103	5589	4453	baptisans	jistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	koncové s psané jako smyčka podobná y
-69	5418d9bc_0069	R	4263	193	459	109	5589	4453	Levans et testes	jistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	koncové s psané jako smyčka podobná y; et je značka
-69	5418d9bc_0069	R	4263	285	492	95	5589	4453	Dorota manzelka	jistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	
-69	5418d9bc_0069	R	4252	355	470	80	5589	4453	Pawla Kadlsse	nejistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné, snad Kadlce
-69	5418d9bc_0069	R	3860	482	313	88	5589	4453	Katrzyna	jistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	
-69	5418d9bc_0069	R	4845	491	324	88	5589	4453	minorita	jistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	
-69	5418d9bc_0069	R	4274	487	515	91	5589	4453	manzelka Zizka	nejistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	snad Žižka, nad Z háček, tvar nejasný
-69	5418d9bc_0069	R	3815	551	392	96	5589	4453	Poddanj Panstwj	jistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	poslední písmeno sporné
-69	5418d9bc_0069	R	4263	553	425	93	5589	4453	z Bauzy souseda	nejistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	místo nejasné
-110	5418d9bc_0110	R	2082	308	302	64	2795	2227	Alzbieta wdowa po	nejistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	Alzbieta/Alzbita
-110	5418d9bc_0110	R	2087	348	302	62	2795	2227	nebosstikowy Panu	jistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	
-110	5418d9bc_0110	R	2087	393	308	62	2795	2227	Janowy Rydlekowy	nejistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné, R/N/H
-110	5418d9bc_0110	R	2093	439	302	49	2795	2227	Primatorowy bohd:	jistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	
-110	5418d9bc_0110	R	2093	544	302	75	2795	2227	Jozeff Sauchartl	nejistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné, viz 0108R_06
-110	5418d9bc_0110	R	2098	600	302	64	2795	2227	sousd. Jirj Rugowa	nejistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	jméno a příjmení nejasné
-110	5418d9bc_0110	R	2098	653	302	62	2795	2227	sousd. Katrzyna	jistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	
-110	5418d9bc_0110	R	2093	745	307	70	2795	2227	podruha . wssickj	jistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	
-110	5418d9bc_0110	R	2098	878	319	78	2795	2227	S. Antonjn Zelinsky	nejistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	úvodní S. dlouhé s; y na okraji výřezu
-110	5418d9bc_0110	R	2098	1015	302	70	2795	2227	Mazena Durihua	nejistá	kontrola	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné
-100	5418d9bc_0100	R	1740	104	146	55	2795	2227	m prolis	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	začátek Nomen v sousední buňce; kroužek nad m je zkracovací znak
-100	5418d9bc_0100	R	1908	105	185	55	2795	2227	Parentes	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-100	5418d9bc_0100	R	2149	107	263	52	2795	2227	Levans et testes	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	koncové s psané jako smyčka podobná y; et je značka
-100	5418d9bc_0100	R	2440	105	184	60	2795	2227	baptisans	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	koncové s psané jako smyčka podobná y
-100	5418d9bc_0100	R	2165	184	263	59	2795	2227	Frantissek Nehlyk	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné, poslední písmeno k/t; jeho klička přesahuje vpravo
-100	5418d9bc_0100	R	1953	244	151	54	2795	2227	podruh	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	tečka za slovem mimo výřez
-100	5418d9bc_0100	R	2462	255	168	54	2795	2227	Joannes	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-100	5418d9bc_0100	R	1930	287	157	50	2795	2227	Dorota	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-100	5418d9bc_0100	R	2160	300	263	48	2795	2227	sousd. Katrzyna	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	háček nad z (ř/ž)
-100	5418d9bc_0100	R	1880	332	252	50	2795	2227	Poddanj Panstwj	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	konec wj těsně u okraje
-100	5418d9bc_0100	R	2468	346	156	46	2795	2227	Curatus	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-100	5418d9bc_0100	R	1891	366	230	55	2795	2227	Pardubskemu	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	konec -emu sporný; shora zasahují tahy řádku nad ním
-100	5418d9bc_0100	R	2149	380	263	45	2795	2227	Sednazr souseda	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné, první písmeno S/Z, nad z háček
-100	5418d9bc_0100	R	2160	485	263	60	2795	2227	Teresia Drzyzk	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné, pokračuje na dalším řádku -owa; nad z háček
-100	5418d9bc_0100	R	1891	490	246	68	2795	2227	Krystoff Kobr	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	dělicí znaménko na konci vynecháno
-100	5418d9bc_0100	R	1902	541	219	65	2795	2227	wa obiwatel	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	dělicí znaménko na začátku vynecháno; shora zasahují spodky řádku nad ním
-100	5418d9bc_0100	R	2462	565	162	52	2795	2227	P. Pius	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-100	5418d9bc_0100	R	2468	612	173	55	2795	2227	Samuelis	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-100	5418d9bc_0100	R	2154	639	213	56	2795	2227	souseda . Pan	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-100	5418d9bc_0100	R	2473	652	185	54	2795	2227	minorita	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-106	5418d9bc_0106	L	1074	99	185	73	2795	2227	baptisans	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-106	5418d9bc_0106	L	800	105	235	66	2795	2227	Levans et testes	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	koncové s psané jako smyčka podobná y; et je značka
-106	5418d9bc_0106	L	599	113	168	58	2795	2227	Parentes	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-106	5418d9bc_0106	L	806	173	257	59	2795	2227	Dorota manzelka	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	háček nad z (ř/ž)
-106	5418d9bc_0106	L	795	221	229	49	2795	2227	Jana Zornejtka	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	příjmení nejasné, první písmeno Z/G s tečkou
-106	5418d9bc_0106	L	308	219	140	64	2795	2227	z wyssenowyz	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	jméno vsi nejasné
-106	5418d9bc_0106	L	1080	239	168	60	2795	2227	Augusti	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	dělicí znaménko na konci vynecháno
-106	5418d9bc_0106	L	800	256	168	52	2795	2227	obiwatle	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	e mezi t a l není vidět
-106	5418d9bc_0106	L	1074	334	163	54	2795	2227	Borzickj	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	háček nad z (ř/ž); z s ocáskem
-106	5418d9bc_0106	L	806	366	240	49	2795	2227	obiwatle . Fran	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	dělicí znaménko na konci vynecháno
-106	5418d9bc_0106	L	811	404	196	56	2795	2227	tissek Hron	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	pokračování Fran-tissek, tissek/tissk nejasné; dělicí znaménko na začátku vynecháno
-106	5418d9bc_0106	L	800	450	258	55	2795	2227	obiwatle . wssickj	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	i v wssickj nezřetelné; ocas j u okraje
-106	5418d9bc_0106	L	795	485	207	58	2795	2227	z wyssenowyz	nejistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	jméno vsi nejasné, viz 0106L_11
-106	5418d9bc_0106	L	800	563	246	61	2795	2227	Matieg Bednaz	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	háček nad z (ř/ž); B/b sporné
-106	5418d9bc_0106	L	1069	609	140	53	2795	2227	Joannes	jistá	trenink	r4	chalda + claude-opus-5-5/high 2026-12-21	
-371	5418d9bc_0371	L	448	152	649	65	2795	2227	Vsnul wPanu wazlaw wannia podruch, stařj	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-371	5418d9bc_0371	L	442	267	672	61	2795	2227	Vmřelo djtě Lydmylla, otec Pawla Kužery,	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	Kužery: z s háčkem (čti č), psáno ž
-371	5418d9bc_0371	L	448	354	621	65	2795	2227	Vmřelo djtě gmenem Jozeff, otec Jana	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-371	5418d9bc_0371	L	448	394	330	63	2795	2227	Kolaře souseda, stařj	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	koncové j těsně u okraje
-371	5418d9bc_0371	L	448	442	654	72	2795	2227	Vmřelo djtě gmenem Gjřj, otec wazlawa	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-371	5418d9bc_0371	L	448	567	666	70	2795	2227	Vmřelo djtě gmenem Karel otec Lukasse	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-371	5418d9bc_0371	L	453	612	476	58	2795	2227	Kmonjžka podruha stařj -	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	Kmonjžka: z s háčkem (čti č), psáno ž
-371	5418d9bc_0371	L	448	664	671	69	2795	2227	Vmřelo djtě wazlaw otec Jana Žernjka	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	Žernjka: z s háčkem (čti č), psáno ž
-371	5418d9bc_0371	L	442	731	610	74	2795	2227	pohřbeno, přy chramu Paně Žjwanjzkym .	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	nahoře spodky písmen předchozího řádku
-371	5418d9bc_0371	L	448	890	660	71	2795	2227	Vsnul wPanu wazlaw Syn Matěge Zemana	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-371	5418d9bc_0371	L	448	939	380	59	2795	2227	obiwatele stařj okolo	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-371	5418d9bc_0371	L	442	978	638	60	2795	2227	potřebnymj Swatostmj zaopatřen, pohřben	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-371	5418d9bc_0371	L	442	1016	520	61	2795	2227	gest přy chramu Paně Bohdanezkym	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-371	5418d9bc_0371	L	448	1067	660	66	2795	2227	Vsnul wPanu wazlaw Klempjř slouha stařj	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	koncové j těsně u okraje
-389	5418d9bc_0389	R	1779	160	677	63	2795	2227	Vsnul wPanu Danhel Rabin soused stařj	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	Danhel (Daniel), h zřetelné; Rabin: R nebo L
-389	5418d9bc_0389	R	1779	209	644	63	2795	2227	Swatostmj zaopatřen pohřben gest přy	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-389	5418d9bc_0389	R	1779	252	454	57	2795	2227	chramu Paně Bohdanezkym	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-389	5418d9bc_0389	R	1779	295	694	65	2795	2227	Vsnula wPanu Dorota manželka martjna	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-389	5418d9bc_0389	R	1785	337	649	56	2795	2227	Kudrny obiwatele stařj okolo -	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-389	5418d9bc_0389	R	1785	369	694	64	2795	2227	Swatostmj zaopatřena pohřbena gest přy	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-389	5418d9bc_0389	R	1785	415	464	56	2795	2227	chramu Paně Bělskym.	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-389	5418d9bc_0389	R	1785	452	694	59	2795	2227	Vsnula wPanu Lydmylla manželka Jan	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	koncové a slova Jana je za okrajem výřezu
-389	5418d9bc_0389	R	1774	491	671	64	2795	2227	Duchona podruha stařj okolo - -	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-389	5418d9bc_0389	R	1774	537	688	57	2795	2227	Swatostmj zaopatřena pohřbena gest	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-389	5418d9bc_0389	R	1774	576	459	63	2795	2227	přy chramu Paně Bohd:	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-389	5418d9bc_0389	R	1774	625	710	65	2795	2227	Vsnul wPanu Matěg Gjrak podruch stařj okolo	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	Gjrak (Jirák): počáteční písmeno stejné jako v Gjřj
-389	5418d9bc_0389	R	1779	671	694	58	2795	2227	Swatostmj zaopatřen pohřben gest přy chram	nejistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	m na pravém okraji možná useknuté, koncové u za okrajem
-389	5418d9bc_0389	R	1779	771	689	58	2795	2227	Swatostmj zaopatřena pohřbena gest přy	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-389	5418d9bc_0389	R	1779	806	442	68	2795	2227	chramu Paně Bělskym.	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-389	5418d9bc_0389	R	1779	838	638	75	2795	2227	Vmřelo djtě Jan gmenem otec Jakuba	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	t ve slově djtě tažené pod řádek, podobné st
-408	5418d9bc_0408	L	442	166	683	80	2795	2227	Vmřelj dwě dětj Anna a Dorota otec	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-408	5418d9bc_0408	L	436	250	616	83	2795	2227	pohřbeny gsou přy Kaply S: Giřj	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	S: nebo S.
-408	5418d9bc_0408	L	448	324	671	77	2795	2227	Vsnul wPanu Gjřj Ržjha obiwatel	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	Ržjha (Říha): psáno R a z s háčkem; koncové l těsně u okraje
-408	5418d9bc_0408	L	448	371	632	89	2795	2227	Swatostmj zaopatřen, pohřben gest	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-408	5418d9bc_0408	L	448	434	481	80	2795	2227	přy chramu Paně Bohd:	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-408	5418d9bc_0408	L	442	485	677	85	2795	2227	Vsnula wPanu Theresie wanôwa	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	nad o znaménko jako stříška (Váňová)
-408	5418d9bc_0408	L	436	535	661	89	2795	2227	wdowa Swatostmj zaopatřena,	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-408	5418d9bc_0408	L	431	578	694	98	2795	2227	pohřbena gest přy chramu Paně Žiwa	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-408	5418d9bc_0408	L	420	640	369	91	2795	2227	nnjzkym.	nejistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	začátek slova pod kličkami z horního řádku, jedno nebo dvě n
-408	5418d9bc_0408	L	436	710	627	79	2795	2227	Vsnula wPanu Anna Zymka	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	Zymka: k se smyčkou jako v okolo
-408	5418d9bc_0408	L	436	762	510	82	2795	2227	wdowa stařj okolo	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-408	5418d9bc_0408	L	442	806	688	89	2795	2227	Swatostmj zaopatřena, pohřbena	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	
-408	5418d9bc_0408	L	448	850	604	95	2795	2227	gest přy chramu Paně Bohd	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	dvojtečka za zkratkou je za okrajem výřezu
-408	5418d9bc_0408	L	459	897	660	116	2795	2227	Vsnul w Panu Jan wodjžka souse	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	wodjžka: z s háčkem (čti č), psáno ž; koncové d slova soused je za okrajem
-408	5418d9bc_0408	L	448	945	666	111	2795	2227	Swatostmj zaopatřen pohřben gest	jistá	trenink	r2	chalda + claude-opus-5-6/high 2026-12-22	nahoře spodky písmen předchozího řádku
-380	5418d9bc_0380	L	705	103	302	88	2795	2227	September	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-380	5418d9bc_0380	L	481	191	571	59	2795	2227	Vsnula wPanu Anna dcera	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-380	5418d9bc_0380	L	470	222	660	71	2795	2227	nebosstjkowy wazlawowy Martjncowy	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	vpravo nahoře zasahuje „po“ z předchozího řádku
-380	5418d9bc_0380	L	459	267	682	71	2795	2227	Swatostmj zaopatřena, pohřbena gest	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-380	5418d9bc_0380	L	464	310	622	85	2795	2227	přy chramu Paně Bohdanezkym	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-380	5418d9bc_0380	L	476	377	665	68	2795	2227	Vsnula wPanu Mařena manželka	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-380	5418d9bc_0380	L	459	416	677	74	2795	2227	po † Jozeffowy Swobodowy sousedowy	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	† je nakreslený křížek (nebožtík)
-380	5418d9bc_0380	L	459	462	677	72	2795	2227	Swatostmj potřebnymj zaopatřena,	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-380	5418d9bc_0380	L	464	506	633	73	2795	2227	pohřbena ležj přy chramu Paně	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-380	5418d9bc_0380	L	470	557	302	67	2795	2227	Žjwanjzkem	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	svislý tah za slovem patří hornímu řádku
-399	5418d9bc_0399	L	392	182	666	74	2795	2227	Vsnula wPanu Rozyna matěge kolaře	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-399	5418d9bc_0399	L	392	232	347	61	2795	2227	souseda, stařj okolo	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-399	5418d9bc_0399	L	386	271	660	67	2795	2227	Swatostmj zaopatřena pohřbena gest	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-399	5418d9bc_0399	L	392	316	598	67	2795	2227	přy chramu Paně Bohdanezkym .	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-399	5418d9bc_0399	L	386	513	711	78	2795	2227	Vsnul wPanu Pawel Starry podruch stařj	nejistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	příjmení Starry nebo Starey (Starý)
-399	5418d9bc_0399	L	386	560	688	75	2795	2227	Swatostmj zaopatřen, pohřben gest přy	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-399	5418d9bc_0399	L	392	601	431	72	2795	2227	chramu Paně Bělskem.	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	
-399	5418d9bc_0399	L	397	663	717	79	2795	2227	Vsnula wPanu Kateřyna Manželka Jozeffa	jistá	kontrola	r2	chalda + claude-opus-5-6/high 2026-12-22	koncové a na svislé lince okraje
+170	5418d9bc_0170	L	425	222	2014	273	5589	4453	26 dito od ctihodneho kněze Jana Rozin, ten	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+170	5418d9bc_0170	L	582	351	1700	232	5589	4453	čas faraře bohdanezkyho, w farnjm	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	č je z s háčkem; ř ve faraře bez háčku
+170	5418d9bc_0170	L	459	456	1835	260	5589	4453	Chramu Paně bohdanezkym pokřtěne bylo	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+170	5418d9bc_0170	L	503	626	661	178	5589	4453	zpoctiweho lože	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+170	5418d9bc_0170	L	448	757	637	160	5589	4453	bohdanezkyho,	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	nahoře zasahuje značka NB z vpisku
+170	5418d9bc_0170	L	448	862	827	165	5589	4453	zene, a 25 dito	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+170	5418d9bc_0170	L	425	858	1958	281	5589	4453	wazlaw, ktere přy křtu S. na rukouch	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+170	5418d9bc_0170	L	425	1197	1768	232	5589	4453	Matěg weyrowskey soused . Dorota	nejistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	začátek příjmení nejasný (weyrowskey / negrowskey); 170R má totéž jméno s velkým W
+170	5418d9bc_0170	L	425	1305	1790	216	5589	4453	Manželka Jana Köpla souseda.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+170	5418d9bc_0170	L	503	1449	806	184	5589	4453	wssyckj z bohdanče	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	y nebo i ve wssyckj sporné; č je z s háčkem
+170	5418d9bc_0170	L	1164	1575	447	188	5589	4453	October.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+170	5418d9bc_0170	L	515	1839	1723	220	5589	4453	rity, wfarnjm chramu Paně bohdanezkym	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+170	5418d9bc_0170	L	515	1947	1711	223	5589	4453	pokřtěne bylo, wten den narozene, zpocti	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+178	5418d9bc_0178	R	3267	279	1913	208	5589	4453	pokřtěne bylo, zpoctiweho lože Jana žačka	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	příjmení Žáček; č je z s háčkem
+178	5418d9bc_0178	R	3267	367	1947	221	5589	4453	wsy Soprč obiwatele, a Mařeny Manželky /:Panstwj	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	w v Panstwj zkrácené
+178	5418d9bc_0178	R	3256	434	1891	254	5589	4453	Pardubskemu poddanych:/ zplozene, a ten den	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+178	5418d9bc_0178	R	3278	534	1925	233	5589	4453	narozene djtě gmenem Kateřyna, Ktere přy	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+178	5418d9bc_0178	R	3245	608	1958	261	5589	4453	S. křtu na rukouch držela: Anna Manželka	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+178	5418d9bc_0178	R	3256	719	1924	239	5589	4453	Gjřjka chwogky souseda. Swědkowe bylj: Jan	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+178	5418d9bc_0178	R	3245	821	1958	248	5589	4453	Antoch obiwatel, a Rozyna Manželka Waz	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	n/u v Antoch nerozlišitelné
+178	5418d9bc_0178	R	3289	950	1612	222	5589	4453	lawa ssewčjka, wssyckj ze Soprze.	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	příjmení Ševčík; č je z s háčkem
+178	5418d9bc_0178	R	3323	1184	1913	290	5589	4453	minority pokřtěne bylo zpoctiweho lože wazlawa	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+178	5418d9bc_0178	R	3289	1285	1880	300	5589	4453	Kučery, wsy žjwanjz obiwatele, a Alžběty Man	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	č je z s háčkem
+178	5418d9bc_0178	R	3289	1396	1835	279	5589	4453	želky /: Panstwj Pard: poddanych:/ zplozene, a	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+178	5418d9bc_0178	R	3256	1611	973	175	5589	4453	ten den narozene djtě,	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+331	5418d9bc_0331	L	380	127	812	74	2795	2227	Po trogjm dle spusobu prohlassenj, ktere se	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+331	5418d9bc_0331	L	386	169	795	76	2795	2227	stalo wNeděly druhou po welykonocy,	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+331	5418d9bc_0331	L	386	217	728	78	2795	2227	dne 5 Aprilis wfarnjm chramu Paně	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+331	5418d9bc_0331	L	386	264	716	75	2795	2227	ponayprw . wNeděly třetj, 12 dito	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+331	5418d9bc_0331	L	375	308	733	87	2795	2227	podruhy . wNeděly ztwertou 19 dito	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+331	5418d9bc_0331	L	380	353	789	92	2795	2227	potřetj . Na to na den S. wogtěcha	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+331	5418d9bc_0331	L	369	402	739	82	2795	2227	totjž 23 praweneho Měsyce, wfarnjm	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	svislý tah před 23 patří k řádku nad ním
+331	5418d9bc_0331	L	380	452	817	89	2795	2227	chramu Paně wstawu S. Manželstwa	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	w ve wstawu sporné (n)
+331	5418d9bc_0331	L	375	505	727	79	2795	2227	potwrzene bylj tyto osoby Panstwj	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	potwrzene / potwerzene sporné
+331	5418d9bc_0331	L	375	548	794	81	2795	2227	Pardubskemu poddane, totjž: Matěg	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	možná Mattěg
+331	5418d9bc_0331	L	380	599	689	80	2795	2227	Bileg, wdoweg, a wsy Neratowa	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	koncové písmeno ve wdoweg sporné (g/z)
+331	5418d9bc_0331	L	375	640	739	84	2795	2227	obiwatel, Anna pozustala wdowa	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	wdowa opravované, w rozpité
+331	5418d9bc_0331	L	380	695	711	74	2795	2227	po + wazlawowy Vrbanowy ze wsy	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	křížek (zemřelý) psán jako +
+331	5418d9bc_0331	L	375	737	716	78	2795	2227	Přelowyz obiwatelowy . Swědkowe	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	y nebo i v Prželowyz sporné
+331	5418d9bc_0331	L	392	963	682	71	2795	2227	Po trogjm dle spusobu Cyrkewnjho	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+331	5418d9bc_0331	L	386	1005	705	73	2795	2227	prohlassenj ktere se stalo wednech	jistá	trenink	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+174	5418d9bc_0174	R	3110	142	2059	212	5589	4453	27 od P. Pius Samuelis minority wfarnjm chramu	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+174	5418d9bc_0174	R	3133	226	2036	229	5589	4453	Paně bohdanezkym pokřtěne bylo djtě, zpoctiweho	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+174	5418d9bc_0174	R	3155	307	2104	236	5589	4453	lože Matěge Zemana obiwatele wsy Mělez, a Ma	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	Mělez / Mělcz sporné
+174	5418d9bc_0174	R	3178	397	1946	246	5589	4453	řeny Manželky /: Panstwj Pardubskem poddanych	nejistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	konec slova Pardubskem přepisovaný (Pardubskemu)
+174	5418d9bc_0174	R	3189	464	1924	312	5589	4453	zplozene, a ten den narozene, gmenem	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+174	5418d9bc_0174	R	4039	538	1242	207	5589	4453	S. křtu na rukouch držela.	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	na konci možná dvojtečka
+174	5418d9bc_0174	R	3189	657	839	190	5589	4453	dorota, Ktere přy	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+174	5418d9bc_0174	R	3189	677	2058	282	5589	4453	dorota Manželka Frantisska harwanka souseda	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	harwanka; na 170R jiný zápis má hawranka
+174	5418d9bc_0174	R	3211	769	2036	278	5589	4453	Swědkowe: Kateřyna Manželka Matěge Sury	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+182	5418d9bc_0182	R	3267	130	1835	191	5589	4453	23 wfarnjm chramu Paně od P. Gjndržicha Jarossky	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+182	5418d9bc_0182	R	3289	203	1824	206	5589	4453	Kapl. pokřtěne bylo, zpoctiweho lože Jana	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+182	5418d9bc_0182	R	3301	270	1745	217	5589	4453	wobornjka obiwatele, a Barbory Manželky	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	r ve wobornjka sporné
+182	5418d9bc_0182	R	3278	392	1813	196	5589	4453	/: Panstwj Pard. poddanych:/ zplozene a ten	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+182	5418d9bc_0182	R	3289	505	1175	182	5589	4453	den narozene djtě gmenem	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+182	5418d9bc_0182	R	3278	515	1824	274	5589	4453	Ktere přy S. křtu na rukouch držela	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+182	5418d9bc_0182	R	3278	603	1857	287	5589	4453	dorota Manželka Jana Köpla soused	nejistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	konec slova souseda stlačený u okraje, poslední písmeno nečitelné
+182	5418d9bc_0182	R	4095	703	1052	209	5589	4453	Kateřyna Manželka	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+182	5418d9bc_0182	R	3278	824	705	155	5589	4453	Swědkowe bylj	jistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	
+182	5418d9bc_0182	R	3278	800	1880	280	5589	4453	Matěge Ptažka souseda, a Gjřj Malyna	nejistá	kontrola	r3	chalda + claude-opus-5-6/medium 2026-12-23	konec příjmení Ptažka překrytý tahem řádku nad ním
+40	5418d9bc_0040	R	4699	259	369	88	5589	4453	baptisans	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	koncové s psané jako smyčka podobná y
+40	5418d9bc_0040	R	4017	258	604	101	5589	4453	Levans et testes	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	koncové s psané jako smyčka podobná y; et je značka
+40	5418d9bc_0040	R	3301	260	302	101	5589	4453	nomen prolis	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	konec prolis/prolij sporný
+40	5418d9bc_0040	R	3670	264	313	96	5589	4453	Parentes	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+40	5418d9bc_0040	R	4028	416	604	100	5589	4453	Kateřyna manželka	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+40	5418d9bc_0040	R	3636	426	325	90	5589	4453	Matěg Černj	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	Č je z s háčkem; koncové k je za okrajem výřezu
+40	5418d9bc_0040	R	4017	476	604	93	5589	4453	Matěge Dwořaka	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+40	5418d9bc_0040	R	4744	488	313	93	5589	4453	Joannes	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+40	5418d9bc_0040	R	4005	532	482	93	5589	4453	kowaře z běly	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+40	5418d9bc_0040	R	4755	555	302	81	5589	4453	Rosin	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+40	5418d9bc_0040	R	4005	584	593	109	5589	4453	wazlaw kozařek	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+40	5418d9bc_0040	R	4005	643	593	105	5589	4453	mljnař . Dorota	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+40	5418d9bc_0040	R	3994	710	616	94	5589	4453	manželka Martina	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+40	5418d9bc_0040	R	3983	777	515	95	5589	4453	wanny souseda	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	příjmení Vaňa ve 2. pádě
+40	5418d9bc_0040	R	4005	835	459	109	5589	4453	wssycknj z běly	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+108	5418d9bc_0108	R	2199	84	431	63	2795	2227	Levans et testes baptisans	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	koncové s psané jako smyčka podobná y; dvě buňky záhlaví
+108	5418d9bc_0108	R	2199	152	302	57	2795	2227	Dorota manželka	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+108	5418d9bc_0108	R	2193	194	325	59	2795	2227	Matěge Panchartka	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+108	5418d9bc_0108	R	2193	223	437	68	2795	2227	Richtaře . Anna Augustinus	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	Augustinus se zkratkou -us, je už v sousední buňce
+108	5418d9bc_0108	R	2193	507	308	61	2795	2227	Mařena manželka	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+108	5418d9bc_0108	R	2193	550	303	68	2795	2227	P. Pawla Nahlyka	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	P. je zkratka Pana
+108	5418d9bc_0108	R	2188	601	302	56	2795	2227	Raddnjho . Barbora	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+108	5418d9bc_0108	R	2193	1481	308	65	2795	2227	koge podruha z Hab	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	začátek slova Nepo- je na předchozím řádku; dělicí znaménka vynechána
+108	5418d9bc_0108	R	2193	1525	308	66	2795	2227	řinky . Kateřyna	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	pokračování z Hab-řinky
+108	5418d9bc_0108	R	2188	1661	302	58	2795	2227	wazlaw Kozařek	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+112	5418d9bc_0112	L	727	249	303	67	2795	2227	Jozeffa Panchartka	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	shora zasahují tahy předchozího řádku
+112	5418d9bc_0112	L	727	330	303	64	2795	2227	manželka wazlawa	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+112	5418d9bc_0112	L	733	524	302	66	2795	2227	Mařena manželka	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+112	5418d9bc_0112	L	733	562	313	73	2795	2227	Matěge wortechy souseda.	nejistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	příjmení nejasné
+112	5418d9bc_0112	L	733	657	313	68	2795	2227	Jozeffa Zernjka souseda	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	Černík; háček nad Z tu není vidět
+112	5418d9bc_0112	L	739	702	313	68	2795	2227	Matěg Syn Martina	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+112	5418d9bc_0112	L	739	792	313	67	2795	2227	wssycknj z Oppočinka	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	č je z s háčkem; Opočínek
+112	5418d9bc_0112	L	744	1019	308	69	2795	2227	Gjřjka Sslechty obi	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	první písmeno jako v Gjndřich; dělicí znaménko vynecháno
+112	5418d9bc_0112	L	750	1307	302	66	2795	2227	Nahlyka souseda a	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+112	5418d9bc_0112	L	767	1385	307	66	2795	2227	worel sladek . wssycknj	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	příjmení Vorel, sládek
+112	5418d9bc_0112	L	761	1513	313	67	2795	2227	Frantissek Bednař soused	nejistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	příjmení překryté tahem předchozího řádku
+69	5418d9bc_0069	R	4856	177	335	103	5589	4453	baptisans	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	koncové s psané jako smyčka podobná y
+69	5418d9bc_0069	R	4263	193	459	109	5589	4453	Levans et testes	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	koncové s psané jako smyčka podobná y; et je značka
+69	5418d9bc_0069	R	4263	285	492	95	5589	4453	Dorota manželka	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+69	5418d9bc_0069	R	4252	355	470	80	5589	4453	Pawla Rubysse	nejistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	příjmení nejasné, Rubysse nebo Kubysse
+69	5418d9bc_0069	R	3860	482	313	88	5589	4453	Kateřyna	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+69	5418d9bc_0069	R	4845	491	324	88	5589	4453	minorita	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+69	5418d9bc_0069	R	4274	487	515	91	5589	4453	manželka Gjřjka	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	první písmeno jako v Gjndřich
+69	5418d9bc_0069	R	3815	551	392	96	5589	4453	Poddanj Panstwj	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	poslední písmeno sporné
+69	5418d9bc_0069	R	4263	553	425	93	5589	4453	Sury souseda	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	příjmení Sura ve 2. pádě
+110	5418d9bc_0110	R	2082	308	302	64	2795	2227	Alžběta wdowa po	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+110	5418d9bc_0110	R	2087	348	302	62	2795	2227	nebosstikowy Panu	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+110	5418d9bc_0110	R	2087	393	308	62	2795	2227	Janowy Ssyntakowy	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+110	5418d9bc_0110	R	2093	439	302	49	2795	2227	Primatorowy bohd:	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+110	5418d9bc_0110	R	2093	544	302	75	2795	2227	Jozeff Panchartek	nejistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	příjmení nejasné, Panchartek nebo Pauchartek (n a u se neliší)
+110	5418d9bc_0110	R	2098	600	302	64	2795	2227	soused. Gjřj Kučera	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	první písmeno jména jako v Gjndřich (178R, 182R); č je z s háčkem
+110	5418d9bc_0110	R	2098	653	302	62	2795	2227	soused. Kateřyna	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+110	5418d9bc_0110	R	2093	745	307	70	2795	2227	podruha . wssyckij	jistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+110	5418d9bc_0110	R	2098	878	319	78	2795	2227	P. Antonjn Zalesky	nejistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	P. je zkratka Pan; příjmení nejasné, jeho konec je na okraji výřezu
+110	5418d9bc_0110	R	2098	1015	302	70	2795	2227	Mařena Snětiwa	nejistá	kontrola	r4	chalda + claude-opus-5-6/medium 2026-12-23	příjmení nejasné
+100	5418d9bc_0100	R	1740	104	146	55	2795	2227	nm prolis	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	nm je zkratka nomen, nad ní zkracovací znak
+100	5418d9bc_0100	R	1908	105	185	55	2795	2227	Parentes	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+100	5418d9bc_0100	R	2149	107	263	52	2795	2227	Levans et testes	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	koncové s psané jako smyčka podobná y; et je značka
+100	5418d9bc_0100	R	2440	105	184	60	2795	2227	baptisans	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	koncové s psané jako smyčka podobná y
+100	5418d9bc_0100	R	2165	184	263	59	2795	2227	Frantissek Nahlyk	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	klička k přesahuje vpravo
+100	5418d9bc_0100	R	1953	244	151	54	2795	2227	podruh	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	tečka za slovem mimo výřez
+100	5418d9bc_0100	R	2462	255	168	54	2795	2227	Joannes	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+100	5418d9bc_0100	R	1930	287	157	50	2795	2227	Dorota	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+100	5418d9bc_0100	R	2160	300	263	48	2795	2227	soused. Kateřyna	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+100	5418d9bc_0100	R	1880	332	252	50	2795	2227	Poddanj Panstwj	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	konec wj těsně u okraje
+100	5418d9bc_0100	R	2468	346	156	46	2795	2227	Curatus	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+100	5418d9bc_0100	R	1891	366	230	55	2795	2227	Pardubskemu	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	konec -emu sporný; shora zasahují tahy řádku nad ním
+100	5418d9bc_0100	R	2149	380	263	45	2795	2227	Bednaře souseda	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+100	5418d9bc_0100	R	2160	485	263	60	2795	2227	Teresia Syručko	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	pokračuje na dalším řádku -wa; č je z s háčkem
+100	5418d9bc_0100	R	1891	490	246	68	2795	2227	Krysstoff Kobe	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	pokračuje na dalším řádku -ra; dělicí znaménko vynecháno
+100	5418d9bc_0100	R	1902	541	219	65	2795	2227	ra obiwatel	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	konec příjmení Kobe-ra; shora zasahují spodky řádku nad ním
+100	5418d9bc_0100	R	2462	565	162	52	2795	2227	P. Pius	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+100	5418d9bc_0100	R	2468	612	173	55	2795	2227	Samuelis	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+100	5418d9bc_0100	R	2154	639	213	56	2795	2227	souseda . Pan	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+100	5418d9bc_0100	R	2473	652	185	54	2795	2227	minorita	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+106	5418d9bc_0106	L	1074	99	185	73	2795	2227	baptisans	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+106	5418d9bc_0106	L	800	105	235	66	2795	2227	Levans et testes	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	koncové s psané jako smyčka podobná y; et je značka
+106	5418d9bc_0106	L	599	113	168	58	2795	2227	Parentes	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+106	5418d9bc_0106	L	806	173	257	59	2795	2227	Dorota manželka	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+106	5418d9bc_0106	L	795	221	229	49	2795	2227	Jana Černjka	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	Č je z s háčkem
+106	5418d9bc_0106	L	308	219	140	64	2795	2227	z wyssenowyz	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+106	5418d9bc_0106	L	1080	239	168	60	2795	2227	Augusti	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	dělicí znaménko na konci vynecháno
+106	5418d9bc_0106	L	800	256	168	52	2795	2227	obiwatele	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+106	5418d9bc_0106	L	1074	334	163	54	2795	2227	Bořickij	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	háček nad ř; z s ocáskem je c
+106	5418d9bc_0106	L	806	366	240	49	2795	2227	obiwatele . Fran	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	dělicí znaménko na konci vynecháno
+106	5418d9bc_0106	L	811	404	196	56	2795	2227	tissek Hron	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	pokračování Fran-tissek; dělicí znaménko na začátku vynecháno
+106	5418d9bc_0106	L	800	450	258	55	2795	2227	obiwatel . wssycknj	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	ocas j u okraje
+106	5418d9bc_0106	L	795	485	207	58	2795	2227	z wyssenowyz	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+106	5418d9bc_0106	L	800	563	246	61	2795	2227	Matěg Bednař	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+106	5418d9bc_0106	L	1069	609	140	53	2795	2227	Joannes	jistá	trenink	r4	chalda + claude-opus-5-6/medium 2026-12-23	
+371	5418d9bc_0371	L	448	152	649	65	2795	2227	Vsnul wPanu wazlaw wannia podruch, stařj	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+371	5418d9bc_0371	L	442	267	672	61	2795	2227	Vmřelo djtě Lydmylla, otec Pawla Kučery,	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	č je z s háčkem
+371	5418d9bc_0371	L	448	354	621	65	2795	2227	Vmřelo djtě gmenem Jozeff, otec Jana	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+371	5418d9bc_0371	L	448	394	330	63	2795	2227	Kolaře souseda, stařj	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	koncové j těsně u okraje
+371	5418d9bc_0371	L	448	442	654	72	2795	2227	Vmřelo djtě gmenem Gjřj, otec wazlawa	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+371	5418d9bc_0371	L	448	567	666	70	2795	2227	Vmřelo djtě gmenem Karel otec Lukasse	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+371	5418d9bc_0371	L	453	612	476	58	2795	2227	Kmonjčka podruha stařj -	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	č je z s háčkem
+371	5418d9bc_0371	L	448	664	671	69	2795	2227	Vmřelo djtě wazlaw otec Jana Černjka	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	Č je z s háčkem
+371	5418d9bc_0371	L	442	731	610	74	2795	2227	pohřbeno, přy chramu Paně Žjwanjzkym .	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	nahoře spodky písmen předchozího řádku
+371	5418d9bc_0371	L	448	890	660	71	2795	2227	Vsnul wPanu wazlaw Syn Matěge Zemana	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+371	5418d9bc_0371	L	448	939	380	59	2795	2227	obiwatele stařj okolo	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+371	5418d9bc_0371	L	442	978	638	60	2795	2227	potřebnymj Swatostmj zaopatřen, pohřben	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+371	5418d9bc_0371	L	442	1016	520	61	2795	2227	gest přy chramu Paně Bohdanezkym	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+371	5418d9bc_0371	L	448	1067	660	66	2795	2227	Vsnul wPanu wazlaw Klempjř slouha stařj	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	koncové j těsně u okraje
+389	5418d9bc_0389	R	1779	160	677	63	2795	2227	Vsnul wPanu Danhel Rabin soused stařj	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	Danhel (Daniel), h zřetelné; Rabin: R nebo L
+389	5418d9bc_0389	R	1779	209	644	63	2795	2227	Swatostmj zaopatřen pohřben gest přy	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+389	5418d9bc_0389	R	1779	252	454	57	2795	2227	chramu Paně Bohdanezkym	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+389	5418d9bc_0389	R	1779	295	694	65	2795	2227	Vsnula wPanu Dorota manželka martjna	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+389	5418d9bc_0389	R	1785	337	649	56	2795	2227	Kudrny obiwatele stařj okolo -	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+389	5418d9bc_0389	R	1785	369	694	64	2795	2227	Swatostmj zaopatřena pohřbena gest přy	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+389	5418d9bc_0389	R	1785	415	464	56	2795	2227	chramu Paně Bělskym.	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+389	5418d9bc_0389	R	1785	452	694	59	2795	2227	Vsnula wPanu Lydmylla manželka Jan	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	koncové a slova Jana je za okrajem výřezu
+389	5418d9bc_0389	R	1774	491	671	64	2795	2227	Duchona podruha stařj okolo - -	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+389	5418d9bc_0389	R	1774	537	688	57	2795	2227	Swatostmj zaopatřena pohřbena gest	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+389	5418d9bc_0389	R	1774	576	459	63	2795	2227	přy chramu Paně Bohd:	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+389	5418d9bc_0389	R	1774	625	710	65	2795	2227	Vsnul wPanu Matěg Gjrak podruch stařj okolo	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	Gjrak (Jirák): počáteční písmeno stejné jako v Gjřj
+389	5418d9bc_0389	R	1779	671	694	58	2795	2227	Swatostmj zaopatřen pohřben gest přy chram	nejistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	m na pravém okraji možná useknuté, koncové u za okrajem
+389	5418d9bc_0389	R	1779	771	689	58	2795	2227	Swatostmj zaopatřena pohřbena gest přy	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+389	5418d9bc_0389	R	1779	806	442	68	2795	2227	chramu Paně Bělskym.	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+389	5418d9bc_0389	R	1779	838	638	75	2795	2227	Vmřelo djtě Jan gmenem otec Jakuba	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	t ve slově djtě tažené pod řádek, podobné st
+408	5418d9bc_0408	L	442	166	683	80	2795	2227	Vmřelj dwě dětj Anna a Dorota otec	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+408	5418d9bc_0408	L	436	250	616	83	2795	2227	pohřbeny gsou přy Kaply S: Giřj	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	S: nebo S.
+408	5418d9bc_0408	L	448	324	671	77	2795	2227	Vsnul wPanu Gjřj Ržjha obiwatel	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	Ržjha (Říha): psáno R a z s háčkem; koncové l těsně u okraje
+408	5418d9bc_0408	L	448	371	632	89	2795	2227	Swatostmj zaopatřen, pohřben gest	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+408	5418d9bc_0408	L	448	434	481	80	2795	2227	přy chramu Paně Bohd:	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+408	5418d9bc_0408	L	442	485	677	85	2795	2227	Vsnula wPanu Theresie wanôwa	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	nad o znaménko jako stříška (Váňová)
+408	5418d9bc_0408	L	436	535	661	89	2795	2227	wdowa Swatostmj zaopatřena,	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+408	5418d9bc_0408	L	431	578	694	98	2795	2227	pohřbena gest přy chramu Paně Žiwa	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+408	5418d9bc_0408	L	420	640	369	91	2795	2227	nnjzkym.	nejistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	začátek slova pod kličkami z horního řádku, jedno nebo dvě n
+408	5418d9bc_0408	L	436	710	627	79	2795	2227	Vsnula wPanu Anna Zymka	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	Zymka: k se smyčkou jako v okolo
+408	5418d9bc_0408	L	436	762	510	82	2795	2227	wdowa stařj okolo	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+408	5418d9bc_0408	L	442	806	688	89	2795	2227	Swatostmj zaopatřena, pohřbena	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+408	5418d9bc_0408	L	448	850	604	95	2795	2227	gest přy chramu Paně Bohd	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	dvojtečka za zkratkou je za okrajem výřezu
+408	5418d9bc_0408	L	459	897	660	116	2795	2227	Vsnul w Panu Jan wodjčka souse	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	č je z s háčkem; koncové d slova soused je za okrajem
+408	5418d9bc_0408	L	448	945	666	111	2795	2227	Swatostmj zaopatřen pohřben gest	jistá	trenink	r2	chalda + claude-opus-5-6/medium 2026-12-23	nahoře spodky písmen předchozího řádku
+380	5418d9bc_0380	L	705	103	302	88	2795	2227	September	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+380	5418d9bc_0380	L	481	191	571	59	2795	2227	Vsnula wPanu Anna dcera	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+380	5418d9bc_0380	L	470	222	660	71	2795	2227	nebosstjkowy wazlawowy Martjncowy	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	vpravo nahoře zasahuje „po“ z předchozího řádku
+380	5418d9bc_0380	L	459	267	682	71	2795	2227	Swatostmj zaopatřena, pohřbena gest	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+380	5418d9bc_0380	L	464	310	622	85	2795	2227	přy chramu Paně Bohdanezkym	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+380	5418d9bc_0380	L	476	377	665	68	2795	2227	Vsnula wPanu Mařena manželka	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+380	5418d9bc_0380	L	459	416	677	74	2795	2227	po † Jozeffowy Swobodowy sousedowy	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	† je nakreslený křížek (nebožtík)
+380	5418d9bc_0380	L	459	462	677	72	2795	2227	Swatostmj potřebnymj zaopatřena,	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+380	5418d9bc_0380	L	464	506	633	73	2795	2227	pohřbena ležj přy chramu Paně	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+380	5418d9bc_0380	L	470	557	302	67	2795	2227	Žjwanjzkem	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	svislý tah za slovem patří hornímu řádku
+399	5418d9bc_0399	L	392	182	666	74	2795	2227	Vsnula wPanu Rozyna matěge kolaře	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+399	5418d9bc_0399	L	392	232	347	61	2795	2227	souseda, stařj okolo	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+399	5418d9bc_0399	L	386	271	660	67	2795	2227	Swatostmj zaopatřena pohřbena gest	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+399	5418d9bc_0399	L	392	316	598	67	2795	2227	přy chramu Paně Bohdanezkym .	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+399	5418d9bc_0399	L	386	513	711	78	2795	2227	Vsnul wPanu Pawel Starey podruch stařj	nejistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	příjmení Starey nebo Starry (Starý)
+399	5418d9bc_0399	L	386	560	688	75	2795	2227	Swatostmj zaopatřen, pohřben gest přy	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+399	5418d9bc_0399	L	392	601	431	72	2795	2227	chramu Paně Bělskem.	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	
+399	5418d9bc_0399	L	397	663	717	79	2795	2227	Vsnula wPanu Kateřyna Manželka Jozeffa	jistá	kontrola	r2	chalda + claude-opus-5-6/medium 2026-12-23	koncové a na svislé lince okraje
