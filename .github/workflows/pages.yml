@@ -6,6 +6,8 @@ on:
 permissions:
   contents: read
   issues: read
+  # Bez něj vyhledávání GitHubu vynechá pull requesty a statistiky ukážou 0 sloučených.
+  pull-requests: read
   pages: write
   id-token: write
 concurrency:
