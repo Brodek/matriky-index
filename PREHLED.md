@@ -4,7 +4,7 @@ Stav k 23. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **4641 knih** (matrika 4489, sčítání lidu 73, pozemková kniha 32, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **30 695 stran** převedených strojově (PERO OCR), **6 335 544 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **188 870 zápisů přečtených očima**: narození 81031, sňatky 31841, úmrtí 66159, převody gruntů 1304, soupisy 5812, katastrální mapy 42, jiné 2681
+- **188 873 zápisů přečtených očima**: narození 81034, sňatky 31841, úmrtí 66159, převody gruntů 1304, soupisy 5812, katastrální mapy 42, jiné 2681
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3026,7 +3026,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Praha, kostel Nejsvětější Trojice ve Spálené ulici (TRS) – Z 5 (pův. sign. IX), 1879–1915, 321 sn.](https://katalog.ahmp.cz/pragapublica/permalink?xid=C00FE50854E5438A85FD3B63C4E8C8F0) | matrika | 1879–1915 |  |  | 1 (Z 1) |
 | [BŘV N9 1842–1856 – narození, Břevnov, kostel sv. Markéty (farní číslování sv. VII)](https://katalog.ahmp.cz/pragapublica/permalink?xid=CD8B7A8CDC58442EABEE0E21F462EC6E) | matrika | 1842–1856 |  |  | 1 (N 1) |
 | [SM O7 (pův. sign. A2), O Smíchov 1842–1855](https://katalog.ahmp.cz/pragapublica/permalink?xid=cea7fba0576b40ba879e56129223c2a6) | matrika | 1842–1855 |  |  | 1 (O 1) |
-| [Praha Nové Město – sv. Jindřich, JCH N14, křty 1771–1784](https://katalog.ahmp.cz/pragapublica/permalink?xid=CFFE53EA8ED84EA383D77FAD28BF3DC6) | matrika | 1771–1784 |  |  | 2696 (J 8 N 2688) |
+| [Praha Nové Město – sv. Jindřich, JCH N14, křty 1771–1784](https://katalog.ahmp.cz/pragapublica/permalink?xid=CFFE53EA8ED84EA383D77FAD28BF3DC6) | matrika | 1771–1784 |  |  | 2699 (J 8 N 2691) |
 | [UH O9, Uhříněves – Všech svatých, O 1784–1807 (řazeno po obcích)](https://katalog.ahmp.cz/pragapublica/permalink?xid=D3AADB635EA54564A48A7AAE80E3231F) | matrika |  |  |  | 2 (O 2) |
 | [BŘV O10 1916–1928 – oddaní, Břevnov, kostel sv. Markéty (farní číslování tom IX)](https://katalog.ahmp.cz/pragapublica/permalink?xid=D433BC7E76B8460EB44A230DABC9C75B) | matrika | 1916–1928 |  |  | 1 (O 1) |
 | [STŘ O10 1873–1891 – oddaní, fara (expozitura) Střešovice](https://katalog.ahmp.cz/pragapublica/permalink?xid=D612954241104E669C6CF6B5ACC80CD6) | matrika | 1873–1891 |  |  | 1 (O 1) |
@@ -4713,13 +4713,6 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
-## soalitomerice (2)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
-
 ## matricula (4)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -4728,3 +4721,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
 | [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
 | [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
+
+## soalitomerice (2)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
