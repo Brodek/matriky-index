@@ -2,9 +2,9 @@
 
 Stav k 23. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **4634 knih** (matrika 4482, sčítání lidu 73, pozemková kniha 32, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **4638 knih** (matrika 4486, sčítání lidu 73, pozemková kniha 32, policejní přihlášky 13, soupis poddaných 11, indikační skica stabilního katastru 8, berní rula 3, noviny 3, kniha smluv 3, rejstřík 2, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **30 012 stran** převedených strojově (PERO OCR), **6 153 160 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **178 624 zápisů přečtených očima**: narození 76919, sňatky 31283, úmrtí 60821, převody gruntů 1228, soupisy 5807, katastrální mapy 42, jiné 2524
+- **187 019 zápisů přečtených očima**: narození 80067, sňatky 31286, úmrtí 66018, převody gruntů 1228, soupisy 5807, katastrální mapy 42, jiné 2571
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2937,7 +2937,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matrika Dražice 15A, Z 1887-1949](https://digi.ceskearchivy.cz/9805) | matrika |  |  |  | 7 (Z 7) |
 | [Horní Slatina 10A, zemřelí 1865–1934](https://digi.ceskearchivy.cz/9968) | matrika | 1865–1934 |  |  | 1 (Z 1) |
 
-## Archiv hlavního města Prahy (106)
+## Archiv hlavního města Prahy (108)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2985,6 +2985,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [BŘV O4 1784–1836 – oddaní, Břevnov, kostel sv. Markéty](https://katalog.ahmp.cz/pragapublica/permalink?xid=76BC74D77AF24520BC94C42ED7C4848B) | matrika | 1784–1836 |  |  | 1 (O 1) |
 | [Žižkov – kostel sv. Rocha (Olšany), ŽKR O21 (1906–1908)](https://katalog.ahmp.cz/pragapublica/permalink?xid=7782C8E3E4E645D78ED0A85103C3AAAE) | matrika |  |  |  | 1 (O 1) |
 | [Praha Nové Město – sv. Štěpán, ŠT O2, sňatky 1664–1735](https://katalog.ahmp.cz/pragapublica/permalink?xid=780E5E2A4D29449C839696CB0F11F7CD) | matrika | 1664–1735 |  |  | 4211 (J 1 O 4210) |
+| [Praha Nové Město – sv. Jindřich, JCH N16, křty 1794–1807](https://katalog.ahmp.cz/pragapublica/permalink?xid=79F72D73D30B4596A12AD7AE78BEDF43) | matrika | 1794–1807 |  |  | 3174 (J 27 N 3147) |
 | [BŘV O7 1867–1890 – oddaní, Břevnov, kostel sv. Markéty](https://katalog.ahmp.cz/pragapublica/permalink?xid=7B65AAF2888E4597A4CA198FBBC4B903) | matrika | 1867–1890 |  |  | 1 (O 1) |
 | [BŘV O8 1890–1905 – oddaní, Břevnov, kostel sv. Markéty](https://katalog.ahmp.cz/pragapublica/permalink?xid=7B69F1B28151416AB04699AB723F625E) | matrika | 1890–1905 |  |  | 2 (O 2) |
 | [UH N9, Uhříněves – Všech svatých, N 1784–1807](https://katalog.ahmp.cz/pragapublica/permalink?xid=7BBCCBA922D044C995F1D0D3204C57A9) | matrika |  |  |  | 2 (N 2) |
@@ -3032,6 +3033,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [MB Z5, nemocnice Milosrdných bratří (Praha I), Z 1869–1899](https://katalog.ahmp.cz/pragapublica/permalink?xid=DADDBCE4DF754119BA67E4B0D2C69FD4) | matrika |  |  |  | 1 (Z 1) |
 | [BŘV Z12 – zemřelí, fara Břevnov (od 1920. let)](https://katalog.ahmp.cz/pragapublica/permalink?xid=daeee6fe974d44a28b2d85289aee556e) | matrika |  |  |  | 1 (Z 1) |
 | [UH N10, Uhříněves – Všech svatých, N 1808–1827](https://katalog.ahmp.cz/pragapublica/permalink?xid=DDCD4BCDBCE44DD58BBC7E62009CCAAC) | matrika |  |  |  | 2 (N 2) |
+| [Praha Nové Město – sv. Jindřich, JCH Z13, úmrtí 1784–1807](https://katalog.ahmp.cz/pragapublica/permalink?xid=DE8AB9C6501B4F86AFE9D855871966F6) | matrika | 1784–1807 |  |  | 5217 (J 20 Z 5197) |
 | [Praha Nové Město – sv. Jindřich, JCH N10, křty 1721–1741](https://katalog.ahmp.cz/pragapublica/permalink?xid=DFA52D3D0C26477FACE0F985E5AAEA76) | matrika | 1721–1741 |  |  | 6077 (J 49 N 6028) |
 | [Praha Nové Město – sv. Petr na Poříčí, PE N3O3, křty a sňatky 1712–1744](https://katalog.ahmp.cz/pragapublica/permalink?xid=DFC8108ADEBF422D94792E8F6C997F26) | matrika | 1712–1744 |  |  | 1585 (J 38 N 23 O 1524) |
 | [BBČ N15 O13 1827–1847 – narození a oddaní, Malé Holešovice (fara Bubeneč, kaple Nejsv. Trojice)](https://katalog.ahmp.cz/pragapublica/permalink?xid=E973860520124BCBBA6C4BCED08B88B7) | matrika | 1827–1847 |  |  | 2 (N 1 O 1) |
@@ -3048,7 +3050,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žižkov, sv. Prokop, ŽKP Z4 (1906–1915)](https://katalog.ahmp.cz/pragapublica/permalink?xid=F88B2F66CDCE438E9CBB66DA29BBF7CC) | matrika |  |  |  | 4 (J 2 Z 2) |
 | [DEJ N7 O4 Z3 1800–1840 – fara Dejvice, Lysolaje](https://katalog.ahmp.cz/pragapublica/permalink?xid=FD11D92A50274F529AC18A0202EB7AD4) | matrika | 1800–1840 |  |  | 1 (N 1) |
 
-## Moravský zemský archiv – Acta Publica (887)
+## Moravský zemský archiv – Acta Publica (889)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -3154,6 +3156,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Bítov O 1874–1949, kniha 13407, Acta Publica id 12350 (část Vysočany 1878–1900 = sn. 54–67)](https://www.mza.cz/actapublica/matrika/detail/12350) | matrika |  |  |  | 2 (O 2) |
 | [N/O/Z fara Dědice 1671–1718 (MZA kniha id 1237, sv. č. 12470)](https://www.mza.cz/actapublica/matrika/detail/1237) | matrika |  |  |  | 2 (N 2) |
 | [kniha 13155, zemřelí Heršpice 1837–1949](https://www.mza.cz/actapublica/matrika/detail/12384) | matrika | 1837–1949 |  |  | 1 (Z 1) |
+| [kniha 13144, oddaní Heršpice 1850–1949](https://www.mza.cz/actapublica/matrika/detail/12387) | matrika | 1850–1949 |  |  | 2 (O 2) |
 | [N fara Dědice (MZA kniha id 1239, sv. č. 12471)](https://www.mza.cz/actapublica/matrika/detail/1239) | matrika |  |  |  | 2 (N 2) |
 | [Z Mutěnice 1918–1949, kniha č. 5700](https://www.mza.cz/actapublica/matrika/detail/12438) | matrika | 1918–1949 |  |  | 4 (Z 4) |
 | [N 1784–1808 (?), původce Dědice / Lhota u Vyškova (MZA kniha id 1245)](https://www.mza.cz/actapublica/matrika/detail/1245) | matrika |  |  |  | 1 (N 1) |
@@ -3247,7 +3250,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [E 67, kniha 13126, narození 1843–1866](https://www.mza.cz/actapublica/matrika/detail/1954) | matrika | 1312–1866 |  |  | 1 (N 1) |
 | [E 67, kniha 13127 (Vy 30), sv. VII, narození 1867–1890](https://www.mza.cz/actapublica/matrika/detail/1955) | matrika | 1312–1890 |  |  | 1 (N 1) |
 | [E 67, kniha 13131, narození 1846–1891, Tom. VI](https://www.mza.cz/actapublica/matrika/detail/1956) | matrika | 1313–1891 |  |  | 3 (N 3) |
-| [Sbírka matrik, kniha č. 13133 (fara Slavkov u Brna), 1849–1890](https://www.mza.cz/actapublica/matrika/detail/1957) | matrika |  |  |  | 3 (N 3) |
+| [Sbírka matrik, kniha č. 13133 (fara Slavkov u Brna), 1849–1890](https://www.mza.cz/actapublica/matrika/detail/1957) | matrika |  |  |  | 4 (N 4) |
 | [E 67, kniha 13137, oddaní 1794–1820](https://www.mza.cz/actapublica/matrika/detail/1959) | matrika | 1313–1820 |  |  | 4 (O 4) |
 | [Sbírka matrik, kniha č. 13138 (fara Slavkov u Brna), 1821–1860](https://www.mza.cz/actapublica/matrika/detail/1960) | matrika |  |  |  | 1 (O 1) |
 | [E 67, kniha 13139, oddaní 1843–1891](https://www.mza.cz/actapublica/matrika/detail/1961) | matrika | 1313–1891 |  |  | 1 (O 1) |
@@ -3329,6 +3332,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matriky, kniha č. 270 (fara Dlouhá Lhota), 1853-1883](https://www.mza.cz/actapublica/matrika/detail/3109) | matrika |  |  |  | 1 (N 1) |
 | [Matriky, kniha č. 274 (fara Dlouhá Lhota), 1826-1893](https://www.mza.cz/actapublica/matrika/detail/3111) | matrika |  |  |  | 2 (O 2) |
 | [O 1879 - 1913, kniha č. 4222, sv. III, původce Halenkovice](https://www.mza.cz/actapublica/matrika/detail/313) | matrika |  |  |  | 2 (O 2) |
+| [E 67, kniha 6033, oddaní Žarošice 1873–1931](https://www.mza.cz/actapublica/matrika/detail/32) | matrika | 1873–1931 |  |  | 1 (O 1) |
 | [Křetín, rejstřík narozených 1694–1783 (Acta Publica id 3217, č. knihy 406)](https://www.mza.cz/actapublica/matrika/detail/3217) | matrika |  |  |  | 3 (J 3) |
 | [Křetín, rejstřík oddaných 1695–1844 (Acta Publica id 3220, č. knihy 409)](https://www.mza.cz/actapublica/matrika/detail/3220) | matrika |  |  |  | 3 (J 3) |
 | [Matriky, kniha č. 442 (fara Kunštát), 1784-1832](https://www.mza.cz/actapublica/matrika/detail/3297) | matrika |  |  |  | 1 (N 1) |
