@@ -1,6 +1,6 @@
 datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vysledek	cteni	start	prepsal	poznamka
-2026-12-23	r1	3R–79R		55		83.6	81.9			bez tréninku	ocr-pp6start-4ca960ec-r1.tsv	3108259779f5abfe	chalda + claude-opus-5-6/medium	
-2026-12-23	r2	80L–107L		54		78.8	77.4			bez tréninku	ocr-pp6start-4ca960ec-r2.tsv	3108259779f5abfe	chalda + claude-opus-5-6/medium	
+2026-12-23	r1	3R–79R		55		83.6	82.2			bez tréninku	ocr-pp6start-4ca960ec-r1.tsv	3108259779f5abfe	chalda + claude-opus-5-6/medium	
+2026-12-23	r2	80L–107L		54		78.4	77.7			bez tréninku	ocr-pp6start-4ca960ec-r2.tsv	3108259779f5abfe	chalda + claude-opus-5-6/medium	
 2026-12-23	r3	107R–113R								bez tréninku	ocr-pp6start-4ca960ec-r3.tsv	3108259779f5abfe	chalda + claude-opus-5-6/medium	
-2026-12-23	r1	3R–79R	103	55	79.0	83.6	81.9	pp6start-4ca960ec-r1 83.9	-4.9	nevede		3108259779f5abfe	chalda + claude-opus-5-6/medium	
-2026-12-23	r2	80L–107L	104	54	80.7	78.8	77.4	pp6start-4ca960ec-r2 80.0; pp6start-4ca960ec-r3 66.7	0.7	nevede		3108259779f5abfe	chalda + claude-opus-5-6/medium	
+2026-12-23	r1	3R–79R	103	55	79.3	83.6	82.2	pp6start-4ca960ec-r1 83.9	-4.6	nevede		3108259779f5abfe	chalda + claude-opus-5-6/medium	po doladění opraveny přepisy řádků; přesnost přepočtená na opravených kontrolních řádcích
+2026-12-23	r2	80L–107L	104	54	80.7	78.4	77.7	pp6start-4ca960ec-r2 79.7; pp6start-4ca960ec-r3 66.7	1.0	nevede		3108259779f5abfe	chalda + claude-opus-5-6/medium	po doladění opraveny přepisy řádků; přesnost přepočtená na opravených kontrolních řádcích
