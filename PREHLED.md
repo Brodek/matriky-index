@@ -4,7 +4,7 @@ Stav k 23. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **4774 knih** (matrika 4619, sčítání lidu 73, pozemková kniha 32, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **31 943 stran** převedených strojově (PERO OCR), **6 477 537 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **199 265 zápisů přečtených očima**: narození 84484, sňatky 34494, úmrtí 69899, převody gruntů 1304, soupisy 5888, katastrální mapy 42, jiné 3154
+- **199 303 zápisů přečtených očima**: narození 84522, sňatky 34494, úmrtí 69899, převody gruntů 1304, soupisy 5888, katastrální mapy 42, jiné 3154
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4350,7 +4350,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Střítež nad Bečvou 1846–1902, sign. VM XII 8 (Svazek II), inv. č. 2353](https://digi.archives.cz/da/permalink?xid=be87c8e8-f13c-102f-8255-0050568c0263) | matrika | 1846–1902 |  |  | 1 (N 1) |
 | [N, Z, O Zubří 1785–1806, sign. VM XIII 1, inv. č. 2356](https://digi.archives.cz/da/permalink?xid=be87cab4-f13c-102f-8255-0050568c0263) | matrika | 1785–1806 |  |  | 154 (O 154) |
 | [N Zubří 1807–1841, sign. VM XIII 2, inv. č. 2357](https://digi.archives.cz/da/permalink?xid=be87cb40-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 100 (N 100) |
-| [N Zubří 1866–1881, sign. VM XIII 4](https://digi.archives.cz/da/permalink?xid=be87cc30-f13c-102f-8255-0050568c0263) | matrika | 1866–1881 |  |  | 1 (N 1) |
+| [N Zubří 1866–1881, sign. VM XIII 4](https://digi.archives.cz/da/permalink?xid=be87cc30-f13c-102f-8255-0050568c0263) | matrika | 1866–1881 |  |  | 39 (N 39) |
 | [O Zubří 1807–1868, sign. VM XIII 5, inv. č. 2360](https://digi.archives.cz/da/permalink?xid=be87ccb2-f13c-102f-8255-0050568c0263) | matrika | 1807–1868 |  |  | 126 (O 126) |
 | [Z Zubří 1807–1865, sign. VM XIII 6, inv. č. 2361](https://digi.archives.cz/da/permalink?xid=be87cd34-f13c-102f-8255-0050568c0263) | matrika | 1807–1865 |  |  | 967 (Z 967) |
 | [Z Zubří 1866–1891, sign. VM XIII 10, inv. č. 2365](https://digi.archives.cz/da/permalink?xid=be87cf00-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 2 (Z 2) |
@@ -4846,6 +4846,13 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
+## soalitomerice (2)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
+| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
+
 ## matricula (4)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -4854,10 +4861,3 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
 | [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
 | [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
-
-## soalitomerice (2)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
-| [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
