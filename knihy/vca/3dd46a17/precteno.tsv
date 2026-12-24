@@ -1,6 +1,6 @@
-snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
+snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
 49	1807-02-06	Z	Skuhrov 5	zemřelý: Tomáš Trouba, sedlák, 70 let	list 21; příčina stáří; zaopatřil a pohřbil týž kněz (Idem)	vysoká	Martin Buchta + claude-opus-5/high (z rodokmenu, přeneseno 2026-12-04)	
-73	1817-03-15	Z	Olešná 40	zemřelý: Vojtěch Červený, půlník	58 let; záducha	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)	
-76	1828-12-08	Z	Olešná 40	zemřelá: Anna Červená; manžel: + Vojtěch (Adalbert) Červený, výminkář	72 let; stáří; pohřbena 10. 12.; pohřbil Jan Klobasa, kurát	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)	
-24	1814-11-02	Z	Radostín 4	zemřelá: Rozálie Troubová; manžel: Josef Trouba, sedlák	66 let; otok; Vojtěch (Adalbert) Lederer	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)	
-25	1825-03-23	Z	Radostín 4	zemřelý: Josef Trouba, sedlák výminkář	87 let; stáří; den 23. [?]	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)	
+73	1817-03-15	Z	Olešná 40	zemřelý: Vojtěch Červený, půlník	58 let; záducha	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)		15 März|40|Wogtěch Czerweny|Pulnik|1 - 1 - 58 - -|Na zaduchu.
+76	1828-12-08	Z	Olešná 40	zemřelá: Anna Červená; manžel: + Vojtěch (Adalbert) Červený, výminkář	72 let; stáří; pohřbena 10. 12.; pohřbil Jan Klobasa, kurát	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)		December|8|10.|40.|Czerwena Anna Wittwe nach + Adalbert|Ausgedüngler|Prov: et sep. Joan. Klobasa Curatus|1 - - 1 72 . .|Altershalben
+24	1814-11-02	Z	Radostín 4	zemřelá: Rozálie Troubová; manžel: Josef Trouba, sedlák	66 let; otok; Vojtěch (Adalbert) Lederer	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)		2 9ber|4|Rozalie Manž: Jozefa|Trauby Sedlaka.|1 - - 1 66 - -|Na wotok.|Adalb:|Lederer
+25	1825-03-23	Z	Radostín 4	zemřelý: Josef Trouba, sedlák výminkář	87 let; stáří; den 23. [?]	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)		1825|Martius|23. [?]|4.|Trauba Joseph Bauer|Ausgedingler|1 - 1 - 87 . .|Altershalben
