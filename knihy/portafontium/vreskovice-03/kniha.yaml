@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "vreskovice-03"
+nazev: "Vřeskovice 03"
+druh: "matrika"
+farnost: "Vřeskovice"
+roky: "1707–1744"
+obsah: "N, O, Z 1707–1744, česky; snímek = pořadí snímku na portálu; zatím jen vybrané úseky"
+url: "https://www.portafontium.eu/register/soap-pn/vreskovice-03"
+poznamka: "Přečteny oddaní na snímcích 150–158 (XI 1734 – X 1738), 168 (XI 1741) a 172–173 (II–IX 1743), po zápisech s doslovným textem."
+import:
+  prefix: "vreskovice-03"
