@@ -5,7 +5,8 @@
                                              # pravidla pro přidané řádky precteno.tsv (datum, jistota, sloupce)
 
 Chyby (ukončí s kódem 1) zastaví pull request a opravuje je autor. Body k posouzení (jen s --zmeny) nic nezamítají:
-pull request s nimi projde správce, bez nich se u ověřeného přispěvatele sloučí sám. Varování jen upozorňují.
+pull request s nimi projde správce, bez nich se u ověřeného přispěvatele sloučí sám. Body pro informaci a varování jen
+upozorňují.
 Spouští ji GitHub Action u každého pull requestu. Přísná pravidla platí jen pro přidané řádky: starší řádky indexu je
 nesplňují a měnit se nesmějí.
 """
@@ -112,6 +113,9 @@ POSOUDIT = {
     "odkaz-na-zapis": "osoby nebo ostatni spojují osoby s jinými zápisy (výklad)",
     "doplneni-poznamky": "připojuje poznámku ke čtení do ostatni existujícího řádku",
 }
+# Pravidla, která skoro nikdy nenajdou skutečnou vadu: vypíší se jen pro informaci správci a pull request kvůli nim
+# k posouzení nejde. Povolené pravidlo se přesune sem, ne do kódu jednotlivých kontrol.
+PRO_INFORMACI = {"velky-pr", "zmena-knihy", "duplicita", "odkaz-na-zapis", "rok-mimo-knihu", "ocr"}
 VELKY_PR = 150
 NIZKA_JISTOTA_PODIL = 0.3
 # Zápisy v precteno.tsv jsou doslovné; příbuzenství nebo ztotožnění, které v zápisu není, je výklad a patří do
@@ -158,7 +162,7 @@ STARY_ZAPIS = 1800
 
 class Hlaseni:
     def __init__(self):
-        self.chyby, self.posoudit, self.varovani = [], [], []
+        self.chyby, self.posoudit, self.varovani, self.informace = [], [], [], []
         # Přidané řádky pro pravidla k posouzení: [(složka knihy, kde, řádek)] a počty u opravy.tsv a vyklad.tsv.
         self.pridane_zapisy = []
         self.pridane_jine = collections.Counter()
@@ -167,7 +171,7 @@ class Hlaseni:
         self.chyby.append(f"{kde}: {co}")
 
     def posud(self, pravidlo, kde, co):
-        self.posoudit.append((pravidlo, f"{kde}: {co}"))
+        (self.informace if pravidlo in PRO_INFORMACI else self.posoudit).append((pravidlo, f"{kde}: {co}"))
 
     def varuj(self, kde, co):
         self.varovani.append(f"{kde}: {co}")
@@ -837,6 +841,8 @@ def main():
             kontrola_knihy(d, h, prisne=False)
     for v in h.varovani:
         print("varování:", v)
+    for pravidlo, text in h.informace:
+        print(f"pro informaci [{pravidlo}]:", text)
     for pravidlo, text in h.posoudit:
         print(f"k posouzení [{pravidlo}]:", text)
     for c in h.chyby:
