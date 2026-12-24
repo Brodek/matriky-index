@@ -2,10 +2,10 @@ archiv: "portafontium"
 kniha: "dolni-lukavice-01"
 nazev: "Dolní Lukavice 01"
 farnost: "Dolní Lukavice"
-roky: "1682–1765"
-obsah: "N 1682–1765 (snímky 3–370); soubor = snímek×10+1 (354–358: +2)"
+roky: "1650–1765"
+obsah: "N 1650–1765 (snímky 4–370; kniha založená 1682, starší zápisy v ní opsané); soubor = snímek×10+1 (354–358: +2); 1682 začíná na snímku 42"
 url: "https://www.portafontium.eu/register/soap-pn/dolni-lukavice-01"
-poznamka: "Snímky 123 (IV–VII 1713) a 145–194 (IX 1718 – XI 1729) přečteny po zápisech s doslovným textem."
+poznamka: "Snímky 4–215 (1650 – V 1734) přečteny po zápisech s doslovným textem; do roku 1681 je kniha opis starší matriky s mezerami."
 import:
   prefix: "dolni-lukavice-01"
 ocr:

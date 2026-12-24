@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "svihov-18"
+nazev: "Švihov 18"
+druh: "matrika"
+farnost: "Švihov"
+roky: ""
+obsah: "německý rejstřík po písmenech a letech, sloupce oddaní, křtění, zemřelí (viděno 1716–1770); u oddaných jen ženich a strana matriky B; snímek = pořadí snímku na portálu; zatím jen vybrané strany"
+url: "https://www.portafontium.eu/register/soap-pn/svihov-18"
+poznamka: "Přečteny oddíly G (1728–1769, sn. 22) a K (1739–1756, sn. 35–36) oddaných."
+import:
+  prefix: "svihov-18"

@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "stod-02"
+nazev: "Stod 02"
+druh: "matrika"
+farnost: "Stod"
+roky: "1724–1750"
+obsah: "O (snímky 104–145), od snímku 146 zemřelí od 1724; latinsky; snímek = pořadí snímku na portálu; zatím jen vybrané úseky"
+url: "https://www.portafontium.eu/register/soap-pn/stod-02"
+poznamka: "Přečteny oddaní, snímky 122–144 L (VI 1734 – XI 1748), po zápisech s doslovným textem. Začátky roků 1735 na 123 L, 1736 na 124 R, 1737 na 127 L, 1738 na 129 L, 1739 na 130 R, 1740 na 132 L, 1741 na 133 L, 1742 na 134 L, 1743 na 135 L, 1744 na 136 R, 1745 na 139 L, 1746 na 140 R, 1747 na 141 R, 1748 na 142 R."
+import:
+  prefix: "stod-02"

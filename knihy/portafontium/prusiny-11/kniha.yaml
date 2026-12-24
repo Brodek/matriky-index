@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "prusiny-11"
+nazev: "Prusiny 11"
+druh: "matrika"
+farnost: "Prusiny"
+roky: ""
+obsah: "rejstřík sepsaný 1842: křty od asi 1644, oddaní podle ženicha od asi sn. 75; snímek = pořadí snímku na portálu; zatím jen vybrané strany"
+url: "https://www.portafontium.eu/register/soap-pn/prusiny-11"
+poznamka: "Přečteny oddíly G (1691–1782, sn. 81) a K (1728 – 60. léta 18. století, sn. 87–88) oddaných."
+import:
+  prefix: "prusiny-11"

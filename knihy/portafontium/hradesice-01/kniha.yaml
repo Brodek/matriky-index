@@ -20,3 +20,12 @@ ocr:
   stranek: 28
   radku: 2231
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-m1670.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla; skeny 3000 px"
+  model: "PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na přepsaných řádcích více knih Porta fontium a na zápisech křtů Malého Boru 01 přečtených očima; soubor modelu sha256 bf25ae1310ad50f4; na odložených snímcích Malého Boru 01 najde 79,1 % jmen (předchozí společný model 32,8 %)"
+  nastaveni: "bez doladění na této knize"
+  datum: "2026-12-24"
+  snimky: "2–135"
+  stranek: 134
+  radku: 10446
+  poznamka: "na křtech sn. 17–27 přečtených očima najde 65,6 % jmen (předchozí společný model 45,7 %), na oddaných sn. 85–107 61,3 % (PERO 31,8 %); ostatní části knihy neměřeny; souřadnice v pixelech obrázku (viz stranky-pp6-m1670.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
