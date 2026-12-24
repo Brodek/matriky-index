@@ -2,9 +2,9 @@
 
 Stav k 24. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **4990 knih** (matrika 4832, sčítání lidu 73, pozemková kniha 34, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **4991 knih** (matrika 4833, sčítání lidu 73, pozemková kniha 34, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **32 691 stran** převedených strojově (PERO OCR), **6 592 209 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **224 443 zápisů přečtených očima**: narození 97306, sňatky 44237, úmrtí 72351, převody gruntů 1318, soupisy 5889, katastrální mapy 42, jiné 3300
+- **227 815 zápisů přečtených očima**: narození 100656, sňatky 44237, úmrtí 72351, převody gruntů 1318, soupisy 5889, katastrální mapy 42, jiné 3322
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3075,7 +3075,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matrika Dražice 15A, Z 1887-1949](https://digi.ceskearchivy.cz/9805) | matrika |  |  |  | 7 (Z 7) |
 | [Horní Slatina 10A, zemřelí 1865–1934](https://digi.ceskearchivy.cz/9968) | matrika | 1865–1934 |  |  | 1 (Z 1) |
 
-## Archiv hlavního města Prahy (111)
+## Archiv hlavního města Prahy (112)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -3134,6 +3134,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Praha Malá Strana – sv. Tomáš, TO Z1, úmrtí 1677–1740](https://katalog.ahmp.cz/pragapublica/permalink?xid=7C845A3BEB0B45EE9AD605FE87E73044) | matrika | 1677–1740 |  |  | 952 (J 13 Z 939) |
 | [Praha Nové Město – sv. Vojtěch, VO Z2, zemřelí 1717–1763](https://katalog.ahmp.cz/pragapublica/permalink?xid=7D4E969D306B474CB10A9ACED299A604) | matrika | 1717–1763 |  |  | 5690 (J 20 Z 5670) |
 | [BŘV i1 – rodinný rejstřík fary Břevnov (Liber familiarum, „1652–1800“)](https://katalog.ahmp.cz/pragapublica/permalink?xid=80023C26557A4D36AE14EAA4D4F12014) | matrika | 1652–1800 |  |  | 7 (J 7) |
+| [Praha Nové Město – sv. Petr na Poříčí, PE N7, křty 1771–1784](https://katalog.ahmp.cz/pragapublica/permalink?xid=801329FA607B48649A975A80B5184A11) | matrika | 1771–1784 |  |  | 3372 (J 22 N 3350) |
 | [UH Z12, Uhříněves – Všech svatých, Z 1846–1861](https://katalog.ahmp.cz/pragapublica/permalink?xid=828095889826470CA5163C6CDA2A2FF9) | matrika |  |  |  | 1 (Z 1) |
 | [LBC N4O4Z3 1726–1763 – hlavní kniha fary Libocké (katalog uvádí „Nebušice“)](https://katalog.ahmp.cz/pragapublica/permalink?xid=854C7E46E44344639D7F875691CA43B3) | matrika | 1726–1763 |  |  | 1 (O 1) |
 | [MGDEJ Z7 1933 – civilní matrika zemřelých, matriční úřad Praha XIX (Dejvice, vč. Břevnova)](https://katalog.ahmp.cz/pragapublica/permalink?xid=8596355A3FED4A5291DA5F8606D33705) | matrika | 1933 |  |  | 1 (Z 1) |
