@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "mecin-13"
+nazev: "Měčín 13"
+druh: "matrika"
+farnost: "Měčín"
+roky: "1715–1897"
+obsah: "rejstřík oddaných (a dalších zápisů) farnosti Měčín; oddaní 1715–1757 podle ženicha s nevěstou, bydlištěm a stranou matriky, bez roků; snímek = pořadí snímku na portálu; zatím jen vybrané strany"
+url: "https://www.portafontium.eu/register/soap-pn/mecin-13"
+poznamka: "Přečteny oddíly G a K oddaných 1715–1757 (sn. 3–4)."
+import:
+  prefix: "mecin-13"

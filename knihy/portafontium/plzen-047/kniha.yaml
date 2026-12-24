@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "plzen-047"
+nazev: "Plzeň 047"
+druh: "matrika"
+farnost: "Plzeň"
+roky: "1733–1901"
+obsah: "rejstřík oddaných 1733–1901 (město, předměstí i vesnice); snímek = pořadí snímku na portálu; zatím jen vybrané strany"
+url: "https://www.portafontium.eu/register/soap-pn/plzen-047"
+poznamka: "Přečteny oddíly K a G kolem let 1735–1748."
+import:
+  prefix: "plzen-047"

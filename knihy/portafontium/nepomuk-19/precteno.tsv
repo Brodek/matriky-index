@@ -1,4 +1,4 @@
-snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
+snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
 58	1756/1757	J		oddaní 21. 11. 1756 (Ex Kokšín), 22. 11. 1756 (Ex Chlum); 1757: 8. 2. Ex Klášter (Jan Klega × Kateřina Kochová), 22. 2. Ex Záhoří, 24. 4. Ex Klášter, 9. 5. Ex Nepomuk, 22. 6. Ex Maňovice, 25. 6. Ex Nepomuk, 25. 9. Ex Nepomuk	přehled stran (nadpisy obcí, ženiši) při hledání sňatku Petra Gimela z Lažan; Gimel ani Lažany nejsou	střední	claude-opus-5-5/medium 2026-12-14	
 59	1757-10	J		oddaní říjen 1757, fol. 57: Ex Soběsuky, Ex Kramolín (3), Ex Třebčice (2), Ex Bezděkovec, Ex Želvice, Ex Klášter	přehled; Gimel ani Lažany nejsou	střední	claude-opus-5-5/medium 2026-12-14	
 60	1757-10/11	J		oddaní říjen–listopad 1757, fol. 58: Ex Mileč, Ex Chlum, Ex Dvorec, Ex Klášter, Ex Kramolín, Ex Chlum, [obec?], Ex Bezděkovec, Ex Záhoří	přehled; Gimel ani Lažany nejsou	střední	claude-opus-5-5/medium 2026-12-14	
@@ -13,3 +13,64 @@ snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
 56R	1756-09/10	J		(oddaní, fol. 54, přehledově: 19. IX ex Susice[?] – Josef Kratochvíl[?], pekař × Magdalena, dcera † Vojtěcha Hauffa[?]; 3. X Sobětice – Jan, syn † Václava Svandrlíka[?] × Kateřina, dcera † Matěje Šáry[?]; 31. X Milčice[?] – Jakub, syn † Šimona Nováka z Mirkovic[?] × Anna, dcera † Václava Mareška[?]; Gimel ani Lažany nejsou)		nízká	claude-opus-5-5/medium 2026-12-15	
 57L	1756-10/11	J		(oddaní, přehledově: 7. XI Nepomuk – Jan Lerner[?] × Barbora, dcera Víta Kozauna[?]; 14. XI Klášter – Vít[?], syn † Matěje Kvardy × Dorota, dcera † Františka Klause; 14. XI Zahoří – Jiří, vdovec z Čečovic[?] × Rozina, dcera Vojtěcha Kabrhela[?]; 20. XI Nepomuk – Friedrich Rohnon[?] z Kláštera × Magdalena, dcera Vojtěcha Lejtla[?]; Gimel ani Lažany nejsou)		nízká	claude-opus-5-5/medium 2026-12-15	
 57R	1756-11	J		(oddaní, fol. 55, přehledově: Klášter – Vilém, syn † Václava Šimana × Rozina, dcera Vavřince Wanioreka[?]; Klášter – Jakub, syn † Martina Wlčka[?] × Dorota, dcera † Václava Šimana; ex Sedlice[?] – Jakub, syn † Vojtěcha Čejky[?] z Jelvic[?] × Markéta, dcera † Ondřeje Kozeluha[?]; Kokšín – Vojtěch Hošek[?] × Magdalena, dcera Matěje Zloka[?]; Gimel ani Lažany nejsou)		nízká	claude-opus-5-5/medium 2026-12-15	
+145R	1741	O		ženich: Kuborý Wawrzinec; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 6	střední	claude-opus-5-6/high 2026-12-24		1741 | Kuborý[?] Wawrzinec | 6
+145R	1741	O		ženich: Kubik Ssimon; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 7	vysoká	claude-opus-5-6/high 2026-12-24		1741 | Kubik Ssimon | 7
+145R	1741	O		ženich: Kotessowec Ján; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 7	vysoká	claude-opus-5-6/high 2026-12-24		1741 | Kotessowec Ján | 7
+145R	1741	O		ženich: Krussina Mateg; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 8	vysoká	claude-opus-5-6/high 2026-12-24		1741 | Krussina Mateg | 8
+145R	1741	O		ženich: Karmaz Pawel; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 8	střední	claude-opus-5-6/high 2026-12-24		1741 | Karmaz[?] Pawel | 8
+145R	1742	O		ženich: Kossan Ssebestian; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 10	střední	claude-opus-5-6/high 2026-12-24		1742 | Kossan[?] Ssebestian | 10
+145R	1742	O		ženich: Konssel Mateg; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 10	střední	claude-opus-5-6/high 2026-12-24		1742 | Konssel[?] Mateg | 10
+145R	1742	O		ženich: Kozák Jozef; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 11	vysoká	claude-opus-5-6/high 2026-12-24		1742 | Kozák Jozef | 11
+145R	1742	O		ženich: Kral Wogtech; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 11	vysoká	claude-opus-5-6/high 2026-12-24		1742 | Kral Wogtech | 11
+145R	1743	O		ženich: Kazaun Antonjn; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 13	střední	claude-opus-5-6/high 2026-12-24		1743 | Kazaun[?] Antonjn | 13
+145R	1743	O		ženich: Kocaurek Sladek Ondreg; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 14	střední	claude-opus-5-6/high 2026-12-24		1743 | Kocaurek[?] Sladek Ondreg | 14
+145R	1744	O		ženich: Kowarz Wogtech; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 16	vysoká	claude-opus-5-6/high 2026-12-24		1744 | Kowarz Wogtech | 16
+145R	1744	O		ženich: Krystl Ondreg; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 17	vysoká	claude-opus-5-6/high 2026-12-24		1744 | Krystl Ondreg | 17
+145R	1744	O		ženich: Kral Martin; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 17	vysoká	claude-opus-5-6/high 2026-12-24		1744 | Kral Martin | 17
+145R	1744	O		ženich: Kossan Jakub; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 19	střední	claude-opus-5-6/high 2026-12-24		1744 | Kossan[?] Jakub | 19
+145R	1744	O		ženich: Krzisstan Ján; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 19	vysoká	claude-opus-5-6/high 2026-12-24		1744 | Krzisstan Ján | 19
+145R	1744	O		ženich: Klaus Jozef; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 19	vysoká	claude-opus-5-6/high 2026-12-24		1744 | Klaus Jozef | 19
+145R	1745	O		ženich: Kagik Martin; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 19	střední	claude-opus-5-6/high 2026-12-24		1745 | Kagik[?] Martin | 19
+145R	1745	O		ženich: Kalabza Wit; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 20	vysoká	claude-opus-5-6/high 2026-12-24		1745 | Kalabza Wit | 20
+145R	1745	O		ženich: Krussina Mateg; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 20	vysoká	claude-opus-5-6/high 2026-12-24		1745 | Krussina Mateg | 20
+145R	1745	O		ženich: Kowarz Jakub; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 21	vysoká	claude-opus-5-6/high 2026-12-24		1745 | Kowarz Jakub | 21
+145R	1745	O		ženich: Kotessowec Jakub; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 22	vysoká	claude-opus-5-6/high 2026-12-24		1745 | Kotessowec Jakub | 22
+145R	1745	O		ženich: Kubik Martin; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 22	vysoká	claude-opus-5-6/high 2026-12-24		1745 | Kubik Martin | 22
+145R	1746	O		ženich: Kauzik Jakub; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 23	střední	claude-opus-5-6/high 2026-12-24		1746 | Kauzik[?] Jakub | 23
+145R	1746	O		ženich: Kubat Ján; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 24	vysoká	claude-opus-5-6/high 2026-12-24		1746 | Kubat Ján | 24
+145R	1747	O		ženich: Kolb Ján; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 25	vysoká	claude-opus-5-6/high 2026-12-24		1747 | Kolb Ján | 25
+145R	1748	O		ženich: Kolarz Mateg; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 29	vysoká	claude-opus-5-6/high 2026-12-24		1748 | Kolarz Mateg | 29
+145R	1748	O		ženich: Kral Kasspar; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 30	vysoká	claude-opus-5-6/high 2026-12-24		1748 | Kral Kasspar | 30
+145R	1748	O		ženich: Krussina Ján; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 31	vysoká	claude-opus-5-6/high 2026-12-24		1748 | Krussina Ján | 31
+145R	1749	O		ženich: Krussina Waclaw; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 32	vysoká	claude-opus-5-6/high 2026-12-24		1749 | Krussina Waclaw | 32
+145R	1749	O		ženich: Kryha Waclaw; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 32	střední	claude-opus-5-6/high 2026-12-24		1749 | Kryha[?] Waclaw | 32
+145R	1749	O		ženich: Krzehl Waclaw; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 34	střední	claude-opus-5-6/high 2026-12-24		1749 | Krzehl[?] Waclaw | 34
+145R	1749	O		ženich: Klaus Matauss; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 34	vysoká	claude-opus-5-6/high 2026-12-24		1749 | Klaus Matauss | 34
+145R	1749	O		ženich: Klaus Waclaw; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 34	vysoká	claude-opus-5-6/high 2026-12-24		1749 | Klaus Waclaw | 34
+145R	1750	O		ženich: Krussina Waclaw; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 34	vysoká	claude-opus-5-6/high 2026-12-24		1750 | Krussina Waclaw | 34
+145R	1750	O		ženich: Kubik Ondreg; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 36	vysoká	claude-opus-5-6/high 2026-12-24		1750 | Kubik Ondreg | 36
+145R	1750	O		ženich: Karmaz Ondreg; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 37	střední	claude-opus-5-6/high 2026-12-24		1750 | Karmaz[?] Ondreg | 37
+145R	1751	O		ženich: Kauzik Jozef; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 39	střední	claude-opus-5-6/high 2026-12-24		1751 | Kauzik[?] Jozef | 39
+145R	1753	O		ženich: Konssel Jakub; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 42	střední	claude-opus-5-6/high 2026-12-24		1753 | Konssel[?] Jakub | 42
+145R	1753	O		ženich: Karassek Wogtech; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 43	vysoká	claude-opus-5-6/high 2026-12-24		1753 | Karassek Wogtech | 43
+145R	1753	O		ženich: Kohaut Ján; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 43	vysoká	claude-opus-5-6/high 2026-12-24		1753 | Kohaut Ján | 43
+145R	1754	O		ženich: Kryha Wogtech; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 45	střední	claude-opus-5-6/high 2026-12-24		1754 | Kryha[?] Wogtech | 45
+145R	1754	O		ženich: Klaus Ondreg; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 46	vysoká	claude-opus-5-6/high 2026-12-24		1754 | Klaus Ondreg | 46
+145R	1754	O		ženich: Kowarz Wogtech; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 46	vysoká	claude-opus-5-6/high 2026-12-24		1754 | Kowarz Wogtech | 46
+145R	1754	O		ženich: Krzehl Wogtech; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 47	střední	claude-opus-5-6/high 2026-12-24		1754 | Krzehl[?] Wogtech | 47
+145R	1755	O		ženich: Kauzmek Ján; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 49	střední	claude-opus-5-6/high 2026-12-24		1755 | Kauzmek[?] Ján | 49
+145R	1755	O		ženich: Kubik Jakub; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 49	vysoká	claude-opus-5-6/high 2026-12-24		1755 | Kubik Jakub | 49
+145R	1755	O		ženich: Kowarz Jozef; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 50	vysoká	claude-opus-5-6/high 2026-12-24		1755 | Kowarz Jozef | 50
+145R	1755	O		ženich: Kus Bartolomeg; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 50	vysoká	claude-opus-5-6/high 2026-12-24		1755 | Kus Bartolomeg | 50
+145R	1755	O		ženich: Kral Tobiass; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 50	vysoká	claude-opus-5-6/high 2026-12-24		1755 | Kral Tobiass | 50
+144L	1741	O		ženich: Gezek Mateg; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 9	střední	claude-opus-5-6/high 2026-12-24		1741 | Gezek[?] Mateg | 9
+144L	1750	O		ženich: Gelinek Alexander; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 36	vysoká	claude-opus-5-6/high 2026-12-24		1750 | Gelinek Alexander | 36
+144L	1754	O		ženich: Gesikowsky Jozef; nevěsta: (neuvedena)	rejstřík nepomuk-19; fol. 45	střední	claude-opus-5-6/high 2026-12-24		1754 | Gesikowsky[?] Jozef | 45
+27R	1746-11-06	O	Soběsuky	ženich: Mathias Czanda; nevěsta: Maria Czerna ex mola Czerniniana	zápis v matrice (ne rejstřík); fol. 25r	vysoká	claude-opus-5-6/high 2026-12-24		Ex Sobiesuk | Anno 1746 die 6ta Novembris […] Mathiam Czanda | et Mariam Czerna ex mola Czerniniana
+27R	1746-11-06	O	mlýn Woduriana (Záhoří)	ženich: Wenceslaus Ginowetz; nevěsta: Catharina, dcera Fabiana Wodiera	zápis v matrice (ne rejstřík); fol. 25r	střední	claude-opus-5-6/high 2026-12-24		Ex Mola Woduriana[?] :/Zahorzj[?] | Anno 1746 die 6ta Novembris […] Wenceslaum Ginowetz | et Catharinam filiam Fabiani Wodiera
+27R	1746-11-19	O	Nepomuk	ženich: Franciscus Quadrat; nevěsta: Magdalena, vdova po Leonardu Quadratovi	zápis v matrice (ne rejstřík); fol. 25r	vysoká	claude-opus-5-6/high 2026-12-24		Ex Nepomuk | Anno 1746 die 19 9bris […] Franciscum Quadrat, et viduam | Magdalenam post + Leonardum Quadrat
+27R	1746-11-20	O	Kochzino	ženich: Thomas Zezulka; nevěsta: Barbara Razkova ex Czmelin	zápis v matrice (ne rejstřík); fol. 25r	střední	claude-opus-5-6/high 2026-12-24		Ex Kochzino[?] | Anno 1746 die 20 9bris […] Thomam Zezulka, et | Barbaram Razkova[?] ex Czmelin
+28L	1746-11-20	O	Mohelnice	ženich: vdovec Petrus Petais; nevěsta: Margarita, dcera Adama Wanieczka z Mohelnice	zápis v matrice (ne rejstřík); fol. 25v	střední	claude-opus-5-6/high 2026-12-24		Ex Mochelnitz | Anno 1746. 20 9bris […] Viduum Petrum Petais[?] et | Margaritam filiam Adami Wanieczek ex Mochelnitz
+28L	1747-01-28	O	Nepomuk	ženich: Joannes Kholb, měšťan sušický; nevěsta: Anna, dcera po + Simeonu Machovi, měšťanu nepomuckém	zápis v matrice (ne rejstřík); fol. 25v	vysoká	claude-opus-5-6/high 2026-12-24		Anno 1747. 28va Januarij […] Joannem Kholb civem | Suticensem protunc autem in labore constitutum socium apud Adal|bertum Riba, et Annam filiam relictam post + Simeonem Macha | civem Nepomucensem
+28L	1747-02-13	O	Záhoří	ženich: vdovec Josephus Jakubczik; nevěsta: Elisabetha Schlagchertova ex Zelvitz	zápis v matrice (ne rejstřík); fol. 25v	střední	claude-opus-5-6/high 2026-12-24		Ex Zachorzj | Anno 1747. 13 Februarij […] Josephum Jakubczik | viduum, et Elisabetham Schlagchertova[?] ex Zelvitz
+28L	1747-04-18	O	Nepomuk	ženich: Joannes Masal; nevěsta: Rosina, vdova kramolínská	zápis v matrice (ne rejstřík); fol. 25v	střední	claude-opus-5-6/high 2026-12-24		Ex Nepomuk. Mense Aprili | Anno 1747. 18 Aprilis […] Joannem | Masal[?], et Rosinam viduam Kramolinianam

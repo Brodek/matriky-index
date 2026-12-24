@@ -1,4 +1,4 @@
-snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
+snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
 30	1738-01-01	J	Otěšice (Vojtěšice)	Plotzar Karel	index Merklín 30, abecední seznam P, sloupce datum | jméno | ves | strana; „1. ledna 1738 Plotzar Karel, Vojtěšice, 15“	vysoká	claude-sonnet-5-5/xhigh 2026-11-06	
 30	1748-05-21	J	Otěšice (Vojtěšice)	Plotzar Karel	„21. května 1748 Plotzar Karel, Vojtěšice, 128“ | pravá strana	vysoká	claude-sonnet-5-5/xhigh 2026-11-06	
 30	1751-01-19	J	Otěšice (Vojtěšice)	Plocarová Kateřina	„19. ledna 1751 Plocarová Kateřina, Vojtěšice, 149“ | pravá strana	vysoká	claude-sonnet-5-5/xhigh 2026-11-06	
@@ -6,3 +6,29 @@ snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
 31L	1753–1760	J		rejstřík N, písmeno P (pokračování)	očima celá strana: Plocar Ondřej 17. 7. 1753 Vojtěšice fol. 175; Posar Ondřej 1753, Kryštof 1755 Kloušov; ostatní Pepný, Peyerová, Piller, Petrželka, Procházka, Princl, Pittr, Pexl, Paulíková, Polívka, Pösl, Penniklová, Praskovec; Vavřinec Plocar 1753–1760 není	vysoká	claude-opus-5-5/medium 2026-12-11	
 51L	1738–1750	J		rejstřík O 1736–1784, písmeno P (sloupce den oddavek | ženich | bydliště ženicha)	očima: Podráský Matyáš 1738 Ptenín, Procházka Ignác 1739, Procházka Václav 1740 Merklín, Pučelík Ondřej 1741, Paukart Matěj 1742 Vojtěšice, Pučelík Václav 1744, Pribán Josef 1747 Čelákovy, Petrželka Jiří 1748 Kloušov, Petz Jan 1749 Bukov[?], Piller Vavřinec 1749 Merklín, Piller Josef 1750 Ptenín; ženich Plocar není	vysoká	claude-opus-5-5/medium 2026-12-11	
 51R	1750–1776	J		rejstřík O, písmeno P (pokračování)	očima: 1750–1770 Písařík, Pepný, Possar, Polák, Prün, Pernikl, Pösl, Petrželka, Pavlík, Piller, Ponic, Pitler, Procházka; dodatky 1737 Reiter Václav vulgo Procházka, 1744 Princl Václav, 1771–1776 s nevěstami; ženich Plocar není	vysoká	claude-opus-5-5/medium 2026-12-11	
+49L	1741-11-07	O	Biřkov	ženich: Kreiza Šimon; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		7. listopadu 1741 | Kreiza Šimon | Biřkov
+49L	1742-01-23	O	Vojtěšice	ženich: Kulišan Vojtěch; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		23. ledna 1742 | Kulišan Vojtěch | Vojtěšice
+49L	1742-10-23	O	Ptenín	ženich: Kubeš Jakub; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		23. října 1742 | Kubeš Jakub | Ptenín
+49L	1743-10-29	O	Roupov	ženich: Kuželík Martin; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		29. října 1743 | Kuželík Martin | Roupov
+49L	1745-11-24	O	Chlum	ženich: Kalina Marek; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		24. listopadu 1745 | Kalina Marek | Chlum
+49L	1746-11-15	O	Merklín	ženich: Kastl Jiří; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		15. listopadu 1746 | Kastl Jiří | Merklín
+49L	1747-11-14	O	Merklín	ženich: Kastner Bartoloměj; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		14. listopadu 1747 | Kastner Bartoloměj | Merklín
+49L	1747-11-28	O	Vodokrt	ženich: Kokoška Vojtěch; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		28. listopadu 1747 | Kokoška Vojtěch | Vodokrt
+49L	1748-01-16	O	Merklín	ženich: Königsmark Václav; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		16. ledna 1748 | Königsmark Václav | Merklín
+49L	1748-02-27	O	Biřkov	ženich: Koláček Tomáš; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia; obec opravena ze škrtnutého „Soběkury“	vysoká	claude-opus-5-6/high 2026-12-24		27. února 1748 | Koláček Tomáš | Biřkov
+49L	1748-05-07	O	Soběkury	ženich: Klička Petr; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		7. května 1748 | Klička Petr | Soběkury
+49L	1749-06-24	O	Křenice	ženich: Kořan Petr; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		24. června 1749 | Kořan Petr | Křenice
+49L	1749-10-28	O	Buková	ženich: Kastner Michal; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		28. října 1749 | Kastner Michal | Buková
+49L	1750-01-27	O	Trnčí	ženich: Kuncl Jan; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		27. ledna 1750 | Kuncl Jan | Trnčí
+49L	1750-04-21	O	Soběkury	ženich: Kubát Matouš; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		21. dubna 1750 | Kubát Matouš | Soběkury
+49L	1750-05-18	O	Čelákovy	ženich: Kastner Jáchim; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		18. května 1750 | Kastner Jáchim | Čelákovy
+49L	1751-09-07	O	Dobřany	ženich: Kader Josef; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		7. září 1751 | Kader Josef | Dobřany
+49L	1751-10-05	O	Křenice	ženich: Krauz Šebastián; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		5. října 1751 | Krauz Šebastián | Křenice
+49L	1751-10-25	O	Merklín	ženich: Kura Antonín; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		25. října 1751 | Kura Antonín | Merklín
+49L	1751-11-23	O	Křenice	ženich: Kučera Matěj; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		23. listopadu 1751 | Kučera Matěj | Křenice
+49L	1753-11-19	O	Kloušov	ženich: Kučera Matouš; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		19. listopadu 1753 | Kučera Matouš | Kloušov
+49L	1754-02-11	O	Kloušov	ženich: Kučera Adam; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		11. února 1754 | Kučera Adam | Kloušov
+49L	1754-10-29	O	Ptenín	ženich: Kuner Volfgang; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		29. října 1754 | Kuner Volfgang | Ptenín
+49R	1750-02-03	O	Ježovy	ženich: Kubeš Šimon; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia; dodatek mezi roky 1770 a 1771	vysoká	claude-opus-5-6/high 2026-12-24		3. února 1750 | Kubeš Šimon | Ježovy
+47L	1741-05-02	O	Ptenín	ženich: Gabriel Petr; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		2. května 1741 | Gabriel Petr | Ptenín
+47L	1746-11-22	O	Buková	ženich: Geiger Jakub; nevěsta: (neuvedena)	rejstřík merklin-30; bez folia	vysoká	claude-opus-5-6/high 2026-12-24		22. listopadu 1746 | Geiger Jakub | Buková
