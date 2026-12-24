@@ -4,7 +4,7 @@ Stav k 24. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5098 knih** (matrika 4940, sčítání lidu 73, pozemková kniha 34, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **32 765 stran** převedených strojově (PERO OCR), **6 602 671 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **295 387 zápisů přečtených očima**: narození 123209, sňatky 55348, úmrtí 105613, převody gruntů 1318, soupisy 5889, katastrální mapy 42, jiné 3968
+- **295 389 zápisů přečtených očima**: narození 123211, sňatky 55348, úmrtí 105613, převody gruntů 1318, soupisy 5889, katastrální mapy 42, jiné 3968
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -1794,7 +1794,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Sbírka matrik Východočeského kraje, sign.: 5253 (poř.č. 11571), 7.1762-4.1783](https://aron.vychodoceskearchivy.cz/apu/d64c5759-0c2d-4419-a774-a5bf016a2ddd) | matrika | 1157–1783 |  |  | 1 (N 1) |
 | [Sbírka matrik Východočeského kraje, sign.: R 13-10 (poř.č. 13310), 12.1822-1848](https://aron.vychodoceskearchivy.cz/apu/d655c857-1c08-412d-b506-d34fed3c91e3) | matrika | 1331–1848 |  |  | 3 (Z 3) |
 | [Sbírka matrik Východočeského kraje, sign.: 115-6 (poř.č. 7999), 1752-1774 – římskokatolická matrika NAROZENÝCH, ODDANÝCH, farnost Nový Bydžov (Barchůvek, Bydžovská Lhotka, Chudonice, Libeň, Luková, Měník, Nový Bydžov, Vysočany, Zadražany, Zachrašťany, Zábědov) + filiální obvod Metličany (Humburky, Králíky, Metličany, Prasek, Sloupno, Zdechovice) O do 11.1774, fol. 428-446 n](https://aron.vychodoceskearchivy.cz/apu/d6a16708-3a03-4cef-bd29-2f4d55fbce61) | matrika | 1752–1774 |  |  | 12 (N 7 O 5) |
-| [Sbírka matrik Východočeského kraje, sign.: 2553 (poř.č. 10850), 1694-1742](https://aron.vychodoceskearchivy.cz/apu/d8a6a55c-6e6d-4b2b-b38f-52d7bb0e9fe4) | matrika |  |  |  | 6 (N 4 O 2) |
+| [Sbírka matrik Východočeského kraje, sign.: 2553 (poř.č. 10850), 1694-1742](https://aron.vychodoceskearchivy.cz/apu/d8a6a55c-6e6d-4b2b-b38f-52d7bb0e9fe4) | matrika |  |  |  | 8 (N 6 O 2) |
 | [Horní Roveň N, O, Z 1706–1780, sign. 517](https://aron.vychodoceskearchivy.cz/apu/d8cdf2e7-3972-478e-a29b-616801efa265) | matrika | 1706–1780 |  |  | 19 (N 10 O 9) |
 | [Sbírka matrik Východočeského kraje, sign.: 2359 (poř.č. 6344), 1744-1779](https://aron.vychodoceskearchivy.cz/apu/d9225db2-ffae-42ed-8081-51f9c70490fc) | matrika | 1744–1779 |  |  | 6 (N 6) |
 | [Sbírka matrik Východočeského kraje, sign.: 104-8 (poř.č. 7204), 1784-1828 – římskokatolická matrika ZEMŘELÝCH, Mlázovice (od 8.1784), Šárovcova Lhota (od 7.1784), Mezihoří (od 2.1785)](https://aron.vychodoceskearchivy.cz/apu/d92f78e0-8c61-48ba-b4a3-6175ec652644) | matrika | 1784–1828 |  |  | 4 (Z 4) |
