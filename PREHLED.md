@@ -2,9 +2,9 @@
 
 Stav k 24. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **4924 knih** (matrika 4768, sčítání lidu 73, pozemková kniha 33, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **4925 knih** (matrika 4769, sčítání lidu 73, pozemková kniha 33, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **32 216 stran** převedených strojově (PERO OCR), **6 539 140 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **203 035 zápisů přečtených očima**: narození 86168, sňatky 36265, úmrtí 70114, převody gruntů 1315, soupisy 5888, katastrální mapy 42, jiné 3243
+- **203 037 zápisů přečtených očima**: narození 86170, sňatky 36265, úmrtí 70114, převody gruntů 1315, soupisy 5888, katastrální mapy 42, jiné 3243
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -638,7 +638,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žinkovy 10](https://www.portafontium.eu/register/soap-pn/zinkovy-10) | matrika | 1740–1820 |  |  | 5 (J 5) |
 | [Žinkovy 12](https://www.portafontium.eu/register/soap-pn/zinkovy-12) | matrika | 1740–1784 |  |  | 9 (J 9) |
 
-## SOA Zámrsk – Východočeské archivy (ARON) (1297)
+## SOA Zámrsk – Východočeské archivy (ARON) (1298)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -646,6 +646,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Vysoké Mýto N/Z/O 1718–1736, sign. 2278](https://aron.vychodoceskearchivy.cz/apu/003860bb-43a1-4ab5-aa09-ee5c636b79e5) | matrika | 1718–1736 |  |  | 1 (N 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 1300 (poř.č. 6456), 1735-8.1763](https://aron.vychodoceskearchivy.cz/apu/0042c435-fb11-4c74-88c1-b3cf903e16a9) | matrika | 1735–1763 | 448 | 123184 | 23 (J 1 N 22) |
 | [Sbírka matrik Východočeského kraje, sign.: 101-14 (poř.č. 7075), 1743-1803 – římskokatolická matrika ZEMŘELÝCH, farnost (Bezník, Borek, Červená Třemešná, Dachovy, Dobeš, Chroustov, Jahodná, Lukaveček, Miletín, Miletínek, Rohoznice, Tetín, Trotinka, Vidoň, Vlkanov, Želejov) do 10.1784, Bezník (od 2.1785), Borek (3.1785-4.1802), Chroustov (od 2.1785), Dobeš (od 6.1785), Lukave](https://aron.vychodoceskearchivy.cz/apu/0084c9cf-fc72-4039-9245-7a37a5ec0b60) | matrika | 1743–1803 |  |  | 1 (Z 1) |
+| [Sbírka matrik Východočeského kraje, sign.: 2563 (poř.č. 10863), 1805-1826](https://aron.vychodoceskearchivy.cz/apu/012deee5-d767-4221-b958-bfb676d75f4f) | matrika |  |  |  | 1 (N 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 115-2 (poř.č. 7995), 1659-1679 – římskokatolická matrika NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost Nový Bydžov (Barchůvek, Bydžovská Lhotka, Chudonice, Libeň, Luková, Měník, Nový Bydžov, Vysočany, Zadražany, Zachrašťany) + filiální obvod Metličany (Humburky, Metličany, Prasek, Sloupno, …](https://aron.vychodoceskearchivy.cz/apu/01a361e0-ccb3-4e8f-86b3-3908e55cb6d0) | matrika | 1659–1679 |  |  | 1 (N 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 117-14 (poř.č. 8109), 1771-1787 – římskokatolický index NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost Nový Hrádek (Borová, Dlouhé, Nový Hrádek, Rzy, Sněžné, Tis) + filiální obvod Slavoňov](https://aron.vychodoceskearchivy.cz/apu/01a73cb2-72e9-482f-988f-10ca2e8ecd79) | matrika | 1771–1787 |  |  | 29 (J 29) |
 | [Sbírka matrik Východočeského kraje, sign.: 574 (poř.č. 2329), 1784-1801](https://aron.vychodoceskearchivy.cz/apu/020a6ca3-37bf-429c-b428-f8b44f135bcb) | matrika | 1784–1801 | 187 | 29025 | 2 (N 2) |
@@ -1736,7 +1737,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Holice Z sign. 483 (Sbírka matrik Východočeského kraje)](https://aron.vychodoceskearchivy.cz/apu/ddc63151-c793-49c9-9c1a-693c13805ccf) | matrika | 1785–1824 |  |  | 1 (J 1) |
 | [Sbírka matrik Východočeského kraje, sign.: R 13-9046 (poř.č. 13312), 5.1895-1.1943](https://aron.vychodoceskearchivy.cz/apu/ddf9f7a3-9d83-4762-a945-ad90a3a24812) | matrika | 1331–1943 |  |  | 1 (Z 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 53-7391 (poř.č. 3745), 1862-1901](https://aron.vychodoceskearchivy.cz/apu/de70c7f8-41f5-4784-86b6-bba8792bb4e1) | matrika | 1862–1901 |  |  | 1 (O 1) |
-| [Sbírka matrik Východočeského kraje, sign.: 572 (poř.č. 2327), 1719-1758](https://aron.vychodoceskearchivy.cz/apu/de8fd559-3801-4ae3-a6ac-7f5317c9a38b) | matrika | 1719–1758 | 436 | 72430 | 22 (N 13 O 7 Z 2) |
+| [Sbírka matrik Východočeského kraje, sign.: 572 (poř.č. 2327), 1719-1758](https://aron.vychodoceskearchivy.cz/apu/de8fd559-3801-4ae3-a6ac-7f5317c9a38b) | matrika | 1719–1758 | 436 | 72430 | 23 (N 14 O 7 Z 2) |
 | [Sbírka matrik Východočeského kraje, sign.: 364 (poř.č. 11291), 1784-1801](https://aron.vychodoceskearchivy.cz/apu/de935fe4-a128-4474-b5ed-e22302b2eda3) | matrika | 1129–1801 |  |  | 3 (N 3) |
 | [Okresní úřad Nový Bydžov, inv. č.: 1325, 1900 – Šaplava čp. 1-19, 21-58](https://aron.vychodoceskearchivy.cz/apu/de94f385-0633-4ac2-8ee2-97eb7f9124b8) | sčítání lidu | 1900 |  |  | 1 (S 1) |
 | [Sbírka matrik Východočeského kraje, sign.: M-6 1592 (poř.č. 4723), 1759-1785](https://aron.vychodoceskearchivy.cz/apu/debfa908-8c83-4f62-a358-6d5319ef8530) | matrika | 1592–1785 |  |  | 2 (N 1 O 1) |
