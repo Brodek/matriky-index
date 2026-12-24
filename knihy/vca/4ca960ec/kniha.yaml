@@ -6,3 +6,31 @@ roky: "1771–1784"
 url: "https://aron.vychodoceskearchivy.cz/apu/4ca960ec-200c-424d-b0f5-dae071a38475"
 obsah: "snímek = číslo snímku na portálu"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+ocr:
+- soubor: "ocr-pp6start-4ca960ec-r1.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6start-4ca960ec-r1: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) bez doladění; soubor modelu sha256 3108259779f5abfe"
+  nastaveni: "startovní model bez doladění; na 55 kontrolních řádcích přesnost znaků 83,6 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-23"
+  snimky: "3–79"
+  stranek: 77
+  radku: 25586
+  poznamka: "jen úseky jedné ruky (3R – 79R); souřadnice v pixelech obrázku (viz stranky-pp6start-4ca960ec-r1.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6start-4ca960ec-r2.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6start-4ca960ec-r2: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) bez doladění; soubor modelu sha256 3108259779f5abfe"
+  nastaveni: "startovní model bez doladění; na 54 kontrolních řádcích přesnost znaků 78,4 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-23"
+  snimky: "80–107"
+  stranek: 28
+  radku: 7935
+  poznamka: "jen úseky jedné ruky (80L – 107L); souřadnice v pixelech obrázku (viz stranky-pp6start-4ca960ec-r2.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6start-4ca960ec-r3.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6start-4ca960ec-r3: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) bez doladění; soubor modelu sha256 3108259779f5abfe"
+  nastaveni: "startovní model bez doladění; úsek ruky určený podle stylu písma"
+  datum: "2026-12-23"
+  snimky: "107–113"
+  stranek: 7
+  radku: 733
+  poznamka: "jen úseky jedné ruky (107R – 113R); souřadnice v pixelech obrázku (viz stranky-pp6start-4ca960ec-r3.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
