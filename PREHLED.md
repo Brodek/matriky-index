@@ -4,7 +4,7 @@ Stav k 24. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **4951 knih** (matrika 4795, sčítání lidu 73, pozemková kniha 33, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **32 216 stran** převedených strojově (PERO OCR), **6 539 140 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **203 135 zápisů přečtených očima**: narození 86211, sňatky 36291, úmrtí 70145, převody gruntů 1315, soupisy 5888, katastrální mapy 42, jiné 3243
+- **203 150 zápisů přečtených očima**: narození 86220, sňatky 36292, úmrtí 70150, převody gruntů 1315, soupisy 5888, katastrální mapy 42, jiné 3243
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -426,11 +426,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Potvorov 13, Matrika narozených Matrika oddaných Matrika zemřelých Index narozených Index oddaných Index zemřelých](https://www.portafontium.eu/register/soap-pn/potvorov-13) | matrika |  |  |  | 2 (N 1 O 1) |
 | [Potvorov 14, Matrika narozených Matrika oddaných Matrika zemřelých Index narozených Index oddaných Index zemřelých](https://www.portafontium.eu/register/soap-pn/potvorov-14) | matrika |  |  |  | 1 (O 1) |
 | [Předslav 08, Matrika narozených Matrika oddaných Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/predslav-08) | matrika |  |  |  | 2 (N 1 O 1) |
-| [Přeštice 01, Matrika narozených Matrika oddaných Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/prestice-01) | matrika |  |  |  | 13 (N 3 O 4 Z 6) |
-| [Přeštice 02](https://www.portafontium.eu/register/soap-pn/prestice-02) | matrika | 1722–1756 | 143 | 15779 | 12 (N 4 O 2 Z 6) |
+| [Přeštice 01, Matrika narozených Matrika oddaných Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/prestice-01) | matrika |  |  |  | 22 (N 8 O 5 Z 9) |
+| [Přeštice 02](https://www.portafontium.eu/register/soap-pn/prestice-02) | matrika | 1722–1756 | 143 | 15779 | 17 (N 8 O 2 Z 7) |
 | [Přeštice 03, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/prestice-03) | matrika |  |  |  | 4 (N 4) |
 | [Přeštice 04, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/prestice-04) | matrika |  |  |  | 2 (O 2) |
-| [Přeštice 05, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/prestice-05) | matrika |  |  |  | 3 (Z 3) |
+| [Přeštice 05, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/prestice-05) | matrika |  |  |  | 4 (Z 4) |
 | [Přeštice 08, Matrika narozených Matrika oddaných Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/prestice-08) | matrika |  |  |  | 2 (O 2) |
 | [Přeštice 19, Matrika narozených Matrika oddaných Matrika zemřelých Index narozených Index oddaných Index zemřelých](https://www.portafontium.eu/register/soap-pn/prestice-19) | matrika |  |  |  | 1 (N 1) |
 | [Přeštice 20, Matrika narozených Matrika oddaných Matrika zemřelých Index narozených Index oddaných Index zemřelých](https://www.portafontium.eu/register/soap-pn/prestice-20) | matrika |  |  |  | 10 (N 2 O 1 Z 7) |
