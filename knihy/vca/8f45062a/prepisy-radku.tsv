@@ -223,3 +223,7 @@ snimek	soubor	strana	x	y	sirka	vyska	sirka_obrazku	vyska_obrazku	text	jistota	uc
 72	8f45062a_0072	L	507	837	2232	128	5636	4453	gezimæ qvemadmodum et attestatum ex territorio Mikolovicensj produxit	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
 72	8f45062a_0072	L	507	916	2232	127	5636	4453	nullôqve detectô impedimentô Canonicô qvominus liberè Contrahere possent.	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
 72	8f45062a_0072	L	507	1016	2232	128	5636	4453	Annô 1770 die 20ma mensis Februarij Contraxit matrimonium per verba de præsenti	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-23	
+7	8f45062a_0007	L	316	305	1093	64	2818	2227	fuit Joannes Tluczhorz, testes Joannes Swoboda, et Magdalena uxor Mathiæ	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-24	zpřesněné čtení: Tluczhorz, dříve Fluyhorz
+35	8f45062a_0035	L	282	437	1116	73	2818	2227	Zaczek et uxoris ejus Magdalenæ parentum ex pago Soprcz Subditorum Dominio Pardu	jistá	trenink	r1	chalda + claude-opus-5-6/medium 2026-12-24	zpřesněné čtení: Zaczek, dříve Zaiczek
+22	8f45062a_0022	L	282	404	1094	82	2818	2227	Georgij Knižek et uxoris ejus Dorotheæ parentum ex pago Kassalicz Subditorum	nejistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-24	zpřesněné čtení: Knižek, dříve Kruczek
+88	8f45062a_0088	L	282	288	1094	76	2818	2227	Annô 1767 die 24tâ Decembris Josephus filius Joannis Zaczek ex pago Soprcz inqvilinj	jistá	kontrola	r1	chalda + claude-opus-5-6/medium 2026-12-24	zpřesněné čtení: Zaczek, dříve Zaiczek
