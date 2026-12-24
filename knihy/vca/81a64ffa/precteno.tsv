@@ -1,6 +1,6 @@
-snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
-103	1785-02-07	Z	Tis 18	zemřelý: Kateřina Taurkowa	60 let; stářím; kaplan František Bukwarz	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)	
-109	1791-06-12	Z	Tis 18	zemřelý: František Taurek	40 let; horká zimnice; kaplan František Zamisch	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)	
-98	1790-05-22	Z	Proseč 3	zemřelý: Tomáš Kotiara	63 let; zápal plic; kaplan František Zamisch	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)	
-36	1785-01-21	Z	Jiříkov 8	zemřelý: Mařena Bartowa	75 let; stářím; kaplan František Bukwarz	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)	
-38	1791-06-23	Z	Jiříkov 8	zemřelý: Matěj Barta	54 let; souchotiny; kaplan František Zamisch	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)	
+snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
+103	1785-02-07	Z	Tis 18	zemřelý: Kateřina Taurkowa	60 let; stářím; kaplan František Bukwarz	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)		1785.|Unor|7.|18|Katerżyna Taurko|wa.|1|1|60|Starost wieku|Frantissek Bukwarz|Kaplan Haabrsky
+109	1791-06-12	Z	Tis 18	zemřelý: František Taurek	40 let; horká zimnice; kaplan František Zamisch	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)		Junii 12.|18|Frantissek Taurek.|1.|1.|40 let|Horkau Zymnicy.|P. Francis: Zamisch Capell:
+98	1790-05-22	Z	Proseč 3	zemřelý: Tomáš Kotiara	63 let; zápal plic; kaplan František Zamisch	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)		May 22.|3.|Tomass Kotiara|1.|1.|63 leta|Zapalenina plic.|P. Francis: Zamisch Capell:
+36	1785-01-21	Z	Jiříkov 8	zemřelý: Mařena Bartowa	75 let; stářím; kaplan František Bukwarz	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)		Ledna|21|8|Marzena Bartowa|1|1|75|Starost|Frantissek Bukwarz|Kaplan Haabrsky
+38	1791-06-23	Z	Jiříkov 8	zemřelý: Matěj Barta	54 let; souchotiny; kaplan František Zamisch	vysoká	Martin Buchta + claude-opus-5-6/high (z rodokmenu, přeneseno 2026-12-24)		Junij 23.|8.|Matieg Barta|1.|1.|54 leta|Idem Capell: Zamisch|Sauchotiny.
