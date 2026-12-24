@@ -3,8 +3,8 @@
 Stav k 24. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5153 knih** (matrika 4987, sčítání lidu 73, pozemková kniha 42, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
-- **32 765 stran** převedených strojově (PERO OCR), **6 602 671 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **300 336 zápisů přečtených očima**: narození 125534, sňatky 56222, úmrtí 107330, převody gruntů 1339, soupisy 5889, katastrální mapy 42, jiné 3980
+- **32 855 stran** převedených strojově (PERO OCR), **6 607 958 řádků** strojového textu – nekontrolovaný, slouží k hledání
+- **300 389 zápisů přečtených očima**: narození 125544, sňatky 56253, úmrtí 107330, převody gruntů 1339, soupisy 5889, katastrální mapy 42, jiné 3992
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -414,8 +414,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Planá (PS) 25, Matrika narozených](https://www.portafontium.eu/register/soap-pn/plana-ps-25) | matrika |  |  |  | 1 (N 1) |
 | [Planá (PS) 29, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/plana-ps-29) | matrika |  |  |  | 2 (N 2) |
 | [Planá (PS) 32, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/plana-ps-32) | matrika |  |  |  | 1 (Z 1) |
-| [Plánice 03](https://www.portafontium.eu/register/soap-pn/planice-03) | matrika | 1690–1704 |  |  | 189 (O 189) |
-| [Plánice 04](https://www.portafontium.eu/register/soap-pn/planice-04) | matrika | 1705–1720 |  |  | 264 (O 264) |
+| [Plánice 03](https://www.portafontium.eu/register/soap-pn/planice-03) | matrika | 1690–1704 | 31 | 1681 | 202 (J 10 N 3 O 189) |
+| [Plánice 04](https://www.portafontium.eu/register/soap-pn/planice-04) | matrika | 1705–1720 | 59 | 3606 | 272 (J 1 N 7 O 264) |
 | [Plánice 05](https://www.portafontium.eu/register/soap-pn/planice-05) | matrika | 1720–1770 |  |  | 701 (N 5 O 696) |
 | [Plzeň 011, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/plzen-011) | matrika |  |  |  | 1 (N 1) |
 | [Plzeň 017, Matrika narozených](https://www.portafontium.eu/register/soap-pn/plzen-017) | matrika |  |  |  | 1 (N 1) |
@@ -2593,7 +2593,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Záboří nad Labem 24, N (oddíl Vinařice)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/8659) | matrika |  |  |  | 1 (N 1) |
 | [Záboří nad Labem 26 – N 1847–1868, O 1847–1869, Z 1847–1892, Bernardov (římskokatolická farnost Záboří nad Labem)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/8661) | matrika | 1847–1892 |  |  | 2 (Z 2) |
 | [Mladá Boleslav 53 – N O Z Podvinec (a Vinec) 1786–1817](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/8739) | matrika | 1786–1817 |  |  | 3 (N 2 O 1) |
-| [Zbečno 01 (8790)](https://ebadatelna.soapraha.cz/d/8790/) | matrika | 1658–1714 |  |  | 1855 (J 153 N 1324 O 105 Z 273) |
+| [Zbečno 01 (8790)](https://ebadatelna.soapraha.cz/d/8790/) | matrika | 1658–1714 |  |  | 1887 (J 154 N 1324 O 136 Z 273) |
 | [Zbečno 02 (8792)](https://ebadatelna.soapraha.cz/d/8792/) | matrika | 1715–1724 |  |  | 55 (J 16 N 18 O 7 Z 14) |
 | [Zbečno 03 (8794)](https://ebadatelna.soapraha.cz/d/8794/) | matrika |  |  |  | 73 (J 7 N 6 O 6 Z 54) |
 | [Mnichovo Hradiště 03 (řkt. farnost Mnichovo Hradiště), 1769–1788](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/8814) | matrika | 1769–1788 |  |  | 1 (N 1) |
