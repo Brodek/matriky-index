@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "stary-plzenec-45"
+nazev: "Starý Plzenec 45"
+druh: "matrika"
+farnost: "Starý Plzenec"
+roky: "1708–1945"
+obsah: "index oddaných (Index copulatorum) podle ženicha s nevěstou, místem, dnem a listem; snímek = pořadí snímku na portálu; zatím jen vybrané strany"
+url: "https://www.portafontium.eu/register/soap-pn/stary-plzenec-45"
+poznamka: "Přečteny oddíly G (od 1713, sn. 28) a K (1725–1759, sn. 42)."
+import:
+  prefix: "stary-plzenec-45"

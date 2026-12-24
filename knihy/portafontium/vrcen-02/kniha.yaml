@@ -6,6 +6,7 @@ farnost: "Vrčeň"
 roky: "1660–1697"
 obsah: "N, O a Z; vybrané oddací snímky 35–36"
 url: "https://www.portafontium.eu/register/soap-pn/vrcen-02"
+poznamka: "zápisy přečtené očima: oddaní 1666–1667 (sn. 35–36)"
 ocr:
 - soubor: "ocr-spolecny-1223.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"

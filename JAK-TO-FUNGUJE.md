@@ -137,8 +137,8 @@ adresa pro zprávu se po odeslání smaže, nejpozději po 180 dnech. O úseky m
 
 - **Kontrola dat** (`tools/kontrola.py`) běží u každého pull requestu a dá mu štítek:
   - `kontrola-chyby` – formát, povinná pole, lhůty, změněné nebo smazané řádky; opraví autor;
-  - `k-posouzeni` – bez chyb, ale pár míst nechává na správci (rok mimo roky knihy, slovo příbuzenství, nové jméno
-    čtenáře, strojové čtení …); opravovat nic netřeba;
+  - `k-posouzeni` – bez chyb, ale pár míst nechává na správci (slovo příbuzenství, nové jméno čtenáře, hodně nízké
+    jistoty …); opravovat nic netřeba;
   - `kontrola-ok` – bez chyb i bez bodů k posouzení.
 - **Správce** pull request projde a namátkou porovná několik řádků se skeny. Pull requesty z issue slučuje vždy
   správce.

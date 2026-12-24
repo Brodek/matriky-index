@@ -6,6 +6,7 @@ farnost: "Vrčeň"
 roky: "1729–1784"
 obsah: "N, O a Z; vybrané oddací snímky 5–115"
 url: "https://www.portafontium.eu/register/soap-pn/vrcen-10"
+poznamka: "zápisy přečtené očima: oddaní 1729–1745 (sn. 5–42) a XI 1754 – X 1760 (sn. 63–74)"
 ocr:
 - soubor: "ocr-spolecny-1223.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"

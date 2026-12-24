@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "klatovy-57"
+nazev: "Klatovy 57"
+druh: "matrika"
+farnost: "Klatovy"
+roky: "1648–1748"
+obsah: "rejstřík oddaných 1648–1748 podle ženicha, roky jen rozsahem sloupce; snímek = pořadí snímku na portálu; zatím jen vybrané strany"
+url: "https://www.portafontium.eu/register/soap-pn/klatovy-57"
+poznamka: "Přečteny oddíly K a G kolem let 1735–1748."
+import:
+  prefix: "klatovy-57"

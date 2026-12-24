@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "vreskovice-06"
+nazev: "Vřeskovice 06"
+druh: "matrika"
+farnost: "Vřeskovice"
+roky: "1744–1786"
+obsah: "O (snímky 3–90), česky; snímek = pořadí snímku na portálu; zatím jen vybrané úseky"
+url: "https://www.portafontium.eu/register/soap-pn/vreskovice-06"
+poznamka: "Přečteny oddaní, snímky 3–15 (21. 6. 1744 – 19. 11. 1748), po zápisech s doslovným textem."
+import:
+  prefix: "vreskovice-06"
