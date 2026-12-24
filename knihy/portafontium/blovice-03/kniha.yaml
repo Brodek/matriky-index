@@ -1,0 +1,10 @@
+archiv: "portafontium"
+kniha: "blovice-03"
+nazev: "Blovice 03"
+druh: "matrika"
+farnost: "Blovice"
+roky: "1721–1755"
+obsah: "N 1721–1755 s rejstříkem křtů (snímky 178–197); snímek = pořadí snímku na portálu"
+url: "https://www.portafontium.eu/register/soap-pn/blovice-03"
+import:
+  prefix: "blovice-03"

@@ -1,0 +1,10 @@
+archiv: "portafontium"
+kniha: "zinkovy-10"
+nazev: "Žinkovy 10"
+druh: "matrika"
+farnost: "Žinkovy"
+roky: "1740–1820"
+obsah: "rejstřík oddaných podle ženicha B–Z; snímek = pořadí snímku na portálu"
+url: "https://www.portafontium.eu/register/soap-pn/zinkovy-10"
+import:
+  prefix: "zinkovy-10"

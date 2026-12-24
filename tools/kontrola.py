@@ -63,6 +63,8 @@ def hlavicka_precteno(radek):
     """Je řádek (seznam buněk) platnou hlavičkou precteno.tsv?"""
     plna = HLAVICKY["precteno.tsv"]
     return POVINNE_SLOUPCE <= len(radek) <= len(plna) and radek == plna[:len(radek)]
+# Knihy z pull requestu #197, založeného dřív, než byl doslovný text u čtení modelem povinný.
+BEZ_POVINNEHO_TEXTU = ("vca/23efb07e", "vca/cb9cbdda")
 # Doklad výkladu: zápis v precteno.tsv, „<archiv>/<kniha>/<snimek> <datum> (popis)“; víc dokladů oddělených „; “.
 DOKLAD = re.compile(r"^([^/\s]+)/([^/\s]+)/([^/\s]+) (\S+)(?: \((.+)\))?$")
 # Výklad s nízkou jistotou je domněnka, ne doložená chyba písaře.
@@ -612,7 +614,8 @@ def kontrola_tsv(p, hlavicka, h, pridane=None):
                              f"{url_zaopava(odkaz) or 'https://digi.archives.cz/da/permalink/<id>'}")
             text = r[9] if len(r) > 9 else ""
             # Jen u přidaných řádků: většina zápisů v indexu doslovný text nemá a celý index by touto kontrolou neprošel.
-            if not text.strip() and cetl_model(cetl):
+            vyjimka = p.parent.relative_to(KNIHY).as_posix() in BEZ_POVINNEHO_TEXTU
+            if not text.strip() and cetl_model(cetl) and not vyjimka:
                 h.chyba(kde, "u čtení jazykovým modelem je sloupec text povinný: celý zápis doslovně, konec každého "
                              "řádku zápisu „|“ (docs/FORMAT.md)")
             elif len(text) > 100 and "|" not in text:

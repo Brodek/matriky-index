@@ -1,0 +1,54 @@
+archiv: "vca"
+kniha: "5418d9bc"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 1376 (poř.č. 5881), 1747-1765"
+farnost: "Lázně Bohdaneč"
+roky: "1747–1765"
+url: "https://aron.vychodoceskearchivy.cz/apu/5418d9bc-af6b-4cd5-adc4-46d21e586c90"
+obsah: "snímek = číslo snímku na portálu"
+poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+ocr:
+- soubor: "ocr-pp6start-5418d9bc-r6.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6start-5418d9bc-r6: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) bez doladění; soubor modelu sha256 3108259779f5abfe"
+  nastaveni: "startovní model bez doladění; úsek ruky určený podle stylu písma"
+  datum: "2026-12-22"
+  snimky: "87–92"
+  stranek: 6
+  radku: 1044
+  poznamka: "jen úseky jedné ruky (87R – 92L); souřadnice v pixelech obrázku (viz stranky-pp6start-5418d9bc-r6.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-5418d9bc-r1.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-5418d9bc-r1: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 88cd0be27937d18c"
+  nastaveni: "doladěno na 49 řádcích (strany 194L, 333R, 346L; přepis chalda + claude-opus-5-6/high) od modelu sha256 3108259779f5abfe, 20 epoch; na 17 kontrolních řádcích přesnost znaků 83,8 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-22"
+  snimky: "185–204, 332–353, 355"
+  stranek: 43
+  radku: 4183
+  poznamka: "jen úseky jedné ruky (185R – 188L; 188R – 204R; 332L – 340R; 340R – 345R; 345R – 355R); souřadnice v pixelech obrázku (viz stranky-pp6-5418d9bc-r1.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-5418d9bc-r3.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-5418d9bc-r3: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 8ff5cbe18f5ffea4"
+  nastaveni: "doladěno na 41 řádcích (strany 170L, 178R, 331L; přepis chalda + claude-opus-5-6/medium) od modelu sha256 3108259779f5abfe, 20 epoch; na 19 kontrolních řádcích přesnost znaků 79,9 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-23"
+  snimky: "164–185, 204, 330–331, 420–425"
+  stranek: 31
+  radku: 2807
+  poznamka: "jen úseky jedné ruky (164R – 185R; 204R – 331R; 420R – 425R); souřadnice v pixelech obrázku (viz stranky-pp6-5418d9bc-r3.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-5418d9bc-r2.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-5418d9bc-r2: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 568b2c600996d74e"
+  nastaveni: "doladěno na 45 řádcích (strany 371L, 389R, 408L; přepis chalda + claude-opus-5-6/medium) od modelu sha256 3108259779f5abfe, 20 epoch; na 18 kontrolních řádcích přesnost znaků 88,0 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-23"
+  snimky: "358–420"
+  stranek: 63
+  radku: 8966
+  poznamka: "jen úseky jedné ruky (358R – 363R; 363R – 381R; 381R – 403R; 404L – 420R); souřadnice v pixelech obrázku (viz stranky-pp6-5418d9bc-r2.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-5418d9bc-r4.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-5418d9bc-r4: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 7d81494b029baaad"
+  nastaveni: "doladěno na 71 řádcích (strany 40R, 100R, 106L, 108R, 112L; přepis chalda + claude-opus-5-6/medium) od modelu sha256 3108259779f5abfe, 20 epoch; na 19 kontrolních řádcích přesnost znaků 77,5 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-23"
+  snimky: "4–86, 93–164"
+  stranek: 155
+  radku: 31738
+  poznamka: "jen úseky jedné ruky (4R – 86R; 93R – 164L); souřadnice v pixelech obrázku (viz stranky-pp6-5418d9bc-r4.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

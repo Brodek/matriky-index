@@ -1,0 +1,4 @@
+datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vysledek	cteni	start	prepsal	poznamka
+2026-12-22	r3	50L–52L; 74L–75L; 101L–103R								bez tréninku	ocr-pp6start-8f45062a-r3.tsv	3108259779f5abfe		shoda startovního modelu s TužkouOCR 85.6 %
+2026-12-23	r1	3R–11R; 11R–19R; 19R–29R; 29R–41R; 41R–48R; 49L–50L; 52L–56R; 57R–59R; 59R–73R; 76R–83R; 84L–95R; 96L–101L	124	100	93.8	78.0	75.2		15.8	zapsáno	ocr-pp6-8f45062a-r1.tsv	3108259779f5abfe	chalda + claude-opus-5-6/medium	po doladění opraveny přepisy řádků; přesnost přepočtená na opravených kontrolních řádcích
+2026-12-23	r1	3R–11R; 11R–19R; 19R–29R; 29R–41R; 41R–48R; 49L–50L; 52L–56R; 57R–59R; 59R–73R; 76R–83R; 84L–95R; 96L–101L	124	100	93.8	78.0	75.2	pp6-8f45062a-r1 93.8	0.0	nevede		3108259779f5abfe	chalda + claude-opus-5-6/medium	

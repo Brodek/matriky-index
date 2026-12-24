@@ -7,3 +7,13 @@ roky: "1699–1725"
 obsah: "N/O/Z 1699–1725; N 1706 = sn. 19, N 1710 str. 52 = sn. 29; snímek = pořadí snímku na portálu"
 url: "https://www.portafontium.eu/register/soap-pn/strasin-02"
 poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+ocr:
+- soubor: "ocr-spolecny-1223.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "společný model best_0.7737 (PP-OCRv6 small, Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na přepsaných řádcích více knih Porta fontium (kolo spolecny-model 2026-12-23); na odložených řádcích 80,4 % znaků"
+  nastaveni: "bez doladění na této knize; řádek vyrovnaný podle účaří"
+  datum: "2026-12-23"
+  snimky: "62–80"
+  stranek: 19
+  radku: 1661
+  poznamka: "souřadnice v pixelech obrázku (viz stranky-spolecny-1223.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

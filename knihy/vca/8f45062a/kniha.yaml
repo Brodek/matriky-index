@@ -1,0 +1,27 @@
+archiv: "vca"
+kniha: "8f45062a"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 1377 (poř.č. 5882), 1766-11.1770"
+farnost: "Lázně Bohdaneč"
+roky: "1766–1770"
+url: "https://aron.vychodoceskearchivy.cz/apu/8f45062a-6381-4c55-8d84-6fbc514ff1c8"
+obsah: "snímek = číslo snímku na portálu"
+poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+ocr:
+- soubor: "ocr-pp6start-8f45062a-r3.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6start-8f45062a-r3: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) bez doladění; soubor modelu sha256 3108259779f5abfe"
+  nastaveni: "startovní model bez doladění; shoda se čtením TužkaOCR na 213 řádcích ruky 85,6 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-22"
+  snimky: "50–52, 74–75, 101–103"
+  stranek: 8
+  radku: 1100
+  poznamka: "jen úseky jedné ruky (50L – 52L; 74L – 75L; 101L – 103R); souřadnice v pixelech obrázku (viz stranky-pp6start-8f45062a-r3.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-8f45062a-r1.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-8f45062a-r1: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 d2f65bff311c6562"
+  nastaveni: "doladěno na 124 řádcích (strany 7L, 11R, 17R, 26R, 35L, 43L, 45L, 47L, 62R, 68R, 81L, 86R, 90L, 93L, 97L; přepis chalda + claude-opus-5-6/medium) od modelu sha256 3108259779f5abfe, 20 epoch; na 100 kontrolních řádcích přesnost znaků 93,8 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-23"
+  snimky: "3–50, 52–73, 76–101"
+  stranek: 96
+  radku: 10775
+  poznamka: "jen úseky jedné ruky (3R – 11R; 11R – 19R; 19R – 29R; 29R – 41R; 41R – 48R; 49L – 50L; 52L – 56R; 57R – 59R; 59R – 73R; 76R – 83R; 84L – 95R; 96L – 101L); souřadnice v pixelech obrázku (viz stranky-pp6-8f45062a-r1.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
