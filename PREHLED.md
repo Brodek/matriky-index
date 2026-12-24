@@ -4,7 +4,7 @@ Stav k 24. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5084 knih** (matrika 4926, sčítání lidu 73, pozemková kniha 34, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **32 765 stran** převedených strojově (PERO OCR), **6 602 671 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **288 582 zápisů přečtených očima**: narození 118615, sňatky 54792, úmrtí 103978, převody gruntů 1318, soupisy 5889, katastrální mapy 42, jiné 3948
+- **293 712 zápisů přečtených očima**: narození 121827, sňatky 55177, úmrtí 105511, převody gruntů 1318, soupisy 5889, katastrální mapy 42, jiné 3948
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -150,7 +150,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Druztová 20, Matrika zemřelých Index zemřelých](https://www.portafontium.eu/register/soap-pn/druztova-20) | matrika |  |  |  | 4 (Z 4) |
 | [Dýšina 01, Matrika narozených, oddaných a zemřelých](https://www.portafontium.eu/register/soap-pn/dysina-01) | matrika | 1694–1724 |  |  | 2760 (N 1675 O 318 Z 767) |
 | [Dýšina 02, Matrika narozených, oddaných a zemřelých](https://www.portafontium.eu/register/soap-pn/dysina-02) | matrika | 1725–1753 |  |  | 3715 (N 1940 O 347 Z 1428) |
-| [Dýšina 03, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/dysina-03) | matrika |  |  |  | 2 (N 1 O 1) |
+| [Dýšina 03, Matrika narozených, oddaných a zemřelých](https://www.portafontium.eu/register/soap-pn/dysina-03) | matrika | 1754–1784 |  |  | 3591 (N 1672 O 386 Z 1533) |
 | [Dýšina 04, Matrika narozených](https://www.portafontium.eu/register/soap-pn/dysina-04) | matrika |  |  |  | 2 (N 2) |
 | [Dýšina 05, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/dysina-05) | matrika |  |  |  | 3 (N 3) |
 | [Dýšina 06, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/dysina-06) | matrika |  |  |  | 1 (N 1) |
@@ -1364,7 +1364,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Smidary N 1784–1803, sign. 148-6](https://aron.vychodoceskearchivy.cz/apu/85f2ca8c-1d47-49e5-aad4-493659df2c7c) | matrika | 1784–1803 |  |  | 1 (N 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 140-9 (poř.č. 9676), 1815-1864](https://aron.vychodoceskearchivy.cz/apu/862c96a8-7871-489c-849d-55ae724a60ae) | matrika |  |  |  | 5 (N 1 O 2 Z 2) |
 | [Sbírka matrik Východočeského kraje, sign.: 6529 (poř.č. 794), 4.1861-1904 – římskokatolická matrika NAROZENÝCH, Býšť + Svoboda](https://aron.vychodoceskearchivy.cz/apu/865cf34e-b697-4983-b68b-795ac586f965) | matrika | 1861–1904 |  |  | 2 (N 2) |
-| [Sbírka matrik Východočeského kraje, sign.: 1495 (poř.č. 8397), 1766-1778](https://aron.vychodoceskearchivy.cz/apu/868d8059-ac05-49fa-913e-1b44d2887b28) | matrika | 1495–1778 |  |  | 2 (N 2) |
+| [Sbírka matrik Východočeského kraje, sign.: 1495 (poř.č. 8397), 1766-1778](https://aron.vychodoceskearchivy.cz/apu/868d8059-ac05-49fa-913e-1b44d2887b28) | matrika | 1766–1778 |  |  | 1543 (N 1543) |
 | [8692ebc2](https://aron.vychodoceskearchivy.cz/apu/8692ebc2-0690-4dff-a3ef-8f033b27a838/dao/8692ebc2-0690-4dff-a3ef-8f033b27a838/file/8996e797-c7f4-4027-96c1-3c1140157fc8) | sčítání lidu |  |  |  | 1 (S 1) |
 | [sign. 5690, O 1855–1884, Roztoky u Semil](https://aron.vychodoceskearchivy.cz/apu/86d3ec4d-7248-446f-8834-e06b1c178f59) | matrika | 1855–1884 |  |  | 1 (O 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 85-16 (poř.č. 5868), 1811-1830 – římskokatolická matrika ZEMŘELÝCH, římskokatolický index ZEMŘELÝCH, Lázně Bělohrad (do 1829), Brtev (3.1811-1829), Černín (do 11.1829), Dolní Nová Ves (2.1811-2.1830), Prostřední Nová Ves (do 8.1829), Horní Nová Ves (do 1829), Lány (6.1811-1829), Lukavec u Hořic (3.1811-8.1830), Svatojánský Újezd (d](https://aron.vychodoceskearchivy.cz/apu/875be509-08a3-4bf3-aa1d-ea7054657ed3) | matrika | 1811–1830 |  |  | 1 (Z 1) |
