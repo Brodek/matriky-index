@@ -2,9 +2,9 @@
 
 Stav k 24. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5153 knih** (matrika 4987, sčítání lidu 73, pozemková kniha 42, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5156 knih** (matrika 4989, sčítání lidu 73, pozemková kniha 43, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **32 855 stran** převedených strojově (PERO OCR), **6 607 958 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **300 389 zápisů přečtených očima**: narození 125544, sňatky 56253, úmrtí 107330, převody gruntů 1339, soupisy 5889, katastrální mapy 42, jiné 3992
+- **300 407 zápisů přečtených očima**: narození 125549, sňatky 56254, úmrtí 107339, převody gruntů 1342, soupisy 5889, katastrální mapy 42, jiné 3992
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4546,7 +4546,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Josefský katastr 1787–1789, Babolky (obec Chlum, panství Letovice, Jihlavský kraj) – DGS 105918481, 121 snímků](https://www.familysearch.org/search/film/105918481) | pozemková kniha | 1787–1789 |  |  | 1 (K 1) |
 | [Babolky, stabilní katastr 1826 (D10, B00036) – protokoly parcel, DGS 106430968, 51 snímků](https://www.familysearch.org/search/film/106430968) | pozemková kniha | 1826 |  |  | 1 (K 1) |
 
-## Zemský archiv v Opavě (615)
+## Zemský archiv v Opavě (618)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -4562,6 +4562,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Pozemková kniha katastrálních gruntů pro Halenkov, díl I, 1820–1885, inv. č. 156, sign. 6908](https://digi.archives.cz/da/permalink/1df393a386fb467e8617b664c57b13b3) | matrika | 1820–1885 |  |  | 3 (P 3) |
 | [Kniha svatebních smluv pro panství Vsetín, III, 1817–1820, inv. č. 127, sign. 7021](https://digi.archives.cz/da/permalink/4c675a4415534701993de289210b2d85) | matrika | 1817–1820 |  |  | 1 (J 1) |
 | [Archiv města Klimkovice, kniha listin, inv. č. 17](https://digi.archives.cz/da/permalink/4d2d569b2e8e429c9e73e3a3eb000eb7) | pozemková kniha |  |  |  | 2 (P 2) |
+| [Velkostatek Hukvaldy, hlavní pozemková kniha obce Koloredov I, inv. č. 349 (1818–1881)](https://digi.archives.cz/da/permalink/56616de166bb43b38980231fce67f85c) | pozemková kniha |  |  |  | 3 (P 3) |
 | [Pozemková kniha katastrálních gruntů pro Halenkov, díl II, 1820–1885, inv. č. 157, sign. 6909](https://digi.archives.cz/da/permalink/784a0df7f7044a238d66c6cc9dbfb50b) | matrika | 1820–1885 |  |  | 2 (P 2) |
 | [Archiv města Klimkovice, kniha listin, inv. č. 18](https://digi.archives.cz/da/permalink/805b08d23567471297324f09af65a4d3) | pozemková kniha |  |  |  | 1 (P 1) |
 | [Archiv města Klimkovice, hlavní kniha, inv. č. 20](https://digi.archives.cz/da/permalink/8ed6b1dde53f4364ac61fe3559404633) | pozemková kniha |  |  |  | 1 (P 1) |
@@ -4611,9 +4612,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O Trojanovice (farnost Frenštát p. R.) 1849–1866, sign. P IV 34](https://digi.archives.cz/da/permalink/be85f55e-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (O 1) |
 | [O Trojanovice (farnost Frenštát p. R.) 1867–1896, sign. P IV 42, inv. č. 1431](https://digi.archives.cz/da/permalink/be85f9a0-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (O 1) |
 | [N Kateřinice 1831–1874, sign. P XIV 8](https://digi.archives.cz/da/permalink?xid=be863712-f13c-102f-8255-0050568c0263) | matrika | 1831–1874 |  |  | 1 (N 1) |
-| [N Koloredov 1791–1842, ř.-kat. farní úřad Místek, sign. M I 22, inv. č. 1596](https://digi.archives.cz/da/permalink?xid=be864bda-f13c-102f-8255-0050568c0263) | matrika | 1791–1842 |  |  | 8 (N 8) |
-| [N Koloredov 1843–1868, ř.-kat. farní úřad Místek, sign. M I 23, inv. č. 1597](https://digi.archives.cz/da/permalink?xid=be864c52-f13c-102f-8255-0050568c0263) | matrika | 1843–1868 |  |  | 1 (N 1) |
-| [Z Koloredov 1791–1860, ř.-kat. farní úřad Místek, sign. M I 27, inv. č. 1601](https://digi.archives.cz/da/permalink?xid=be864e1e-f13c-102f-8255-0050568c0263) | matrika | 1791–1860 |  |  | 1 (Z 1) |
+| [N Koloredov 1791–1842, ř.-kat. farní úřad Místek, sign. M I 22, inv. č. 1596](https://digi.archives.cz/da/permalink?xid=be864bda-f13c-102f-8255-0050568c0263) | matrika | 1791–1842 |  |  | 10 (N 10) |
+| [N Koloredov 1843–1868, ř.-kat. farní úřad Místek, sign. M I 23, inv. č. 1597](https://digi.archives.cz/da/permalink?xid=be864c52-f13c-102f-8255-0050568c0263) | matrika | 1843–1868 |  |  | 4 (N 4) |
+| [O Koloredov 1850–1899, ř.-kat. farní úřad Místek, sign. M I 26, inv. č. 1600](https://digi.archives.cz/da/permalink?xid=be864da6-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (O 1) |
+| [Z Koloredov 1791–1860, ř.-kat. farní úřad Místek, sign. M I 27, inv. č. 1601](https://digi.archives.cz/da/permalink?xid=be864e1e-f13c-102f-8255-0050568c0263) | matrika | 1791–1860 |  |  | 5 (Z 5) |
+| [Z Koloredov 1861–1904, ř.-kat. farní úřad Místek, sign. M I 28, inv. č. 1602](https://digi.archives.cz/da/permalink?xid=be864e82-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 5 (Z 5) |
 | [N Sviadnov 1784–1851, ř.-kat. farní úřad Místek, sign. M I 33, inv. č. 1607](https://digi.archives.cz/da/permalink?xid=be8650b2-f13c-102f-8255-0050568c0263) | matrika | 1784–1851 |  |  | 2 (N 2) |
 | [O + I-O Moravská Ostrava 1839–1864, sign. MO I 14](https://digi.archives.cz/da/permalink/be86b732-f13c-102f-8255-0050568c0263) | matrika | 1839–1864 |  |  | 1 (O 1) |
 | [N Hrabová (Grosshrabowa) 1784–1866](https://digi.archives.cz/da/permalink/be86c6a0-f13c-102f-8255-0050568c0263) | matrika | 1784–1866 |  |  | 5 (N 5) |
