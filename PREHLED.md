@@ -2,9 +2,9 @@
 
 Stav k 24. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **4951 knih** (matrika 4795, sčítání lidu 73, pozemková kniha 33, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
+- **4956 knih** (matrika 4800, sčítání lidu 73, pozemková kniha 33, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **32 216 stran** převedených strojově (PERO OCR), **6 539 140 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **203 179 zápisů přečtených očima**: narození 86229, sňatky 36306, úmrtí 70156, převody gruntů 1315, soupisy 5888, katastrální mapy 42, jiné 3243
+- **203 190 zápisů přečtených očima**: narození 86235, sňatky 36311, úmrtí 70156, převody gruntů 1315, soupisy 5888, katastrální mapy 42, jiné 3243
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2078,10 +2078,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kolín, židovská matrika Z 1847–1865 (NA HBMa inv. 835)](https://zayt.org/collections/jewish-registers-1784-1949/z-835) | matrika | 1847–1865 |  |  | 5 (J 2 Z 3) |
 | [Kolín, židovská matrika Z 1866–1915, 1917–1949, NA HBMa inv. 836](https://zayt.org/collections/jewish-registers-1784-1949/z-836) | matrika | 1866–1915 |  |  | 1 (Z 1) |
 
-## SOA Praha – eBadatelna (483)
+## SOA Praha – eBadatelna (488)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
+| [Žleby 12, O 1784-1819](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10118) | matrika |  |  |  | 1 (O 1) |
 | [Poděbrady 71 – Z 1893–1909](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10162) | matrika | 1893–1909 |  |  | 1 (Z 1) |
 | [Plazy 19, N 1880–1908](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10174) | matrika | 1880–1908 |  |  | 1 (N 1) |
 | [Plazy 17, NOZ 1821–1879, oddíl Úhelnice](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/10175) | matrika | 1821–1879 |  |  | 1 (N 1) |
@@ -2216,6 +2217,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Višňová 10 – O 1826–1850](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13642) | matrika | 1826–1850 |  |  | 1 (O 1) |
 | [Višňová 11 – O 1851–1863](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13643) | matrika | 1851–1863 |  |  | 1 (O 1) |
 | [Višňová 19 – N 1859–1892](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13651) | matrika | 1859–1892 |  |  | 1 (N 1) |
+| [Vlkaneč 04, O 1784-1841](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13690) | matrika |  |  |  | 3 (O 3) |
+| [Vlkaneč 03, N 1819-1841](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13691) | matrika |  |  |  | 2 (N 2) |
+| [Vlkaneč 02, N 1784-1818](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13692) | matrika |  |  |  | 1 (N 1) |
+| [Vlkaneč 01, N 1775-1784, O 1776-1784, Z 1775-1784](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13693) | matrika |  |  |  | 3 (N 2 O 1) |
 | [Veleliby 07, N 1845–1883](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13707) | matrika | 1845–1883 |  |  | 1 (N 1) |
 | [Vlašim 18, Z 1759–1823](https://ebadatelna.soapraha.cz/d/13749/) | matrika | 1759–1823 |  |  | 10 (J 2 Z 8) |
 | [Poděbrady okresní úřad 05, O 1925–1929 (civilní matrika)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13791) | matrika | 1925–1929 |  |  | 1 (O 1) |
@@ -2283,7 +2288,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Beroun 18 (O 1758–1784)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/3919) | matrika | 1758–1784 |  |  | 2 (O 2) |
 | [Beroun 17 (O 1734–1757)](https://ebadatelna.soapraha.cz/d/3921/) | matrika |  |  |  | 1 (O 1) |
 | [Bohutín 02 – N 1832–1846](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/3992) | matrika | 1832–1846 |  |  | 1 (N 1) |
-| [Bohdaneč 03, N 1807–1832](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4011) | matrika | 1807–1832 |  |  | 10 (N 10) |
+| [Bohdaneč 03, N 1807–1832](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4011) | matrika | 1807–1832 |  |  | 11 (N 11) |
 | [Bohdaneč 07, O 1807–1863](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4015) | matrika | 1807–1863 |  |  | 3 (O 3) |
 | [Bohdaneč 13, Z 1807–1889 (C III)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4021) | matrika | 1807–1889 |  |  | 3 (Z 3) |
 | [Borek 09 (N 1845–1853)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4078) | matrika | 1845–1853 |  |  | 1 (N 1) |
