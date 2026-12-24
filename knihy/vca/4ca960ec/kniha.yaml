@@ -5,7 +5,7 @@ farnost: "Lázně Bohdaneč"
 roky: "1771–1784"
 url: "https://aron.vychodoceskearchivy.cz/apu/4ca960ec-200c-424d-b0f5-dae071a38475"
 obsah: "snímek = číslo snímku na portálu"
-poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+poznamka: "přečtené všechny zápisy na snímcích 3–112 (úmrtí), dvakrát nezávisle; neshody rozhodl zvětšený snímek; od května 1784 je datum dnem úmrtí, dřív dnem pohřbu"
 ocr:
 - soubor: "ocr-pp6start-4ca960ec-r1.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
