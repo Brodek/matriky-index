@@ -4,7 +4,7 @@ Stav k 24. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **4970 knih** (matrika 4814, sčítání lidu 73, pozemková kniha 33, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, kronika 1, náhrobky 1)
 - **32 216 stran** převedených strojově (PERO OCR), **6 539 140 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **203 242 zápisů přečtených očima**: narození 86256, sňatky 36327, úmrtí 70171, převody gruntů 1315, soupisy 5888, katastrální mapy 42, jiné 3243
+- **203 245 zápisů přečtených očima**: narození 86256, sňatky 36328, úmrtí 70173, převody gruntů 1315, soupisy 5888, katastrální mapy 42, jiné 3243
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -1420,7 +1420,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Sbírka matrik Východočeského kraje, sign.: R 11-4 (poř.č. 13252), 1864-4.1872](https://aron.vychodoceskearchivy.cz/apu/97c3c8e3-19c7-4b13-bd61-e0f70016715b) | matrika | 1325–1872 |  |  | 2 (N 2) |
 | [Sbírka matrik Východočeského kraje, sign.: 25-6 (poř.č. 1716), 6.1808-4.1839 – římskokatolická matrika ZEMŘELÝCH, Dobré + Dolní Spáleniště + Hlinné + Chmeliště + Kamenice + Lomy + Netřeba + Osečnice + Petrovice + Rovenské Šediviny + Rovné + Sekyrka + Skutina + Žákovec + Živina](https://aron.vychodoceskearchivy.cz/apu/97e2582c-ef58-41a4-b420-e21981086e8a) | matrika | 1808–1839 |  |  | 13 (Z 13) |
 | [Sbírka matrik Východočeského kraje, sign.: 101-12 (poř.č. 7071), 1773-1853](https://aron.vychodoceskearchivy.cz/apu/98b58686-e1aa-4f49-9512-41ced39e2036) | matrika | 1773–1853 |  |  | 6 (O 6) |
-| [Sbírka matrik Východočeského kraje, sign.: 2319 (poř.č. 1207), 1732-1783](https://aron.vychodoceskearchivy.cz/apu/98b6d893-e187-4ddf-8fce-378a36139b51) | matrika |  |  |  | 9 (N 2 O 7) |
+| [Sbírka matrik Východočeského kraje, sign.: 2319 (poř.č. 1207), 1732-1783](https://aron.vychodoceskearchivy.cz/apu/98b6d893-e187-4ddf-8fce-378a36139b51) | matrika |  |  |  | 10 (N 2 O 8) |
 | [sign. 4920, O 1765–1818, farnost Jilemnice, oddíl Hrabačov](https://aron.vychodoceskearchivy.cz/apu/98d5f8c1-ce0a-446b-ab26-441269bb8feb) | matrika | 1765–1818 |  |  | 1 (O 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 116-18 (poř.č. 8081), 1784-1851](https://aron.vychodoceskearchivy.cz/apu/98fca3e3-06b8-4ba5-b1e0-c36e99e61994) | matrika | 1784–1851 |  |  | 1 (Z 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 136-8 (poř.č. 9208), 1796-1843 – římskokatolická matrika NAROZENÝCH, římskokatolický index NAROZENÝCH, Čánka, Dobříkovec, Zádolí, Záhornice fol. 260 mrtvě narození 1815-1834](https://aron.vychodoceskearchivy.cz/apu/99085d08-2cd9-424a-8cb1-90205c45828c) | matrika | 1796–1843 |  |  | 1 (N 1) |
@@ -1879,7 +1879,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Sbírka matrik Východočeského kraje, sign.: 42A-4835 (poř.č. 1453), 2.1812-10.1894](https://aron.vychodoceskearchivy.cz/apu/f05400c4-3d23-44db-aa20-48196a880d47) | matrika |  |  |  | 3 (N 3) |
 | [Sbírka matrik Východočeského kraje, sign.: 190-7 (poř.č. 12983), 1788-1807 – římskokatolická matrika NAROZENÝCH, římskokatolický index NAROZENÝCH, Chroustov, Dubečno (do 1.1807), Dvořiště (od 2.1788), Osek (do 11.1806), Židovice (do 11.1807)](https://aron.vychodoceskearchivy.cz/apu/f071a45a-817d-4028-8493-ecce0fb0f389) | matrika | 1788–1807 |  |  | 5 (N 5) |
 | [Sbírka matrik Východočeského kraje, sign.: 14-3863 (poř.č. 713), 1828-1880](https://aron.vychodoceskearchivy.cz/apu/f0b2c416-ff31-4026-9016-9dfed7b5e726) | matrika | 1828–1880 |  |  | 1 (N 1) |
-| [Sbírka matrik Východočeského kraje, sign.: 5887 (poř.č. 1218), 1754-1916](https://aron.vychodoceskearchivy.cz/apu/f0fc89f7-76e2-4eb7-9c43-00eb43982e68) | matrika |  |  |  | 7 (Z 7) |
+| [Sbírka matrik Východočeského kraje, sign.: 5887 (poř.č. 1218), 1754-1916](https://aron.vychodoceskearchivy.cz/apu/f0fc89f7-76e2-4eb7-9c43-00eb43982e68) | matrika |  |  |  | 9 (Z 9) |
 | [Sbírka matrik Východočeského kraje, sign.: 25-7 (poř.č. 1732), 1787-1839 – římskokatolický index NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost (Dobré, Dolní Spáleniště, Hlinné, Chmeliště, Kamenice, Lomy, Netřeba, Osečnice, Petrovice, Rovenské Šediviny, Rovné, Sekyrka, Skutina, Žákovec, Živina); NZ 1787-1817, O 1787-1839](https://aron.vychodoceskearchivy.cz/apu/f10323f1-85ba-4831-b838-d127971739ca) | matrika | 1787–1839 |  |  | 62 (J 1 N 25 Z 36) |
 | [Sbírka matrik Východočeského kraje, sign.: 106-6 (poř.č. 7497), 1761-1782](https://aron.vychodoceskearchivy.cz/apu/f110e212-9655-4a3c-bc68-2dd95b87aace) | matrika | 1761–1782 |  |  | 1 (N 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 2551 (poř.č. 9961), 1803-1846](https://aron.vychodoceskearchivy.cz/apu/f11cbc3a-ef71-4f7b-a97a-d59ea568b3eb) | matrika |  |  |  | 8 (Z 8) |
