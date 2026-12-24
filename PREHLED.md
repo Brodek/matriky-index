@@ -2,13 +2,13 @@
 
 Stav k 24. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5099 knih** (matrika 4941, sčítání lidu 73, pozemková kniha 34, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5105 knih** (matrika 4947, sčítání lidu 73, pozemková kniha 34, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **32 765 stran** převedených strojově (PERO OCR), **6 602 671 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **296 459 zápisů přečtených očima**: narození 124270, sňatky 55352, úmrtí 105620, převody gruntů 1318, soupisy 5889, katastrální mapy 42, jiné 3968
+- **296 472 zápisů přečtených očima**: narození 124279, sňatky 55354, úmrtí 105622, převody gruntů 1318, soupisy 5889, katastrální mapy 42, jiné 3968
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
-## SOA Plzeň – Porta fontium (654)
+## SOA Plzeň – Porta fontium (655)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -168,8 +168,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Hlavňovice 11](https://www.portafontium.eu/register/soap-pn/hlavnovice-11) | matrika | 1784–1811 |  |  | 7 (N 6 O 1) |
 | [Horažďovice 02](https://www.portafontium.eu/register/soap-pn/horazdovice-02) | matrika | 1668–1689 | 141 | 13926 | 150 (J 1 N 17 O 131 Z 1) |
 | [Horažďovice 03](https://www.portafontium.eu/register/soap-pn/horazdovice-03) | matrika | 1689–1699 |  |  | 56 (J 1 O 55) |
-| [Horažďovice 05](https://www.portafontium.eu/register/soap-pn/horazdovice-05) | matrika | 1699–1747 | 197 | 28235 | 762 (J 5 N 755 O 1 Z 1) |
+| [Horažďovice 05](https://www.portafontium.eu/register/soap-pn/horazdovice-05) | matrika | 1699–1747 | 197 | 28235 | 763 (J 5 N 756 O 1 Z 1) |
 | [Horažďovice 05 – zemřelí a oddaní](https://www.portafontium.eu/register/soap-pn/horazdovice-05) | matrika | 1699–1747 | 121 | 14410 | 160 (J 1 O 159) |
+| [Horažďovice 07 – N, O, Z 1748–1777 (římskokatolická fara Horažďovice)](https://www.portafontium.eu/register/soap-pn/horazdovice-07) | matrika | 1748–1777 |  |  | 2 (N 2) |
 | [Horažďovice K 1558 – purkrechtní kniha panství, první díl (Hejná, Hydčice, Týnec, Malý Bor, Velešice)](https://www.portafontium.eu/amtsbuch/soap-pn/horazdovice-k1558) | pozemková kniha | 1682–1725 |  |  | 249 (P 249) |
 | [Horažďovice K 1559 – purkrechtní kniha panství, díl s Břežany, Olšany, Jetenovicemi a dalšími vesnicemi](https://www.portafontium.eu/amtsbuch/soap-pn/horazdovice-k1559) | pozemková kniha | 1682–1725 |  |  | 230 (J 1 P 229) |
 | [Horažďovice K 1560 – purkrechtní kniha panství (Velký Bor, Svéradice, Zářečí)](https://www.portafontium.eu/amtsbuch/soap-pn/horazdovice-k1560) | pozemková kniha |  |  |  | 49 (P 49) |
@@ -2651,7 +2652,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žehuň 10 – N 1864–1881](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/9864) | matrika | 1864–1881 |  |  | 1 (N 1) |
 | [Kniha aktiv a pasiv (pozemková kniha) vsí Trněný Újezd a Kozolupy, 1789–1879](https://ebadatelna.soapraha.cz/pages/ArchivaliePage/archivalieId/2189) | pozemková kniha | 1789–1879 |  |  | 2 (P 2) |
 
-## SOA Třeboň – DigiArchiv (465)
+## SOA Třeboň – DigiArchiv (470)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2671,10 +2672,13 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Albrechtice nad Vltavou 4 1788-1801](https://digi.ceskearchivy.cz/2005) | matrika | 1788–1801 |  |  | 2 (O 2) |
 | [Albrechtice nad Vltavou 5 1801-1839](https://digi.ceskearchivy.cz/2007) | matrika | 1801–1839 |  |  | 1 (N 1) |
 | [Bavorov 5 1732-1745](https://digi.ceskearchivy.cz/2019) | matrika |  |  |  | 1 (N 1) |
+| [Bavorov 6 – N 1744–1785 (římskokatolická fara Bavorov)](https://digi.ceskearchivy.cz/2020) | matrika | 1744–1785 |  |  | 4 (N 4) |
 | [Bavorov 12 1784-1813](https://digi.ceskearchivy.cz/2026) | matrika |  |  |  | 1 (N 1) |
-| [Bavorov 13 1814-1853](https://digi.ceskearchivy.cz/2027) | matrika |  |  |  | 2 (N 2) |
+| [Bavorov 13 1814-1853](https://digi.ceskearchivy.cz/2027) | matrika |  |  |  | 3 (N 3) |
 | [Bavorov 14 1854-1865](https://digi.ceskearchivy.cz/2028) | matrika |  |  |  | 2 (N 2) |
+| [Bavorov 17 – O 1784–1839 (římskokatolická fara Bavorov)](https://digi.ceskearchivy.cz/2031) | matrika | 1784–1839 |  |  | 2 (O 2) |
 | [Bavorov 18 1840-1876](https://digi.ceskearchivy.cz/2032) | matrika |  |  |  | 2 (O 2) |
+| [Bavorov 19 – Z 1784–1835 (římskokatolická fara Bavorov)](https://digi.ceskearchivy.cz/2033) | matrika | 1784–1835 |  |  | 1 (Z 1) |
 | [Bavorov 20 1836-1888](https://digi.ceskearchivy.cz/2034) | matrika |  |  |  | 2 (Z 2) |
 | [Bavorov 27 1785-1854](https://digi.ceskearchivy.cz/2041) | matrika |  |  |  | 3 (N 3) |
 | [Bavorov 29 1854-1902](https://digi.ceskearchivy.cz/2043) | matrika |  |  |  | 1 (N 1) |
@@ -3013,6 +3017,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Staré Sedlo Z 1794–1854 (kniha 17, DigiArchiv 7410)](https://digi.ceskearchivy.cz/7410) | matrika |  |  |  | 5 (Z 5) |
 | [Staré Sedlo, rejstřík NOZ (DigiArchiv 7415)](https://digi.ceskearchivy.cz/7415) | matrika |  |  |  | 1 (J 1) |
 | [Strakonice 1 1660-1700](https://digi.ceskearchivy.cz/7418) | matrika | 1660–1700 |  |  | 1 (N 1) |
+| [Strakonice 3 – N 1716–1769 (římskokatolická fara Strakonice)](https://digi.ceskearchivy.cz/7420) | matrika | 1716–1769 |  |  | 1 (N 1) |
 | [Strakonice 24 1784-1797](https://digi.ceskearchivy.cz/7441) | matrika |  |  |  | 1 (O 1) |
 | [Stráž nad Nežárkou 4 (OZ: O 1669–1683, Z 1669–1683)](https://digi.ceskearchivy.cz/7472) | matrika | 1669–1683 |  |  | 2 (O 1 Z 1) |
 | [Stráž nad Nežárkou 5 (NOZ: N 1689–1715, O 1685–1716, Z 1685–1716)](https://digi.ceskearchivy.cz/7473) | matrika | 1685–1716 |  |  | 9 (N 6 O 1 Z 2) |
@@ -3080,6 +3085,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Volenice 10 1832-1852](https://digi.ceskearchivy.cz/8508) | matrika |  |  |  | 1 (N 1) |
 | [Volenice 17 1795-1826](https://digi.ceskearchivy.cz/8515) | matrika |  |  |  | 1 (O 1) |
 | [Volenice 18 1827-1873](https://digi.ceskearchivy.cz/8516) | matrika |  |  |  | 1 (O 1) |
+| [Volyně 40 – Z 1814–1903, Nišovice (římskokatolická fara Volyně)](https://digi.ceskearchivy.cz/8581) | matrika | 1814–1903 |  |  | 1 (Z 1) |
 | [Zálší 1 1669-1717](https://digi.ceskearchivy.cz/8722) | matrika | 1669–1717 |  |  | 25 (N 16 O 4 Z 5) |
 | [Zálší 2 – narození 1718–1740 (farnost Zálší: Mažice, Horní Bukovsko, Hartmanice …)](https://digi.ceskearchivy.cz/8723) | matrika | 1718–1740 |  |  | 15 (N 4 O 4 Z 7) |
 | [Zálší 3 – narození 1740–1763 (farnost Zálší: Mažice, Horní Bukovsko, Hartmanice …)](https://digi.ceskearchivy.cz/8724) | matrika | 1740–1763 |  |  | 17 (N 4 O 4 Z 9) |
@@ -5161,15 +5167,6 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
-
 ## soalitomerice (12)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -5186,3 +5183,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Držkov, sign. L33/2, N, O 1687–1726](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-788c) | matrika | 1687–1726 |  |  | 6 (N 3 O 3) |
 | [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
 | [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
+
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
