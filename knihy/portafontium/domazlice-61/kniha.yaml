@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "domazlice-61"
+nazev: "Domažlice 61"
+druh: "matrika"
+farnost: "Domažlice"
+roky: "1637–1754"
+obsah: "rejstřík oddaných 1637–1754 (oddíly K a G do 1746); snímek = pořadí snímku na portálu; zatím jen vybrané strany"
+url: "https://www.portafontium.eu/register/soap-pn/domazlice-61"
+poznamka: "Přečteny oddíly K a G kolem let 1735–1748."
+import:
+  prefix: "domazlice-61"
