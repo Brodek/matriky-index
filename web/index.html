@@ -1137,11 +1137,11 @@ async function statistiky() {
       <p class="small muted">Stav ke dni ${esc(S.datum)}. Počítá se při každém sestavení webu z dat v repozitáři${G.commitu ? " a z GitHubu" : ""}.</p>
       <div class="stats">
         <div class="stat"><b>${num(S.knihy.celkem)}</b>knih v indexu</div>
-        <div class="stat"><b>${num(z.celkem)}</b>přečtených zápisů</div>
+        <div class="stat"><b>${num(z.celkem)}</b>přečtených zápisů (${num((z.kdo.clovek || 0) + (z.kdo.spravce || 0))} očima, ostatní jazykovým modelem)</div>
         <div class="stat"><b>${num(S.prispevatele.length)}</b>přispěvatelů</div>
         <div class="stat"><b>${num(S.prepsanych_radku)}</b>přepsaných řádků (${num(S.rukou)} rukou písařů)</div>
         <div class="stat"><b>${num(pk.stran)}</b>stran strojového textu (${num(pk.knih)} knih)</div>
-        ${G.commitu ? `<div class="stat"><b>${num(G.commitu)}</b>commitů, ${num(G.pr_slouceno)} sloučených pull requestů od ${num(G.autoru_pr)} autorů</div>` : ""}
+        ${G.commitu ? `<div class="stat"><b>${num(G.commitu)}</b>commitů${G.pr_slouceno ? `, ${num(G.pr_slouceno)} sloučených pull requestů od ${num(G.autoru_pr)} autorů` : ""}</div>` : ""}
       </div></div>
     <div class="panel"><h3 style="margin-top:0">Přírůstek přečtených zápisů po týdnech</h3>
       ${grafTydnu(S.tydny)}

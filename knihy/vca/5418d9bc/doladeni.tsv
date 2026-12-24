@@ -1,0 +1,6 @@
+datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vysledek	cteni	start	prepsal	poznamka
+2026-12-22	r6	87R–92L								bez tréninku	ocr-pp6start-5418d9bc-r6.tsv	3108259779f5abfe		
+2026-12-22	r1	185R–188L; 188R–204R; 332L–340R; 340R–345R; 345R–355R	49	17	83.8	66.2	71.5		12.3	zapsáno	ocr-pp6-5418d9bc-r1.tsv	3108259779f5abfe	chalda + claude-opus-5-6/high	
+2026-12-23	r3	164R–185R; 204R–331R; 420R–425R	41	19	79.9	65.8	67.6		12.3	zapsáno	ocr-pp6-5418d9bc-r3.tsv	3108259779f5abfe	chalda + claude-opus-5-6/medium	
+2026-12-23	r2	358R–363R; 363R–381R; 381R–403R; 404L–420R	45	18	88.0	66.4	75.6		12.4	zapsáno	ocr-pp6-5418d9bc-r2.tsv	3108259779f5abfe	chalda + claude-opus-5-6/medium	
+2026-12-23	r4	4R–86R; 93R–164L	71	19	77.5	68.2	73.6		3.9	zapsáno	ocr-pp6-5418d9bc-r4.tsv	3108259779f5abfe	chalda + claude-opus-5-6/medium	

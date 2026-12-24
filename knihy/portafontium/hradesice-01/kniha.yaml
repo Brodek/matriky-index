@@ -1,0 +1,31 @@
+archiv: "portafontium"
+kniha: "hradesice-01"
+nazev: "Hradešice 01"
+farnost: "Hradešice"
+roky: "1663–1689"
+obsah: "N, O a Z v jedné knize (O = snímky 84–108;125–127); strojově čtené jen oddané"
+url: "https://www.portafontium.eu/register/soap-pn/hradesice-01"
+poznamka: "křty 1668 – 1/1670 (snímky 17–27) přečteny očima zápis po zápisu; s celým textem jsou v precteno.tsv jen křty ze vsí fary Malý Bor a okolí (20), z ostatních (asi 140) se četla jen jména"
+import:
+  prefix: "hradesice-01"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "f9166d9d-7416-46e0-a9d6-4c387b0bdf5a"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-22"
+  export: "pf-hradesice-01-o.pagexml.zip"
+  snimky: "84–108, 125–127"
+  stranek: 28
+  radku: 2231
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-m1670.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla; skeny 3000 px"
+  model: "PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na přepsaných řádcích více knih Porta fontium a na zápisech křtů Malého Boru 01 přečtených očima; soubor modelu sha256 bf25ae1310ad50f4; na odložených snímcích Malého Boru 01 najde 79,1 % jmen (předchozí společný model 32,8 %)"
+  nastaveni: "bez doladění na této knize"
+  datum: "2026-12-24"
+  snimky: "2–135"
+  stranek: 134
+  radku: 10446
+  poznamka: "na křtech sn. 17–27 přečtených očima najde 65,6 % jmen (předchozí společný model 45,7 %), na oddaných sn. 85–107 61,3 % (PERO 31,8 %); ostatní části knihy neměřeny; souřadnice v pixelech obrázku (viz stranky-pp6-m1670.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

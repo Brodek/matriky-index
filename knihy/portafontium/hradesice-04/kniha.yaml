@@ -1,9 +1,21 @@
 archiv: "portafontium"
 kniha: "hradesice-04"
 nazev: "Hradešice 04"
-druh: "matrika"
 farnost: "Hradešice"
-roky: "1740–1768"
+roky: "1740–1769"
+obsah: "N, O a Z v jedné knize (O = snímky 174–224); strojově čtené jen oddané"
 url: "https://www.portafontium.eu/register/soap-pn/hradesice-04"
-obsah: "N 1740–1768; snímek = pořadí snímku na portálu; fol. 94 = sn. 108, fol. 129 = sn. 144, fol. 139 = sn. 155"
-poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "hradesice-04"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "c266cd6a-7e2b-45d1-a654-7cf783bde271"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-22"
+  export: "pf-hradesice-04-o.pagexml.zip"
+  snimky: "174–224"
+  stranek: 51
+  radku: 6340
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

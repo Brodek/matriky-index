@@ -5,7 +5,8 @@
                                              # pravidla pro přidané řádky precteno.tsv (datum, jistota, sloupce)
 
 Chyby (ukončí s kódem 1) zastaví pull request a opravuje je autor. Body k posouzení (jen s --zmeny) nic nezamítají:
-pull request s nimi projde správce, bez nich se u ověřeného přispěvatele sloučí sám. Varování jen upozorňují.
+pull request s nimi projde správce, bez nich se u ověřeného přispěvatele sloučí sám. Body pro informaci a varování jen
+upozorňují.
 Spouští ji GitHub Action u každého pull requestu. Přísná pravidla platí jen pro přidané řádky: starší řádky indexu je
 nesplňují a měnit se nesmějí.
 """
@@ -63,6 +64,8 @@ def hlavicka_precteno(radek):
     """Je řádek (seznam buněk) platnou hlavičkou precteno.tsv?"""
     plna = HLAVICKY["precteno.tsv"]
     return POVINNE_SLOUPCE <= len(radek) <= len(plna) and radek == plna[:len(radek)]
+# Knihy z pull requestu #197, založeného dřív, než byl doslovný text u čtení modelem povinný.
+BEZ_POVINNEHO_TEXTU = ("vca/23efb07e", "vca/cb9cbdda")
 # Doklad výkladu: zápis v precteno.tsv, „<archiv>/<kniha>/<snimek> <datum> (popis)“; víc dokladů oddělených „; “.
 DOKLAD = re.compile(r"^([^/\s]+)/([^/\s]+)/([^/\s]+) (\S+)(?: \((.+)\))?$")
 # Výklad s nízkou jistotou je domněnka, ne doložená chyba písaře.
@@ -110,6 +113,9 @@ POSOUDIT = {
     "odkaz-na-zapis": "osoby nebo ostatni spojují osoby s jinými zápisy (výklad)",
     "doplneni-poznamky": "připojuje poznámku ke čtení do ostatni existujícího řádku",
 }
+# Pravidla, která skoro nikdy nenajdou skutečnou vadu: vypíší se jen pro informaci správci a pull request kvůli nim
+# k posouzení nejde. Povolené pravidlo se přesune sem, ne do kódu jednotlivých kontrol.
+PRO_INFORMACI = {"velky-pr", "zmena-knihy", "duplicita", "odkaz-na-zapis", "rok-mimo-knihu", "ocr"}
 VELKY_PR = 150
 NIZKA_JISTOTA_PODIL = 0.3
 # Zápisy v precteno.tsv jsou doslovné; příbuzenství nebo ztotožnění, které v zápisu není, je výklad a patří do
@@ -156,7 +162,7 @@ STARY_ZAPIS = 1800
 
 class Hlaseni:
     def __init__(self):
-        self.chyby, self.posoudit, self.varovani = [], [], []
+        self.chyby, self.posoudit, self.varovani, self.informace = [], [], [], []
         # Přidané řádky pro pravidla k posouzení: [(složka knihy, kde, řádek)] a počty u opravy.tsv a vyklad.tsv.
         self.pridane_zapisy = []
         self.pridane_jine = collections.Counter()
@@ -165,7 +171,7 @@ class Hlaseni:
         self.chyby.append(f"{kde}: {co}")
 
     def posud(self, pravidlo, kde, co):
-        self.posoudit.append((pravidlo, f"{kde}: {co}"))
+        (self.informace if pravidlo in PRO_INFORMACI else self.posoudit).append((pravidlo, f"{kde}: {co}"))
 
     def varuj(self, kde, co):
         self.varovani.append(f"{kde}: {co}")
@@ -196,6 +202,20 @@ def id_knihy(archiv, url):
     if UUID.fullmatch(i):
         return i.replace("-", "")
     return i if STARSI_ID.fullmatch(i) else None
+
+
+# Adresu …/da/vysledekDetail/<id> badatelna ZA Opava v nové relaci neotevře („Nebyl nalezen žádný záznam“).
+VYSLEDEK_ZAOPAVA = re.compile(r"digi\.archives\.cz/da/vysledekDetail/", re.I)
+
+
+def url_zaopava(url):
+    """Trvalý odkaz na knihu ZA Opava z kterékoli její adresy: uuid v cestě, starší id jako xid. Id zůstává, jak ho
+    adresa píše – novější knihy mají uuid bez pomlček. None, když v adrese id není."""
+    m = ID_V_URL["zaopava"].search(str(url or "").lower())
+    if not m or not id_knihy("zaopava", url):
+        return None
+    i = m[1].replace("%3a", ":")
+    return f"https://digi.archives.cz/da/permalink{'?xid=' if ':' in i else '/'}{i}"
 
 
 def klic_knihy(id_):
@@ -260,6 +280,9 @@ def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
         if ((archiv == "soalitomerice" or (nova and archiv in ARCHIVY_S_ID)) and (i := id_knihy(archiv, url))
                 and kniha != (klic := klic_knihy(i))):
             h.chyba(rel(ky), f"složka knihy má být klíč z id v url ({klic}), ne „{kniha}“ (docs/FORMAT.md, Archivy)")
+        if nova and VYSLEDEK_ZAOPAVA.search(str(url or "")):
+            h.chyba(rel(ky), "url s vysledekDetail badatelna ZA Opava neotevře – použijte "
+                             f"{url_zaopava(url) or 'https://digi.archives.cz/da/permalink/<id>'}")
         if meta.get("archiv") not in (None, archiv):
             h.chyba(rel(ky), f"archiv „{meta.get('archiv')}“ nesouhlasí se složkou „{archiv}“")
         if meta.get("kniha") not in (None, kniha):
@@ -589,9 +612,14 @@ def kontrola_tsv(p, hlavicka, h, pridane=None):
             h.varuj(kde, "prázdné osoby")
         if i in pridane:
             kontrola_pridaneho(kde, typ, datum, obec, jistota, h)
+            odkaz = r[8] if len(r) > 8 else ""
+            if VYSLEDEK_ZAOPAVA.search(odkaz):
+                h.chyba(kde, "odkaz s vysledekDetail badatelna ZA Opava neotevře – použijte "
+                             f"{url_zaopava(odkaz) or 'https://digi.archives.cz/da/permalink/<id>'}")
             text = r[9] if len(r) > 9 else ""
             # Jen u přidaných řádků: většina zápisů v indexu doslovný text nemá a celý index by touto kontrolou neprošel.
-            if not text.strip() and cetl_model(cetl):
+            vyjimka = p.parent.relative_to(KNIHY).as_posix() in BEZ_POVINNEHO_TEXTU
+            if not text.strip() and cetl_model(cetl) and not vyjimka:
                 h.chyba(kde, "u čtení jazykovým modelem je sloupec text povinný: celý zápis doslovně, konec každého "
                              "řádku zápisu „|“ (docs/FORMAT.md)")
             elif len(text) > 100 and "|" not in text:
@@ -813,6 +841,8 @@ def main():
             kontrola_knihy(d, h, prisne=False)
     for v in h.varovani:
         print("varování:", v)
+    for pravidlo, text in h.informace:
+        print(f"pro informaci [{pravidlo}]:", text)
     for pravidlo, text in h.posoudit:
         print(f"k posouzení [{pravidlo}]:", text)
     for c in h.chyby:

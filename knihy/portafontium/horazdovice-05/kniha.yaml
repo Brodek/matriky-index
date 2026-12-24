@@ -5,6 +5,7 @@ farnost: "Horažďovice"
 roky: "1699–1747"
 obsah: "OCR jen N 1699–1747 (snímky 5–185 a 255–268); Z (186–253) a O (270–323) bez OCR; snímky 134–185 a 255–268 i druhé čtení modelem Kurrent (ocr-pero-kurrent.tsv)"
 url: "https://www.portafontium.eu/register/soap-pn/horazdovice-05"
+poznamka: "N: hlavní (městský) oddíl 1708–1717 na snímcích 35–66, od sn. 78 druhý oddíl od roku 1717; očima zapsány křty 3. 10. 1708 – 23. 12. 1714 (sn. 35–64)"
 import:
   prefix: "horazdovice-05"
 ocr:
@@ -28,3 +29,14 @@ ocr:
   stranek: 66
   radku: 7873
   poznamka: "druhé čtení části knihy modelem Kurrent (česká kurzíva); souřadnice v pixelech nahraného obrázku (viz stranky-pero-kurrent.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-doplnek.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "f0619e17-1369-4e6b-b415-6bf8a6eef840"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-22"
+  export: "spolecny-model-test.pagexml.zip"
+  snimky: "270–271"
+  stranek: 2
+  radku: 173
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-doplnek.tsv); text je strojový, nekontrolovaný"

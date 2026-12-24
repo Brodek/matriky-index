@@ -1,0 +1,10 @@
+archiv: "portafontium"
+kniha: "zinkovy-12"
+nazev: "Žinkovy 12"
+druh: "matrika"
+farnost: "Žinkovy"
+roky: "1740–1784"
+obsah: "rejstřík zemřelých (od 1740 a od 1762); snímek = pořadí snímku na portálu"
+url: "https://www.portafontium.eu/register/soap-pn/zinkovy-12"
+import:
+  prefix: "zinkovy-12"

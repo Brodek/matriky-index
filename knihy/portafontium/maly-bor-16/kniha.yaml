@@ -1,0 +1,12 @@
+archiv: "portafontium"
+kniha: "maly-bor-16"
+nazev: "Malý Bor 16 (rejstřík)"
+druh: "matrika"
+farnost: "Malý Bor"
+roky: "1704–1784"
+obsah: "abecední rejstřík narozených, oddaných a zemřelých z knih Malý Bor 03–06 (kniha I = Malý Bor 03, II = 04, III = 05, IV = 06); na snímku (rozevřená dvojstrana) tři sloupce N, O, Z po letech, vedle jména číslo strany nebo folia knihy; 117 snímků"
+url: "https://www.portafontium.eu/register/soap-pn/maly-bor-16"
+poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané řádky rejstříku, ne celá strana"
+import:
+  prefix: "maly-bor-16"
+snimku: 117

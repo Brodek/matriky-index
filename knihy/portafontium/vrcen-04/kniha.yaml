@@ -5,4 +5,14 @@ farnost: "Vrčeň (Vrčeň, Čečovice, Čmelíny, Tojice, Měrčín, Sedliště
 roky: "1697–1728"
 obsah: "N 1697–1728; první řada Vrčeň (od 0030), druhá řada filiálka Prádlo (od 1150)"
 url: "https://www.portafontium.eu/register/soap-pn/vrcen-04"
-poznamka: "zápisy přečtené očima: N 1697–1705 (0030–0170) a Prádlo (1150–1230); snímek 1190 server nevydá (404)"
+poznamka: "zápisy přečtené očima: N 1697–1705 (0030–0170) a Prádlo (1150–1230); snímek 1190 server nevydá (404); oddaní 1697–1728 přečteni celí (sn. 73–92 a 161–173)"
+ocr:
+- soubor: "ocr-spolecny-1223.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "společný model best_0.7737 (PP-OCRv6 small, Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na přepsaných řádcích více knih Porta fontium (kolo spolecny-model 2026-12-23); na odložených řádcích 80,4 % znaků"
+  nastaveni: "bez doladění na této knize; řádek vyrovnaný podle účaří"
+  datum: "2026-12-23"
+  snimky: "73–173"
+  stranek: 33
+  radku: 2362
+  poznamka: "souřadnice v pixelech obrázku (viz stranky-spolecny-1223.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

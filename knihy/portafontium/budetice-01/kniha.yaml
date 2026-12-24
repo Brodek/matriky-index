@@ -1,0 +1,21 @@
+archiv: "portafontium"
+kniha: "budetice-01"
+nazev: "Budětice 01"
+farnost: "Budětice"
+roky: "1645–1699"
+obsah: "N a O 1645–1699 (snímky 2–61), Z (62–73)"
+url: "https://www.portafontium.eu/register/soap-pn/budetice-01"
+import:
+  prefix: "budetice-01"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "c0ea2a13-cf99-4c42-bdc8-dad0b96dec9a"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-23"
+  export: "pf-budetice-01-n.pagexml.zip"
+  snimky: "2–61"
+  stranek: 60
+  radku: 3403
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

@@ -5,3 +5,13 @@ druh: "matrika"
 obsah: "Albrechtice (Albrechtsried) [Sušice] , Humpolec (Kumpatitz), Janovice (Janowitz) [Dlouhá Ves] , Kadešice (Kadeschitz), Nezdice na Šumavě (Nezditz), Ostružno (Ostruzno), Platoř (Plattorn, Platory), Podmokly (Podmokl), Rozsedly (Rosed, Rosedly), Záluží (Zallusch); Matrica III. baptiz. -copul.-mortuor.; snímek = číslo snímku na portálu"
 url: "https://www.portafontium.eu/register/soap-pn/albrechtice-03"
 poznamka: "vybrané zápisy přečtené při práci na rodokmenu (předkové), ne celá kniha; přepisy ověřené druhým čtením a porovnáním se snímkem"
+ocr:
+- soubor: "ocr-spolecny-1223.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "společný model best_0.7737 (PP-OCRv6 small, Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na přepsaných řádcích více knih Porta fontium (kolo spolecny-model 2026-12-23); na odložených řádcích 80,4 % znaků"
+  nastaveni: "bez doladění na této knize; řádek vyrovnaný podle účaří"
+  datum: "2026-12-23"
+  snimky: "125–165"
+  stranek: 41
+  radku: 5512
+  poznamka: "souřadnice v pixelech obrázku (viz stranky-spolecny-1223.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

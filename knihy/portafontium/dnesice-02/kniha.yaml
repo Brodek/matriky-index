@@ -5,6 +5,7 @@ farnost: "Dnešice"
 roky: "1735–1770"
 obsah: "OCR jen snímky 55–75 (N 1746–1752) a 162–173 (O 1735–1744) – test přesnosti"
 url: "https://www.portafontium.eu/register/soap-pn/dnesice-02"
+poznamka: "Oddaní, snímky 174–184 (25. 2. 1743 – 24. 6. 1749), přečteny celé po zápisech s doslovným textem (česky)."
 import:
   prefix: "dnesice-02"
 ocr:

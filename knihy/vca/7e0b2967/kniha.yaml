@@ -6,7 +6,7 @@ farnost: "Litomyšl"
 roky: "1625–1691"
 obsah: "O IX 1625 – VIII 1691 chronologicky, česky (Z 1641–1650, 1653–1654, 1660–1663); O: snímek 120 = pag. 232/233 (1658), 140 = 272/273 (1663–1664), 160 = 312/313 (1672), 180 = 354/355 (1678), 195 = 384/385 (XI 1681 – I 1682), 203 = 400/401 (1683), 207 = 408/409 (1685), 213 = 420/421 (XI 1686 – I 1687), 240 = 474/475 (II 1691); stránka vlevo ≈ 2 × snímek − 6; od snímku ~250 Z; rejstřík O 1625–1691 v sign. 1337 jen pro A–F; snímek = pořadí snímku v ARON"
 url: "https://aron.vychodoceskearchivy.cz/apu/7e0b2967-e0cf-4650-8828-35f1b3492858"
-poznamka: "jen vybrané zápisy; OCR jen snímky 195–243"
+poznamka: "jen vybrané zápisy; PERO snímky 4–284"
 import:
   prefix: "p1314"
   delitel: 1
@@ -21,7 +21,6 @@ ocr:
   snimky: "195–243"
   stranek: 49
   radku: 6388
-  radku: 6388
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
 - soubor: "ocr-pp6-1314-r1685.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
@@ -32,3 +31,36 @@ ocr:
   stranek: 37
   radku: 3669
   poznamka: "jen úsek jedné ruky, od snímku 207 vpravo (y 1276) po snímek 243 vlevo (y 1795); souřadnice v pixelech obrázku (viz stranky-pp6-1314-r1685.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-doplnek.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "f0619e17-1369-4e6b-b415-6bf8a6eef840"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-22"
+  export: "spolecny-model-test.pagexml.zip"
+  snimky: "150, 152, 170, 190"
+  stranek: 4
+  radku: 643
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-doplnek.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-ostatni.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "18f95e8e-15d9-4c50-9394-f27b3904d5ff"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-24"
+  export: "vca-litomysl-o-1314-sn4-284.pagexml.zip"
+  snimky: "4–119, 140–194, 244–284"
+  stranek: 212
+  radku: 26205
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-ostatni.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-sn120-139.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "6ee4f6a2-04cc-42c7-9225-74963f9bc90d"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-24"
+  export: "vca-litomysl-o-1314-sn120-139.pagexml.zip"
+  snimky: "120–139"
+  stranek: 20
+  radku: 2492
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-sn120-139.tsv); text je strojový, nekontrolovaný"

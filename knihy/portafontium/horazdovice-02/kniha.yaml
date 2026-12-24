@@ -1,0 +1,18 @@
+archiv: "portafontium"
+kniha: "horazdovice-02"
+nazev: "Horažďovice 02"
+farnost: "Horažďovice"
+roky: "1668–1689"
+obsah: "N, O a Z v jedné knize; O snímky 110–141 (oddaní od 3/1669 do 6/1689, česky); bez strojového čtení; z oddaných přepsány jen zápisy ze vsí kolem Malého Boru"
+url: "https://www.portafontium.eu/register/soap-pn/horazdovice-02"
+poznamka: "křty 18. 12. 1668 – 5. 12. 1670 (snímky 3–9) přečteny očima zápis po zápisu; s celým textem jsou v precteno.tsv jen křty ze vsí fary Malý Bor a okolí (16), z ostatních (asi 85) se četla jen jména"
+ocr:
+- soubor: "ocr-pp6-m1670.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla; skeny 3000 px"
+  model: "PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na přepsaných řádcích více knih Porta fontium a na zápisech křtů Malého Boru 01 přečtených očima; soubor modelu sha256 bf25ae1310ad50f4; na odložených snímcích Malého Boru 01 najde 79,1 % jmen (předchozí společný model 32,8 %)"
+  nastaveni: "bez doladění na této knize"
+  datum: "2026-12-24"
+  snimky: "1–141"
+  stranek: 141
+  radku: 13926
+  poznamka: "na křtech sn. 3–9 přečtených očima najde 86,8 % jmen (předchozí společný model 77,8 %), chyby znaků 13,9 %; ostatní části knihy neměřeny; souřadnice v pixelech obrázku (viz stranky-pp6-m1670.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

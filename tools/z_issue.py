@@ -25,7 +25,7 @@ import yaml
 
 # Běží s -I; id knih bere z kontrola.py ve vlastní složce, aby knihu poznal stejně jako kontrola.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kontrola import id_knihy, klic_knihy  # noqa: E402
+from kontrola import id_knihy, klic_knihy, url_zaopava  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 KNIHY = ROOT / "knihy"
@@ -53,11 +53,12 @@ PORTALY = [
      lambda i: i[:8].lower(), "https://katalog.ahmp.cz/pragapublica/permalink?xid={}"),
 ]
 # (archiv, vzor adresy portálu, kanonická url z id). U těchto archivů id z adresy i složku nové knihy dávají
-# id_knihy a klic_knihy z kontrola.py; vzor jen najde adresu v textu.
+# id_knihy a klic_knihy z kontrola.py; vzor jen najde adresu v textu. ZA Opava nemá vzor url: dává ji url_zaopava
+# z nalezené adresy.
 ADRESA = r"[^\s|<>\"'`()\[\]{}]+"
 PORTALY_S_ID = [
     ("vca", re.compile(rf"aron\.vychodoceskearchivy\.cz/{ADRESA}", re.I), "https://aron.vychodoceskearchivy.cz/apu/{}"),
-    ("zaopava", re.compile(rf"digi\.archives\.cz/da/{ADRESA}", re.I), "https://digi.archives.cz/da/permalink?xid={}"),
+    ("zaopava", re.compile(rf"https?://digi\.archives\.cz/da/{ADRESA}", re.I), None),
     ("soalitomerice", re.compile(rf"digi\.soalitomerice\.cz/digitalnibadatelna/{ADRESA}", re.I),
      "https://digi.soalitomerice.cz/digitalnibadatelna/permalink/{}"),
 ]
@@ -93,8 +94,10 @@ def odkazy(text):
             yield archiv, ident, slozka(m[1]), url.format(ident)
     for archiv, vzor, url in PORTALY_S_ID:
         for m in vzor.finditer(text):
-            if ident := id_knihy(archiv, m[0].rstrip(ZA_ADRESOU)):
-                yield archiv, ident, klic_knihy(ident), url.format(id_v_adrese(ident))
+            adresa = m[0].rstrip(ZA_ADRESOU)
+            if ident := id_knihy(archiv, adresa):
+                kanonicka = url.format(id_v_adrese(ident)) if url else url_zaopava(adresa)
+                yield archiv, ident, klic_knihy(ident), kanonicka
 
 
 def id_z_odkazu(text):

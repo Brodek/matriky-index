@@ -5,12 +5,12 @@ name: Zkouška čtení z issue
 on:
   push:
     paths: ["tools/cteni_*", "tools/cteni_relay/**", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py",
-            "web/cist.html", "tools/z_issue.py", ".github/workflows/cteni-*.yml",
+            "web/cist.html", "tools/z_issue.py", "tools/kontrola.py", ".github/workflows/cteni-*.yml",
             ".github/workflows/prosba-*.yml", ".github/workflows/kniha-*.yml", "plugin/**", "tools/zkouska_pluginu.py",
             "tools/web.py", "tools/zkouska_webu.py", "web/index.html"]
   pull_request:
     paths: ["tools/cteni_*", "tools/cteni_relay/**", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py",
-            "web/cist.html", "tools/z_issue.py", ".github/workflows/cteni-*.yml",
+            "web/cist.html", "tools/z_issue.py", "tools/kontrola.py", ".github/workflows/cteni-*.yml",
             ".github/workflows/prosba-*.yml", ".github/workflows/kniha-*.yml", "plugin/**", "tools/zkouska_pluginu.py",
             "tools/web.py", "tools/zkouska_webu.py", "web/index.html"]
   workflow_dispatch:

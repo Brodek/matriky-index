@@ -20,7 +20,6 @@ import os
 import re
 import subprocess
 import sys
-import unicodedata
 import urllib.request
 from pathlib import Path
 
@@ -36,9 +35,20 @@ ZNACKA_DATA = "COMMITDATE "   # řádek s datem v git log -p; žádný řádek d
 MODEL = re.compile(r"^[a-z][a-z0-9.-]+/(none|minimal|low|medium|high|xhigh|max|neuvedeno|\d+)$")
 
 UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
-XID = r"[0-9a-f]{16}(?::-?[0-9a-f]+){3}"   # id knihy v digitální badatelně ZA Opava u části knih
-# (archiv, vzor odkazu, složka z id nebo None, kanonická url). Vzory jako PORTALY v tools/z_issue.py indexu; ZA Opava
-# je širší. Složka None: id ji neurčuje, vezme se z názvu knihy (slozka_z_nazvu).
+# starší id knihy <počítač>:<běh>:<čas>:<počitadlo> v badatelnách ZA Opava a SOA Litoměřice
+STARSI_ID = r"-?[0-9a-f]+:-?[0-9a-f]+:[0-9a-f]+:-?[0-9a-f]+"
+# novější knihy ZA Opava mají v adrese uuid bez pomlček
+UUID_ZAOPAVA = r"[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}"
+
+
+def slozka_z_id(i):
+    """Složka nové knihy podle docs/FORMAT.md indexu („Kniha podle id v adrese“), stejně jako klic_knihy
+    v tools/kontrola.py: u uuid prvních 8 znaků, u staršího id čas a počitadlo i s minus."""
+    return "-".join(i.lower().split(":")[2:]) if ":" in i else i[:8].lower()
+
+
+# (archiv, vzor odkazu, složka z id, kanonická url). Plugin běží i bez klonu indexu, proto má vzory vlastní; odpovídají
+# tools/z_issue.py a tools/kontrola.py indexu.
 PORTALY = [
     ("soapraha", re.compile(r"ebadatelna\.soapraha\.cz/(?:d/|pages/MatrikaPage/matrikaId/)(\d+)"),
      lambda i: i, "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/{}"),
@@ -51,10 +61,13 @@ PORTALY = [
     ("soatrebon", re.compile(r"digi\.ceskearchivy\.cz/(\d+)(?=[/?#]|$)"),
      lambda i: i, "https://digi.ceskearchivy.cz/{}"),
     ("vca", re.compile(rf"aron\.vychodoceskearchivy\.cz/apu/({UUID})", re.I),
-     lambda i: i[:8].lower(), "https://aron.vychodoceskearchivy.cz/apu/{}"),
+     slozka_z_id, "https://aron.vychodoceskearchivy.cz/apu/{}"),
     ("zaopava", re.compile(rf"digi\.archives\.cz/da/(?:permalink\?xid=|permalink/|vysledekDetail/|entityDetail/)"
-                           rf"({UUID}|{XID})", re.I),
-     lambda i: None if ":" in i else i[:8].lower(), "https://digi.archives.cz/da/permalink?xid={}"),
+                           rf"({UUID_ZAOPAVA}|{STARSI_ID})", re.I),
+     slozka_z_id, "https://digi.archives.cz/da/permalink/{}"),
+    ("soalitomerice", re.compile(rf"digi\.soalitomerice\.cz/digitalnibadatelna/(?:permalink|vysledekDetail)/"
+                                 rf"({UUID}|{STARSI_ID})", re.I),
+     slozka_z_id, "https://digi.soalitomerice.cz/digitalnibadatelna/permalink/{}"),
     ("ahmp", re.compile(r"(?:digi|katalog)\.ahmp\.cz/pragapublica/permalink\?xid=([0-9a-f]{32})", re.I),
      lambda i: i[:8].lower(), "https://katalog.ahmp.cz/pragapublica/permalink?xid={}"),
 ]
@@ -67,22 +80,25 @@ MESICE = {m: i for i, ms in enumerate(
 
 
 def id_z_odkazu(text):
+    text = re.sub("%3a", ":", text or "", flags=re.I)   # starší id s dvojtečkami zakódovanými v adrese
     for archiv, vzor, slozka, url in PORTALY:
-        if m := vzor.search(text or ""):
+        if m := vzor.search(text):
             ident = m[1].zfill(9) if archiv == "familysearch" else m[1].lower()
-            return archiv, ident, slozka(m[1]), url.format(ident)
+            adresa = url.format(ident)
+            if archiv == "zaopava":
+                if ":" in ident:   # starší id badatelna najde jen jako xid
+                    adresa = adresa.replace("permalink/", "permalink?xid=")
+                else:
+                    ident = ident.replace("-", "")   # tatáž kniha s pomlčkami i bez nich
+            return archiv, ident, slozka(m[1]), adresa
     return None
 
 
-def slozka_z_nazvu(nazev):
-    """Složka knihy podle signatury z názvu („sign. VM I 59“ → vm-i-59), nebo None."""
-    nazev = str(nazev or "")
-    m = re.search(r"\bsign\.:?\s+(.+?)(?=\s*(?:[,;()]|\s[–—-]\s|$))", nazev) \
-        or re.search(r"\(([A-ZČŠŽ]{1,3} [IVXLC]+ \d+[a-z]?)\s*[,)]", nazev)
-    if not m:
-        return None
-    slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", m[1].lower()).encode("ascii", "ignore").decode())
-    return slug.strip("-") or None
+def funkcni_odkaz(odkaz):
+    """Odkaz ZA Opava s vysledekDetail, který badatelna neotevře, na trvalý odkaz; jiný text beze změny."""
+    if re.search(r"digi\.archives\.cz/da/vysledekDetail/", odkaz, re.I) and (z := id_z_odkazu(odkaz)):
+        return z[3]
+    return odkaz
 
 
 def roky_knihy(nazev, roky=None):
@@ -255,10 +271,7 @@ def cmd_navrh(a):
             vynechane["kniha z archivu, který index nerozpozná"] += 1
             continue
         archiv, ident, slozka, url = odkaz
-        kniha = znamo.get((archiv, ident)) or slozka or slozka_z_nazvu(sv.get("svazek"))
-        if not kniha:
-            vynechane["kniha bez signatury v názvu (složku knihy určuje signatura)"] += 1
-            continue
+        kniha = znamo.get((archiv, ident)) or slozka
         if (archiv, ident) not in znamo and kniha in {k for (a, _), k in znamo.items() if a == archiv}:
             vynechane["složka knihy je v indexu obsazená jinou knihou"] += 1
             continue
@@ -318,6 +331,7 @@ def pripravene(projekt):
 
 
 def radek(d):
+    d = {**d, "odkaz": funkcni_odkaz(str(d.get("odkaz") or ""))}
     return "\t".join(" ".join(str(d.get(s) or "").split()) for s in HLAVICKA)
 
 

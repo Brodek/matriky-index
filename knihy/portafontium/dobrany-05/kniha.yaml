@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "dobrany-05"
+nazev: "Dobřany 05"
+druh: "matrika"
+farnost: "Dobřany"
+roky: "1729–1770"
+obsah: "O (snímky 2–129), N (131–290), Z (292–381), N (382–384); latinsky; snímek = pořadí snímku na portálu; zatím jen vybrané úseky"
+url: "https://www.portafontium.eu/register/soap-pn/dobrany-05"
+poznamka: "Přečteny oddaní, snímky 46–64 (X 1743 – XI 1748), po zápisech s doslovným textem."
+import:
+  prefix: "dobrany-05"

@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "rokycany-18"
+nazev: "Rokycany 18"
+druh: "matrika"
+farnost: "Rokycany"
+roky: "1736–1770"
+obsah: "matrika s rejstříkem oddaných 1736–1770 (sn. 76–102); snímek = pořadí snímku na portálu; zatím jen vybrané strany"
+url: "https://www.portafontium.eu/register/soap-pn/rokycany-18"
+poznamka: "Přečteny oddíly K a G kolem let 1735–1748."
+import:
+  prefix: "rokycany-18"

@@ -1,0 +1,10 @@
+archiv: "portafontium"
+kniha: "blovice-04"
+nazev: "Blovice 04"
+druh: "matrika"
+farnost: "Blovice"
+roky: "1734–1754"
+obsah: "NOZ 1734–1754 s rejstříky (křty od sn. 73, oddaní od 104, zemřelí od 157); snímek = pořadí snímku na portálu"
+url: "https://www.portafontium.eu/register/soap-pn/blovice-04"
+import:
+  prefix: "blovice-04"
