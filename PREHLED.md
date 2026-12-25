@@ -1,10 +1,10 @@
 # Přehled indexu
 
-Stav k 24. 12. 2026 (generuje `python tools/prehled.py`).
+Stav k 25. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5156 knih** (matrika 4989, sčítání lidu 73, pozemková kniha 43, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5158 knih** (matrika 4991, sčítání lidu 73, pozemková kniha 43, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **32 855 stran** převedených strojově (PERO OCR), **6 607 958 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **300 407 zápisů přečtených očima**: narození 125549, sňatky 56254, úmrtí 107339, převody gruntů 1342, soupisy 5889, katastrální mapy 42, jiné 3992
+- **303 174 zápisů přečtených očima**: narození 128259, sňatky 56254, úmrtí 107339, převody gruntů 1342, soupisy 5889, katastrální mapy 42, jiné 4049
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3163,7 +3163,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matrika Dražice 15A, Z 1887-1949](https://digi.ceskearchivy.cz/9805) | matrika |  |  |  | 7 (Z 7) |
 | [Horní Slatina 10A, zemřelí 1865–1934](https://digi.ceskearchivy.cz/9968) | matrika | 1865–1934 |  |  | 1 (Z 1) |
 
-## Archiv hlavního města Prahy (119)
+## Archiv hlavního města Prahy (121)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -3175,6 +3175,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [MAG O116 1945 – kniha sňatků (civilní sňatky), Magistrát hlavního města Prahy](https://katalog.ahmp.cz/pragapublica/permalink?xid=074d010a123c485f8b3d0dcb5f3f7e2c) | matrika | 1945 |  |  | 1 (O 1) |
 | [Sbírka matrik, VIN O6 (Královské Vinohrady, sv. Ludmila, oddaní 1900–1902)](https://katalog.ahmp.cz/pragapublica/permalink?xid=074fd78e17694a3eb2995a4a67a2fe34) | matrika | 1900–1902 |  |  | 1 (O 1) |
 | [BŘV Z7 1829–1866 – zemřelí, fara Břevnov (vč. Tejnky)](https://katalog.ahmp.cz/pragapublica/permalink?xid=0C947EA51E364DFCA56196CD4303E654) | matrika | 1829–1866 |  |  | 1 (Z 1) |
+| [Praha Nové Město – sv. Petr na Poříčí, PE N9, křty 1790–1795](https://katalog.ahmp.cz/pragapublica/permalink?xid=0EAB3910DEE0464CB6815EED4DB3872F) | matrika | 1790–1795 |  |  | 1458 (J 49 N 1409) |
 | [Karlín – sv. Cyril a Metoděj, KAR Z4 (1875–1887)](https://katalog.ahmp.cz/pragapublica/permalink?xid=144286C6CCB648968F0C7879316827D0) | matrika |  |  |  | 1 (Z 1) |
 | [Žižkov – kostel sv. Rocha (Olšany), ŽKR Z17 (1904–1908)](https://katalog.ahmp.cz/pragapublica/permalink?xid=146A75063C534EDAAB4B71D6C5FB7BF9) | matrika |  |  |  | 1 (Z 1) |
 | [BŘV N15 1891–1898 – narození, Břevnov, kostel sv. Markéty (farní číslování tom XII)](https://katalog.ahmp.cz/pragapublica/permalink?xid=1D2ABCA3C9AC4EC68BF81AC722843769) | matrika | 1891–1898 |  |  | 2 (N 2) |
@@ -3205,6 +3206,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [STŘ N16 1892–1900 – narození, Střešovice, kostel sv. Norberta (expozitura)](https://katalog.ahmp.cz/pragapublica/permalink?xid=4EA8DE93D6EB4902A994FDD62079CE28) | matrika | 1892–1900 |  |  | 1 (N 1) |
 | [LBŇ N22 1913–1916 – narození, Libeň, kostel Neposkvrněného početí P. Marie](https://katalog.ahmp.cz/pragapublica/permalink?xid=4f3898a08f4b4ecf81bfd318ac2fab73) | matrika | 1913–1916 |  |  | 1 (N 1) |
 | [Praha Nové Město – sv. Vojtěch, VO Z5, zemřelí 1784–1800](https://katalog.ahmp.cz/pragapublica/permalink?xid=5179A1ED1E4A4B4C90F49F0DC1919D19) | matrika | 1784–1800 |  |  | 4662 (J 4 Z 4658) |
+| [Praha Nové Město – sv. Petr na Poříčí, PE N10, křty 1796–1800](https://katalog.ahmp.cz/pragapublica/permalink?xid=5531F56EAE884650A4AD4B5FFA8C38AE) | matrika | 1796–1800 |  |  | 1309 (J 8 N 1301) |
 | [Praha Nové Město – sv. Petr na Poříčí, PE Z5, úmrtí 1784–1793](https://katalog.ahmp.cz/pragapublica/permalink?xid=5A5C5FF7D8F043EDBC2AC34C251FADC6) | matrika | 1784–1793 |  |  | 1902 (J 5 Z 1897) |
 | [Praha Nové Město – sv. Petr na Poříčí, PE O5, oddavky 1771–1784](https://katalog.ahmp.cz/pragapublica/permalink?xid=5C0B81E4C40C494FA9FBAF14ADE9596E) | matrika | 1771–1784 |  |  | 516 (J 6 O 510) |
 | [Praha Nové Město – sv. Jindřich, JCH Z8, úmrtí 1712–1720](https://katalog.ahmp.cz/pragapublica/permalink?xid=5EE9E81084F741F88DC017B0398537B0) | matrika | 1712–1720 |  |  | 2058 (J 13 Z 2045) |
