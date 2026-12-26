@@ -1,5 +1,31 @@
 archiv: "portafontium"
 kniha: "vs-horazdovice-k1564"
+nazev: "Horažďovice K 1564 – purkrechtní kniha panství, díl Malý Bor, Břežany, Smrkovec a Hradešice"
+roky: "1726–1774"
+obsah: "purkrechtní (soudní) kniha panství Horažďovice založená 1726, snímek = dvojstrana, každý grunt začíná na pravé straně; rejstřík sn. 8–10, mladší abecední index sn. 3–4; „Folio“ je číslo gruntu: Malý Bor fol. 1–25 a A, Břežany fol. 26–54 a B, Smrkovec fol. 55–61, Hradešice fol. 62; chalupy vepsané později hlavně na sn. 159–181, 365–404 a 455–469"
 druh: "pozemková kniha"
 url: "https://www.portafontium.eu/amtsbuch/soap-pn/vs-horazdovice/k1564"
 poznamka: "zápisy přečtené očima"
+import:
+  prefix: "soap-pn_20033-vs-horazdovice_k1564"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "1f221f2c-c819-44ce-a839-756728ebbb84"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-26"
+  export: "pf-horazdovice-k1564.pagexml.zip"
+  snimky: "1–470"
+  stranek: 470
+  radku: 46726
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-grunt.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla; skeny 2400 px"
+  model: "PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na přepsaných řádcích matrik Porta fontium a na 860 řádcích knih K 1559 a K 1564; soubor modelu sha256 78724b5590d3202d"
+  nastaveni: "doladěno na obou knihách společně, 8 epoch"
+  datum: "2026-12-26"
+  snimky: "1–470"
+  stranek: 470
+  radku: 41608
+  poznamka: "na řádcích ze snímků, které model při učení neviděl, 83,1 % znaků (PERO 76,6 %); na 19 celých zápisech najde 57 / 58 % jmen / jmen osob, PERO 49 / 49 %, obě čtení dohromady 62 / 62 %; souřadnice v pixelech obrázku (viz stranky-pp6-grunt.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
