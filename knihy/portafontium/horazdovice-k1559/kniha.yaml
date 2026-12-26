@@ -6,3 +6,17 @@ obsah: "purkrechtní (soudní) kniha panství Horažďovice založená 1682, sn�
 druh: "pozemková kniha"
 url: "https://www.portafontium.eu/amtsbuch/soap-pn/horazdovice-k1559"
 poznamka: "zápisy přečtené očima"
+import:
+  prefix: "soap-pn_20033_vs-horazdovice-k1559"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "7983d8ed-3d9b-4c0c-9001-bf08c46cc4ad"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-26"
+  export: "pf-horazdovice-k1559.pagexml.zip"
+  snimky: "1–356"
+  stranek: 356
+  radku: 12785
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
