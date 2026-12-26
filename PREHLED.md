@@ -2,9 +2,9 @@
 
 Stav k 26. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5579 knih** (matrika 5409, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5583 knih** (matrika 5413, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **33 806 stran** převedených strojově (PERO OCR), **6 750 024 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **379 539 zápisů přečtených očima**: narození 153317, sňatky 59553, úmrtí 121601, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37769
+- **379 546 zápisů přečtených očima**: narození 153322, sňatky 59555, úmrtí 121601, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37769
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3528,7 +3528,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [DEJ N7 O4 Z3 1800–1840 – fara Dejvice, Lysolaje](https://katalog.ahmp.cz/pragapublica/permalink?xid=FD11D92A50274F529AC18A0202EB7AD4) | matrika | 1800–1840 |  |  | 1 (N 1) |
 | [Praha Holešovice, kostel sv. Antonína, HOL O4, kniha oddaných 1908–1911](https://katalog.ahmp.cz/pragapublica/permalink?xid=FEB65928A8164A179838C257B63211E9) | matrika | 1908–1911 |  |  | 1 (O 1) |
 
-## Moravský zemský archiv – Acta Publica (1061)
+## Moravský zemský archiv – Acta Publica (1065)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -4203,7 +4203,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matrika zemřelých č. 773](https://www.mza.cz/actapublica/matrika/detail/58) | matrika | 1836–1913 |  |  | 3 (Z 3) |
 | [5805](https://www.mza.cz/actapublica/matrika/detail/5805) | matrika | 1744–1784 |  |  | 4 (N 4) |
 | [5806](https://www.mza.cz/actapublica/matrika/detail/5806) | matrika | 1744–1784 |  |  | 4 (O 4) |
-| [N Myslejovice 1838–1876 (fara Myslejovice, kniha 9309)](https://www.mza.cz/actapublica/matrika/detail/5826) | matrika | 1838–1876 |  |  | 1 (N 1) |
+| [N Myslejovice 1838–1876 (fara Myslejovice, kniha 9309)](https://www.mza.cz/actapublica/matrika/detail/5826) | matrika | 1838–1876 |  |  | 3 (N 3) |
 | [N/O/Z Těšice (farnost Nezamyslice) 1854–1901, kniha 9364](https://www.mza.cz/actapublica/matrika/detail/5852) | matrika |  |  |  | 1 (N 1) |
 | [5861](https://www.mza.cz/actapublica/matrika/detail/5861) | matrika |  |  |  | 2 (N 2) |
 | [5863](https://www.mza.cz/actapublica/matrika/detail/5863) | matrika |  |  |  | 1 (N 1) |
@@ -4471,6 +4471,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z Tuřany 1865–1905, kniha č. 17742 (325 sn., po obcích; Chrlice str. 156–157 = sn. 80, str. 182 = sn. 93 (1877), str. 198–199 = sn. 101 (1884), str. 205 = sn. 104 (1886); Nenovice 1871 = sn. 209–210, ](https://www.mza.cz/actapublica/matrika/detail/8393) | matrika | 1774–1905 |  |  | 5 (Z 5) |
 | [N Brno-Žebětín 1784–1828, kniha č. 17757 (123 sn., dvoustrana = snímek, tištěné tabulky „Geburtsbuch von Schebetein“, bez rejstříku; sn. 56 = 1809, sn. 57 = 1810, sn. 58 = 1811, str. 93 = sn. 59 (III–](https://www.mza.cz/actapublica/matrika/detail/8402) | matrika | 1775–1828 |  |  | 1 (N 1) |
 | [E 67, kniha 12536, oddaní 1836–1913 (s rejstříkem)](https://www.mza.cz/actapublica/matrika/detail/841) | matrika | 1253–1913 |  |  | 1 (O 1) |
+| [N, O, Z Třešť 1767–1779 (fara Třešť, kniha 7013)](https://www.mza.cz/actapublica/matrika/detail/8473) | matrika | 1767–1779 |  |  | 1 (N 1) |
+| [N Třešť 1796–1806 (fara Třešť, kniha 7015)](https://www.mza.cz/actapublica/matrika/detail/8475) | matrika | 1796–1806 |  |  | 2 (N 2) |
+| [O Třešť 1780–1827 (fara Třešť, kniha 7029)](https://www.mza.cz/actapublica/matrika/detail/8483) | matrika | 1780–1827 |  |  | 1 (O 1) |
+| [O Třešť 1828–1858 (fara Třešť, kniha 7030)](https://www.mza.cz/actapublica/matrika/detail/8484) | matrika | 1828–1858 |  |  | 1 (O 1) |
 | [Urbanov, kniha 7050, N/O/Z 1723–1784](https://www.mza.cz/actapublica/matrika/detail/8495) | matrika | 1723–1784 |  |  | 13 (N 6 O 2 Z 5) |
 | [E 67, kniha 12795, oddaní 1841–1921 (s rejstříkem)](https://www.mza.cz/actapublica/matrika/detail/853) | matrika | 1279–1921 |  |  | 2 (O 2) |
 | [O Milonice 1874–1921 (oddíly Milonice, Nesovice–Nové Zámky, Dobročkovice, Uhřice …), sign. 12836](https://www.mza.cz/actapublica/matrika/detail/855) | matrika | 1874–1921 |  |  | 1 (O 1) |
