@@ -1,4 +1,4 @@
-snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
+snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
 61	1792-01-22	Z	Hrádek 15	zemřelý: Zuzana (Susanna) Schamiech(?); manželka Jiřího Schamiecha(?)	½ zahradnice (½ Gärtnerin); věk 40; nemoc: in Puerperio (při porodu/v šestinedělí); víra: evang.; fol. 41; příjmení „Schamiech“ – snad Samiec/Šamiec; „½ Gärtnerin“	střední	docek + claude-opus-5-5/medium 2026-11-25	
 61	1792-01-24	Z	Hrádek 12	zemřelý: Anna Gudek; manželka/vdova po † Pavlu Gudkovi (verst.), ¼ zahradníkovi	¼ zahradnice (¼ Gärtnerin); věk 45; nemoc: dto (in Puerperio); víra: evang.; fol. 41; „Anna verst.(?) Paul Gudek ¼ Gärtnerin“ – verst. = zesnulého	střední	docek + claude-opus-5-5/medium 2026-11-25	
 61	1792-01-28	Z	Hrádek 13	zemřelý: Alžběta (Elisabet) Stebel; dcera † Jiřího Stebela, ½ domkáře(?)	dcera; věk 45; nemoc: gewöhnlich (obyčejná nemoc); víra: evang.; fol. 41; „+ Georg Stebel ½(?) Häusl. Tochter“	střední	docek + claude-opus-5-5/medium 2026-11-25	
@@ -2695,3 +2695,7 @@ snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
 90	1804-03-29	Z	Návsí	29. | 7. | Jacob Kluss Inmann | 1 1 | 60 | Altersschwäche		vysoká	docek + claude-opus-5-5/medium 2026-11-25	
 108	1833-10-17	Z	Návsí	17 gestorb. | 7. | Paul Kantor Inmann und Bettler | 1 1 | 70 | Lungenbrand(?)		střední	docek + claude-opus-5-5/medium 2026-11-25	
 89	1802-12-28	Z	Návsí	28. | 16 | Anna Georg Schamietz ¼ Gärtners weib | 1 1 | 30 | dto		vysoká	docek + claude-opus-5-5/medium 2026-11-25	
+71	1817-07-26	Z	Hrádek	den 26ten; 17; Ewa des Paul Turon Gärtners Eheweib; 1; 1; 33; An der …stopfung		střední	docek + claude-opus-5-6/neuvedeno 2026-12-25		den 26ten|17|Ewa des Paul Turon Gärtners Eheweib|1|1|33|An der …stopfung
+102	1823-09-03	Z	Návsí	den 3 gst.; 3.; Marina Wolnar Gärt. Wittw.; prot. 1; weibl. 1; 63; Lungensucht.		vysoká	docek + claude-opus-5-6/max 2026-12-24		den 3 gst.|3.|Marina Wolnar Gärt. Wittw.|prot. 1|weibl. 1|63|Lungensucht.
+97	1813-02-13	Z	Návsí	Februarius den 13ten; 16; Paul Kantor Gärtner; prot. 1; männl. 1; 72; An Stechen.		vysoká	docek + claude-opus-5-6/max 2026-12-24		Februarius den 13ten|16|Paul Kantor Gärtner|prot. 1|männl. 1|72|An Stechen.
+20	1802-07	Z	Lomná	1802 17[?] July 34 Pawel Skandera Häußler 1 1 · alters halber		střední	docek + claude-opus-5-6/max 2026-12-25		1802|17[?] July|34|Pawel Skandera Häußler|1|1|· alters halber
