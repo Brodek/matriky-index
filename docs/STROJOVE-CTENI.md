@@ -74,7 +74,7 @@ bodů). Vzorem je většinou přepis Clauda, který člověk nekontroloval. Dva 
 
 | písmo | doladěný PP-OCRv6 | startovní PP-OCRv6 | TužkaOCR | PERO | jiné | knihy |
 |---|---|---|---|---|---|---|
-| čeština 17.–18. století, kurent i latinka | 76–90 | 64–77 | 60–73 | 56–62 | Transkribus Czech M1 71,1 (Opočno); Transkribus Old Czech 27,5; kraken German 37, doladěný 67–70 | Nové Město n. M. 114-1 89,8, 114-4 87,7, Opočno 120-1 80,8, Litomyšl 1314 80,6–88,1, Malý Bor 02 78,5–80,5 |
+| čeština 17.–18. století, kurent i latinka | 76–90 | 64–77 | 60–73 | 56–62 | Transkribus Czech M1 71,1 (Opočno); Transkribus Old Czech 27,5; kraken German 37, doladěný 67–70 | Nové Město n. M. 114-1 89,8, 114-4 87,7, Opočno 120-1 80,8, Litomyšl 1314 80,6–88,1, Malý Bor 02 78,5–80,5; purkrechtní knihy Horažďovice K 1559 83,8 (PERO 69,1, doladěný TrOCR 80,4) a K 1564 83,1 (PERO 76,6, doladěný TrOCR 73,5) |
 | latina 18. století, souvislý text | 81–89 | 75–83 | 74–80 | Kurrent 59–71, Czech Handwritten 75–82 | – | Deštné 24-4 88,4 a 88,6; Nový Hrádek 117-1 88,5 (PERO 71,0), 87,8, 81,2 |
 | úhledná ruka v latinské tabulce | 90,6 | 89,8 | 88,0 | – | – | Deštné 24-4: doladění přidalo 0,8 bodu |
 | latina v tabulce, 17. století | 86,8 | 71,6 | – | – | – | Nové Město n. M. 114-1 |
@@ -88,6 +88,9 @@ bodů). Vzorem je většinou přepis Clauda, který člověk nekontroloval. Dva 
   u startovního modelu.
 - **Nejvíc najde hledání ve všech čteních naráz:** doladěné čtení PERO doplňuje, nenahrazuje (Malý Bor 02: doladěný
   62,5 %, s PERO 70,7 %, i s TužkouOCR 73,9 % slov; Horažďovice 05 s PERO 52,9 %; Litomyšl 1314 všechna čtení 67,6 %).
+- **Doladěný TrOCR na české kurzívě** (Horažďovice K 1559 a K 1564, 800 řádků tréninku, 630 kontrolních) sám za doladěným PP-OCRv6
+  zaostává: 75,3 proti 83,4 % znaků, 45,8 proti 47,1 % slov. Jako další čtení ale přidává: slov s velkým písmenem (shoda až na 1–2
+  písmena) najde PP-OCRv6 83 %, s PERO 89 %, s TrOCR 90 %, všechna tři 92 %. Čte asi 1,6 s na řádek.
 - **Transkribus Czech Handwriting M1** našel na česky psaných rukou víc než PERO (Horažďovice 05: 35,8 proti 24,1 %;
   Opočno: 27 proti 15 slovům ze 37), méně než doladěný model; s ním dohromady 52,6 %.
 - Část zásahů je náhodná (totéž slovo jinde na straně): 12–32 % u všech čtení, v české části Opočna až 60 %.
@@ -119,8 +122,7 @@ Claude je ve všech měřeních vzorem; jeho přesnost proti člověku změřen�
 ### Co nečte nic a co se nezkoušelo
 
 - **Hebrejštinu** nečte žádný z nástrojů.
-- **Nezkoušeno:** doladěný TrOCR na česky psaných rukou (bez doladění na nich dosazuje německá slova), latinka
-  19. století, tisk (fraktura), další ruce německého kurentu.
+- **Nezkoušeno:** latinka 19. století, tisk (fraktura), další ruce německého kurentu.
 
 ### Doporučení podle písma
 
