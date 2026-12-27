@@ -1,0 +1,7 @@
+datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vysledek	cteni	start	prepsal	poznamka
+2026-12-27	r2	4R–9R; 9R–23L; 23L–25R	47	19	98.2	94.9	86.8		3.3	zapsáno	ocr-pp6-vejprnice-13-r2.tsv	2be5b357ccab26da	chalda + claude-opus-5-6/low	
+2026-12-27	r8	25R–27R; 27R–32R	44	20	95.8	89.3	83.8		6.5	zapsáno	ocr-pp6-vejprnice-13-r8.tsv	2be5b357ccab26da	chalda + claude-opus-5-6/low	
+2026-12-27	r4	37L–45R; 46L–80R; 164R–166L	40	19	97.9	92.3	90.6		5.6	zapsáno	ocr-pp6-vejprnice-13-r4.tsv	2be5b357ccab26da	chalda + claude-opus-5-6/low	
+2026-12-27	r7	152L–163R	46	17	91.6	86.7	75.7		4.9	zapsáno	ocr-pp6-vejprnice-13-r7.tsv	2be5b357ccab26da	chalda + claude-opus-5-6/low	
+2026-12-27	r1	91L–104R; 104R–127R; 128L–151R; 166L–168R								bez tréninku	ocr-pp6start-vejprnice-13-r1.tsv	2be5b357ccab26da		shoda startovního modelu s TužkouOCR 91.9 %
+2026-12-27	r6	81L–91L								bez tréninku	ocr-pp6start-vejprnice-13-r6.tsv	2be5b357ccab26da		shoda startovního modelu s TužkouOCR 85.1 %
