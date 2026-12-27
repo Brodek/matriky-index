@@ -2,7 +2,8 @@
 
     python tools/kontrola.py                 # celý index
     python tools/kontrola.py --zmeny main    # jen knihy změněné proti větvi main, zákaz mazání řádků a přísná
-                                             # pravidla pro přidané řádky precteno.tsv (datum, jistota, sloupce)
+                                             # pravidla pro přidané řádky precteno.tsv (datum, jistota, sloupce);
+                                             # vidí jen commitnuté změny
 
 Chyby (ukončí s kódem 1) zastaví pull request a opravuje je autor. Body k posouzení (jen s --zmeny) nic nezamítají:
 pull request s nimi projde správce, bez nich se u ověřeného přispěvatele sloučí sám. Body pro informaci a varování jen
@@ -296,6 +297,7 @@ def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
             if hodnota and not str(hodnota).startswith(("https://", "http://")):
                 h.chyba(rel(ky), f"{pole} „{str(hodnota)[:60]}“ musí začínat https:// nebo http://")
         kontrola_indexovano(meta, rel(ky), h)
+        kontrola_precteno_cele(meta, d, rel(ky), h)
         pismo = meta.get("pismo")
         if pismo is not None and not all(isinstance(v, str) and 0 < len(v) <= 60
                                          for v in (pismo.values() if isinstance(pismo, dict) else [pismo])):
@@ -364,6 +366,62 @@ def kontrola_indexovano(meta, kde, h):
             h.chyba(k, "zapsal je jméno, nejvýš 80 znaků")
         if (v := e.get("poznamka")) is not None and (not isinstance(v, str) or len(v) > 300):
             h.chyba(k, "poznamka je krátký text, nejvýš 300 znaků")
+
+
+POLE_PRECTENO_CELE = {"snimky", "typ", "cetl", "poznamka"}
+CAST_SNIMKU = re.compile(r"^(\d+)(?:([LR])|\s*[–-]\s*(\d+))?$")
+
+
+def kontrola_precteno_cele(meta, d, kde, h):
+    """Pole precteno_cele (snímky, ze kterých jsou v indexu všechny zápisy) v kniha.yaml; formát v docs/FORMAT.md."""
+    cele = meta.get("precteno_cele")
+    if cele is None:
+        return
+    if not isinstance(cele, list) or not cele:
+        h.chyba(kde, "precteno_cele má být seznam položek (snimky, typ, cetl, poznamka)")
+        return
+    p = d / "precteno.tsv"
+    # (číslo snímku, strana, typ) zápisů v indexu; strana je prázdná, když ji zápis neuvádí
+    zapsane = {(int(m[1]), m[2], r[2].strip()) for r in (tsv_radky(p)[1:] if p.exists() else [])
+               if len(r) >= 3 and (m := re.match(r"(\d+)([LR]?)", r[0].strip()))}
+    snimku = meta.get("snimku")
+    posledni = snimku if isinstance(snimku, int) and snimku > 0 else None
+    for n, e in enumerate(cele, start=1):
+        k = f"{kde}: precteno_cele {n}"
+        if not isinstance(e, dict):
+            h.chyba(k, "položka má být slovník polí snimky, typ, cetl, poznamka")
+            continue
+        if navic := sorted(set(map(str, e)) - POLE_PRECTENO_CELE):
+            h.chyba(k, f"neznámé pole {', '.join(navic)}")
+        kontrola_kdo(k, str(e.get("cetl") or ""), h, "cetl")
+        if (v := e.get("poznamka")) is not None and (not isinstance(v, str) or len(v) > 300):
+            h.chyba(k, "poznamka je krátký text, nejvýš 300 znaků")
+        typ = e.get("typ")
+        if not isinstance(typ, str) or typ not in TYPY:
+            h.chyba(k, f"typ „{typ}“ – jeden typ zápisů (N, O, Z, P, S, K, J); pro další typ patří další položka")
+            typ = None
+        if e.get("snimky") in (None, ""):
+            h.chyba(k, "chybí pole snimky")
+            continue
+        chybi = []
+        for cast in str(e["snimky"]).split(","):
+            m = CAST_SNIMKU.match(cast.strip())
+            od, strana, do = (int(m[1]), m[2] or "", int(m[3] or m[1])) if m else (0, "", 0)
+            if not m or od < 1 or do < od or (m[3] and do == od):
+                h.chyba(k, f"snimky „{cast.strip()[:40]}“ – čísla, rozsahy a strany oddělené čárkou, "
+                           "např. „24–32, 66R, 71“")
+                continue
+            if posledni and do > posledni:
+                h.chyba(k, f"snímek {do} je za koncem knihy (snimku: {posledni})")
+                continue
+            if typ and do - od < 10000:
+                chybi += [f"{i}{strana}" for i in range(od, do + 1)
+                          if not any((i, s, typ) in zapsane for s in ((strana, "") if strana else ("", "L", "R")))]
+            elif typ:
+                h.chyba(k, f"rozsah {od}–{do} je příliš velký")
+        if chybi:
+            h.chyba(k, f"v precteno.tsv není žádný zápis typu {typ} ze snímku {', '.join(chybi[:10])}"
+                       + (f" a dalších {len(chybi) - 10}" if len(chybi) > 10 else ""))
 
 
 def snimky_pf(d):
@@ -719,6 +777,14 @@ def zmeny_souboru(zaklad):
     return [(out[i][0], out[i + 1]) for i in range(0, len(out) - 1, 2)]
 
 
+def necommitnute_zmeny():
+    """Soubory v knihy/ změněné nebo nové proti HEAD; --zmeny porovnává jen commity, takže je nevidí."""
+    out = subprocess.run(["git", "-c", "core.quotepath=false", "status", "--porcelain", "--no-renames",
+                          "--untracked-files=all", "-z", "--", "knihy"], cwd=ROOT, capture_output=True, text=True,
+                         encoding="utf-8", check=True).stdout.split("\0")
+    return [r[3:] for r in out if r]
+
+
 def v_zakladu(zaklad, cesta):
     return subprocess.run(["git", "cat-file", "-e", f"{zaklad}:{cesta}"], cwd=ROOT, capture_output=True).returncode == 0
 
@@ -830,6 +896,11 @@ def main():
     h = Hlaseni()
     if a.zmeny:
         zmeny = zmeny_souboru(a.zmeny)
+        if necommitnute := necommitnute_zmeny():
+            # Bez commitnuté změny v knihy/ by „chyb: 0“ znamenalo, že kontrola neviděla žádná data.
+            (h.varuj if zmenene_knihy(a.zmeny) else h.chyba)(
+                "knihy", f"necommitnuté změny kontrola nevidí, commitněte je a spusťte ji znovu – souborů: "
+                         f"{len(necommitnute)} ({', '.join(necommitnute[:3])}{', …' if len(necommitnute) > 3 else ''})")
         nove = {ROOT / Path(c).parent for s, c in zmeny if s == "A" and c.count("/") == 3 and c.endswith("/kniha.yaml")}
         pridane = projdi_diff(a.zmeny, h)
         for d in sorted(zmenene_knihy(a.zmeny)):

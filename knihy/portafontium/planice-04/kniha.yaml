@@ -4,5 +4,19 @@ nazev: "Plánice 04"
 druh: "matrika"
 farnost: "Plánice"
 roky: "1705–1720"
-obsah: "N, O a Z; O snímky 95–137"
+obsah: "N, O a Z; N snímky 2–94, O snímky 95–137"
 url: "https://www.portafontium.eu/register/soap-pn/planice-04"
+import:
+  prefix: "planice-04"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "d0cbb4e6-d54e-4e27-a521-db54979b36c4"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-24"
+  export: "pf-planice-0304-krty.pagexml.zip"
+  snimky: "2–60"
+  stranek: 59
+  radku: 3606
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
