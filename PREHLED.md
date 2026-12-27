@@ -4,7 +4,7 @@ Stav k 27. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5603 knih** (matrika 5433, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **34 632 stran** převedených strojově (PERO OCR), **6 862 515 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **382 168 zápisů přečtených očima**: narození 154434, sňatky 60723, úmrtí 121911, převody gruntů 1384, soupisy 5903, katastrální mapy 42, jiné 37771
+- **383 557 zápisů přečtených očima**: narození 155823, sňatky 60723, úmrtí 121911, převody gruntů 1384, soupisy 5903, katastrální mapy 42, jiné 37771
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4949,7 +4949,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matrika narozených Josefovice 1788–1846, inv. č. 295](https://digi.archives.cz/da/permalink?xid=be83b1c2-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 8 (N 8) |
 | [Matrika oddaných Josefovice 1789–1879, inv. č. 297](https://digi.archives.cz/da/permalink?xid=be83b29e-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (O 1) |
 | [Matrika zemřelých Josefovice 1790–1876, inv. č. 298](https://digi.archives.cz/da/permalink?xid=be83b32a-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 2 (Z 2) |
-| [N, I-N Lagnov 1821–1880, inv. č. 300, sign. Bi VI 24](https://digi.archives.cz/da/permalink?xid=be83b406-f13c-102f-8255-0050568c0263) | matrika | 1821–1880 |  |  | 13 (N 13) |
+| [N, I-N Lagnov 1821–1880, inv. č. 300, sign. Bi VI 24](https://digi.archives.cz/da/permalink?xid=be83b406-f13c-102f-8255-0050568c0263) | matrika | 1821–1880 |  |  | 1402 (N 1402) |
 | [O, I-O Lagnov 1788–1859, inv. č. 301, sign. Bi VI 25](https://digi.archives.cz/da/permalink?xid=be83b47e-f13c-102f-8255-0050568c0263) | matrika | 1788–1859 |  |  | 248 (O 248) |
 | [O Klimkovice, Lagnov 1859–1879, inv. č. 302, sign. Bi VI 26](https://digi.archives.cz/da/permalink?xid=be83b4ec-f13c-102f-8255-0050568c0263) | matrika | 1859–1879 |  |  | 1 (O 1) |
 | [N Klimkovice 1880–1906, inv. č. 305, sign. Bi VI 29](https://digi.archives.cz/da/permalink?xid=be83b686-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
