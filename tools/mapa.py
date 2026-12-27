@@ -5,7 +5,9 @@
 Každý řádek N/O/Z v precteno.tsv říká, že na snímku je zápis toho druhu z toho roku – bod mapy bez jmen. Bod
 z řádků, které četl správce indexu (cetl bez jména nebo pe-pan), má by "pe-pan", ostatní by "matriky-index"; kdo
 četl, zůstává v indexu ve sloupci cetl. Změněné knihy se zapíšou přímo do složky mapy: dřívější body "pe-pan"
-a "matriky-index" se nahradí přepočtenými, body ostatních přispěvatelů mapy zůstanou a stejný bod se nezdvojí.
+a "matriky-index" se nahradí přepočtenými a body ostatních přispěvatelů mapy zůstanou. Nový bod se nepřidá, když
+jiný přispěvatel už zapsal stejný snímek, druh a rok; bod, který v mapě z indexu je, se kvůli cizímu neodebírá
+(PR s úbytkem bodů kontrola mapy sama nesloučí).
 --souhrn zapíše popis změn (knihy, body, čtenáři) pro pull request, s tabulkou utnutou pod limit GitHubu; celý
 souhrn jde na výstup.
 """
@@ -162,6 +164,15 @@ def klic(p):
     return (p.get("scan"), p.get("type"), p.get("year"), p.get("year_to"), p.get("place"), p.get("house"))
 
 
+def slouceni(stare, body):
+    """Body knihy v mapě po převodu: cizí z `stare` a přepočtené `body` z indexu."""
+    cizi = [p for p in stare if p.get("by") not in Z_INDEXU]
+    jejich = {klic(p)[:3] for p in cizi}
+    v_mape = {(p.get("scan"), p.get("type")) for p in stare if p.get("by") in Z_INDEXU}
+    nase = [p for p in body if (p["scan"], p["type"]) in v_mape or klic(p)[:3] not in jejich]
+    return sorted(cizi + nase, key=lambda p: (p.get("scan", 0), str(p.get("type", "")), p.get("year", 0)))
+
+
 def rozsir(records, typ, lst):
     vse = [int(r) for r in re.findall(r"\d{4}", str(records.get(typ) or ""))] + lst
     if vse:
@@ -244,10 +255,7 @@ def main():
         stary = json.loads(cil.read_text(encoding="utf-8")) if cil.exists() else None
         if stary:
             vol = json.loads(json.dumps(stary))
-            cizi = [p for p in vol.get("points") or [] if p.get("by") not in Z_INDEXU]
-            jejich = {klic(p)[:3] for p in cizi}
-            vol["points"] = cizi + [p for p in body if klic(p)[:3] not in jejich]
-            vol["points"].sort(key=lambda p: (p.get("scan", 0), str(p.get("type", "")), p.get("year", 0)))
+            vol["points"] = slouceni(vol.get("points") or [], body)
             records = vol.setdefault("records", {})
             for typ in sorted(sv["druhy"]):
                 rozsir(records, typ, [y for (s, t), b in sv["body"].items() if t == typ for y in b["roky"]])
