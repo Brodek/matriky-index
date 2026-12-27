@@ -6,4 +6,8 @@ farnost: "Klimkovice"
 roky: "1821–1880"
 url: "https://digi.archives.cz/da/permalink?xid=be83b406-f13c-102f-8255-0050568c0263"
 obsah: "snímek = pořadové číslo skenu v prohlížeči ZA Opava"
-poznamka: "jen vybrané zápisy, ne celá kniha"
+precteno_cele:
+  - snimky: "1–150"
+    typ: N
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-27
+    poznamka: doslovný přepis všech křtů 1821–1880; počty porovnány s ročními součty v knize a namátkou s rejstříkem (snímky 153–169)
