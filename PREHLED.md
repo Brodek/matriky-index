@@ -4,7 +4,7 @@ Stav k 27. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5605 knih** (matrika 5435, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **34 632 stran** převedených strojově (PERO OCR), **6 862 515 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **383 585 zápisů přečtených očima**: narození 155845, sňatky 60723, úmrtí 121911, převody gruntů 1384, soupisy 5903, katastrální mapy 42, jiné 37777
+- **383 589 zápisů přečtených očima**: narození 155845, sňatky 60723, úmrtí 121911, převody gruntů 1384, soupisy 5903, katastrální mapy 42, jiné 37781
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2405,7 +2405,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Prčice 06, N 1771–1789, O 1771–1789, Z 1771–1789](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13061) | matrika |  |  |  | 2 (N 1 O 1) |
 | [Uhlířské Janovice 19, N 1866–1881](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13244) | matrika | 1866–1881 |  |  | 1 (N 1) |
 | [Úmyslovice 05, O 1785–1858 (římskokatolická fara Úmyslovice)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13273) | matrika | 1785–1858 |  |  | 2 (O 2) |
-| [Velim 09, rejstříky N, O, Z 1771–1838](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13403) | matrika | 1771–1838 |  |  | 6 (J 6) |
+| [Velim 09, rejstříky N, O, Z 1771–1838](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13403) | matrika | 1771–1838 |  |  | 10 (J 10) |
 | [Velim 02, narození 1785–1787](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13410) | matrika | 1785–1787 |  |  | 22 (N 22) |
 | [Veleliby 01, N 1798–1864](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13539) | matrika | 1798–1864 |  |  | 2 (N 2) |
 | [Veleliby 03, O 1799–1860](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13541) | matrika | 1799–1860 |  |  | 1 (O 1) |
