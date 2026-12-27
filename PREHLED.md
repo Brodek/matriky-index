@@ -2,9 +2,9 @@
 
 Stav k 27. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5583 knih** (matrika 5413, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5585 knih** (matrika 5415, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **33 806 stran** převedených strojově (PERO OCR), **6 750 024 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **380 626 zápisů přečtených očima**: narození 153322, sňatky 60635, úmrtí 121601, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37769
+- **380 632 zápisů přečtených očima**: narození 153325, sňatky 60636, úmrtí 121603, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37769
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4892,7 +4892,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Josefský katastr 1787–1789, Babolky (obec Chlum, panství Letovice, Jihlavský kraj) – DGS 105918481, 121 snímků](https://www.familysearch.org/search/film/105918481) | pozemková kniha | 1787–1789 |  |  | 1 (K 1) |
 | [Babolky, stabilní katastr 1826 (D10, B00036) – protokoly parcel, DGS 106430968, 51 snímků](https://www.familysearch.org/search/film/106430968) | pozemková kniha | 1826 |  |  | 1 (K 1) |
 
-## Zemský archiv v Opavě (693)
+## Zemský archiv v Opavě (695)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -4931,13 +4931,14 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kniha svatebních smluv pro panství Vsetín, V, 1825–1833, inv. č. 129, sign. 7023](https://digi.archives.cz/da/permalink/b4fa7e77e754450ba456ee4898975f2f) | matrika | 1825–1833 |  |  | 10 (J 10) |
 | [Hertice](https://digi.archives.cz/da/permalink?xid=be834390-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (O 1) |
 | [Bílovec, Radotín](https://digi.archives.cz/da/permalink?xid=be838dfa-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (O 1) |
+| [N, I-N • inv. č. 249 • sig. Bi III 3 • 1771 - 1832 • Janovice, Olbramice, Zbyslavice, Bravantice](https://digi.archives.cz/da/permalink?xid=be839a84-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
 | [N, Z, O Klimkovice 1698–1716, inv. č. 277, sign. Bi VI 1](https://digi.archives.cz/da/permalink?xid=be83a952-f13c-102f-8255-0050568c0263) | matrika | 1698–1716 |  |  | 2 (N 1 O 1) |
 | [N, Z, O Klimkovice 1717–1757, inv. č. 278, sign. Bi VI 2](https://digi.archives.cz/da/permalink?xid=be83a9ca-f13c-102f-8255-0050568c0263) | matrika | 1717–1757 |  |  | 12 (N 7 O 1 Z 4) |
 | [N, Z, O Klimkovice 1758–1794, inv. č. 279, sign. Bi VI 3](https://digi.archives.cz/da/permalink?xid=be83aa4c-f13c-102f-8255-0050568c0263) | matrika | 1758–1794 |  |  | 12 (N 7 O 2 Z 3) |
-| [Matrika narozených Klimkovice 1784–1860, inv. č. 281](https://digi.archives.cz/da/permalink?xid=be83ab46-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 60 (N 60) |
+| [Matrika narozených Klimkovice 1784–1860, inv. č. 281](https://digi.archives.cz/da/permalink?xid=be83ab46-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 61 (N 61) |
 | [N Klimkovice 1860–1879, inv. č. 282, sign. Bi VI 6](https://digi.archives.cz/da/permalink?xid=be83abbe-f13c-102f-8255-0050568c0263) | matrika | 1860–1879 |  |  | 9 (N 9) |
 | [O, I-O Klimkovice 1784–1858, inv. č. 283, sign. Bi VI 7](https://digi.archives.cz/da/permalink?xid=be83ac36-f13c-102f-8255-0050568c0263) | matrika | 1784–1858 |  |  | 549 (O 549) |
-| [Z Klimkovice 1784–1880, inv. č. 284, sign. Bi VI 8](https://digi.archives.cz/da/permalink?xid=be83aca4-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 2 (Z 2) |
+| [Z Klimkovice 1784–1880, inv. č. 284, sign. Bi VI 8](https://digi.archives.cz/da/permalink?xid=be83aca4-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 3 (Z 3) |
 | [Matrika narozených Josefovice 1788–1846, inv. č. 295](https://digi.archives.cz/da/permalink?xid=be83b1c2-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 8 (N 8) |
 | [Matrika oddaných Josefovice 1789–1879, inv. č. 297](https://digi.archives.cz/da/permalink?xid=be83b29e-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (O 1) |
 | [Matrika zemřelých Josefovice 1790–1876, inv. č. 298](https://digi.archives.cz/da/permalink?xid=be83b32a-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 2 (Z 2) |
@@ -5010,6 +5011,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z Koloredov 1791–1860, ř.-kat. farní úřad Místek, sign. M I 27, inv. č. 1601](https://digi.archives.cz/da/permalink?xid=be864e1e-f13c-102f-8255-0050568c0263) | matrika | 1791–1860 |  |  | 5 (Z 5) |
 | [Z Koloredov 1861–1904, ř.-kat. farní úřad Místek, sign. M I 28, inv. č. 1602](https://digi.archives.cz/da/permalink?xid=be864e82-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 5 (Z 5) |
 | [N Sviadnov 1784–1851, ř.-kat. farní úřad Místek, sign. M I 33, inv. č. 1607](https://digi.archives.cz/da/permalink?xid=be8650b2-f13c-102f-8255-0050568c0263) | matrika | 1784–1851 |  |  | 2 (N 2) |
+| [Z • inv. č. 1788 • sig. M XI 33 • 1838 - 1906 • Oprechtice](https://digi.archives.cz/da/permalink?xid=be86a968-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (Z 1) |
 | [Mariánské Hory, Moravská Ostrava, Nová Ves, Přívoz, Vítkovice, Zábřeh, N 1749–1794, sign. MO I 3, inv. č. 1803](https://digi.archives.cz/da/permalink?xid=be86b142-f13c-102f-8255-0050568c0263) | matrika | 1749–1794 |  |  | 5 (N 5) |
 | [N • inv. č. 1805 • sig. MO I 5 • 1804 - 1843 • Moravská Ostrava](https://digi.archives.cz/da/permalink?xid=be86b2c8-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 7 (N 7) |
 | [N, I-N • inv. č. 1806 • sig. MO I 6 • 1844 - 1857 • Moravská Ostrava](https://digi.archives.cz/da/permalink?xid=be86b336-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 3 (N 3) |
@@ -5103,10 +5105,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Bruzovice, Kaňovice, Nové Dvory, Pazderna, Sedliště, Žermanice 1791–1862, ř.-kat. farní úřad Bruzovice, sign. Fr III 4, inv. č. 2828](https://digi.archives.cz/da/permalink?xid=be88c5b8-f13c-102f-8255-0050568c0263) | matrika | 1791–1862 |  |  | 2 (N 2) |
 | [O Bruzovice, Kaňovice, Nové Dvory, Pazderna, Sedliště, Žermanice 1744–1872, ř.-kat. farní úřad Bruzovice, sign. Fr III 6, inv. č. 2830](https://digi.archives.cz/da/permalink?xid=be88c6ee-f13c-102f-8255-0050568c0263) | matrika | 1744–1872 |  |  | 1 (O 1) |
 | [O Bukovice, Dolní a Horní Domaslavice, Dolní a Horní Tošanovice, Kocurovice, Pitrov, Soběšovice, Šprochovice, Volovec, Zavadovice 1773–1868, ř.-kat. farní úřad Domaslavice, sign. Fr VI 4, inv. č. 2854](https://digi.archives.cz/da/permalink?xid=be88d51c-f13c-102f-8255-0050568c0263) | matrika | 1773–1868 |  |  | 1 (O 1) |
-| [N Frýdek, Lískovec, Nové Dvory, Staré Město 1785–1816, ř.-kat. farní úřad Frýdek, sign. Fr VII 4, inv. č. 2861](https://digi.archives.cz/da/permalink?xid=be88d90e-f13c-102f-8255-0050568c0263) | matrika | 1785–1816 |  |  | 3 (N 3) |
+| [N Frýdek, Lískovec, Nové Dvory, Staré Město 1785–1816, ř.-kat. farní úřad Frýdek, sign. Fr VII 4, inv. č. 2861](https://digi.archives.cz/da/permalink?xid=be88d90e-f13c-102f-8255-0050568c0263) | matrika | 1785–1816 |  |  | 4 (N 4) |
 | [N Frýdek, Lískovec, Nové Dvory, Staré Město 1846–1869, ř.-kat. farní úřad Frýdek, sign. Fr VII 6, inv. č. 2863](https://digi.archives.cz/da/permalink?xid=be88d9f4-f13c-102f-8255-0050568c0263) | matrika | 1846–1869 |  |  | 2 (N 2) |
 | [O Frýdek, Lískovec, Nové Dvory, Staré Město 1785–1816, ř.-kat. farní úřad Frýdek, sign. Fr VII 11, inv. č. 2868](https://digi.archives.cz/da/permalink?xid=be88dc4c-f13c-102f-8255-0050568c0263) | matrika | 1785–1816 |  |  | 2 (O 2) |
-| [O Frýdek, Lískovec, Nové Dvory, Staré Město 1817–1856, ř.-kat. farní úřad Frýdek, sign. Fr VII 12, inv. č. 2869](https://digi.archives.cz/da/permalink?xid=be88dcd8-f13c-102f-8255-0050568c0263) | matrika | 1817–1856 |  |  | 1 (O 1) |
+| [O Frýdek, Lískovec, Nové Dvory, Staré Město 1817–1856, ř.-kat. farní úřad Frýdek, sign. Fr VII 12, inv. č. 2869](https://digi.archives.cz/da/permalink?xid=be88dcd8-f13c-102f-8255-0050568c0263) | matrika | 1817–1856 |  |  | 2 (O 2) |
 | [O Frýdek, Lískovec, Nové Dvory, Staré Město 1857–1877, ř.-kat. farní úřad Frýdek, sign. Fr VII 13, inv. č. 2870](https://digi.archives.cz/da/permalink?xid=be88dd46-f13c-102f-8255-0050568c0263) | matrika | 1857–1877 |  |  | 1 (O 1) |
 | [Z Frýdek, Lískovec, Nové Dvory, Staré Město 1849–1874, ř.-kat. farní úřad Frýdek, sign. Fr VII 18, inv. č. 2875](https://digi.archives.cz/da/permalink?xid=be88dfbc-f13c-102f-8255-0050568c0263) | matrika | 1849–1874 |  |  | 6 (Z 6) |
 | [Z Frýdek, Lískovec, Nové Dvory, Staré Město 1875–1901, ř.-kat. farní úřad Frýdek, sign. Fr VII 19, inv. č. 2876](https://digi.archives.cz/da/permalink?xid=be88e052-f13c-102f-8255-0050568c0263) | matrika | 1875–1901 |  |  | 6 (Z 6) |
