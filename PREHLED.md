@@ -4,7 +4,7 @@ Stav k 27. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5585 knih** (matrika 5415, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **33 806 stran** převedených strojově (PERO OCR), **6 750 024 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **380 638 zápisů přečtených očima**: narození 153328, sňatky 60638, úmrtí 121604, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37769
+- **380 650 zápisů přečtených očima**: narození 153340, sňatky 60638, úmrtí 121604, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37769
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4978,7 +4978,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Horní Lhota 1840–1867 (fara Velká Polom), sign. Bi XVII 13](https://digi.archives.cz/da/permalink/be83f10a-f13c-102f-8255-0050568c0263) | matrika | 1840–1867 |  |  | 1 (N 1) |
 | [N Bruntál 1802–1821, ř.-kat. farní úřad Bruntál, sign. Br I 5, inv. č. 439](https://digi.archives.cz/da/permalink?xid=be83fcf4-f13c-102f-8255-0050568c0263) | matrika | 1802–1821 |  |  | 1 (N 1) |
 | [N Březová, Gručovice, Jančí, Jelenice, Leskovec, Lesní Albrechtice, Větřkovice 1865–1903, inv. č. 642, sign. Hr II 12](https://digi.archives.cz/da/permalink/be84625c-f13c-102f-8255-0050568c0263) | matrika | 1865–1903 |  |  | 5 (N 5) |
-| [N fary Pustá Polom (Budišovice, Hlubočec, Horní Lhota, Jakubčovice, Kyjovice, Podvihov, Pustá Polom, Těškovice) 1713–1779, sign. Hr V 1](https://digi.archives.cz/da/permalink/be847512-f13c-102f-8255-0050568c0263) | matrika | 1713–1779 |  |  | 5140 (N 5140) |
+| [N fary Pustá Polom (Budišovice, Hlubočec, Horní Lhota, Jakubčovice, Kyjovice, Podvihov, Pustá Polom, Těškovice) 1713–1779, sign. Hr V 1](https://digi.archives.cz/da/permalink/be847512-f13c-102f-8255-0050568c0263) | matrika | 1713–1779 |  |  | 5152 (N 5152) |
 | [N, I-N fary Pustá Polom (Budišovice, Hlubočec, Jakubčovice, Kyjovice, Podvihov, Pustá Polom, Těškovice) 1780–1805, sign. Hr V 2](https://digi.archives.cz/da/permalink/be847594-f13c-102f-8255-0050568c0263) | matrika | 1780–1805 |  |  | 1 (N 1) |
 | [O fary Pustá Polom (Budišovice, Hlubočec, Jakubčovice, Kyjovice, Pustá Polom, Těškovice) 1690–1794, sign. Hr V 3](https://digi.archives.cz/da/permalink/be847616-f13c-102f-8255-0050568c0263) | matrika | 1690–1794 |  |  | 7 (O 7) |
 | [Z fary Pustá Polom (Budišovice, Hlubočec, Horní Lhota, Jakubčovice, Kyjovice, Podvihov, Pustá Polom, Těškovice) 1689–1795, sign. Hr V 4](https://digi.archives.cz/da/permalink/be8476a2-f13c-102f-8255-0050568c0263) | matrika | 1689–1795 |  |  | 6 (Z 6) |
@@ -5641,15 +5641,6 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
-
 ## soalitomerice (18)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -5672,3 +5663,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N, O, Z fara Česká Kamenice (všechny obce farnosti) 1735–1757, sign. L17/8](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-79f4) | matrika | 1735–1757 |  |  | 3 (N 2 O 1) |
 | [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
 | [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
+
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
