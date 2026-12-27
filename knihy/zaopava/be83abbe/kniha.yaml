@@ -1,8 +1,16 @@
 archiv: "zaopava"
 kniha: "be83abbe"
 nazev: "N Klimkovice 1860–1879, inv. č. 282, sign. Bi VI 6"
+signatura: "Bi VI 6"
 druh: "matrika"
 farnost: "Klimkovice"
 roky: "1860–1879"
 url: "https://digi.archives.cz/da/permalink?xid=be83abbe-f13c-102f-8255-0050568c0263"
-obsah: "N; snímek = pořadové číslo skenu v prohlížeči ZA Opava"
+snimku: 158
+obsah: "N 2–136 (křty 1860–1879, folio 1–134), N 137–138 (židovská narození 1871–1877), rejstřík 138–156; snímek = pořadové číslo skenu v prohlížeči ZA Opava"
+pismo: "němčina a čeština 19. st., kurent a latinka, tabulka"
+precteno_cele:
+  - snimky: "2–138"
+    typ: N
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-27
+    poznamka: úplnost porovnána s ročními součty a se jmenným rejstříkem na konci knihy
