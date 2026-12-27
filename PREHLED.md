@@ -4,7 +4,7 @@ Stav k 27. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5630 knih** (matrika 5460, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **34 632 stran** převedených strojově (PERO OCR), **6 862 515 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **393 826 zápisů přečtených očima**: narození 161997, sňatky 64648, úmrtí 121983, převody gruntů 1384, soupisy 5903, katastrální mapy 42, jiné 37869
+- **393 838 zápisů přečtených očima**: narození 161997, sňatky 64648, úmrtí 121983, převody gruntů 1384, soupisy 5903, katastrální mapy 42, jiné 37881
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2331,7 +2331,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Poděbrady 05](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/11835) | matrika |  |  |  | 2 (N 1 O 1) |
 | [Poděbrady 07](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/11837) | matrika |  |  |  | 1 (O 1) |
 | [Poděbrady 46, rejstřík narozených 1647–1727](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/11876) | matrika | 1647–1727 |  |  | 44 (J 44) |
-| [Poděbrady 47, rejstřík narozených 1712–1765](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/11877) | matrika | 1712–1765 |  |  | 24 (J 24) |
+| [Poděbrady 47, rejstřík narozených 1712–1765](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/11877) | matrika | 1712–1765 |  |  | 36 (J 36) |
 | [Poděbrady 62, N 1848–1882](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/11892) | matrika | 1848–1882 |  |  | 2 (N 2) |
 | [Poděbrady 64 – O 1849–1893](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/11894) | matrika | 1849–1893 |  |  | 2 (O 2) |
 | [Slabce 29 (Hřebečníky, Kostelík, Malé Slabce, Modřejovice, …: O 1854–1887)](https://ebadatelna.soapraha.cz/d/11954/) | matrika | 1854–1887 |  |  | 3 (O 3) |
@@ -5672,15 +5672,6 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
-
 ## soalitomerice (32)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -5717,3 +5708,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z 1795–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/14](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f10) | matrika | 1795–1837 |  |  | 3 (Z 3) |
 | [O 1785–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/9](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f1b) | matrika | 1785–1837 |  |  | 3 (O 3) |
 | [N 1795–1815, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/2](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f22) | matrika | 1795–1815 |  |  | 1 (N 1) |
+
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
