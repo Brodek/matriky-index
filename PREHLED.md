@@ -3,8 +3,8 @@
 Stav k 27. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5592 knih** (matrika 5422, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
-- **33 806 stran** převedených strojově (PERO OCR), **6 750 024 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **380 931 zápisů přečtených očima**: narození 153457, sňatky 60683, úmrtí 121700, převody gruntů 1375, soupisy 5903, katastrální mapy 42, jiné 37771
+- **34 632 stran** převedených strojově (PERO OCR), **6 862 515 řádků** strojového textu – nekontrolovaný, slouží k hledání
+- **381 203 zápisů přečtených očima**: narození 153538, sňatky 60683, úmrtí 121882, převody gruntů 1384, soupisy 5903, katastrální mapy 42, jiné 37771
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -84,7 +84,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Čížkov 01](https://www.portafontium.eu/register/soap-pn/cizkov-01) | matrika | 1701–1720 | 61 | 4999 |  |
 | [Čížkov 04, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/cizkov-04) | matrika |  |  |  | 1 (N 1) |
 | [Čížkov 10](https://www.portafontium.eu/register/soap-pn/cizkov-10) | matrika | 1723–1750 |  |  | 370 (O 370) |
-| [Dnešice 01](https://www.portafontium.eu/register/soap-pn/dnesice-01) | matrika | 1685–1735 | 190 | 16490 | 15 (J 5 N 6 O 2 Z 2) |
+| [Dnešice 01](https://www.portafontium.eu/register/soap-pn/dnesice-01) | matrika | 1685–1735 | 190 | 16490 | 115 (J 5 N 6 O 2 Z 102) |
 | [Dnešice 02](https://www.portafontium.eu/register/soap-pn/dnesice-02) | matrika | 1735–1770 | 33 | 4242 | 198 (J 10 N 112 O 76) |
 | [Dnešice 03, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/dnesice-03) | matrika |  |  |  | 4 (N 4) |
 | [Dnešice 05, Matrika zemřelých Index zemřelých](https://www.portafontium.eu/register/soap-pn/dnesice-05) | matrika |  |  |  | 1 (Z 1) |
@@ -116,7 +116,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Dolní Bělá 09, Matrika oddaných Index oddaných](https://www.portafontium.eu/register/soap-pn/dolni-bela-09) | matrika |  |  |  | 1 (O 1) |
 | [Dolní Lukavice 01](https://www.portafontium.eu/register/soap-pn/dolni-lukavice-01) | matrika | 1650–1765 | 368 | 40916 | 2981 (J 26 N 2955) |
 | [Dolní Lukavice 02](https://www.portafontium.eu/register/soap-pn/dolni-lukavice-02) | matrika | 1653–1784 |  |  | 647 (J 23 N 1 O 623) |
-| [Dolní Lukavice 03](https://www.portafontium.eu/register/soap-pn/dolni-lukavice-03) | matrika | 1658–1784 |  |  | 835 (J 50 Z 785) |
+| [Dolní Lukavice 03](https://www.portafontium.eu/register/soap-pn/dolni-lukavice-03) | matrika | 1658–1784 |  |  | 917 (J 50 Z 867) |
 | [Dolní Lukavice 04, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/dolni-lukavice-04) | matrika |  |  |  | 3 (N 3) |
 | [Dolní Lukavice 07, Matrika zemřelých Index zemřelých](https://www.portafontium.eu/register/soap-pn/dolni-lukavice-07) | matrika |  |  |  | 1 (Z 1) |
 | [Dolní Lukavice 08, Matrika narozených Matrika oddaných Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/dolni-lukavice-08) | matrika |  |  |  | 2 (N 1 O 1) |
@@ -176,14 +176,14 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Horažďovice 05 – zemřelí a oddaní](https://www.portafontium.eu/register/soap-pn/horazdovice-05) | matrika | 1699–1747 | 121 | 14410 | 160 (J 1 O 159) |
 | [Horažďovice 07 – N, O, Z 1748–1777 (římskokatolická fara Horažďovice)](https://www.portafontium.eu/register/soap-pn/horazdovice-07) | matrika | 1748–1777 |  |  | 2 (N 2) |
 | [Horažďovice K 1558 – purkrechtní kniha panství, první díl (Hejná, Hydčice, Týnec, Malý Bor, Velešice)](https://www.portafontium.eu/amtsbuch/soap-pn/horazdovice-k1558) | pozemková kniha | 1682–1725 |  |  | 249 (P 249) |
-| [Horažďovice K 1559 – purkrechtní kniha panství, díl s Břežany, Olšany, Jetenovicemi a dalšími vesnicemi](https://www.portafontium.eu/amtsbuch/soap-pn/horazdovice-k1559) | pozemková kniha | 1682–1725 |  |  | 230 (J 1 P 229) |
+| [Horažďovice K 1559 – purkrechtní kniha panství, díl s Břežany, Olšany, Jetenovicemi a dalšími vesnicemi](https://www.portafontium.eu/amtsbuch/soap-pn/horazdovice-k1559) | pozemková kniha | 1682–1725 | 356 | 24157 | 230 (J 1 P 229) |
 | [Horažďovice K 1560 – purkrechtní kniha panství (Velký Bor, Svéradice, Zářečí)](https://www.portafontium.eu/amtsbuch/soap-pn/horazdovice-k1560) | pozemková kniha |  |  |  | 49 (P 49) |
 | [horazdovice-k1562](https://www.portafontium.eu/amtsbuch/soap-pn/horazdovice-k1562) | pozemková kniha |  |  |  | 88 (P 88) |
 | [Horšice 06, Matrika narozených](https://www.portafontium.eu/register/soap-pn/horsice-06) | matrika |  |  |  | 5 (N 5) |
 | [Horšice 11, Matrika narozených](https://www.portafontium.eu/register/soap-pn/horsice-11) | matrika |  |  |  | 1 (N 1) |
 | [Hošťka 06 – oddaní 1855–1879 (Trauungsbuch tom. III.)](https://www.portafontium.eu/register/soap-pn/hostka-06) | matrika | 1855–1879 |  |  | 2 (J 1 O 1) |
 | [Hradešice 01](https://www.portafontium.eu/register/soap-pn/hradesice-01) | matrika | 1663–1689 | 134 | 12677 | 48 (N 31 O 12 Z 5) |
-| [Hradešice 02](https://www.portafontium.eu/register/soap-pn/hradesice-02) | matrika | 1689–1709 | 131 | 13397 | 243 (J 1 N 71 O 171) |
+| [Hradešice 02](https://www.portafontium.eu/register/soap-pn/hradesice-02) | matrika | 1689–1709 | 131 | 13397 | 324 (J 1 N 152 O 171) |
 | [Hradešice 03](https://www.portafontium.eu/register/soap-pn/hradesice-03) | matrika | 1710–1740 | 31 | 3489 | 105 (O 105) |
 | [Hradešice 04](https://www.portafontium.eu/register/soap-pn/hradesice-04) | matrika | 1740–1769 | 51 | 6340 | 74 (N 3 O 71) |
 | [Hroznětín 03, Matrika narozených](https://www.portafontium.eu/register/soap-pn/hroznetin-03) | matrika |  |  |  | 1 (N 1) |
@@ -650,8 +650,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [vs-defurovy-lazany-k128](https://www.portafontium.eu/amtsbuch/soap-pn/vs-defurovy-lazany/k128) | pozemková kniha |  |  |  | 1 (P 1) |
 | [vs-defurovy-lazany-k15](https://www.portafontium.eu/amtsbuch/soap-pn/vs-defurovy-lazany/k15) | urbář |  |  |  | 1 (P 1) |
 | [Horažďovice K 1561 – purkrechtní kniha statku Třebomyslice](https://www.portafontium.eu/amtsbuch/soap-pn/vs-horazdovice/k1561) | pozemková kniha | 1702–1725 |  |  | 78 (P 78) |
-| [Vs Horažďovice K 1563 – kniha purkrechtní rychty Pačejovické](https://www.portafontium.eu/amtsbuch/soap-pn/vs-horazdovice/k1563) | pozemková kniha | 1726–1817 | 375 | 32477 | 487 (J 216 P 238 S 33) |
-| [vs-horazdovice-k1564](https://www.portafontium.eu/amtsbuch/soap-pn/vs-horazdovice/k1564) | pozemková kniha |  |  |  | 100 (P 100) |
+| [Vs Horažďovice K 1563 – kniha purkrechtní rychty Pačejovické](https://www.portafontium.eu/amtsbuch/soap-pn/vs-horazdovice/k1563) | pozemková kniha | 1726–1817 | 375 | 32477 | 489 (J 216 P 240 S 33) |
+| [Horažďovice K 1564 – purkrechtní kniha panství, díl Malý Bor, Břežany, Smrkovec a Hradešice](https://www.portafontium.eu/amtsbuch/soap-pn/vs-horazdovice/k1564) | pozemková kniha | 1726–1774 | 470 | 88334 | 107 (P 107) |
 | [Vs Horažďovice K 1565 – Kniha purkrechtni neb saudni urburni rychty Malostranske](https://www.portafontium.eu/amtsbuch/soap-pn/vs-horazdovice/k1565) | pozemková kniha | 1726–1812 |  |  | 11 (P 11) |
 | [vs-horazdovice-k1566](https://www.portafontium.eu/amtsbuch/soap-pn/vs-horazdovice/k1566) | pozemková kniha |  |  |  | 68 (P 68) |
 | [vs-horazdovice-k1567](https://www.portafontium.eu/amtsbuch/soap-pn/vs-horazdovice/k1567) | pozemková kniha |  |  |  | 66 (J 1 P 65) |
