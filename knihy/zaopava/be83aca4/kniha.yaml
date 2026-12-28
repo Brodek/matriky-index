@@ -1,6 +1,24 @@
 archiv: "zaopava"
 kniha: "be83aca4"
 nazev: "Z Klimkovice 1784–1880, inv. č. 284, sign. Bi VI 8"
+signatura: "Bi VI 8"
 druh: "matrika"
+farnost: "Klimkovice"
+roky: "1784–1880"
 url: "https://digi.archives.cz/da/permalink?xid=be83aca4-f13c-102f-8255-0050568c0263"
-poznamka: "zápisy přečtené očima při práci na dějinách domu; jen vybrané zápisy, ne celá kniha"
+snimku: 188
+obsah: "Z 2–152 (zemřelí 1784–1880), abecední rejstřík zemřelých a prázdné listy 153–188; snímek = pořadové číslo skenu v prohlížeči ZA Opava"
+pismo: "němčina, od 1870 místy čeština, kurent a latinka, tabulka"
+precteno_cele:
+  - snimky: "2–46"
+    typ: Z
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-28
+    poznamka: počty zemřelých porovnány s ročními součty v knize a příjmení s rejstříkem na konci knihy
+  - snimky: "47–66"
+    typ: Z
+    cetl: PecaKL + claude-sonnet-5-6/medium 2026-12-27
+    poznamka: příjmení opravena podle rejstříku na konci knihy 2026-12-28
+  - snimky: "67–152"
+    typ: Z
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-28
+    poznamka: počty zemřelých porovnány s ročními součty v knize a příjmení s rejstříkem na konci knihy
