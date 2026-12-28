@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "kolinec-02"
+nazev: "Kolinec 02"
+druh: "matrika"
+farnost: "Kolinec"
+roky: "1702–1732"
+obsah: "N 1702–1732, O 1703–1732 (od sn. 81 P); snímek = pořadí snímku na portálu"
+url: "https://www.portafontium.eu/register/soap-pn/kolinec-02"
+poznamka: "z oddaných přečteny očima celé sn. 81 P – 84 P (26. 8. 1703 – 8. 7. 1708); starší oddaní se ve farnosti nedochovali"
+import:
+  prefix: "kolinec-02"

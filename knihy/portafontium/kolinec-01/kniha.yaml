@@ -1,0 +1,11 @@
+archiv: "portafontium"
+kniha: "kolinec-01"
+nazev: "Kolinec 01"
+druh: "matrika"
+farnost: "Kolinec"
+roky: "1644–1755"
+obsah: "N 1644–1755 (Bořikovy, Lukoviště, Mlázovy, Vlčkovice a panský stav), O 1704–1755 (sn. 43 P – 49), poznámky fary (sn. 52 P), novodobý soupis ženichů podle písmen (sn. 53–66); snímek = pořadí snímku na portálu"
+url: "https://www.portafontium.eu/register/soap-pn/kolinec-01"
+poznamka: "z oddaných přečteny očima celé sn. 43 P – 44 P (11. 11. 1704 – 13. 2. 1724); z let 1706–1708 v nich žádný zápis není"
+import:
+  prefix: "kolinec-01"
