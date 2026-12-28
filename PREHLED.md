@@ -2,9 +2,9 @@
 
 Stav k 28. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5641 knih** (matrika 5471, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5646 knih** (matrika 5476, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **34 785 stran** převedených strojově (PERO OCR), **6 881 509 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **405 992 zápisů přečtených očima**: narození 166589, sňatky 66672, úmrtí 127513, převody gruntů 1384, soupisy 5903, katastrální mapy 42, jiné 37889
+- **406 029 zápisů přečtených očima**: narození 166591, sňatky 66676, úmrtí 127544, převody gruntů 1384, soupisy 5903, katastrální mapy 42, jiné 37889
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2268,7 +2268,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kolín, židovská matrika Z 1847–1865 (NA HBMa inv. 835)](https://zayt.org/collections/jewish-registers-1784-1949/z-835) | matrika | 1847–1865 |  |  | 5 (J 2 Z 3) |
 | [Kolín, židovská matrika Z 1866–1915, 1917–1949, NA HBMa inv. 836](https://zayt.org/collections/jewish-registers-1784-1949/z-836) | matrika | 1866–1915 |  |  | 1 (Z 1) |
 
-## SOA Praha – eBadatelna (591)
+## SOA Praha – eBadatelna (596)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2351,6 +2351,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Slabce 03 (Hracholusky, Hřebečníky, Hvozd, Kostelík, …: N 1732–1760, O 1732–1760, Z 1732–1760)](https://ebadatelna.soapraha.cz/d/11979/) | matrika | 1732–1760 |  |  | 2 (N 1 O 1) |
 | [Slabce 02 (Hracholusky, Hřebečníky, Kostelík, Modřejovice, Slabce, Svinařov, Týřovice, Malý Újezd, …: N 1710–1731, O 1710–1731, Z 1710–1731)](https://ebadatelna.soapraha.cz/d/11980/) | matrika | 1710–1731 |  |  | 3 (N 1 O 2) |
 | [Slabce 01 (Hracholusky, Hřebečníky, Kostelík, Modřejovice, Slabce, Svinařov, Týřovice, Malý Újezd, …: N 1669–1710, O 1669–1710, Z 1669–1707)](https://ebadatelna.soapraha.cz/d/11981/) | matrika | 1669–1710 |  |  | 1 (N 1) |
+| [Slivice 21 – Z 1802–1821](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/12082) | matrika |  |  |  | 5 (Z 5) |
 | [Popovičky 06 (kniha VI), kniha narozených 1822–1842 s rejstříkem (Čenětice, Huntovice, Doubravice, Herink, Hlubočinka, Ovčáry aj.)](https://ebadatelna.soapraha.cz/d/12126/) | matrika | 1822–1842 |  |  | 1 (N 1) |
 | [Popovičky 09, kniha oddaných 1834–1873 po vsích (Čenětice, Huntovice, Nebřenice, Popovičky, Radějovice aj.), s rejstříkem](https://ebadatelna.soapraha.cz/d/12129/) | matrika | 1834–1873 |  |  | 1 (O 1) |
 | [Sluštice 10 – N 1785–1832, Z 1785–1838, O 1785–1850](https://ebadatelna.soapraha.cz/d/12201/) | matrika | 1785–1850 |  |  | 1 (N 1) |
@@ -2544,8 +2545,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Bubovice 01 (N 1639–1686, O 1658–1687, Z 1676–1688)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4328) | matrika | 1639–1688 |  |  | 1 (N 1) |
 | [Bubovice 02 (N 1689–1725, O 1688–1722, Z 1688–1721)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4329) | matrika | 1688–1725 |  |  | 1 (O 1) |
 | [Bubovice 05 – N 1757–1783](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4332) | matrika | 1757–1783 |  |  | 1 (N 1) |
-| [Bubovice 12 – N 1788–1856](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4404) | matrika | 1788–1856 |  |  | 1 (N 1) |
-| [Bubovice 15 – O 1788–1873](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4407) | matrika | 1788–1873 |  |  | 2 (O 2) |
+| [Bubovice 12 – N 1788–1856](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4404) | matrika | 1788–1856 |  |  | 2 (N 2) |
+| [Bubovice 13 – Z 1788–1857](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4405) | matrika |  |  |  | 9 (Z 9) |
+| [Bubovice 15 – O 1788–1873](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4407) | matrika | 1788–1873 |  |  | 4 (O 4) |
 | [Bykáň 35 – N 1784–1883](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4478) | matrika | 1784–1883 |  |  | 8 (N 8) |
 | [Bykáň 47 – O 1784–1898](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4490) | matrika | 1784–1898 |  |  | 1 (O 1) |
 | [Bykáň 61 – Z 1784–1898](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4504) | matrika | 1784–1898 |  |  | 5 (Z 5) |
@@ -2631,9 +2633,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Čistá 17 (Čistá, Krakov, Břežany, Křekovice, …: O 1805–1850)](https://ebadatelna.soapraha.cz/d/5859/) | matrika | 1805–1850 |  |  | 2 (O 2) |
 | [Chotusice 10, N 1865–1879](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5980) | matrika |  |  |  | 2 (N 2) |
 | [Chotusice 17, O 1837–1891](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5987) | matrika |  |  |  | 1 (O 1) |
+| [Chraštice 01 – N 1655–1733, O 1662–1733, Z 1671–1733](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6020) | matrika |  |  |  | 2 (O 2) |
+| [Chraštice 02 – N, O 1734–1784, Z 1734–1772](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6021) | matrika |  |  |  | 14 (N 1 Z 13) |
 | [Chraštice 03, kniha narozených 1785–1814 (po vsích: Bukovany a Sedlečko, Důl, Holušice, Kamenná, Kletice, Kozárovice, Chraštice, Chraštičky, Mýšlovice, Řeteč, Svojšice, Těchařovice…)](https://ebadatelna.soapraha.cz/d/6022/) | matrika | 1785–1814 |  |  | 1 (N 1) |
 | [Chraštice 05 – N 1827–1864](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6024) | matrika | 1827–1864 |  |  | 4 (N 4) |
 | [Chraštice 07 – O 1819–1847](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6026) | matrika | 1819–1847 |  |  | 1 (O 1) |
+| [Chraštice 10 – Z 1785–1819](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6029) | matrika |  |  |  | 4 (Z 4) |
 | [Chraštice 18 – N 1865–1886 (Kozárovice, Mýšlovice, Na Čmíně, Řeteč, Sedlečko)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6037) | matrika | 1865–1886 |  |  | 1 (N 1) |
 | [Chraštice 21 – O 1875–1923](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6040) | matrika | 1875–1923 |  |  | 1 (O 1) |
 | [Kaňk 03, N 1784–1877, Dolany, Kaňk, Libenice, Grunta, Hořany](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6121) | matrika | 1784–1877 |  |  | 1 (N 1) |
