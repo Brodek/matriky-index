@@ -1,0 +1,14 @@
+archiv: "familysearch"
+kniha: "005693746"
+nazev: "Písek, křty, sňatky a pohřby 1651–1674 (SOA Třeboň, Písek sv. 4) – FamilySearch, film DGS 005693746"
+druh: "matrika"
+farnost: "Písek"
+roky: "1651–1674"
+obsah: "česky; sňatky 1665 na sn. 57 R – 58 R (tužkou fol. 106 a 108); snímek = číslo snímku v prohlížeči FamilySearch"
+url: "https://www.familysearch.org/search/film/005693746"
+poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
+precteno_cele:
+  - snimky: "58"
+    typ: O
+    cetl: claude-opus-5-6/xhigh 2026-12-28
+    poznamka: sňatky únor 1665 – 1666
