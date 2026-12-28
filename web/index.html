@@ -1213,7 +1213,9 @@ function pruhy(radky, barva, max = Math.max(1, ...radky.map(r => r[1]))) {
   return `<div style="--barva:var(${barva})">${radky.map(([popisek, x, t, trida]) =>
     `<div class="pruh ${trida || ""}"><span>${popisek}</span><span class="plocha"><i style="width:calc((100% - ${text}px) * ${(x / max).toFixed(4)})"></i><span>${t}</span></span></div>`).join("")}</div>`;
 }
-const procent = (x, z) => { const p = 100 * x / Math.max(1, z); return `${(p < 1 ? Math.round(p * 10) / 10 : Math.round(p)).toLocaleString("cs-CZ")} %`; };
+// Na desetinu, aby dva pruhy různé délky neměly stejné číslo.
+const desetina = p => p.toLocaleString("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const procent = (x, z) => `${desetina(100 * x / Math.max(1, z))} %`;
 const MESICE = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
 const sklonuj = (n, jeden, dva, pet) => `${num(n)} ${n === 1 ? jeden : n > 1 && n < 5 ? dva : pet}`;
 
@@ -1248,7 +1250,7 @@ function zapisyRikajiHtml(Z) {
   const mesic = (typ, nadpis, barva) => {
     const n = soucet(M[typ]), p = M[typ].map(x => 100 * x / Math.max(1, n));
     return `<div><h4>${nadpis} <span class="small muted">(${num(n)})</span></h4>${grafSloupcu(p, { sirka: 330, vyska: 170, max: maxM, jednotka: " %", barva,
-      osa: i => i + 1, nad: i => procent(M[typ][i], n).replace(" %", ""), popis: `${nadpis} podle měsíce: ${M[typ].map((x, i) => `${MESICE[i]} ${procent(x, n)}`).join(", ")}` })}</div>`;
+      osa: i => i + 1, nad: i => p[i] < 10 ? desetina(p[i]) : Math.round(p[i]), popis: `${nadpis} podle měsíce: ${M[typ].map((x, i) => `${MESICE[i]} ${procent(x, n)}`).join(", ")}` })}</div>`;
   };
   const U = rokyUmrti(Z), uv = U.map(x => x[1]), krize = i => uv[i] >= 150, knih = Z.umrtnost.map(x => x[2]);
   const V = Z.veky, vn = soucet(V.map(x => x[1]));
@@ -1274,9 +1276,11 @@ function zapisyRikajiHtml(Z) {
         s uvedeným věkem se ${procent(soucet(V.filter(x => x[0] < 5).map(x => x[1])), vn)} nedožilo pěti let.</p></div>
     <div class="panel"><h3 style="margin-top:0">Jak se jmenovali</h3>
       <h4>Křestní jména dětí podle století</h4>
-      <div class="grafy">${Z.krestni.map(([s, n, j]) => `<div><h4>${s}. století <span class="small muted">(${num(n)} křtů)</span></h4>
-        ${pruhy(j.map(([k, x]) => [esc(k), x, procent(x, n)]), "--s1", Math.max(...Z.krestni.map(k => 100 * k[2][0][1] / k[1])) * n / 100)}</div>`).join("")}</div>
-      <p class="small muted">První jméno dítěte tak, jak ho uvádí zápis nebo jeho přepis: Jan, Joannes a Johann se nesčítají.</p>
+      <div class="grafy">${Z.krestni.stoleti.map(([s, n, j]) => `<div><h4>${s}. století <span class="small muted">(${num(n)} křtů)</span></h4>
+        ${pruhy(j.map(([k, x]) => [esc(k), x, procent(x, n)]), "--s1", Math.max(...Z.krestni.stoleti.map(k => 100 * k[2][0][1] / k[1])) * n / 100)}</div>`).join("")}</div>
+      <p class="small muted">První jméno dítěte. České, latinské a německé tvary téhož jména jsou sečtené (Jan, Joannes i Johann).</p>
+      <details class="small"><summary>Které tvary jsou sečtené</summary><ul>${Z.krestni.tvary.filter(x => x[1].length).map(([k, t]) =>
+        `<li><b>${esc(k)}</b>: ${t.map(esc).join(", ")}</li>`).join("")}</ul></details>
       <h4>Nejrozšířenější příjmení</h4>
       <div class="grafy">${[Z.prijmeni.slice(0, 10), Z.prijmeni.slice(10)].map(c => `<div>${pruhy(c.map(([k, n, o]) =>
         [`<a href="#mapa?jmeno=${encodeURIComponent(k)}" title="Ukázat na mapě">${esc(k)}</a>`, o, `${sklonuj(o, "obec", "obce", "obcí")} <span class="muted small">(${num(n)})</span>`]), "--s2", Z.prijmeni[0]?.[2])}</div>`).join("")}</div>

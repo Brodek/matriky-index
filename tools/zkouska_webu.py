@@ -178,8 +178,15 @@ over(sz.umrtnost([r for r in mor if not r[2].startswith("1770")]) == [], "úmrtn
 krty = [zapis("k", "1750-01-01", "N", f"dítě: {j}; otec: {o}", obec) for j, o, obec in
         [("Jan", "Jan Swoboda, sedlák", "Lhota")] * 30 + [("Joannes", "Josef Svoboda", "Brod 5")] * 25
         + [("Josef", "Král Jan", "Lhota")] * 20 + [("Nepokřtěné", "Jan", "Lhota")] * 5 + [("Anna", "Jan", "Lhota")] * 940]
-over(sz.krestni(krty)[0][:2] == [18, 1015] and [["Jan", 30], ["Joannes", 25]] == sz.krestni(krty)[0][2][1:3],
-     f"křestní jména: tvary Jan a Joannes zvlášť, nepokřtěné dítě jméno nemá ({sz.krestni(krty)})")
+over(sz.krestni(krty) == {"stoleti": [[18, 1015, [["Anna", 940], ["Jan", 55], ["Josef", 20]]]],
+                          "tvary": [["Anna", []], ["Jan", ["Joannes"]], ["Josef", []]]},
+     f"křestní jména: Jan a Joannes spolu, nepokřtěné dítě jméno nemá ({sz.krestni(krty)})")
+for klic, tvary in (("František", "Franz Franciscus Frantissek Frantz"), ("Jan", "Johann Joannes Joannem Gan"),
+                    ("Josef", "Joseph Josephus Jozef Joſeph"), ("Kateřina", "Catharina Katharina Katerzina"),
+                    ("Magdalena", "Magdaléna Mandelena"), ("Václav", "Wenceslaus Wenzl Waczlaw")):
+    over({sz._ceske_jmeno(x) for x in tvary.split()} == {sz._ceske_jmeno(klic)}, f"tvary jména {klic}: {tvary}")
+over(len({sz._ceske_jmeno(x) for x in "Marie Mariana Marina Josef Josefa František Františka Jan Johana".split()}) == 9,
+     "příbuzná, ale různá jména zůstávají zvlášť")
 over(sz.prijmeni(krty) == [["Swoboda", 55, 2], ["Král", 20, 1]],
      f"příjmení: pravopisy spolu, i v pořadí Král Jan, bez otců jen s křestním jménem ({sz.prijmeni(krty)})")
 

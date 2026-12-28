@@ -29,6 +29,23 @@ KNIH_ROKU = 5  # knih, bez kterých se rok nevykreslí
 SLOVO = re.compile(r"[^\W\d_]{3,}")
 NEJMENA = {"Nepokřtěné", "Nepokřtěný", "Neuvedeno", "Neuvedena", "Neuveden", "Nejmenované", "Mrtvě", "Bez", "Dítě",
            "Dcera", "Syn", "Pan", "Pán", "Paní", "Vdovec", "Mládenec", "Jméno", "Dvojčata"}
+# Další tvary křestních jmen k tabulce v cteni.py (porovnávají se po cteni._tvar): staré pravopisy, latinský 4. pád
+# („baptizavi Josephum“) a domácké podoby. Tabulka v cteni.py rozhoduje o shodě čtení, proto se tady nerozšiřuje.
+_DALSI_TVARY = {
+    "anna": "annam ana", "jan": "johan joannem joanne johannem ian jann", "josef": "jozef josephum",
+    "frantisek": "frantz franciscum francz frantjsek", "vaclav": "wenceslaum wenzl wentzl waczslaw vaczlav wenceslau vazlav",
+    "matej": "matieg mathiam matthiam", "jiri": "jiřík georgium girzik irzik", "jakub": "jacobum jakoub iakub",
+    "tomas": "thomam", "martin": "martinum", "ondrej": "andream ondrzeg ondrzej", "vojtech": "wogtiech woytiech adalbertum",
+    "petr": "petrum", "pavel": "paulum", "antonin": "antonium antonjn", "karel": "carl carolum", "adam": "adamus adamum",
+    "kaspar": "casparus caspar casparum", "marie": "mariam maří marii marije", "marina": "marinam mařena marzena",
+    "mariana": "marjana mariannam marigana", "katerina": "catharinam katharinam katerzynu cateřina catarina",
+    "alzbeta": "alžbieta elizabeth elisabetham alzbieta", "barbora": "barbaram", "dorota": "dorotheam",
+    "magdalena": "mandelena mandalena magdalenam mandalina", "ludmila": "lidmila lidmilla ludmilam",
+    "rozina": "rosina rosinam", "marketa": "markyta margaretham markita", "tereza": "theresiam terezia teresia",
+    "rozalie": "rosaliam", "josefa": "jozefa josepham", "antonie": "antonia", "frantiska": "franciska",
+    "eva": "evam",
+}
+TVARY_JMEN = {cteni._tvar(x): cteni._tvar(k) for k, tvary in _DALSI_TVARY.items() for x in tvary.split()}
 MUZ = {"N": re.compile(r"(?:^|;)\s*otec:?\s+([^;,(†]+)"), "O": re.compile(r"(?:^|;)\s*ženich:?\s+([^;,(†]+)"),
        "Z": re.compile(r"(?:^|;)\s*zemřelý:?\s+([^;,(†]+)")}
 
@@ -86,13 +103,31 @@ def _jmena(text):
     return [x for x in SLOVO.findall(text) if x[0].isupper() and x[1:].islower() and x not in NEJMENA]
 
 
+def _ceske_jmeno(slovo):
+    """Klíč jména společný jeho českému, latinskému i německému tvaru (Franciscus, Franz → frantisek)."""
+    t = cteni._tvar(slovo)
+    return TVARY_JMEN.get(t) or cteni.KRESTNI.get(t, t)
+
+
 def krestni(zapisy, pocet=10):
-    """[[století, křtů se jménem, [[jméno, počet]]]]: první jméno dítěte, jak ho zápis nebo přepis uvádí."""
-    c = collections.defaultdict(collections.Counter)
+    """{"stoleti": [[století, křtů se jménem, [[jméno, počet]]]], "tvary": [[jméno, [sečtené tvary]]]}: první jméno
+    dítěte; tvary téhož jména jsou sečtené pod českým, v pořadí podle četnosti."""
+    c, zapsano = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     for r in zapisy:
         if r[3] == "N" and (m := ROK.search(r[2])) and (d := re.match(r"\s*dítě:\s*([^;,(]+)", r[5])) and (j := _jmena(d[1])):
-            c[int(m[1]) // 100 + 1][j[0]] += 1
-    return [[s, sum(c[s].values()), [list(x) for x in c[s].most_common(pocet)]] for s in sorted(c) if sum(c[s].values()) >= 1000]
+            klic = _ceske_jmeno(j[0])
+            c[int(m[1]) // 100 + 1][klic] += 1
+            zapsano[klic][j[0]] += 1
+
+    def nazev(klic):
+        return next((x for x, _ in zapsano[klic].most_common() if cteni._tvar(x) == klic), klic.capitalize())
+
+    stoleti = [[s, sum(c[s].values()), [[nazev(k), n] for k, n in c[s].most_common(pocet)]]
+               for s in sorted(c) if sum(c[s].values()) >= 1000]
+    ukazana = {j for _, _, jmena in stoleti for j, _ in jmena}
+    tvary = [[nazev(k), [x for x, _ in zapsano[k].most_common(9) if x != nazev(k)]]
+             for k in sorted(zapsano, key=lambda k: -sum(zapsano[k].values())) if nazev(k) in ukazana]
+    return {"stoleti": stoleti, "tvary": tvary}
 
 
 def prijmeni(zapisy, pocet=20):
