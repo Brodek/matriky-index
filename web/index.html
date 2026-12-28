@@ -69,7 +69,11 @@ ul.books li { padding: 3px 0; border-bottom: 1px dotted var(--line); }
 .pruh .plocha { white-space: nowrap; }
 .pruh i { flex: none; height: 14px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--barva, var(--accent)); }
 .pruh.slabsi i { opacity: .5; }
-.pruh:not(.slabsi) + .pruh.slabsi { margin-top: 16px; }
+details.rozpad > summary { cursor: pointer; list-style: none; }
+details.rozpad > summary::-webkit-details-marker { display: none; }
+details.rozpad > summary .pruh > span:first-child::before { content: "▸ "; color: var(--accent); }
+details.rozpad[open] > summary .pruh > span:first-child::before { content: "▾ "; }
+details.rozpad > div .pruh > span:first-child { padding-left: 1.3em; }
 details.tabulky > summary { cursor: pointer; font-size: 17px; font-weight: 600; }
 .graf .osa { stroke: var(--line); stroke-width: 1; }
 th.num { text-align: right; }
@@ -1208,9 +1212,10 @@ function bublinyGrafu(el, bublina) {
     r.onmouseleave = () => { bub.hidden = true; };
   });
 }
-// Vodorovné pruhy: [popisek (HTML), hodnota, text za pruhem, třída řádku]; délka je poměr k max a zbyde za ní místo na nejdelší text.
-function pruhy(radky, barva, max = Math.max(1, ...radky.map(r => r[1]))) {
-  const text = 20 + 8 * Math.max(0, ...radky.map(r => r[2].replace(/<[^>]*>/g, "").length));
+// Vodorovné pruhy: [popisek (HTML), hodnota, text za pruhem, třída řádku]; délka je poměr k max a zbyde za ní místo na nejdelší text
+// (znaku = jeho délka); grafy se stejným max a znaku mají stejné měřítko.
+function pruhy(radky, barva, max = Math.max(1, ...radky.map(r => r[1])), znaku = Math.max(0, ...radky.map(r => r[2].replace(/<[^>]*>/g, "").length))) {
+  const text = 20 + 8 * znaku;
   return `<div style="--barva:var(${barva})">${radky.map(([popisek, x, t, trida]) =>
     `<div class="pruh ${trida || ""}"><span>${popisek}</span><span class="plocha"><i style="width:calc((100% - ${text}px) * ${(x / max).toFixed(4)})"></i><span>${t}</span></span></div>`).join("")}</div>`;
 }
@@ -1235,11 +1240,15 @@ function novinkyHtml(N) {
     <p class="small muted">Od ${esc(N.od)}, podle data čtení, které je u zápisu uvedené.</p>
     <details class="tabulky" id="naposledy"><summary>Naposledy přečtené zápisy</summary><div>Načítám…</div></details></div>`;
 }
-// Věk zemřelých: V = [[dolní mez skupiny, zemřelých]], do deseti let po roce, pak po desetiletích (odlišené pruhy).
+// Věk zemřelých po desetiletích; V = [[dolní mez skupiny, zemřelých]], do deseti let po roce: ty se rozbalí pod svým součtem.
 function vekyHtml(V) {
-  const vn = V.reduce((s, x) => s + x[1], 0), posledni = V.at(-1)[0];
-  const popis = od => !od ? "do 1 roku" : od < 10 ? sklonuj(od, "rok", "roky", "let") : od === posledni ? `${od} a víc let` : `do ${od + 10} let`;
-  return pruhy(V.map(([od, n]) => [popis(od), n, `${procent(n, vn)} <span class="muted small">(${num(n)})</span>`, od < 10 ? "" : "slabsi"]), "--s5");
+  const soucet = r => r.reduce((s, x) => s + x[1], 0), vn = soucet(V), posledni = V.at(-1)[0];
+  const deti = V.filter(x => x[0] < 10), dospeli = V.filter(x => x[0] >= 10), max = Math.max(1, soucet(deti), ...dospeli.map(x => x[1]));
+  const kresli = (r, trida = "") => pruhy(r.map(([popis, n]) => [popis, n, `${procent(n, vn)} <span class="muted small">(${num(n)})</span>`, trida]), "--s5",
+    max, `${procent(max, vn)} (${num(max)})`.length);
+  return `<details class="rozpad" id="g-veky" open><summary>${kresli([["do 10 let", soucet(deti)]])}</summary>${
+    kresli(deti.map(([od, n]) => [od ? sklonuj(od, "rok", "roky", "let") : "do 1 roku", n]), "slabsi")}</details>${
+    kresli(dospeli.map(([od, n]) => [od === posledni ? `${od} a víc let` : `do ${od + 10} let`, n]))}`;
 }
 // Souvislá řada let: rok, pro který je knih málo, má 0 % a 0 knih, aby osa zůstala rovnoměrná.
 function rokyUmrti(Z) {
@@ -1273,7 +1282,7 @@ function zapisyRikajiHtml(Z) {
         <tbody>${Z.umrtnost.map(x => `<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td class="num">${x[2]}</td></tr>`).join("")}</tbody></table></div></details>` : ""}
       <h3>Kolik let bylo zemřelým</h3>
       ${vekyHtml(V)}
-      <p class="small">Horní řádky jsou po jednom roce, spodní po deseti letech, takže je mezi sebou srovnávat nejde. Z ${num(vn)} zemřelých
+      <p class="small">Světlejší řádky rozepisují „do 10 let“ po jednotlivých letech; kliknutím na ten řádek se sbalí. Z ${num(vn)} zemřelých
         s uvedeným věkem se ${procent(soucet(V.filter(x => x[0] < 5).map(x => x[1])), vn)} nedožilo pěti let.</p></div>
     <div class="panel"><h3 style="margin-top:0">Jak se jmenovali</h3>
       <h4>Křestní jména dětí podle století</h4>
