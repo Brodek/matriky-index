@@ -149,6 +149,46 @@ with tempfile.TemporaryDirectory() as tmp:
     (Path(tmp) / "zkouska.mjs").write_text(zkouska_js, encoding="utf-8")
     vystup = subprocess.run(["node", str(Path(tmp) / "zkouska.mjs")], capture_output=True, text=True, encoding="utf-8")
     v = json.loads(vystup.stdout or "{}")
+# Tabulka zápisů ve formuláři (web/cist.html): z vloženého textu do dávky, prostředníkem do issue a z něj převodem do indexu.
+cast = cist[cist.index("// --- zápis přečtený čtenářem"):cist.index("const ZADANI_PREVODU")]
+FILM = "https://www.familysearch.org/search/film/004911234"
+MZA = "https://www.mza.cz/actapublica/matrika/detail/5136"
+VLOZENO = "\n".join((
+    "```", f"{MZA} Lhota N 1790–1812",
+    "15L\t1793-03-03\tN\tLhota 14\tdítě: Jan; otec: Josef Dworzak\tkmotr: Jan Malý\tvysoká\tJan | Otecz Josef Dworzak",
+    "15 r\t3. 4. 1793\tn\tLhota 7\tdítě: Kateřina; matka: Dorota Růžička[?]\t\tStřední\t", "",
+    f"{FILM} Brod O a Z 1780–1801\t\t\t\t\t\t", "snímek\tdatum\ttyp\tobec\tosoby\tostatní\tjistota",
+    '40\t1794-02-11\tO\tLhota 3\tženich: Václav Novák\t\tvysoká\t"Václav Novák\nz Lhoty ""dolní"""',
+    "80\t1801\t\tLhota 14\tJosef Dworzak\t\tvysoká", "81\t1801-05\tZ\tLhota 2", "```"))
+tabulka_js = "\n".join((*(re.search(rf"^const {f} = .*$", cist, re.M)[0] for f in ("esc", "num")), cast, """
+import { overZapis, teloZapisu } from %s;
+VSECHNY = [{ id: "mza/5136", nazev: "Lhota N 1790–1812", url: %s }];
+const text = %s, prazdna = { kniha: "", url: "", nazev: "" }, d = [], v = pridejTabulku(text, d, prazdna);
+const telo = teloZapisu(d.map(z => overZapis(z, 2026)), "Jan Novák 2026-12-28", 0);
+const radek = i => `${i}\\t1793\\tN\\tLhota\\tdítě: Jan\\t\\tvysoká`, moc = [], m = pridejTabulku(Array.from({ length: 53 }, (_, i) => radek(i + 1)).join("\\n"), moc, { kniha: "mza/5136", url: "", nazev: "" });
+const oprava = [], o = pridejTabulku(v.zbytek.replace("1801\\t\\t", "1801\\tZ\\t"), oprava, prazdna);
+console.log(JSON.stringify({ d, telo, zbytek: v.zbytek, chyby: [...v.chyby], zpet: rozeberDavku(telo).zapisy, opraveno: [o.pridano, oprava[0]?.url, o.chyby.size],
+  moc: [m.pridano, m.neveslo, m.zbytek.split("\\n").length, moc.length], bezKnihy: [...pridejTabulku(radek(1), [], prazdna).chyby.keys()],
+  ark: [...pridejTabulku("https://www.familysearch.org/ark:/61903/3:1:ABC Lhota N 1790–1812\\n" + radek(1), [], prazdna).chyby.keys()] }));
+""" % tuple(json.dumps(x) for x in ((Path(__file__).resolve().parent / "cteni_relay" / "worker.js").as_uri(), MZA, VLOZENO))))
+with tempfile.TemporaryDirectory() as tmp:
+    (Path(tmp) / "tabulka.mjs").write_text(tabulka_js, encoding="utf-8")
+    vystup = subprocess.run(["node", str(Path(tmp) / "tabulka.mjs")], capture_output=True, text=True, encoding="utf-8")
+    t = json.loads(vystup.stdout or "{}") or print(vystup.stderr) or {}
+d = t.get("d", [])
+over([(z["kniha"] or z["url"], z["snimek"], z["datum"], z["typ"], z["jistota"], z["text"]) for z in d] == [
+    ("mza/5136", "15L", "1793-03-03", "N", "vysoká", "Jan|Otecz Josef Dworzak"), ("mza/5136", "15R", "1793-04-03", "N", "střední", ""),
+    (FILM, "40", "1794-02-11", "O", "vysoká", 'Václav Novák|z Lhoty "dolní"')],
+     f"tabulka: zápisy ze dvou knih, datum s tečkami i buňka na víc řádků ({d})")
+over(t.get("zbytek", "").split("\n")[0] == f"{FILM} Brod O a Z 1780–1801" and len(t.get("chyby", [])) == 2 and t.get("opraveno") == [1, FILM, 1],
+     f"tabulka: chybné řádky zůstanou v poli i s knihou a po opravě projdou ({t.get('chyby')})")
+over(d and t.get("zpet") == d, "tabulka: dávka se z issue přečte zpátky beze změny")
+over(t.get("moc") == [50, 3, 3, 50], f"tabulka: do dávky jen 50 zápisů, ostatní zůstanou v poli ({t.get('moc')})")
+over("odkazem na knihu" in str(t.get("bezKnihy")) and "search/film" in str(t.get("ark")), "tabulka: chybějící kniha a odkaz ark se vysvětlí")
+knihy_issue, chyby_issue = z_issue.nacti(z_issue.pole_formulare(t.get("telo", ""))["Knihy a zápisy"] if d else "", {("mza", "5136"): "5136"})
+over(not chyby_issue and [(k["archiv"], len(k["radky"])) for k in knihy_issue] == [("mza", 2), ("familysearch", 1)],
+     f"tabulka: issue z dávky převod přečte ({chyby_issue})")
+
 # Kdo zápis četl (cteni.kdo_cetl): jméno před prvním modelem nebo datem, poznámka za ním jménem není.
 for cetl, kdo in (("Jan Novák + claude-opus-5-5/xhigh 2026-11-05", "Jan Novák"), ("Jan Novák 2026-11-05", "Jan Novák"),
                   ("claude-opus-5-5/high 2026-12-23, druhé čtení claude-opus-5-5/xhigh 2026-12-23", ""),

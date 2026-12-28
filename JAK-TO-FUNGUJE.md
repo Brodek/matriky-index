@@ -24,7 +24,7 @@ znovu. Hodí se i zápisy, které se vaší rodiny netýkají.
 | formulář „Nové čtení“ | bez gitu, s účtem na GitHubu | [Issues → Nové čtení](../../issues/new?template=nove-cteni.yml): odkaz na knihu a pod ním zápisy zkopírované z tabulky |
 | úprava v prohlížeči | s účtem na GitHubu | `precteno.tsv` knihy na GitHubu → tužka → nové řádky na konec → „Propose changes“ |
 | plugin `do-indexu` | s Claude Code a skillem [rodokmen](https://github.com/sarsonj/rodokmen-skill) | zápisy přečtené při práci na rodokmenu pošle pull requestem, nebo bez gitu formulářem „Nové čtení“ ([README](README.md#tady-na-githubu)) |
-| formulář zápisu na webu | bez účtu | [Poslat čtení](https://pe-pan.github.io/matriky-index/cist.html#zapis): kniha z indexu nebo odkaz na portál archivu, zápis po polích a doslovný text po řádcích; zápisy se sbírají do dávky |
+| formulář zápisu na webu | bez účtu | [Poslat čtení](https://pe-pan.github.io/matriky-index/cist.html#zapis): kniha z indexu nebo odkaz na portál archivu, zápis po polích a doslovný text po řádcích, nebo celá tabulka vložená najednou (i poznámky převedené bezplatným Claudem podle zadání na stránce); zápisy se sbírají do dávky |
 
 Co se pak stane:
 

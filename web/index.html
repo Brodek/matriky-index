@@ -420,19 +420,20 @@ function hlava(cil) {
           <p>Bez instalace, na webu i bez účtu.</p>
           <ol class="kroky">
             <li>Opíšete zápis doslova, i se starým pravopisem, a k němu knihu a snímek.</li>
-            <li>Vyplníte <a href="cist.html#zapis">formulář na webu</a>. Kdo má účet na GitHubu, může celou tabulku vložit do
-              <a href="${REPO}/issues/new?template=nove-cteni.yml">formuláře v Issues</a>.</li>
+            <li>Vyplníte <a href="cist.html#zapis">formulář na webu</a> po jednom zápisu, nebo do něj vložíte celou tabulku,
+              třeba z Excelu.</li>
           </ol>
           <a class="tlacitko" href="cist.html#zapis">Vyplnit formulář</a>
           <details class="vic"><summary>Podrobně</summary><ul>
             <li><b>Co poslat:</b> kniha (odkaz na ni v portálu archivu), snímek, datum, typ zápisu, obec a osoby s rolemi
               (dítě, otec, kmotr…) a doslovný text zápisu. Co nepřečtete jistě, označte <code>[?]</code>. Uveďte, kdo četl,
               a četl-li jazykový model, i který a s jakým effortem.</li>
-            <li><b>Formulář na webu</b> nepotřebuje účet: zápisy vyplníte po polích, text po řádcích a pošlete je v dávce.
-              Bot z dávky založí issue „Nové čtení“ a z něj vznikne pull request; stav vidíte v rámečku „Moje zápisy“ na stránce
-              <a href="cist.html">Pomoci číst</a>.</li>
-            <li><b>Formulář „Nové čtení“ v Issues</b> je pro ty, kdo mají účet na GitHubu a nepoužívají git: odkaz
-              na knihu a pod ním zápisy zkopírované z tabulky, třeba z Excelu. Pull request z něj vznikne sám.</li>
+            <li><b>Formulář na webu</b> nepotřebuje účet: zápisy vyplníte po polích, nebo vložíte tabulku, a pošlete je v dávce
+              (nejvýš 50 zápisů). Bot z dávky založí issue „Nové čtení“ a z něj vznikne pull request; stav vidíte v rámečku
+              „Moje zápisy“ na stránce <a href="cist.html">Pomoci číst</a>.</li>
+            <li><b><a href="${REPO}/issues/new?template=nove-cteni.yml">Formulář „Nové čtení“</a> v Issues</b>
+              je pro ty, kdo mají účet na GitHubu a nepoužívají git: odkaz na knihu a pod ním zápisy zkopírované z tabulky, třeba
+              z Excelu. Pull request z něj vznikne sám.</li>
             <li><b>Co pak:</b> za pár minut zkontroluje formát a pravidla automatická kontrola, během dní správce
               namátkou porovná zápisy se skeny a pull request sloučí. Zápisy jsou pak tady v hledání a body bez jmen
               v Mapě matrik.</li>

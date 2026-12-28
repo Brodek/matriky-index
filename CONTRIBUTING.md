@@ -16,8 +16,8 @@ klonu. Přečtené zápisy se hodí, i když se netýkají vaší rodiny – pr�
 3. **Úprava v prohlížeči**: na GitHubu otevřete `precteno.tsv` knihy, tužkou ho upravte (přidejte řádky na konec) a
    zvolte „Propose changes“ – GitHub sám vytvoří fork a pull request.
 4. **Formulář na webu** [Poslat čtení](https://pe-pan.github.io/matriky-index/cist.html#zapis) bez účtu na GitHubu:
-   zápisy po polích a doslovný text po řádcích, odeslané v dávce. Issue „Nové čtení“ z nich založí bot a dál to běží
-   jako u cesty 2; co se děje krok za krokem, popisuje [JAK-TO-FUNGUJE.md](JAK-TO-FUNGUJE.md).
+   zápisy po polích, nebo celá tabulka vložená najednou ve stejném tvaru jako u cesty 2, odeslané v dávce (nejvýš 50
+   zápisů). Issue „Nové čtení“ z nich založí bot a dál to běží jako u cesty 2; co se děje krok za krokem, popisuje [JAK-TO-FUNGUJE.md](JAK-TO-FUNGUJE.md).
 
 Zápisy přečtené při práci na rodokmenu se skillem [rodokmen](https://github.com/sarsonj/rodokmen-skill) pošle plugin
 `do-indexu` pro Claude Code (viz [README](README.md#tady-na-githubu)) pull requestem, nebo bez gitu formulářem

@@ -178,8 +178,9 @@ dd { margin: 0; }
       appear in the index under your name, usually within a few days, and are published under the
       <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> licence.</p>
     <ul>
-      <li><b>Without an account:</b> fill in the <a href="cist.html#zapis">form on this site</a>, up to 50 entries at a time.</li>
-      <li><b>With a GitHub account:</b> paste a whole table, for example from Excel, into the
+      <li><b>Without an account:</b> fill in the <a href="cist.html#zapis">form on this site</a> entry by entry, or paste a whole
+        table into it, up to 50 entries at a time.</li>
+      <li><b>With a GitHub account:</b> paste a table of any length into the
         <a href="https://github.com/pe-pan/matriky-index/issues/new?template=nove-cteni.yml">“<span lang="cs" translate="no">Nové
         čtení</span>” (new reading) form</a>.</li>
     </ul>
@@ -187,17 +188,17 @@ dd { margin: 0; }
       the village and the persons with their roles. The word-for-word text of the entry is very welcome. Mark what you are not
       sure of with [?].</p>
     <h3 id="claude">Let Claude convert your notes</h3>
-    <p>If you have already read the entries, Claude or another AI chat can put your notes into the shape the GitHub form needs.
-      Claude’s free plan is enough and there is nothing to install.</p>
+    <p>If you have already read the entries, Claude or another AI chat can put your notes into the shape our form needs. Claude’s
+      free plan is enough. There is nothing to install and you need no GitHub account.</p>
     <ol>
       <li>Copy the prompt into a new chat at <a href="https://claude.ai">claude.ai</a>, add your notes in whatever layout you have
-        them, and answer its questions.</li>
-      <li>Compare the result with your notes and paste it into the field “<span lang="cs" translate="no">Knihy a zápisy</span>”
-        (books and entries) of the <a href="https://github.com/pe-pan/matriky-index/issues/new?template=nove-cteni.yml">form</a>.
-        If you have hundreds of entries, do about 50 at a time and send several forms.</li>
-      <li>In the field “<span lang="cs" translate="no">Kdo a čím četl</span>” (who read it and how) write the name you want to be
-        credited under and the date of your reading, for example <span translate="no">John Novak 2026-12-28</span>. Leave Claude out,
-        because the reading is yours.</li>
+        them, and answer its questions. If you have hundreds of entries, do about 50 at a time.</li>
+      <li>Compare the result with your notes and copy it with the copy button of the code block, so that the columns stay in place.</li>
+      <li>Open the <a href="cist.html#zapis?prevod=1">form</a> (it is in Czech), paste the result into the field
+        “<span lang="cs" translate="no">Tabulka zápisů</span>” (table of entries) and press “<span lang="cs" translate="no">Přidat do dávky</span>” (add to batch).</li>
+      <li>Check the batch at the bottom of the page and fill in “<span lang="cs" translate="no">Jméno pro index</span>”, the name you want to be credited under.
+        Leave “<span lang="cs" translate="no">Četli jste</span>” (who read it) at “<span lang="cs" translate="no">sami</span>” (yourself), because the reading is yours. Tick the first box to agree to
+        the licence and to confirm that the entries are old enough, and press “<span lang="cs" translate="no">Odeslat</span>” (send).</li>
     </ol>
     <button type="button" id="kopirovat">Copy the prompt</button>
     <pre class="zadani" id="zadani" tabindex="0" translate="no">I have read entries from a Czech parish register and want to share them in the public index at https://pe-pan.github.io/matriky-index/. Turn my notes below into text I can paste into its form.

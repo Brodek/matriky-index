@@ -23,6 +23,7 @@
   --chyba-bg: #3a2420; --rozdil: #6b4a14;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 19px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
 a { color: var(--accent); }
 header { padding: 18px 16px 4px; max-width: 1100px; margin: 0 auto; }
@@ -761,6 +762,11 @@ const ROLE = { N: ["dítě", "otec", "matka"], O: ["ženich", "nevěsta", "rodi�
   Z: ["zemřelý", "zemřelá", "otec", "matka", "manžel", "manželka"], P: ["prodávající", "kupující"],
   S: ["hospodář", "manželka", "děti"], K: ["majitel"], J: [] };
 const LHUTY = { N: 100, S: 100, O: 75, Z: 75 };
+const JISTOTY = ["vysoká", "střední", "nízká"];
+// Co odmítne i prostředník (tools/cteni_relay/worker.js).
+const MAX_DAVKA = 50, MAX_KNIH = 10;
+const MAX_ZNAKU = { nazev: 150, obec: 120, osoby: 800, ostatni: 800, text: 4000 };
+const FILM_FS = /^https:\/\/www\.familysearch\.org\/(?:[a-z]{2}\/)?search\/film\/\d{6,9}/;
 const PORTAL = /^https:\/\/(ebadatelna\.soapraha\.cz|www\.mza\.cz\/actapublica|www\.familysearch\.org|www\.portafontium\.eu|digi\.ceskearchivy\.cz|aron\.vychodoceskearchivy\.cz|digi\.archives\.cz|digi\.soalitomerice\.cz|(digi|katalog)\.ahmp\.cz)\/\S+$/;
 const MODEL_ZAPISU = /^[A-Za-z][A-Za-z0-9.\- ]{0,40}\/(none|minimal|low|medium|high|xhigh|max|neuvedeno|\d{1,6})$/;
 let VSECHNY = null;  // všechny knihy indexu (data/knihy.json), načtou se až s formulářem
@@ -802,35 +808,83 @@ async function nactiVsechny() {
 
 function chybaZapisu(z) {
   const letos = new Date().getFullYear(), rok = Math.max(0, ...(z.datum.match(/1\d{3}/g) || []).map(Number));
+  if (z.kniha && !VSECHNY.some(k => k.id === z.kniha)) return `kniha ${z.kniha} v indexu není, napište místo ní odkaz na portál archivu`;
   if (!z.kniha && !PORTAL.test(z.url)) return "vyberte knihu z indexu, nebo vložte odkaz na knihu na portálu archivu";
+  if (/familysearch/.test(z.url) && !FILM_FS.test(z.url)) return "odkaz na FamilySearch napište jako https://www.familysearch.org/search/film/ a číslo filmu";
   if (!z.kniha && !/1\d{3}/.test(z.nazev)) return "u knihy, která v indexu není, napište název a roky (např. Vacenovice N 1830–1850)";
   if (!/^\d{1,5}[LR]?$/.test(z.snimek)) return "napište číslo snímku (pořadí v prohlížeči archivu)";
+  if (!(z.typ in TYPY_ZAPISU)) return `typ zápisu je jedno z písmen ${Object.keys(TYPY_ZAPISU).join(", ")}`;
   if (z.datum ? !/^(~?1\d{3}(-\d{2}(-\d{2})?)?|1\d{3}[–/]1\d{3})$/.test(z.datum) : z.typ !== "J")
     return "datum napište jako 1756-01-14, 1757-04, ~1723 nebo 1756–1758";
   if (LHUTY[z.typ] && rok > letos - LHUTY[z.typ])
     return `zápis z roku ${rok} je mladší než ${LHUTY[z.typ]} let; může jít o žijící lidi, do indexu zatím nepatří`;
   if (!z.osoby && !z.text) return "vyplňte aspoň osoby nebo doslovný text";
   if (/```|\|/.test(z.obec + z.osoby + z.ostatni)) return "znaky ``` a | do polí nepatří";
+  if (!JISTOTY.includes(z.jistota)) return "jistota je vysoká, střední, nebo nízká";
+  for (const [pole, max] of Object.entries(MAX_ZNAKU)) if ((z[pole] || "").length > max) return `${pole}: nejvýš ${max} znaků`;
   return "";
 }
+
+// Kniha z řádku nad zápisy: odkaz (nebo id knihy v indexu), název a roky. Řádek, který knihu neurčuje, vrátí null.
+function knihaZRadku(radek) {
+  const [, prvni, zbytek] = radek.match(/^(\S+)\s*(.*)$/), web = /^https?:\/\//.test(prvni);
+  const k = VSECHNY.find(x => web ? x.url === prvni : x.id === prvni);
+  if (k) return { kniha: k.id, url: "", nazev: k.nazev };
+  if (web) return { kniha: "", url: prvni, nazev: zbytek.replace(/^[\s,;:–-]+/, "") };
+  return /^[a-z]+\/[\w.-]+$/.test(prvni) ? { kniha: prvni, url: "", nazev: prvni } : null;
+}
+
+// Tabulka zápisů: řádek s knihou a pod ním zápisy se sloupci po tabulátorech, jak je bere i formulář „Nové čtení“.
+// Buňku na víc řádků dává Excel do uvozovek. Vrací řádky { radek, kniha, zapis } nebo { radek, kniha, chyba }.
+function rozeberTabulku(text) {
+  const radky = text.replace(/\r/g, "").replace(/^```\w*$/gm, "")
+    .replace(/(^|\t)"((?:[^"\t]|"")*)"(?=\t|\n|$)/gm, (_, pred, b) => pred + b.replace(/""/g, '"').replace(/\s*\n\s*/g, "|"));
+  const ven = [];
+  let kniha = null;
+  for (const radek of radky.split("\n")) {
+    const bunky = radek.split("\t").map(b => b.trim()), plne = bunky.filter(Boolean);
+    if (!plne.length || /^(snímek|snimek)$/i.test(bunky[0])) continue;
+    const k = knihaZRadku(plne.join(" "));
+    if (k) { kniha = k; continue; }
+    while (bunky.length > 7 && !bunky.at(-1)) bunky.pop();
+    if (bunky.length < 7 || bunky.length > 8) {
+      ven.push({ radek, kniha, chyba: bunky.length < 2 ? "není to odkaz na knihu ani zápis se sloupci oddělenými tabulátorem"
+        : `má sloupců ${bunky.length}, patří jich tam 7 nebo 8 (i s prázdnými)` });
+      continue;
+    }
+    const [snimek, datum, typ, obec, osoby, ostatni, jistota, doslovne = ""] = bunky;
+    ven.push({ radek, kniha, zapis: { snimek: snimek.replace(/\s/g, "").toUpperCase(),
+      datum: datum.replace(/\s/g, "").replace(/^(\d{1,2})\.(\d{1,2})\.(1\d{3})$/, (_, d, m, r) => `${r}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`),
+      typ: typ.toUpperCase(), obec, osoby, ostatni, jistota: jistota.toLowerCase(),
+      text: doslovne.split("|").map(r => r.trim()).filter(Boolean).join("|") } });
+  }
+  return ven;
+}
+
+// Zápisy z tabulky do dávky d. Co do ní nejde, vrátí jako text tabulky (zbytek) s důvody; vybrana je kniha pro
+// zápisy, nad kterými řádek s knihou není.
+function pridejTabulku(text, d, vybrana) {
+  const zbytek = [], chyby = new Map();
+  let pridano = 0, neveslo = 0, posledni = null;
+  for (const r of rozeberTabulku(text)) {
+    const kniha = r.kniha || vybrana, z = { ...kniha, ...r.zapis };
+    const chyba = r.chyba || (kniha.kniha || kniha.url ? chybaZapisu(z) : "nad zápisy chybí řádek s odkazem na knihu");
+    const plna = d.length >= MAX_DAVKA || new Set([...d, z].map(x => x.kniha || x.url)).size > MAX_KNIH;
+    if (!chyba && !plna) { d.push(z); pridano++; continue; }
+    if (r.kniha && r.kniha !== posledni) { zbytek.push([r.kniha.kniha || r.kniha.url, r.kniha.nazev].filter((x, i, a) => a.indexOf(x) === i).join(" ")); posledni = r.kniha; }
+    zbytek.push(r.radek);
+    if (chyba) chyby.set(chyba, [...(chyby.get(chyba) || []), r.zapis?.snimek ? `snímek ${r.zapis.snimek}` : `„${r.radek.replace(/\s+/g, " ").trim().slice(0, 40)}“`]);
+    else neveslo++;
+  }
+  return { pridano, neveslo, zbytek: zbytek.join("\n"), chyby };
+}
+const pocetZapisu = n => `${num(n)} ${n === 1 ? "zápis" : n > 1 && n < 5 ? "zápisy" : "zápisů"}`;
 
 // Odeslaná dávka z textu issue, který skládá teloZapisu v tools/cteni_relay/worker.js.
 function rozeberDavku(telo) {
   const oddily = `\n${telo.replace(/\r/g, "")}`.split("\n### ");
   const oddil = nazev => (oddily.find(o => o.startsWith(`${nazev}\n`)) || "").slice(nazev.length).trim();
-  let k = null;
-  const zapisy = [];
-  for (const radek of oddil("Knihy a zápisy").replace(/^```\n|\n```$/g, "").split("\n")) {
-    if (!radek.includes("\t")) {
-      const [prvni, ...zbytek] = radek.split(" ");
-      k = /^https?:/.test(prvni) ? { kniha: "", url: prvni, nazev: zbytek.join(" ") }
-        : { kniha: prvni, url: "", nazev: VSECHNY.find(x => x.id === prvni)?.nazev || prvni };
-      continue;
-    }
-    if (!k) continue;
-    const [snimek, datum, typ, obec, osoby, ostatni, jistota, text = ""] = radek.split("\t");
-    zapisy.push({ ...k, snimek, datum, typ, obec, osoby, ostatni, jistota, text });
-  }
+  const zapisy = rozeberTabulku(oddil("Knihy a zápisy")).filter(r => r.zapis && r.kniha).map(r => ({ ...r.kniha, ...r.zapis }));
   const cetl = oddil("Kdo a čím četl").match(/^(.*?)(?: \+ (.+?))? \d{4}-\d{2}-\d{2}$/);
   return { zapisy, prosba: oddil("Prosba"), jmeno: cetl ? cetl[1] : "", model: cetl?.[2] || "" };
 }
@@ -868,20 +922,42 @@ Moje poznámky:`;
 function navodPrevodu(otevreny) {
   return `<details class="small" ${otevreny ? "open" : ""}><summary><b>Máte zápisy v poznámkách? Převede je i bezplatný Claude</b></summary>
     <p>Zápisy jste už přečetli, zbývá je dostat do tvaru, kterému index rozumí. To zvládne chat na claude.ai i v bezplatném
-      tarifu, nic neinstalujete. Výsledek se vkládá do formuláře na GitHubu, k tomu potřebujete účet (je zdarma). Bez účtu
-      vyplňte formulář na této stránce.</p>
+      tarifu, nic neinstalujete.</p>
     <ol class="kroky">
       <li>Zkopírujte zadání do nového chatu na <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai ↗</a>, přidejte
-        za něj svoje poznámky, jak je máte, a odpovězte na otázky.</li>
-      <li>Výsledek porovnejte s poznámkami a vložte ho do pole „Knihy a zápisy“ ve formuláři
-        <a href="https://github.com/${esc(repo())}/issues/new?template=nove-cteni.yml" target="_blank" rel="noopener">Nové čtení ↗</a>.
-        Stovky zápisů převádějte asi po 50 a pošlete víc formulářů.</li>
-      <li>Do pole „Kdo a čím četl“ napište jméno, pod kterým chcete být uvedeni, a datum čtení, třeba „Jan Novák 2026-12-28“.
-        Clauda neuvádějte, jen převedl poznámky. Četl-li zápisy jazykový model, uveďte ho a přidejte u každého zápisu doslovný
-        text.</li>
+        za něj svoje poznámky, jak je máte, a odpovězte na otázky. Stovky zápisů převádějte po částech, asi po 50.</li>
+      <li>Výsledek porovnejte s poznámkami a zkopírujte ho tlačítkem pro kopírování u bloku kódu, aby zůstaly sloupce.</li>
+      <li>Vložte ho do pole pod návodem a stiskněte „Přidat do dávky“. V dávce dole zápisy zkontrolujete, doplníte jméno
+        a odešlete.</li>
+      <li>U „Četli jste“ nechte „sami“: četli jste vy, Claude jen převedl poznámky. Četl-li zápisy jazykový model, vyberte ho
+        a ke každému zápisu přidejte doslovný text.</li>
     </ol>
     <button id="kopirovat">Zkopírovat zadání</button>
     <pre class="zadani" id="zadani" tabindex="0" translate="no">${esc(ZADANI_PREVODU)}</pre></details>`;
+}
+
+function vicZapisu(prevod) {
+  return `<div class="panel"><details ${prevod ? "open" : ""}><summary><b>Mám víc zápisů najednou</b></summary>
+    <p>Vložte celou tabulku, třeba z Excelu, nebo poznámky, které vám převedl Claude. Jedna dávka pojme ${MAX_DAVKA} zápisů.</p>
+    ${navodPrevodu(prevod)}
+    <details class="small"><summary><b>Jak má tabulka vypadat</b></summary>
+      <p>První řádek je odkaz na knihu v archivu, její název a roky. Pod ním je každý zápis na jednom řádku v těchto sloupcích:</p>
+      <ol>
+        <li>snímek (pořadí v prohlížeči archivu, za ním případně L nebo R pro levou a pravou stranu)</li>
+        <li>datum: 1790-03-01, neznámý den vynechte (1790-03)</li>
+        <li>typ: ${Object.entries(TYPY_ZAPISU).map(([k, v]) => `${k} (${v})`).join(", ")}</li>
+        <li>obec a číslo domu</li>
+        <li>osoby s rolemi: dítě: Jan; otec: Josef Novák, sedlák; matka: Anna</li>
+        <li>ostatní: kmotři, svědci, věk, příčina smrti</li>
+        <li>jistota čtení: ${JISTOTY.join(", ")}</li>
+        <li>doslovný text zápisu, konec každého řádku předlohy značí | (nepovinný)</li>
+      </ol>
+      <p>Další knihu přidáte pod první, zase řádkem s odkazem. Chybí-li odkaz úplně, zápisy se připojí ke knize, kterou vyberete
+        níže.</p></details>
+    <label>Tabulka zápisů<textarea class="doslovne" id="z-vic" wrap="off" spellcheck="false" placeholder="https://www.mza.cz/actapublica/matrika/detail/5136 Vacenovice N 1830–1850
+333L	1835-04-12	N	Vacenovice 7	dítě: Jan; otec: Josef Novák	kmotři: …	vysoká"></textarea></label>
+    <button id="z-vic-pridat">Přidat do dávky</button>
+    <div id="z-vic-vysledek" aria-live="polite"></div></details></div>`;
 }
 
 async function formularZapisu(param) {
@@ -916,7 +992,8 @@ async function formularZapisu(param) {
         <li>Zápisy se zveřejní pod licencí CC BY 4.0 se jménem, které napíšete. Co se s nimi děje dál, popisuje
           <a href="https://github.com/${esc(CONFIG.repo || "pe-pan/matriky-index")}/blob/main/JAK-TO-FUNGUJE.md#poslání-vlastního-čtení">Jak to funguje</a>.</li>
       </ul></details>
-      ${oprava || prosba ? "" : navodPrevodu(param.prevod)}</div>
+    </div>
+    ${oprava || prosba ? "" : vicZapisu(param.prevod)}
     <div class="panel" id="zapisForm">
       <h3 style="margin-top:0">Kniha</h3>
       <div id="kniha"></div>
@@ -989,7 +1066,7 @@ async function formularZapisu(param) {
         aby mi Index matrik psal na tento e-mail k těmto zápisům (dotazy a žádosti o opravu, nepřijetí, přijetí). Po
         vyřízení se adresa smaže, nejpozději po roce.</label>
       <div id="z-ts" style="margin:10px 0"></div>
-      <button id="z-odeslat">${oprava ? "Odeslat opravenou dávku:" : "Odeslat"} ${d.length} ${d.length === 1 ? "zápis" : d.length < 5 ? "zápisy" : "zápisů"}</button>
+      <button id="z-odeslat">${oprava ? "Odeslat opravenou dávku:" : "Odeslat"} ${pocetZapisu(d.length)}</button>
       <div id="z-vysledek" aria-live="polite"></div>`;
     const jak = document.getElementById("z-jak"), pole = document.getElementById("z-model-pole");
     const ukaz = () => { pole.hidden = jak.value !== "model"; };
@@ -1014,6 +1091,8 @@ async function formularZapisu(param) {
       const ch = [];
       if (!jm) ch.push("napište prosím své jméno, jak chcete být uvedeni v indexu");
       if (document.getElementById("z-jak").value === "model" && !MODEL_ZAPISU.test(model)) ch.push("model napište jako id/effort, např. claude-opus-5-5/xhigh");
+      const bezTextu = davka().filter(z => !z.text).length;
+      if (model && bezTextu) ch.push(`doplňte doslovný text, u čtení jazykovým modelem je povinný (chybí: ${pocetZapisu(bezTextu)})`);
       if (!document.getElementById("z-souhlas").checked) ch.push("zaškrtněte souhlas se zveřejněním");
       const email = document.getElementById("z-email").value.trim();
       const souhlasEmail = document.getElementById("z-souhlas-email").checked;
@@ -1088,12 +1167,29 @@ async function formularZapisu(param) {
     const ch = chybaZapisu(z), el = document.getElementById("z-chyba");
     if (ch) { el.innerHTML = `<div class="zprava chyba">${esc(ch)}</div>`; return; }
     const d = davka(), uprava = upravovany >= 0;
-    if (!uprava && d.length >= 50) { el.innerHTML = `<div class="zprava chyba">Dávka má 50 zápisů; odešlete ji prosím a začněte novou.</div>`; return; }
+    if (!uprava && d.length >= MAX_DAVKA) { el.innerHTML = `<div class="zprava chyba">Dávka má ${MAX_DAVKA} zápisů; odešlete ji prosím a začněte novou.</div>`; return; }
     if (uprava) d[upravovany] = z; else d.push(z);
     ulozene.pis(KLIC, d);
     el.innerHTML = `<div class="zprava ok">${uprava ? "Upravený zápis je v dávce." : "Zápis je v dávce. Můžete přidat další ze stejné knihy."}</div>`;
     if (uprava) konecUpravy(); else vycisti();
     kresliDavku();
+  };
+  const vic = document.getElementById("z-vic");
+  if (vic) document.getElementById("z-vic-pridat").onclick = () => {
+    const el = document.getElementById("z-vic-vysledek"), d = davka();
+    if (!vic.value.trim()) { el.innerHTML = `<div class="zprava chyba">Vložte prosím tabulku do pole.</div>`; return; }
+    const v = pridejTabulku(vic.value, d, kniha());
+    ulozene.pis(KLIC, d);
+    vic.value = v.zbytek;
+    kresliDavku();
+    el.innerHTML = (v.pridano ? `<div class="zprava ok">Přidáno do dávky: ${pocetZapisu(v.pridano)}.
+        <button class="ghost" id="z-ukaz-davku">Zkontrolovat a odeslat</button></div>` : "")
+      + (v.neveslo ? `<div class="zprava">Dávka pojme nejvýš ${MAX_DAVKA} zápisů z ${MAX_KNIH} knih. V poli zůstalo dalších ${num(v.neveslo)}; dávku
+        odešlete a pak je přidejte do nové.</div>` : "")
+      + (v.chyby.size ? `<div class="zprava chyba">Tyto řádky zůstaly v poli. Opravte je a přidejte znovu:<ul>${[...v.chyby].map(([ch, kde]) =>
+        `<li>${esc(kde.slice(0, 5).join(", "))}${kde.length > 5 ? ` a další (${kde.length - 5})` : ""}: ${esc(ch)}</li>`).join("")}</ul></div>` : "");
+    const ukaz = document.getElementById("z-ukaz-davku");
+    if (ukaz) ukaz.onclick = () => document.getElementById("davka").scrollIntoView();
   };
   let kniha = vyberKnihy(document.getElementById("kniha"), VSECHNY.find(k => k.id === param.kniha) || null, param);
   kresliRole();
