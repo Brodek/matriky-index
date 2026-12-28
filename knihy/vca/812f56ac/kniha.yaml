@@ -4,10 +4,11 @@ nazev: "Sbírka matrik Východočeského kraje, sign.: 6-2 (poř.č. 235), 1746-
 druh: "matrika"
 farnost: "Bílý Újezd"
 roky: "1746–1770"
-obsah: "římskokatolická matrika NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost Bílý Újezd (Bílý Újezd, Boroviny, Brocná, Bucký mlýn, Hroška, Chábory, Lhota u Dobrušky, Masty, Netřeba, Ostrov, Paseky, Podbřezí, Polom, Roudné, Skalka, Víska, Vitenžovský mlýn) + filiální obvod Černíkovice (Byzhradec, Černíkovice …; kniha má 335 snímků; snímek = pořadí snímku v ARON"
+obsah: "narození, oddaní a zemřelí farnosti Bílý Újezd s filiálkami Černíkovice (Byzhradec, Černíkovice, Domašín, Třebešov) a Dobré (Dobré, Hlinné, Kamenice, Lomy, Osečnice, Rovné, Spáleniště, Žákovec); oddaní 23. 10. 1746 – 14. 2. 1768 sn. 181R–258L (vlastní stránkování 1–154); snímek = pořadí snímku v ARON, L/R = levá/pravá strana"
 snimku: 335
 url: "https://aron.vychodoceskearchivy.cz/apu/812f56ac-3578-4005-ad29-240cf69de02e"
-poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/soa-zamrsk/812f56ac-3578-4005-ad29-240cf69de02e.json"
+poznamka: "oddaní 23. 10. 1746 – 14. 2. 1768 přepsaní celí, dvojí čtení ze snímků (do začátku roku 1756 latinsky, pak česky); z narozených a zemřelých jen vybrané zápisy"
 import:
   prefix: "bu62"
   delitel: 1
