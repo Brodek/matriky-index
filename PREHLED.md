@@ -4,7 +4,7 @@ Stav k 28. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5936 knih** (matrika 5766, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **35 613 stran** převedených strojově (PERO OCR), **6 928 899 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **411 466 zápisů přečtených očima**: narození 167645, sňatky 67138, úmrtí 131429, převody gruntů 1420, soupisy 5903, katastrální mapy 42, jiné 37889
+- **411 695 zápisů přečtených očima**: narození 167874, sňatky 67138, úmrtí 131429, převody gruntů 1420, soupisy 5903, katastrální mapy 42, jiné 37889
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -5269,7 +5269,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O, I-O Lagnov 1788–1859, inv. č. 301, sign. Bi VI 25](https://digi.archives.cz/da/permalink?xid=be83b47e-f13c-102f-8255-0050568c0263) | matrika | 1788–1859 |  |  | 248 (O 248) |
 | [O Klimkovice, Lagnov 1859–1879, inv. č. 302, sign. Bi VI 26](https://digi.archives.cz/da/permalink?xid=be83b4ec-f13c-102f-8255-0050568c0263) | matrika | 1859–1879 |  |  | 1 (O 1) |
 | [Z, I-Z Lagnov 1788–1835, inv. č. 303, sign. Bi VI 27](https://digi.archives.cz/da/permalink?xid=be83b56e-f13c-102f-8255-0050568c0263) | matrika | 1788–1835 |  |  | 707 (Z 707) |
-| [N Klimkovice 1880–1906, inv. č. 305, sign. Bi VI 29](https://digi.archives.cz/da/permalink?xid=be83b686-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
+| [N Klimkovice 1880–1906, inv. č. 305, sign. Bi VI 29](https://digi.archives.cz/da/permalink?xid=be83b686-f13c-102f-8255-0050568c0263) | matrika | 1880–1906 |  |  | 230 (N 230) |
 | [Lubojaty, Bítov, Lhotka u Lubojat](https://digi.archives.cz/da/permalink?xid=be83b938-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
 | [Lubojaty, Bítov, Lhotka u Lubojat](https://digi.archives.cz/da/permalink?xid=be83ba1e-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 3 (Z 3) |
 | [N, I-N • 1784 - 1831 • 313 • Bi VIII 1 • Olbramice, Janovice, sign. Bi VIII 1](https://digi.archives.cz/da/permalink?xid=be83bafa-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 2 (N 2) |
