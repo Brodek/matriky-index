@@ -7,6 +7,7 @@ import collections
 import datetime as dt
 import heapq
 import re
+import statistics
 
 import cteni
 
@@ -22,6 +23,13 @@ POCET = r"(?:(?:asi|přibližně|cca|okolo|kolem|skoro|téměř)\s+)?(\d{1,3})?\
 VEK_SLOVEM = re.compile(r"(?:věk|stáří|stár\w?)\s*:?\s*" + POCET)
 VEK_UDAJ = re.compile(r"(?:^|[;,])\s*" + POCET + r"(?:\s+\d+\s*(?:m\.|měs\w*|týd\w*|dn\w*|den)){0,2}(?:\s+star\w*)?"
                       r"\s*(?:\(\?\)|\[\?\])?\s*(?=[;,(]|$)")
+
+VEKY_SNOUBENCU = (0, *range(20, 65, 5))  # dolní meze věkových skupin snoubenců: do 20 let, pak po pěti letech
+VEK_OBOU = re.compile(r"věk:?\s*(?:ženich\s*)?(\d\d)(?:\s*let)?\s*[/,]\s*(?:nevěsta\s*)?(\d\d)(?!\d)")
+# Věk jednoho ze snoubenců v jeho údaji (po středník nebo po údaj o nevěstě): „24 let“, „33 10/12 let“, nebo holé číslo před stavem („Písek 26,
+# 32, vdovec“). Číslo před slovem katolík se nebere, bývá to číslo domu.
+VEK_SNOUBENCE = {kdo: re.compile(rf"(?:^|[;,])\s*(?:věk:?\s*)?{kdo}\b(?:(?!nevěst)[^;])*?(?:(?<![\d/])(\d\d)(?:\s+\d+/\d+)?\s*(?:let|lét|rok|r\.)|"
+                                 r",\s*(\d\d)\s*,\s*(?:svob|vdov|ledig))") for kdo in ("ženich", "nevěsta")}
 
 HRANICE_KNIHY = 5  # úmrtí ročně, od kterých se kniha počítá do krizových roků
 KNIH_ROKU = 5  # knih, bez kterých se rok nevykreslí
@@ -97,6 +105,38 @@ def veky(zapisy):
         if r[3] == "Z" and (v := vek(f"{r[5]}; {r[6]}")) is not None:
             c[max(mez for mez in VEKY if mez <= v)] += 1
     return [[mez, c[mez]] for mez in VEKY]
+
+
+def vek_snoubencu(text):
+    """(věk ženicha, věk nevěsty), nebo None, když oba uvedené nejsou."""
+    if m := VEK_OBOU.search(text):
+        v = int(m[1]), int(m[2])
+    else:
+        nalezy = [VEK_SNOUBENCE[kdo].search(text) for kdo in ("ženich", "nevěsta")]
+        if not all(nalezy):
+            return None
+        v = tuple(int(m[1] or m[2]) for m in nalezy)
+    return v if all(14 <= x <= 90 for x in v) else None
+
+
+def snoubenci(zapisy):
+    """Sňatky, u kterých jsou zapsané oba věky: počet, první rok bez ojedinělých starších, podíl pěti nejčetnějších
+    knih, mediány, [starší ženich, stejně staří, starší nevěsta] a [[dolní mez skupiny, ženichů, nevěst]]."""
+    dvojice, knihy, roky = [], collections.Counter(), []
+    for r in zapisy:
+        if r[3] == "O" and (v := vek_snoubencu(f"{r[5]}; {r[6]}")):
+            dvojice.append(v)
+            knihy[r[0]] += 1
+            if m := ROK.search(r[2]):
+                roky.append(int(m[1]))
+    if not dvojice:
+        return None
+    skupiny = [collections.Counter(max(mez for mez in VEKY_SNOUBENCU if mez <= x) for x in veky) for veky in zip(*dvojice)]
+    return {"snatku": len(dvojice), "od": sorted(roky)[len(roky) // 100] if roky else None,
+            "pet_knih": round(100 * sum(n for _, n in knihy.most_common(5)) / len(dvojice)),
+            "median": [round(statistics.median(veky)) for veky in zip(*dvojice)],
+            "starsi": [sum(z > n for z, n in dvojice), sum(z == n for z, n in dvojice), sum(z < n for z, n in dvojice)],
+            "skupiny": [[mez, skupiny[0][mez], skupiny[1][mez]] for mez in VEKY_SNOUBENCU]}
 
 
 def _jmena(text):
@@ -202,6 +242,6 @@ def naposledy(zapisy, pocet=12):
 
 def souhrn(zapisy, knihy, mista, vsechny_okresy, dnes, spravce):
     """Všechny podklady najednou, jak je web čeká v data/statistiky.json pod klíčem zapisy_rikaji."""
-    return {"mesice": mesice(zapisy), "umrtnost": umrtnost(zapisy), "veky": veky(zapisy), "krestni": krestni(zapisy),
-            "prijmeni": prijmeni(zapisy), "okresy": okresy(mista, vsechny_okresy), "hloubka": hloubka(knihy),
-            "novinky": novinky(zapisy, dnes, spravce), "naposledy": naposledy(zapisy)}
+    return {"mesice": mesice(zapisy), "umrtnost": umrtnost(zapisy), "veky": veky(zapisy), "snoubenci": snoubenci(zapisy),
+            "krestni": krestni(zapisy), "prijmeni": prijmeni(zapisy), "okresy": okresy(mista, vsechny_okresy),
+            "hloubka": hloubka(knihy), "novinky": novinky(zapisy, dnes, spravce), "naposledy": naposledy(zapisy)}

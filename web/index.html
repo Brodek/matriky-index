@@ -1221,7 +1221,7 @@ function pruhy(radky, barva, max = Math.max(1, ...radky.map(r => r[1])), znaku =
 }
 // Na desetinu, aby dva pruhy různé délky neměly stejné číslo.
 const desetina = p => p.toLocaleString("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const procent = (x, z) => `${desetina(100 * x / Math.max(1, z))} %`;
+const procent = (x, z) => `${desetina(100 * x / Math.max(1, z))}\u00a0%`;
 const MESICE = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
 const sklonuj = (n, jeden, dva, pet) => `${num(n)} ${n === 1 ? jeden : n > 1 && n < 5 ? dva : pet}`;
 
@@ -1251,6 +1251,18 @@ function vekyHtml(V) {
     kresli(dospeli.map(([od, n]) => [od === posledni ? `${od} a víc let` : `do ${od + 10} let`, n]))}`;
 }
 // Souvislá řada let: rok, pro který je knih málo, má 0 % a 0 knih, aby osa zůstala rovnoměrná.
+// Věk snoubenců: S = výstup snoubenci() z tools/statistiky_zapisu.py; oba grafy mají stejné měřítko.
+function snoubenciHtml(S) {
+  if (!S) return "";
+  const posledni = S.skupiny.at(-1)[0], max = Math.max(...S.skupiny.flatMap(x => [x[1], x[2]]));
+  const graf = i => pruhy(S.skupiny.map((x, k) => [x[0] === posledni ? `${x[0]} a víc let` : `do ${S.skupiny[k + 1][0]} let`, x[i],
+    `${procent(x[i], S.snatku)} <span class="muted small">(${num(x[i])})</span>`]), "--s2", max, `${procent(max, S.snatku)} (${num(max)})`.length);
+  return `<h3>V kolika letech se brali</h3>
+      <div class="grafy" id="g-snoubenci"><div><h4>Ženiši</h4>${graf(1)}</div><div><h4>Nevěsty</h4>${graf(2)}</div></div>
+      <p class="small">Polovině ženichů bylo nejvýš ${S.median[0]} let, polovině nevěst nejvýš ${S.median[1]}. Ženich byl starší
+        v ${procent(S.starsi[0], S.snatku)} případů, nevěsta v ${procent(S.starsi[2], S.snatku)}; vdovci a vdovy jsou započítaní. Věk je
+        zapsaný u obou jen v ${num(S.snatku)} ${S.od ? `sňatcích, skoro všechny jsou od roku ${S.od} dál` : "sňatcích"}, a ${num(S.pet_knih)} % jich je z pěti knih.</p>`;
+}
 function rokyUmrti(Z) {
   const roky = new Map(Z.umrtnost.map(x => [x[0], x])), od = Z.umrtnost[0]?.[0];
   return od ? Array.from({ length: Z.umrtnost.at(-1)[0] - od + 1 }, (_, i) => roky.get(od + i) || [od + i, 0, 0]) : [];
@@ -1280,6 +1292,7 @@ function zapisyRikajiHtml(Z) {
         těch letech, na jeden rok jich je ${Math.min(...knih)} až ${Math.max(...knih)}; roky, pro které jich je méně, v grafu chybí.</p>
       <details class="small"><summary>Tabulka po letech</summary><div class="tablewrap"><table><thead><tr><th>rok</th><th class="num">% obvyklého počtu</th><th class="num">knih</th></tr></thead>
         <tbody>${Z.umrtnost.map(x => `<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td class="num">${x[2]}</td></tr>`).join("")}</tbody></table></div></details>` : ""}
+      ${snoubenciHtml(Z.snoubenci)}
       <h3>Kolik let bylo zemřelým</h3>
       ${vekyHtml(V)}
       <p class="small">Světlejší řádky rozepisují „do 10 let“ po jednotlivých letech; kliknutím na ten řádek se sbalí. Z ${num(vn)} zemřelých

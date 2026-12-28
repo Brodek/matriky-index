@@ -167,6 +167,23 @@ def zapis(kniha, datum, typ, osoby, obec="Lhota", cetl="Jan Novák 2026-12-20"):
 zemreli = [zapis("k", "1750", "Z", f"zemřelý: Jan; věk {v}") for v in ("3 dny", "1 rok", "4 roky", "5 let", "61 let", "90 let", "101 let")]
 over([x for x in sz.veky(zemreli) if x[1]] == [[0, 1], [1, 1], [4, 1], [5, 1], [60, 1], [90, 2]],
      "věk: do deseti let po roce, pak po desetiletích")
+
+# Věk snoubenců: jen když jsou zapsané oba; číslo domu ani věk toho druhého to není.
+for text, dvojice in (("ženich: Jan; nevěsta: Anna; svědci: Petr; věk 24 / 21; čp. 5", (24, 21)),
+                      ("ženich: Jan; nevěsta: Anna; věk: ženich 23, nevěsta 20[?]", (23, 20)),
+                      ("ženich: Jan Novák, kovář; nevěsta: Anna; č. 260; ženich 20 let, svobodný; nevěsta 33 let, vdova", (20, 33)),
+                      ("ženich: Jan; nevěsta: Anna; č. 1; ženich 29 let, nevěsta 20 let", (29, 20)),
+                      ("ženich: Jan, Písek 26, 32, vdovec; nevěsta: Marina, 19, svobodná", (32, 19)),
+                      ("ženich 33 10/12 let; nevěsta 25 3/12 let", (33, 25)), ("ženich: Jan, čp. 24, katolík; nevěsta 25 let", None),
+                      ("ženich: Jan, nevěsta 20 let", None), ("ženich: Jan; nevěsta: Anna", None),
+                      ("ženich 5 let vdovec; nevěsta 30 let", None)):
+    over(sz.vek_snoubencu(text) == dvojice, f"věk snoubenců z „{text}“ je {dvojice} (vyšlo {sz.vek_snoubencu(text)})")
+pary = [zapis("k", "1800", "O", f"ženich: Jan; nevěsta: Anna; věk {v}") for v in ("19/19", "24/20", "26/30", "65/25")]
+s = sz.snoubenci(pary + [zapis("k", "1800", "O", "ženich: Jan; nevěsta: Anna"), zapis("k", "1800", "N", "věk 20/20")])
+over((s["snatku"], s["starsi"], [x for x in s["skupiny"] if x[1] or x[2]]) ==
+     (4, [2, 1, 1], [[0, 1, 1], [20, 1, 1], [25, 1, 1], [30, 0, 1], [60, 1, 0]]) and sz.snoubenci([]) is None,
+     f"věk snoubenců: skupiny a kdo byl starší ({s})")
+
 svatby = [zapis("k", d, "O", "ženich: Jan Novák") for d in ("1750-02-01", "1750-02-10", "1750-11-05", "1750", "1750-13-01")]
 over(sz.mesice(svatby)["O"] == [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "měsíce: jen úplné datum s platným měsícem")
 
