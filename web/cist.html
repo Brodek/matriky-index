@@ -104,6 +104,10 @@ textarea.doslovne { font-family: ui-monospace, Consolas, monospace; font-size: 1
   border: 1px solid var(--line); font-size: 17px; padding: 8px 12px; }
 .davka td, .davka th { text-align: left; vertical-align: top; padding: 4px 8px; border-bottom: 1px solid var(--line); font-size: 16px; }
 .davka { border-collapse: collapse; width: 100%; }
+.obal-vzoru { overflow-x: auto; margin: 8px 0; }
+.vzor-tabulky { border-collapse: collapse; font-size: 15px; white-space: nowrap; }
+.vzor-tabulky td, .vzor-tabulky th { border: 1px solid var(--line); padding: 3px 8px; text-align: left; }
+.vzor-tabulky th { background: var(--accent-bg); }
 .napoveda-pole { font-size: 15px; color: var(--muted); }
 </style>
 </head>
@@ -920,44 +924,58 @@ Použij jen to, co je v mých poznámkách. Nic neodhaduj, neopravuj ani nepřid
 Moje poznámky:`;
 
 function navodPrevodu(otevreny) {
-  return `<details class="small" ${otevreny ? "open" : ""}><summary><b>Máte zápisy v poznámkách? Převede je i bezplatný Claude</b></summary>
+  return `<details class="small" ${otevreny ? "open" : ""}><summary><b>Máte jen poznámky? Tabulku z nich udělá i bezplatný Claude</b></summary>
     <p>Zápisy jste už přečetli, zbývá je dostat do tvaru, kterému index rozumí. To zvládne chat na claude.ai i v bezplatném
       tarifu, nic neinstalujete.</p>
     <ol class="kroky">
       <li>Zkopírujte zadání do nového chatu na <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai ↗</a>, přidejte
         za něj svoje poznámky, jak je máte, a odpovězte na otázky. Stovky zápisů převádějte po částech, asi po 50.</li>
       <li>Výsledek porovnejte s poznámkami a zkopírujte ho tlačítkem pro kopírování u bloku kódu, aby zůstaly sloupce.</li>
-      <li>Vložte ho do pole pod návodem a stiskněte „Přidat do dávky“. V dávce dole zápisy zkontrolujete, doplníte jméno
-        a odešlete.</li>
-      <li>U „Četli jste“ nechte „sami“: četli jste vy, Claude jen převedl poznámky. Četl-li zápisy jazykový model, vyberte ho
+      <li>Pokračujte krokem 2: výsledek od Clauda je hotová tabulka, do Excelu ho dávat nemusíte.</li>
+      <li>Při odeslání nechte u „Četli jste“ volbu „sami“: četli jste vy, Claude jen převedl poznámky. Četl-li zápisy jazykový model, vyberte ho
         a ke každému zápisu přidejte doslovný text.</li>
     </ol>
     <button id="kopirovat">Zkopírovat zadání</button>
     <pre class="zadani" id="zadani" tabindex="0" translate="no">${esc(ZADANI_PREVODU)}</pre></details>`;
 }
 
+// Hlavička tabulky zápisů; rozeberTabulku ji podle prvního sloupce přeskočí.
+const SLOUPCE = ["snímek", "datum", "typ", "obec", "osoby", "ostatní", "jistota", "doslovný text"];
+const VZOR_TABULKY = [
+  ["12L", "1790-03-01", "N", "Lhota 7", "dítě: Jan; otec: Josef Novák, sedlák; matka: Anna", "kmotr: Pavel Malý, mlynář", "vysoká", ""],
+  ["40", "1794-02", "O", "Lhota 3", "ženich: Václav Dvořák; nevěsta: Marie Černá", "svědek: Jan Hájek", "střední", ""]];
+
 function vicZapisu(prevod) {
+  const radek = (bunky, znacka) => `<tr>${bunky.map(b => `<${znacka}>${esc(b)}</${znacka}>`).join("")}</tr>`;
   return `<div class="panel"><details ${prevod ? "open" : ""}><summary><b>Mám víc zápisů najednou</b></summary>
-    <p>Vložte celou tabulku, třeba z Excelu, nebo poznámky, které vám převedl Claude. Jedna dávka pojme ${MAX_DAVKA} zápisů.</p>
-    ${navodPrevodu(prevod)}
-    <details class="small"><summary><b>Jak má tabulka vypadat</b></summary>
-      <p>První řádek je odkaz na knihu v archivu, její název a roky. Pod ním je každý zápis na jednom řádku v těchto sloupcích:</p>
-      <ol>
-        <li>snímek (pořadí v prohlížeči archivu, za ním případně L nebo R pro levou a pravou stranu)</li>
-        <li>datum: 1790-03-01, neznámý den vynechte (1790-03)</li>
-        <li>typ: ${Object.entries(TYPY_ZAPISU).map(([k, v]) => `${k} (${v})`).join(", ")}</li>
-        <li>obec a číslo domu</li>
-        <li>osoby s rolemi: dítě: Jan; otec: Josef Novák, sedlák; matka: Anna</li>
-        <li>ostatní: kmotři, svědci, věk, příčina smrti</li>
-        <li>jistota čtení: ${JISTOTY.join(", ")}</li>
-        <li>doslovný text zápisu, konec každého řádku předlohy značí | (nepovinný)</li>
-      </ol>
-      <p>Další knihu přidáte pod první, zase řádkem s odkazem. Chybí-li odkaz úplně, zápisy se připojí ke knize, kterou vyberete
-        níže.</p></details>
-    <label>Tabulka zápisů<textarea class="doslovne" id="z-vic" wrap="off" spellcheck="false" placeholder="https://www.mza.cz/actapublica/matrika/detail/5136 Vacenovice N 1830–1850
-333L	1835-04-12	N	Vacenovice 7	dítě: Jan; otec: Josef Novák	kmotři: …	vysoká"></textarea></label>
-    <button id="z-vic-pridat">Přidat do dávky</button>
-    <div id="z-vic-vysledek" aria-live="polite"></div></details></div>`;
+    <p>Tabulku se zápisy zkopírujete, třeba z Excelu, a celou ji vložíte do jednoho pole. Jedna dávka pojme ${MAX_DAVKA} zápisů.</p>
+    <ol class="kroky">
+      <li><b>Připravte tabulku.</b> Má vypadat takto: nahoře řádek s odkazem na knihu v archivu, jejím názvem a roky, pod ním každý
+        zápis na jednom řádku a sloupce v tomto pořadí.
+        <div class="obal-vzoru"><table class="vzor-tabulky" translate="no">
+          <tr><td colspan="${SLOUPCE.length}">https://www.mza.cz/actapublica/matrika/detail/5136 Vacenovice N, O 1790–1850</td></tr>
+          ${radek(SLOUPCE, "th")}${VZOR_TABULKY.map(r => radek(r, "td")).join("")}</table></div>
+        <button class="ghost" id="kopirovat-hlavicku">Zkopírovat hlavičku do Excelu</button>
+        <details class="small"><summary><b>Co patří do sloupců</b></summary><ul>
+          <li><b>snímek:</b> pořadí v prohlížeči archivu, u dvoustrany za ním L (levá) nebo R (pravá)</li>
+          <li><b>datum:</b> 1790-03-01 nebo 1. 3. 1790, neznámý den vynechte (1790-03)</li>
+          <li><b>typ:</b> ${Object.entries(TYPY_ZAPISU).map(([k, v]) => `${k} (${v})`).join(", ")}</li>
+          <li><b>obec</b> dnešním názvem a číslo domu</li>
+          <li><b>osoby</b> s rolemi, oddělené středníkem</li>
+          <li><b>ostatní:</b> kmotři, svědci, věk, příčina smrti</li>
+          <li><b>jistota</b> čtení: ${JISTOTY.join(", ")}</li>
+          <li><b>doslovný text</b> zápisu, řádek předlohy na řádek v buňce, nebo oddělené | (nepovinný)</li></ul>
+          <p>Máte-li zápisy z více knih, dejte je pod sebe, každou s vlastním řádkem s odkazem. Když řádek s odkazem vynecháte,
+            zápisy se připojí ke knize, kterou vyberete níže v části Kniha.</p></details>
+        ${navodPrevodu(prevod)}</li>
+      <li><b>Zkopírujte ji a vložte sem.</b> V Excelu označte myší všechny řádky tabulky i s řádkem s odkazem a stiskněte Ctrl+C.
+        Pak klikněte do tohoto pole a stiskněte Ctrl+V.
+        <label style="display:block;margin-top:8px">Tabulka zápisů<textarea class="doslovne" id="z-vic" wrap="off" spellcheck="false" placeholder="Sem klikněte a stiskněte Ctrl+V"></textarea></label></li>
+      <li><b>Přidejte zápisy do dávky.</b> Dávka je dole na stránce, tam je zkontrolujete a odešlete. Řádky s chybou zůstanou v poli
+        a napíšeme, co s nimi je.<br>
+        <button id="z-vic-pridat">Přidat do dávky</button>
+        <div id="z-vic-vysledek" aria-live="polite"></div></li>
+    </ol></details></div>`;
 }
 
 async function formularZapisu(param) {
@@ -1023,13 +1041,16 @@ async function formularZapisu(param) {
     </div>
     <div class="panel" id="davka"></div>`;
 
-  const kopirovat = document.getElementById("kopirovat");
   // Bez práva ke schránce se text aspoň označí.
-  if (kopirovat) kopirovat.onclick = async e => {
-    const zadani = document.getElementById("zadani");
-    try { await navigator.clipboard.writeText(zadani.textContent); e.target.textContent = "Zkopírováno"; }
-    catch { getSelection().selectAllChildren(zadani); e.target.textContent = "Označeno, stiskněte Ctrl+C"; }
+  const kopirujTlacitkem = (id, text, prvek) => {
+    const tlacitko = document.getElementById(id);
+    if (tlacitko) tlacitko.onclick = async () => {
+      try { await navigator.clipboard.writeText(text); tlacitko.textContent = "Zkopírováno"; }
+      catch { getSelection().selectAllChildren(document.querySelector(prvek)); tlacitko.textContent = "Označeno, stiskněte Ctrl+C"; }
+    };
   };
+  kopirujTlacitkem("kopirovat", ZADANI_PREVODU, "#zadani");
+  kopirujTlacitkem("kopirovat-hlavicku", `odkaz na knihu, název a roky\n${SLOUPCE.join("\t")}`, ".vzor-tabulky tr:nth-child(2)");
 
   const kresliRole = () => {
     document.getElementById("z-role").innerHTML = ROLE[document.getElementById("z-typ").value].map(r =>

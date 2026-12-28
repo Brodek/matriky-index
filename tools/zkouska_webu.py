@@ -151,6 +151,7 @@ with tempfile.TemporaryDirectory() as tmp:
     v = json.loads(vystup.stdout or "{}")
 # Tabulka zápisů ve formuláři (web/cist.html): z vloženého textu do dávky, prostředníkem do issue a z něj převodem do indexu.
 cast = cist[cist.index("// --- zápis přečtený čtenářem"):cist.index("const ZADANI_PREVODU")]
+cast += re.search(r"^const SLOUPCE = .*?\]\];$", cist, re.M | re.S)[0]
 FILM = "https://www.familysearch.org/search/film/004911234"
 MZA = "https://www.mza.cz/actapublica/matrika/detail/5136"
 VLOZENO = "\n".join((
@@ -169,6 +170,7 @@ const radek = i => `${i}\\t1793\\tN\\tLhota\\tdítě: Jan\\t\\tvysoká`, moc = [
 const oprava = [], o = pridejTabulku(v.zbytek.replace("1801\\t\\t", "1801\\tZ\\t"), oprava, prazdna);
 console.log(JSON.stringify({ d, telo, zbytek: v.zbytek, chyby: [...v.chyby], zpet: rozeberDavku(telo).zapisy, opraveno: [o.pridano, oprava[0]?.url, o.chyby.size],
   moc: [m.pridano, m.neveslo, m.zbytek.split("\\n").length, moc.length], bezKnihy: [...pridejTabulku(radek(1), [], prazdna).chyby.keys()],
+  vzor: [...pridejTabulku([SLOUPCE, ...VZOR_TABULKY].map(r => r.join("\\t")).join("\\n"), [], { kniha: "mza/5136", url: "", nazev: "" }).chyby.keys()],
   ark: [...pridejTabulku("https://www.familysearch.org/ark:/61903/3:1:ABC Lhota N 1790–1812\\n" + radek(1), [], prazdna).chyby.keys()] }));
 """ % tuple(json.dumps(x) for x in ((Path(__file__).resolve().parent / "cteni_relay" / "worker.js").as_uri(), MZA, VLOZENO))))
 with tempfile.TemporaryDirectory() as tmp:
@@ -184,6 +186,7 @@ over(t.get("zbytek", "").split("\n")[0] == f"{FILM} Brod O a Z 1780–1801" and 
      f"tabulka: chybné řádky zůstanou v poli i s knihou a po opravě projdou ({t.get('chyby')})")
 over(d and t.get("zpet") == d, "tabulka: dávka se z issue přečte zpátky beze změny")
 over(t.get("moc") == [50, 3, 3, 50], f"tabulka: do dávky jen 50 zápisů, ostatní zůstanou v poli ({t.get('moc')})")
+over(t.get("vzor") == [], f"tabulka: vzor na stránce projde i s hlavičkou ({t.get('vzor')})")
 over("odkazem na knihu" in str(t.get("bezKnihy")) and "search/film" in str(t.get("ark")), "tabulka: chybějící kniha a odkaz ark se vysvětlí")
 knihy_issue, chyby_issue = z_issue.nacti(z_issue.pole_formulare(t.get("telo", ""))["Knihy a zápisy"] if d else "", {("mza", "5136"): "5136"})
 over(not chyby_issue and [(k["archiv"], len(k["radky"])) for k in knihy_issue] == [("mza", 2), ("familysearch", 1)],
