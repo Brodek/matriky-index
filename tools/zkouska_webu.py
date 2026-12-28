@@ -1,9 +1,10 @@
 """Zkouška výpočtů pro web (tools/web.py) bez sestavení celého webu: pořadí strojových čtení knihy, hlavní čtení
 strany a pokrytí, krátký název knihy, údaje pokusů o doladění a modely se effortem do statistik; přibližné hledání
-stránky (web/index.html) v Node.
+stránky (web/index.html) v Node; statistiky zápisů (tools/statistiky_zapisu.py).
 
     python tools/zkouska_webu.py
 """
+import datetime as dt
 import json
 import re
 import subprocess
@@ -12,6 +13,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import statistiky_zapisu as sz  # noqa: E402
 import web  # noqa: E402
 
 chyb = 0
@@ -148,6 +150,46 @@ over(v.get("tvary") == ["Kratochwil"], "tvary: slovo textu, které se našlo")
 over(v.get("dve") == [True, False], "víc slov dotazu: musí se najít všechna")
 over(v.get("skupiny") == ["kratochvil"] * 7 + ["kral", "kral", "kral", "kralik", "_kral"],
      f"skupiny tvarů: koncovky a pravopisy jednoho jména spolu, jiné jméno a malé písmeno zvlášť ({v.get('skupiny')})")
+
+# Statistiky zápisů. Věk: za slovem věk kdekoli, jinak jen jako celý údaj; délka nemoci uvnitř věty věk není.
+for text, let in (("věk 55 let; katolík", 55), ("věk: asi 60 let", 60), ("věk 1 rok 9 měsíců", 1), ("věk skoro 4 roky", 4),
+                  ("věk 9 měsíců", 0), ("; 3/4 roku; psotník", 0), ("dům č. 5; 85 let 2 měsíce 17 dní; zemřel", 85),
+                  ("; 55 leth stary; na sauchotiny", 55), ("věk 58 r. (?); čp. 52", 58), ("stáří 1 den; jména", 0),
+                  ("příčina: po porodu; 3 dny předtím opatřena svátostmi", None), ("zemřel v 1 hod. odpoledne", None),
+                  ("věk 53 (?)", None), ("věk 400 let", None), ("", None)):
+    over(sz.vek(text) == let, f"věk z „{text}“ je {let} (vyšlo {sz.vek(text)})")
+
+
+def zapis(kniha, datum, typ, osoby, obec="Lhota", cetl="Jan Novák 2026-12-20"):
+    return [kniha, "1", datum, typ, obec, osoby, "", "vysoká", cetl, ""]
+
+
+svatby = [zapis("k", d, "O", "ženich: Jan Novák") for d in ("1750-02-01", "1750-02-10", "1750-11-05", "1750", "1750-13-01")]
+over(sz.mesice(svatby)["O"] == [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "měsíce: jen úplné datum s platným měsícem")
+
+mor = [zapis(f"k{k}", f"{rok}-05-01", "Z", "zemřelý: Jan Novák") for k in range(sz.KNIH_ROKU) for rok in range(1765, 1778)
+       for _ in range(20 if rok == 1772 else 10)]
+over([x for x in sz.umrtnost(mor) if x[0] == 1772] == [[1772, 200, sz.KNIH_ROKU]], "úmrtnost: dvojnásobek obvyklého počtu je 200 %")
+over(sz.umrtnost([r for r in mor if not r[2].startswith("1770")]) == [], "úmrtnost: kniha s mezerou se nepočítá")
+
+krty = [zapis("k", "1750-01-01", "N", f"dítě: {j}; otec: {o}", obec) for j, o, obec in
+        [("Jan", "Jan Swoboda, sedlák", "Lhota")] * 30 + [("Joannes", "Josef Svoboda", "Brod 5")] * 25
+        + [("Josef", "Král Jan", "Lhota")] * 20 + [("Nepokřtěné", "Jan", "Lhota")] * 5 + [("Anna", "Jan", "Lhota")] * 940]
+over(sz.krestni(krty)[0][:2] == [18, 1015] and [["Jan", 30], ["Joannes", 25]] == sz.krestni(krty)[0][2][1:3],
+     f"křestní jména: tvary Jan a Joannes zvlášť, nepokřtěné dítě jméno nemá ({sz.krestni(krty)})")
+over(sz.prijmeni(krty) == [["Swoboda", 55, 2], ["Král", 20, 1]],
+     f"příjmení: pravopisy spolu, i v pořadí Král Jan, bez otců jen s křestním jménem ({sz.prijmeni(krty)})")
+
+nove = [zapis("a", "1750", "N", "", cetl="Jan Novák 2026-12-20"), zapis("a", "1750", "N", "", cetl="Jan Novák 2026-12-28"),
+        zapis("b", "1750", "N", "", cetl="Eva Malá + claude-opus-5-5/high 2026-12-22"),
+        zapis("c", "1750", "N", "", cetl="claude-opus-5-5/high 2026-12-21"), zapis("d", "1750", "N", "", cetl="anonym 2026-12-28")]
+n = sz.novinky(nove, dt.date(2026, 12, 28), "pe-pan")
+over((n["od"], n["zapisu"], n["drive"], n["knih"], n["novi"]) == ("2026-12-22", 3, 2, 3, ["Eva Malá"]),
+     f"novinky: posledních 7 dní i s dneškem, noví přispěvatelé bez anonymů ({n})")
+over(sz.okresy([{"okres": "Tábor", "r": [1, 2]}, {"okres": "", "r": [3]}], {"Tábor", "Most"}) == [["Tábor", 2], ["Most", 0]],
+     "okresy: i okres bez zápisu, místo bez okresu se nepočítá")
+over(sz.hloubka([{"precteno": x} for x in (0, 1, 9, 10, 999, 1000)]) ==
+     [["1–9 zápisů", 2], ["10–99", 1], ["100–999", 1], ["1 000 a víc", 1]], "hloubka čtení: meze skupin, kniha bez zápisů ne")
 
 print("všechno prošlo" if not chyb else f"chyb: {chyb}")
 sys.exit(1 if chyb else 0)

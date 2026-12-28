@@ -1,0 +1,162 @@
+"""Co přečtené zápisy říkají o lidech a o indexu samém: podklady grafů na stránce statistik (#statistiky).
+
+Počítá z řádků data/precteno.json (viz tools/web.py: [kniha, snimek, datum, typ, obec, osoby, ostatni, jistota, cetl,
+odkaz…]). Zápisy nejsou náhodný vzorek, lidé čtou hlavně své předky: čísla popisují index, ne celou zemi.
+"""
+import collections
+import datetime as dt
+import re
+
+import cteni
+
+DATUM = re.compile(r"(1[4-9]\d\d)-(\d\d)")
+ROK = re.compile(r"(?<!\d)(1[4-9]\d\d)(?!\d)")
+CTENO = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+VEKY = ((1, "do 1 roku"), (5, "1–4 roky"), (15, "5–14 let"), (40, "15–39 let"), (60, "40–59 let"), (106, "60 a víc let"))
+JEDNOTKA = r"(let\w*|lét\w*|rok\w*|r\.|měs\w*|týd\w*|dn\w*|den)"
+POCET = r"(?:(?:asi|přibližně|cca|okolo|kolem|skoro|téměř)\s+)?(\d{1,3})?\s*(\d/\d+)?\s*" + JEDNOTKA
+# Věk za slovem věk nebo stáří kdekoli, bez něj jen jako celý údaj mezi středníky a čárkami: „4 dny“ uvnitř věty
+# bývají délka nemoci.
+VEK_SLOVEM = re.compile(r"(?:věk|stáří|stár\w?)\s*:?\s*" + POCET)
+VEK_UDAJ = re.compile(r"(?:^|[;,])\s*" + POCET + r"(?:\s+\d+\s*(?:m\.|měs\w*|týd\w*|dn\w*|den)){0,2}(?:\s+star\w*)?"
+                      r"\s*(?:\(\?\)|\[\?\])?\s*(?=[;,(]|$)")
+
+HRANICE_KNIHY = 5  # úmrtí ročně, od kterých se kniha počítá do krizových roků
+KNIH_ROKU = 5  # knih, bez kterých se rok nevykreslí
+
+SLOVO = re.compile(r"[^\W\d_]{3,}")
+NEJMENA = {"Nepokřtěné", "Nepokřtěný", "Neuvedeno", "Neuvedena", "Neuveden", "Nejmenované", "Mrtvě", "Bez", "Dítě",
+           "Dcera", "Syn", "Pan", "Pán", "Paní", "Vdovec", "Mládenec", "Jméno", "Dvojčata"}
+MUZ = {"N": re.compile(r"(?:^|;)\s*otec:?\s+([^;,(†]+)"), "O": re.compile(r"(?:^|;)\s*ženich:?\s+([^;,(†]+)"),
+       "Z": re.compile(r"(?:^|;)\s*zemřelý:?\s+([^;,(†]+)")}
+
+
+def mesice(zapisy):
+    """{typ: počty zápisů v lednu až prosinci}."""
+    v = {t: [0] * 12 for t in "NOZ"}
+    for r in zapisy:
+        if r[3] in v and (m := DATUM.match(r[2])) and 1 <= int(m[2]) <= 12:
+            v[r[3]][int(m[2]) - 1] += 1
+    return v
+
+
+def umrtnost(zapisy):
+    """[[rok, úmrtí v % obvyklého počtu, knih]]: obvyklý je průměr pěti let před a pěti po, jen z knih, které mají
+    v každém z těch let aspoň HRANICE_KNIHY úmrtí a v daném roce aspoň jedno. Kniha s mezerou by jinak vypadala jako
+    mor nebo jako rok bez úmrtí."""
+    knihy = collections.defaultdict(collections.Counter)
+    for r in zapisy:
+        if r[3] == "Z" and (m := ROK.search(r[2])):
+            knihy[r[0]][int(m[1])] += 1
+    v = []
+    for rok in range(1600, 1950):
+        umrti = obvykle = knih = 0
+        for c in knihy.values():
+            okoli = [c[x] for x in range(rok - 5, rok + 6) if x != rok]
+            if c[rok] and min(okoli) >= HRANICE_KNIHY:
+                knih += 1
+                umrti += c[rok]
+                obvykle += sum(okoli) / 10
+        if knih >= KNIH_ROKU:
+            v.append([rok, round(100 * umrti / obvykle), knih])
+    return v
+
+
+def vek(text):
+    """Věk zemřelého v celých letech, nebo None."""
+    m = VEK_SLOVEM.search(text) or VEK_UDAJ.search(text)
+    if not m or not (m[1] or m[2]):
+        return None
+    let = int(m[1] or 0) if m[3][0] in "lr" else 0
+    return let if let <= 105 else None
+
+
+def veky(zapisy):
+    """[[věková skupina, zemřelých]]"""
+    c = collections.Counter()
+    for r in zapisy:
+        if r[3] == "Z" and (v := vek(f"{r[5]}; {r[6]}")) is not None:
+            c[next(n for mez, n in VEKY if v < mez)] += 1
+    return [[n, c[n]] for _, n in VEKY]
+
+
+def _jmena(text):
+    return [x for x in SLOVO.findall(text) if x[0].isupper() and x[1:].islower() and x not in NEJMENA]
+
+
+def krestni(zapisy, pocet=10):
+    """[[století, křtů se jménem, [[jméno, počet]]]]: první jméno dítěte, jak ho zápis nebo přepis uvádí."""
+    c = collections.defaultdict(collections.Counter)
+    for r in zapisy:
+        if r[3] == "N" and (m := ROK.search(r[2])) and (d := re.match(r"\s*dítě:\s*([^;,(]+)", r[5])) and (j := _jmena(d[1])):
+            c[int(m[1]) // 100 + 1][j[0]] += 1
+    return [[s, sum(c[s].values()), [list(x) for x in c[s].most_common(pocet)]] for s in sorted(c) if sum(c[s].values()) >= 1000]
+
+
+def prijmeni(zapisy, pocet=20):
+    """[[příjmení, zápisů, obcí]] otců, ženichů a zemřelých mužů podle počtu obcí: podle zápisů by vedla příjmení
+    lidí, jejichž rod někdo soustavně čte. Pravopisy, které hledání na webu bere za jedno slovo (Nowak, Novák), jsou
+    spolu pod nejčastějším."""
+    deti = collections.Counter()
+    for r in zapisy:
+        if r[3] == "N" and (d := re.match(r"\s*dítě:\s*([^;,(]+)", r[5])):
+            deti.update({cteni._tvar(x) for x in _jmena(d[1])[:1]})
+    krestni_jmena = {x for x, n in deti.items() if n >= 20}
+    zapisu, obce, tvary = collections.Counter(), collections.defaultdict(set), collections.defaultdict(collections.Counter)
+    for r in zapisy:
+        if r[3] not in MUZ or not (m := MUZ[r[3]].search(r[5])):
+            continue
+        slova = [(x, cteni._tvar(x)) for x in _jmena(m[1])]
+        ostatni = [(x, t) for x, t in slova if t not in krestni_jmena]
+        # Právě jedno slovo vedle křestního jména, v kterémkoli pořadí (Jan Novák i Novák Jan).
+        if len(ostatni) != 1 or len(slova) < 2 or ostatni[0][0].endswith(("ová", "owa", "ova")):
+            continue
+        x, t = ostatni[0]
+        zapisu[t] += 1
+        tvary[t][x] += 1
+        if r[4]:
+            obce[t].add(cteni._tvar(re.split(r"[,(\d]", r[4])[0].strip()))
+    nej = sorted(zapisu, key=lambda t: (-len(obce[t]), -zapisu[t], t))[:pocet]
+    return [[tvary[t].most_common(1)[0][0], zapisu[t], len(obce[t])] for t in nej]
+
+
+def okresy(mista, vsechny):
+    """[[okres, zápisů]] od nejvíc přečteného, i s okresy bez zápisu; mista = body z data/mapa.json."""
+    c = collections.Counter(dict.fromkeys(vsechny, 0))
+    for b in mista:
+        if b["okres"]:
+            c[b["okres"]] += len(b["r"])
+    return [[o, n] for o, n in sorted(c.items(), key=lambda x: (-x[1], x[0]))]
+
+
+def hloubka(knihy):
+    """[[zápisů v knize, knih]]: kolik knih je přečtených do hloubky a z kolika je jen pár zápisů."""
+    meze = ((10, "1–9 zápisů"), (100, "10–99"), (1000, "100–999"), (10 ** 9, "1 000 a víc"))
+    c = collections.Counter(next(n for mez, n in meze if k["precteno"] < mez) for k in knihy if k["precteno"])
+    return [[n, c[n]] for _, n in meze]
+
+
+def novinky(zapisy, dnes, spravce, dni=7):
+    """Co přibylo za posledních dni dní podle data čtení v cetl: zápisy a týž počet dní předtím, knihy, přispěvatelé
+    podle počtu zápisů a ti z nich, kdo v indexu dřív nebyli."""
+    od, predtim = ((dnes - dt.timedelta(days=x)).isoformat() for x in (dni - 1, 2 * dni - 1))
+    lide, knihy, prvni, drive = collections.Counter(), set(), {}, 0
+    for r in zapisy:
+        den = (m := CTENO.search(r[8])) and m[0] or ""
+        kdo = cteni.kdo_cetl(r[8]) or spravce
+        prvni[kdo] = min(prvni.get(kdo, den), den)
+        if od <= den <= dnes.isoformat():
+            lide[kdo] += 1
+            knihy.add(r[0])
+        elif predtim <= den < od:
+            drive += 1
+    return {"od": od, "zapisu": sum(lide.values()), "drive": drive, "knih": len(knihy),
+            "lide": [[k, n] for k, n in lide.most_common()], "novi": sorted(k for k in lide if prvni[k] >= od and k != "Anonym")}
+
+
+def souhrn(zapisy, knihy, mista, vsechny_okresy, dnes, spravce):
+    """Všechny podklady najednou, jak je web čeká v data/statistiky.json pod klíčem zapisy_rikaji."""
+    return {"mesice": mesice(zapisy), "umrtnost": umrtnost(zapisy), "veky": veky(zapisy), "krestni": krestni(zapisy),
+            "prijmeni": prijmeni(zapisy), "okresy": okresy(mista, vsechny_okresy), "hloubka": hloubka(knihy),
+            "novinky": novinky(zapisy, dnes, spravce)}

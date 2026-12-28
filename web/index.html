@@ -58,6 +58,17 @@ ul.books li { padding: 3px 0; border-bottom: 1px dotted var(--line); }
 .graf svg { display: block; width: 100%; height: auto; }
 .graf .sloupec { fill: var(--accent); }
 .graf .cil:hover + .sloupec, .graf .sloupec.aktivni { fill: var(--text); }
+.graf .sloupec.zvyraznit { fill: var(--s5); }
+.graf .sloupec.bezny { fill: var(--s-spravce); }
+.graf .obvykle { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; }
+.graf text.hodnota { fill: var(--text); }
+.grafy { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px 28px; }
+.grafy h4 { margin: 4px 0; }
+.pruh { display: grid; grid-template-columns: max(84px, min(34%, 190px)) 1fr; gap: 10px; align-items: center; font-size: 14px; margin: 5px 0; }
+.pruh .plocha { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.pruh .plocha { white-space: nowrap; }
+.pruh i { flex: none; height: 14px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--barva, var(--accent)); }
+details.tabulky > summary { cursor: pointer; font-size: 17px; font-weight: 600; }
 .graf .osa { stroke: var(--line); stroke-width: 1; }
 th.num { text-align: right; }
 .graf text { fill: var(--muted); font-size: 11px; }
@@ -109,7 +120,10 @@ table.pokusy td:first-child { min-width: 150px; }
 table.pokusy td:nth-child(2) { min-width: 110px; }
 tr[title] { cursor: help; }
 .cesta { padding: 14px 16px; border: 2px solid var(--accent); border-radius: 10px; }
-.cesta h3 { margin: 0 0 4px; font-size: 18px; color: var(--accent); }
+.ukol { margin: 20px 0; }
+.ukol h3 { margin: 0 0 4px; font-size: 20px; }
+.hero .ukol > p { font-size: 15px; margin: 0; }
+.cesta h4 { margin: 0 0 4px; font-size: 17px; color: var(--accent); }
 .hero .cesta p { font-size: 15px; margin: 0 0 8px; }
 .cesta ol.kroky li { margin: 0 0 6px; font-size: 15px; }
 .tlacitko { display: inline-block; margin: 6px 8px 0 0; padding: 6px 12px; border-radius: 6px; background: var(--accent);
@@ -386,18 +400,19 @@ function hlava(cil) {
         řádků a CPU cyklů lze získat (nedokonalý) obsah celé knihy. U pěkného rukopisu dosahuje přesnost strojového čtení
         až 95 % znaků. Z příspěvků čtenářů je tu už ${num(UVOD.zapisu)} přečtených zápisů a strojový text pokrývá
         ${num(UVOD.ocr_knih)} knih a ${num(Math.round(UVOD.ocr_radku / 1e5) / 10)} mil. řádků.</p>
-      <div class="cesty">
-        <div class="cesta"><h3>Sdílím zápisy, které jsem přečetl</h3>
-          <p>Pro svůj rodokmen i jen tak. Hodí se i zápisy, které se vaší rodiny netýkají.</p>
+      <section class="ukol">
+        <h3>Sdílím zápisy, které jsem přečetl</h3>
+        <p>Pro svůj rodokmen i jen tak. Hodí se i zápisy, které se vaší rodiny netýkají. V <a href="#hledat/">indexu</a>
+          jsou do pár dní pod vaším jménem.</p>
+        <div class="cesty">
+        <div class="cesta"><h4>Ručně</h4>
+          <p>Bez instalace, na webu i bez účtu.</p>
           <ol class="kroky">
             <li>Opíšete zápis doslova, i se starým pravopisem, a k němu knihu a snímek.</li>
-            <li>Pošlete ho <a href="cist.html#zapis">formulářem na webu</a>,
-              <a href="${REPO}/issues/new?template=nove-cteni.yml">formulářem v Issues</a>,
-              <a href="${gh("CONTRIBUTING.md")}#čtyři-cesty">pull requestem</a>, nebo z
-              <a href="${REPO}#tady-na-githubu">Claude Code pluginem <code>do-indexu</code></a>.</li>
-            <li>Kontrola dat a správce ho převezmou; v <a href="#hledat/">indexu</a> je do pár dní pod vaším jménem.</li>
+            <li>Vyplníte <a href="cist.html#zapis">formulář na webu</a>. Kdo má účet na GitHubu, může celou tabulku vložit do
+              <a href="${REPO}/issues/new?template=nove-cteni.yml">formuláře v Issues</a>.</li>
           </ol>
-          <a class="tlacitko" href="cist.html#zapis">Poslat zápisy</a>
+          <a class="tlacitko" href="cist.html#zapis">Vyplnit formulář</a>
           <details class="vic"><summary>Podrobně</summary><ul>
             <li><b>Co poslat:</b> kniha (odkaz na ni v portálu archivu), snímek, datum, typ zápisu, obec a osoby s rolemi
               (dítě, otec, kmotr…) a doslovný text zápisu. Co nepřečtete jistě, označte <code>[?]</code>. Uveďte, kdo četl,
@@ -407,16 +422,38 @@ function hlava(cil) {
               <a href="cist.html">Pomoci číst</a>.</li>
             <li><b>Formulář „Nové čtení“ v Issues</b> je pro ty, kdo mají účet na GitHubu a nepoužívají git: odkaz
               na knihu a pod ním zápisy zkopírované z tabulky, třeba z Excelu. Pull request z něj vznikne sám.</li>
-            <li><b>Pull request</b> je pro ty, kdo mají git nebo AI agenta (Claude Code, Codex…): nové řádky do
-              <code>precteno.tsv</code> knihy, agent ho připraví sám podle AGENTS.md.</li>
-            <li><b>Plugin <code>do-indexu</code></b> pošle zápisy přečtené při práci na rodokmenu se skillem rodokmen, pull
-              requestem, nebo bez gitu formulářem „Nové čtení“ v Issues.</li>
             <li><b>Co pak:</b> za pár minut zkontroluje formát a pravidla automatická kontrola, během dní správce
               namátkou porovná zápisy se skeny a pull request sloučí. Zápisy jsou pak tady v hledání a body bez jmen
               v Mapě matrik.</li>
             <li><b>Veřejné</b> jsou zápisy, jméno, kterým jste podepsali čtení, a účet na GitHubu, pokud jste ho použili.</li>
           </ul></details></div>
-        <div class="cesta"><h3>Přepíšu řádky písaře v prohlížeči</h3>
+        <div class="cesta"><h4>S Claudem</h4>
+          <p>Pro ty, komu s rodokmenem pomáhá Claude Code.</p>
+          <ol class="kroky">
+            <li>Přidáte si <a href="${REPO}#tady-na-githubu">plugin</a> se skillem <code>do-indexu</code>.</li>
+            <li>Napíšete „Pošli přečtené zápisy do indexu matrik“. Claude je vybere z vašeho rodokmenu, vzorek ověří proti
+              snímkům a připraví k odeslání.</li>
+          </ol>
+          <a class="tlacitko" href="${REPO}#tady-na-githubu">Přidat plugin</a>
+          <details class="vic"><summary>Podrobně</summary><ul>
+            <li><b>Plugin <code>do-indexu</code></b> čte rodokmen vedený skillem
+              <a href="https://github.com/sarsonj/rodokmen-skill">rodokmen</a>. Pošle jen doslovné přepisy a kdo je četl,
+              nikdy závěry o vaší rodině; pull requestem, nebo bez gitu formulářem „Nové čtení“ v Issues.</li>
+            <li><b>Jiný AI agent</b> (Codex…) nebo jiný způsob vedení rodokmenu: agent připraví
+              <a href="${gh("CONTRIBUTING.md")}">pull request</a> sám podle <a href="${gh("AGENTS.md")}">AGENTS.md</a>. Stejně ho
+              můžete poslat i vy, umíte-li s gitem: nové řádky patří do <code>precteno.tsv</code> knihy.</li>
+            <li><b>Co pak:</b> za pár minut zkontroluje formát a pravidla automatická kontrola, během dní správce
+              namátkou porovná zápisy se skeny a pull request sloučí. Zápisy jsou pak tady v hledání a body bez jmen
+              v Mapě matrik.</li>
+            <li><b>Veřejné</b> jsou zápisy, jméno, kterým jste podepsali čtení, a účet na GitHubu, pokud jste ho použili.</li>
+          </ul></details></div>
+        </div>
+      </section>
+      <section class="ukol">
+        <h3>Chci přečíst celou knihu</h3>
+        <p>Pro knihy bez rejstříku: počítač se naučí ruku písaře, knihu přečte a dá se v ní hledat.</p>
+        <div class="cesty">
+        <div class="cesta"><h4>Ručně</h4>
           <p>Bez instalace a bez účtu. Hodina až dvě práce pro jednoho písaře.</p>
           <ol class="kroky">
             <li>Vyberete <a href="cist.html#vybrat">knihu</a> a písaře, jehož řádky čekají na přepis.</li>
@@ -443,15 +480,14 @@ function hlava(cil) {
               učit jiný model. Přepsat je může i Claude (skill <code>pomoc-indexu</code>).</li>
             <li><b>Veřejné</b> je váš přepis, jméno, které uvedete, a výsledek učení; e-mail ne.</li>
           </ul></details></div>
-        <div class="cesta"><h3>Přečtu celou knihu s Claudem nebo se skripty</h3>
-          <p>Na vlastním počítači, pro knihy bez rejstříku.</p>
+        <div class="cesta"><h4>S Claudem</h4>
+          <p>Na vlastním počítači, grafická karta není potřeba.</p>
           <ol class="kroky">
             <li>Vyberete <a href="${gh("CTENI-KNIHY.md")}#výběr-knihy">knihu</a>; na webu vidíte, co je <a href="#knihy">přečtené</a>
               a o co se <a href="cist.html#knihy-zadosti">žádá</a>.</li>
-            <li><a href="${gh("CTENI-KNIHY.md")}#cesta-1-s-claudem">Claude Code</a> čte zápisy, nebo
-              <a href="${gh("CTENI-KNIHY.md")}#cesta-2-se-skripty">skripty</a> najdou řádky, doladí model a přečtou knihu;
-              řádky k učení přepíšete vy nebo Claude.</li>
-            <li>Výsledek pošlete <a href="${gh("CONTRIBUTING.md")}#čtyři-cesty">pull requestem</a>.</li>
+            <li><a href="${gh("CTENI-KNIHY.md")}#cesta-1-s-claudem">Claude Code</a> přepíše řádky písařů, doladí na nich model
+              a ten knihu přečte. Umí také rovnou číst celé zápisy.</li>
+            <li>Výsledek pošle pull requestem.</li>
           </ol>
           <a class="tlacitko" href="${gh("CTENI-KNIHY.md")}">Návod</a>
           <details class="vic"><summary>Podrobně</summary><ul>
@@ -462,13 +498,18 @@ function hlava(cil) {
             <li><b>S Claudem:</b> ve složce klonu indexu napíšete „Přečti knihu &lt;archiv&gt;/&lt;kniha&gt; doladěným
               modelem“; skill <code>cteni-knihy</code> se zeptá, co chcete dělat sami, a zbytek obstará. Claude umí
               i přečíst celé zápisy knihy do <code>precteno.tsv</code>.</li>
+            <li><b>Jen pár volných tokenů?</b> Skill <code>pomoc-indexu</code> z <a href="${REPO}#tady-na-githubu">pluginu</a>
+              přepíše řádky jednoho písaře nebo přečte zápis, o který někdo prosí.</li>
             <li><b>Se skripty:</b> <code>tools/ocr/ocr.py priprav</code> stáhne skeny a najde řádky, v
               <code>prepis.html</code> přepíšete řádky písařů a <code>ocr.py dokonci</code> doladí model a přečte knihu.
               Běží to na procesoru, bez grafické karty.</li>
+            <li><b>Bez přepisování:</b> <a href="${gh("PERO.md")}">PERO OCR</a> přečte zdarma celou knihu hned. Na latinu stačí
+              (75–82 % znaků), česky psané ruce 17.–18. století čte hůř (56–62 %) než doladěný model.</li>
             <li><b>Výsledek</b> pošlete pull requestem s <code>Closes #&lt;číslo issue&gt;</code>; dál jako u zápisů.
               Kroky, časy a nároky na počítač popisuje <a href="${gh("CTENI-KNIHY.md")}">návod</a>.</li>
           </ul></details></div>
-      </div>
+        </div>
+      </section>
       <p class="small" style="margin:0">Co se s příspěvkem děje, kdo ho kontroluje a co je veřejné:
         <a href="${gh("JAK-TO-FUNGUJE.md")}">Jak to funguje</a>. Kdo už přispěl a kolik: <a href="#statistiky">Statistiky</a>.
         Otázky a nápady patří do <a href="${REPO}/discussions">Diskuzí</a>.</p>
@@ -1149,36 +1190,127 @@ function misto(param) {
     <div class="panel">${entryRows(radky.slice(0, limit).map(i => PRECTENO[i]), jmeno.replace(/,/g, " "), true)}</div>`;
 }
 
-// Weekly growth as one-series bars; a hover bubble and a table under it carry the numbers.
-function grafTydnu(tydny) {
-  const w = 760, h = 180, l = 44, b = 22, t = 8, max = Math.max(1, ...tydny.map(x => x[1]));
-  const sirka = (w - l) / Math.max(1, tydny.length), stupen = 10 ** Math.floor(Math.log10(max));
-  const krok = [1, 2, 5, 10].map(k => k * stupen).find(k => max / k <= 4);
-  const y = v => h - b - (h - b - t) * v / max;
+// Sloupcový graf jedné řady. hodnoty: čísla; o.osa(i) = popisek pod sloupcem nebo ""; o.bublina(i) = HTML bubliny;
+// o.trida(i) a o.barva = vzhled sloupce; o.nad(i) = popisek nad sloupcem; o.cara = vodorovná čára; o.max = horní mez.
+function grafSloupcu(hodnoty, o) {
+  const w = o.sirka || Math.max(300, Math.min(960, app.clientWidth - 34)), h = o.vyska || 180, l = 44, b = 22, t = o.nad ? 18 : 8;
+  const max = Math.max(o.max || 0, 1, ...hodnoty), sirka = (w - l) / Math.max(1, hodnoty.length), stupen = 10 ** Math.floor(Math.log10(max));
+  const krok = [1, 2, 5, 10].map(k => k * stupen).find(k => max / k <= 4), y = v => h - b - (h - b - t) * v / max;
   const mrizka = Array.from({ length: Math.floor(max / krok) + 1 }, (_, i) => i * krok)
-    .map(v => `<line class="osa" x1="${l}" x2="${w}" y1="${y(v)}" y2="${y(v)}"/><text x="${l - 6}" y="${y(v) + 4}" text-anchor="end">${num(v)}</text>`).join("");
-  const mesice = tydny.map((x, i) => [x[0], i]).filter(([d], i) => i === 0 || d.slice(5, 7) !== tydny[i - 1][0].slice(5, 7))
-    .map(([d, i]) => `<text x="${l + i * sirka}" y="${h - 6}">${+d.slice(5, 7)}/${d.slice(2, 4)}</text>`).join("");
-  const sloupce = tydny.map((x, i) => {
-    const sloupec = Math.min(sirka - 2, 24), x0 = l + i * sirka + (sirka - sloupec) / 2, v = Math.max(0, y(0) - y(x[1]));
+    .map(v => `<line class="osa" x1="${l}" x2="${w}" y1="${y(v)}" y2="${y(v)}"/><text x="${l - 6}" y="${y(v) + 4}" text-anchor="end">${num(v)}${o.jednotka || ""}</text>`).join("");
+  const stred = i => l + (i + .5) * sirka;
+  const sloupce = hodnoty.map((x, i) => {
+    const sloupec = Math.max(1, Math.min(sirka - 2, 24)), v = Math.max(0, y(0) - y(x));
     return `<rect class="cil" data-i="${i}" x="${l + i * sirka}" y="${t}" width="${sirka}" height="${h - b - t}" fill="transparent"/>`
-      + `<rect class="sloupec" x="${x0}" y="${y(0) - v}" width="${Math.max(1, sloupec)}" height="${v}" rx="${Math.min(4, v, sloupec / 2)}"/>`;
+      + `<rect class="sloupec ${o.trida ? o.trida(i) : ""}" ${o.barva ? `style="fill:var(${o.barva})"` : ""} x="${stred(i) - sloupec / 2}" y="${y(0) - v}" width="${sloupec}" height="${v}" rx="${Math.min(4, v, sloupec / 2)}"/>`
+      + (o.nad && o.nad(i) ? `<text class="hodnota" x="${Math.min(stred(i), w - 14)}" y="${y(0) - v - 4}" text-anchor="middle">${o.nad(i)}</text>` : "");
   }).join("");
-  return `<div class="graf"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Přírůstek přečtených zápisů po týdnech">${mrizka}${sloupce}${mesice}</svg><div class="bublina" hidden></div></div>`;
+  const popisky = hodnoty.map((_, i) => o.osa(i) ? `<text x="${o.osaVlevo ? l + i * sirka : stred(i)}" y="${h - 6}" ${o.osaVlevo ? "" : `text-anchor="middle"`}>${o.osa(i)}</text>` : "").join("");
+  const cara = o.cara ? `<line class="obvykle" x1="${l}" x2="${w}" y1="${y(o.cara)}" y2="${y(o.cara)}"/>` : "";
+  return `<div class="graf"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(o.popis)}">${mrizka}${sloupce}${cara}${popisky}</svg><div class="bublina" hidden></div></div>`;
 }
-
-function bublinyGrafu(el, tydny) {
+// Bubliny grafu, který vznikl z grafSloupcu(); el = .graf.
+function bublinyGrafu(el, bublina) {
   const bub = el.querySelector(".bublina"), svg = el.querySelector("svg");
   el.querySelectorAll(".cil").forEach(r => {
     r.onmouseenter = () => {
-      const x = tydny[+r.dataset.i], box = r.getBBox(), m = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-      bub.innerHTML = `týden od ${x[0]}: <b>${num(x[1])}</b> zápisů${x[2] ? `, ${num(x[2])} přepsaných řádků` : ""}`;
+      const box = r.getBBox(), m = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      bub.innerHTML = bublina(+r.dataset.i);
       bub.style.left = `${(box.x + box.width / 2) * m}px`;
       bub.style.top = `${+r.nextElementSibling.getAttribute("y") * m}px`;
       bub.hidden = false;
     };
     r.onmouseleave = () => { bub.hidden = true; };
   });
+}
+// Vodorovné pruhy: [popisek (HTML), hodnota, text za pruhem]; délka je poměr k max a zbyde za ní místo na nejdelší text.
+function pruhy(radky, barva, max = Math.max(1, ...radky.map(r => r[1]))) {
+  const text = 20 + 8 * Math.max(0, ...radky.map(r => r[2].replace(/<[^>]*>/g, "").length));
+  return `<div style="--barva:var(${barva})">${radky.map(([popisek, x, t]) =>
+    `<div class="pruh"><span>${popisek}</span><span class="plocha"><i style="width:calc((100% - ${text}px) * ${(x / max).toFixed(4)})"></i><span>${t}</span></span></div>`).join("")}</div>`;
+}
+const procent = (x, z) => { const p = 100 * x / Math.max(1, z); return `${(p < 1 ? Math.round(p * 10) / 10 : Math.round(p)).toLocaleString("cs-CZ")} %`; };
+const MESICE = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
+const sklonuj = (n, jeden, dva, pet) => `${num(n)} ${n === 1 ? jeden : n > 1 && n < 5 ? dva : pet}`;
+
+// Panely statistik ze zápisů (data z tools/statistiky_zapisu.py). Vrátí HTML; bubliny přidá poGrafech().
+function novinkyHtml(N) {
+  const lide = N.lide.slice(0, 8), zbytek = N.lide.slice(8).reduce((s, x) => s + x[1], 0);
+  return `<div class="panel"><h3 style="margin-top:0">Za posledních 7 dní</h3>
+    <div class="stats">
+      <div class="stat"><b>${num(N.zapisu)}</b>přečtených zápisů (týden předtím ${num(N.drive)})</div>
+      <div class="stat"><b>${num(N.knih)}</b>knih, ve kterých se četlo</div>
+      <div class="stat"><b>${num(N.lide.length)}</b>přispěvatelů${N.novi.length ? `, z toho ${num(N.novi.length)} poprvé` : ""}</div>
+    </div>
+    ${lide.length ? `<h4>Kdo četl nejvíc</h4>${pruhy([...lide.map(([k, n]) => [esc(k), n, num(n)]),
+      ...(zbytek ? [[`<span class="muted">dalších ${num(N.lide.length - 8)}</span>`, zbytek, num(zbytek)]] : [])], "--accent")}` : ""}
+    ${N.novi.length ? `<p class="small">Poprvé přispěli: <b>${N.novi.map(esc).join(", ")}</b>. Vítejte!</p>` : ""}
+    <p class="small muted" style="margin-bottom:0">Od ${esc(N.od)}, podle data čtení, které je u zápisu uvedené.</p></div>`;
+}
+// Souvislá řada let: rok, pro který je knih málo, má 0 % a 0 knih, aby osa zůstala rovnoměrná.
+function rokyUmrti(Z) {
+  const roky = new Map(Z.umrtnost.map(x => [x[0], x])), od = Z.umrtnost[0]?.[0];
+  return od ? Array.from({ length: Z.umrtnost.at(-1)[0] - od + 1 }, (_, i) => roky.get(od + i) || [od + i, 0, 0]) : [];
+}
+function zapisyRikajiHtml(Z) {
+  const soucet = a => a.reduce((x, y) => x + y, 0), M = Z.mesice, maxM = Math.max(...Object.values(M).flatMap(m => m.map(x => 100 * x / Math.max(1, soucet(m)))));
+  const mesic = (typ, nadpis, barva) => {
+    const n = soucet(M[typ]), p = M[typ].map(x => 100 * x / Math.max(1, n));
+    return `<div><h4>${nadpis} <span class="small muted">(${num(n)})</span></h4>${grafSloupcu(p, { sirka: 330, vyska: 170, max: maxM, jednotka: " %", barva,
+      osa: i => i + 1, nad: i => procent(M[typ][i], n).replace(" %", ""), popis: `${nadpis} podle měsíce: ${M[typ].map((x, i) => `${MESICE[i]} ${procent(x, n)}`).join(", ")}` })}</div>`;
+  };
+  const U = rokyUmrti(Z), uv = U.map(x => x[1]), krize = i => uv[i] >= 150, knih = Z.umrtnost.map(x => x[2]);
+  const V = Z.veky, vn = soucet(V.map(x => x[1]));
+  return `<div class="panel"><h3 style="margin-top:0">Co zápisy říkají o lidech</h3>
+      <p class="small muted">Není to náhodný vzorek: lidé čtou hlavně zápisy o svých předcích, takže čísla popisují tento index,
+        ne celou zemi.</p>
+      <h3>Kdy se rodilo, ženilo a umíralo</h3>
+      <div class="grafy" id="g-mesice">${mesic("N", "Křty", "--s1")}${mesic("O", "Sňatky", "--s2")}${mesic("Z", "Úmrtí", "--s5")}</div>
+      <p class="small">V adventu a v půstu se svatby skoro nekonaly: na prosinec připadá ${procent(M.O[11], soucet(M.O))} sňatků, na březen
+        ${procent(M.O[2], soucet(M.O))}. Nejvíc se jich stihlo v listopadu (${procent(M.O[10], soucet(M.O))}) a o masopustu.</p>
+      ${U.length ? `<h3>Zlé roky</h3>
+      <div id="g-umrtnost">${grafSloupcu(uv, { vyska: 220, jednotka: " %", cara: 100, trida: i => krize(i) ? "zvyraznit" : "bezny", osa: i => U[i][0] % 20 ? "" : U[i][0],
+        nad: i => krize(i) && uv[i] >= (uv[i - 1] || 0) && uv[i] > (uv[i + 1] || 0) ? U[i][0] : "",
+        popis: `Úmrtí po letech ${U[0][0]}–${U.at(-1)[0]} v procentech obvyklého počtu; nejvíc ${U.filter((_, i) => krize(i)).map(x => `${x[0]}: ${x[1]} %`).join(", ")}` })}</div>
+      <p class="small">Kolik lidí v roce zemřelo proti obvyklému počtu (100 %, průměr pěti let před a pěti po). Červeně roky, kdy umřelo
+        aspoň o polovinu víc lidí; rok 1772 je vrchol hladomoru z let 1771–1772. Počítá se jen z knih, které mají úmrtí ve všech
+        těch letech, na jeden rok jich je ${Math.min(...knih)} až ${Math.max(...knih)}; roky, pro které jich je méně, v grafu chybí.</p>
+      <details class="small"><summary>Tabulka po letech</summary><div class="tablewrap"><table><thead><tr><th>rok</th><th class="num">% obvyklého počtu</th><th class="num">knih</th></tr></thead>
+        <tbody>${Z.umrtnost.map(x => `<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td class="num">${x[2]}</td></tr>`).join("")}</tbody></table></div></details>` : ""}
+      <h3>Kolik let bylo zemřelým</h3>
+      ${pruhy(V.map(([k, n]) => [esc(k), n, `${procent(n, vn)} <span class="muted small">(${num(n)})</span>`]), "--s5")}
+      <p class="small">Z ${num(vn)} zemřelých s uvedeným věkem se ${procent(V[0][1] + V[1][1], vn)} nedožilo pěti let.</p></div>
+    <div class="panel"><h3 style="margin-top:0">Jak se jmenovali</h3>
+      <h4>Křestní jména dětí podle století</h4>
+      <div class="grafy">${Z.krestni.map(([s, n, j]) => `<div><h4>${s}. století <span class="small muted">(${num(n)} křtů)</span></h4>
+        ${pruhy(j.map(([k, x]) => [esc(k), x, procent(x, n)]), "--s1", Math.max(...Z.krestni.map(k => 100 * k[2][0][1] / k[1])) * n / 100)}</div>`).join("")}</div>
+      <p class="small muted">První jméno dítěte tak, jak ho uvádí zápis nebo jeho přepis: Jan, Joannes a Johann se nesčítají.</p>
+      <h4>Nejrozšířenější příjmení</h4>
+      <div class="grafy">${[Z.prijmeni.slice(0, 10), Z.prijmeni.slice(10)].map(c => `<div>${pruhy(c.map(([k, n, o]) =>
+        [`<a href="#mapa?jmeno=${encodeURIComponent(k)}" title="Ukázat na mapě">${esc(k)}</a>`, o, `${sklonuj(o, "obec", "obce", "obcí")} <span class="muted small">(${num(n)})</span>`]), "--s2", Z.prijmeni[0]?.[2])}</div>`).join("")}</div>
+      <p class="small muted">Otcové, ženiši a zemřelí muži; pořadí podle počtu obcí, v závorce zápisů. Různé pravopisy jednoho příjmení
+        (Swoboda, Svoboda) jsou spolu pod tím nejčastějším. Příjmení otevře mapu; ta ukáže i příjmení, která jím jen začínají.</p></div>`;
+}
+function kdeHtml(Z, celkem) {
+  const O = Z.okresy.map(([o, n]) => [o.replace("území Hlavního města Prahy", "Praha"), n]), malo = O.filter(x => x[1] && x[1] < 100), nic = O.filter(x => !x[1]);
+  const radek = ([o, n]) => [esc(o), n, num(n)], naMape = O.reduce((s, x) => s + x[1], 0), hodne = O.filter(x => x[1] >= 100);
+  return `<div class="panel"><div class="grafy">
+      <div><h3>Kde se čte</h3>${pruhy(hodne.slice(0, 12).map(radek), "--accent")}
+        <details class="small"><summary>Dalších ${num(Math.max(0, hodne.length - 12))} okresů</summary>${pruhy(hodne.slice(12).map(radek), "--accent", hodne[0]?.[1])}</details>
+        <p class="small">${malo.length ? `Méně než 100 zápisů: ${malo.map(([o, n]) => `${esc(o)} (${n})`).join(", ")}. ` : ""}${nic.length ? `Zatím nic: <b>${nic.map(x => esc(x[0])).join(", ")}</b>.` : ""}</p>
+        <p class="small muted">Podle okresu obce; počítá se ${procent(naMape, celkem)} zápisů, jejichž obec web najde na mapě.</p></div>
+      <div><h3>Jak moc jsou knihy přečtené</h3>${pruhy(Z.hloubka.map(([k, n]) => [esc(k), n, sklonuj(n, "kniha", "knihy", "knih")]), "--accent")}
+        <p class="small">Z většiny knih je tu jen pár zápisů, které někdo potřeboval pro svůj rodokmen.
+          <a href="#knihy">Přehled knih</a></p></div>
+    </div></div>`;
+}
+function poGrafech(Z) {
+  document.querySelectorAll("#g-mesice .graf").forEach((g, j) => {
+    const m = Z.mesice["NOZ"[j]], n = m.reduce((a, b) => a + b, 0);
+    bublinyGrafu(g, i => `${MESICE[i]}: <b>${procent(m[i], n)}</b> (${num(m[i])} zápisů)`);
+  });
+  const u = document.querySelector("#g-umrtnost .graf"), roky = rokyUmrti(Z);
+  if (u) bublinyGrafu(u, i => roky[i][2] ? `${roky[i][0]}: <b>${roky[i][1]} %</b> obvyklého počtu úmrtí (${roky[i][2]} knih)` : `${roky[i][0]}: málo knih`);
 }
 
 const TYP_STATISTIKY = { N: "narození, křty", O: "sňatky", Z: "úmrtí, pohřby", S: "soupisy, sčítání", P: "převody gruntů", K: "katastrální mapy", J: "jiné" };
@@ -1191,7 +1323,7 @@ async function statistiky() {
   const tab = (hlava, radky, soucet) => `<div class="tablewrap"><table><thead><tr>${hlava.map((x, i) => `<th${i ? ' class="num"' : ""}>${x}</th>`).join("")}</tr></thead><tbody>`
     + radky.map(r => `<tr>${r.map((x, i) => `<td${i ? ' class="num"' : ""}>${typeof x === "number" ? num(x) : x}</td>`).join("")}</tr>`).join("")
     + (soucet ? `<tr>${soucet.map((x, i) => `<td${i ? ' class="num"' : ""}><b>${typeof x === "number" ? num(x) : x}</b></td>`).join("")}</tr>` : "") + `</tbody></table></div>`;
-  const z = S.zapisy, st = S.strojove, pk = st.pokryti, gh = `${REPO}/blob/main/docs/STROJOVE-CTENI.md`;
+  const Z = S.zapisy_rikaji, z = S.zapisy, st = S.strojove, pk = st.pokryti, gh = `${REPO}/blob/main/docs/STROJOVE-CTENI.md`;
   const soucetCteni = st.cteni.reduce((a, r) => [a[0] + r[1], a[1] + r[3], a[2] + r[4]], [0, 0, 0]);
   const pct = x => x ? `${String(x).replace(".", ",")} %` : "";
   const odkazCteni = d => {
@@ -1217,10 +1349,13 @@ async function statistiky() {
         <div class="stat"><b>${num(pk.stran)}</b>stran strojového textu (${num(pk.knih)} knih)</div>
         ${G.commitu ? `<div class="stat"><b>${num(G.commitu)}</b>commitů${G.pr_slouceno ? `, ${num(G.pr_slouceno)} sloučených pull requestů od ${num(G.autoru_pr)} autorů` : ""}</div>` : ""}
       </div></div>
+    ${Z ? novinkyHtml(Z.novinky) : ""}
     <div class="panel"><h3 style="margin-top:0">Přírůstek přečtených zápisů po týdnech</h3>
-      ${grafTydnu(S.tydny)}
+      <div id="g-tydny">${grafSloupcu(S.tydny.map(x => x[1]), { popis: "Přírůstek přečtených zápisů po týdnech", osaVlevo: true,
+        osa: i => i === 0 || S.tydny[i][0].slice(5, 7) !== S.tydny[i - 1][0].slice(5, 7) ? `${+S.tydny[i][0].slice(5, 7)}/${S.tydny[i][0].slice(2, 4)}` : "" })}</div>
       <details class="small"><summary>Tabulka po týdnech</summary>${tab(["týden od", "zápisů", "přepsaných řádků"], S.tydny.map(x => [esc(x[0]), x[1], x[2]]))}</details></div>
-    <div class="panel"><div class="dve">
+    ${Z ? zapisyRikajiHtml(Z) + kdeHtml(Z, z.celkem) : ""}
+    <div class="panel"><details class="tabulky"><summary>Kdo a čím četl, typy zápisů a století</summary><div class="dve">
       <div><h3>Kdo četl</h3>${tab(["", "zápisů"], [["AI (jazykový model)", ai], ["člověk", clovek]])}
         <p class="small muted">Podle sloupce <code>cetl</code>: AI, když je v něm model. Zápisy přečtené víc čtenáři:
           ${num(z.shod)} se shodují, ${num(z.rozporu)} v rozporu.</p></div>
@@ -1231,8 +1366,8 @@ async function statistiky() {
       ${tab(["model", "zápisů", ...z.efforty.map(e => e === "neuvedeno" ? "effort neuveden" : e)],
         z.modely_effort.map(([m, c]) => [esc(m), soucet(c), ...z.efforty.map(e => c[e] || "")]))}
       <p class="small muted">Effort říká, jak dlouho model nad zápisem přemýšlí (low až max): vyšší čte pečlivěji
-        a stojí víc tokenů. „Jiný model“ jsou Gemini, DeepSeek a podobné.</p></div>
-    <div class="panel"><h3 style="margin-top:0">Strojové čtení</h3>
+        a stojí víc tokenů. „Jiný model“ jsou Gemini, DeepSeek a podobné.</p></details></div>
+    <div class="panel"><details class="tabulky"><summary>Strojové čtení a pokusy o doladění modelu</summary>
       <p class="small">Kniha může mít víc čtení různými nástroji (<a href="${gh}">co který nástroj je</a>). První tabulka sčítá
         všechna čtení, takže stranu přečtenou dvakrát počítá dvakrát. Druhá počítá každou stranu jednou, podle jejího
         hlavního čtení: toho s nejvyšší změřenou přesností, bez měření doladěný model, startovní model, Transkribus,
@@ -1288,7 +1423,7 @@ async function statistiky() {
         <td class="num">${sModelem(r.doladeny, r)}</td><td class="num">${sModelem(r.startovni, r)}</td><td class="num">${cislo(r.tuzka)}</td>
         <td>${r.jina_cteni.map(([n, v]) => `${esc(n)}&nbsp;${esc(v)}`).join("<br>")}</td>
         <td class="num">${cislo(r.naskok)}</td></tr>`).join("")}
-      </tbody></table></div></div>
+      </tbody></table></div></details></div>
     <div class="panel"><div class="dve">
       <div><h3>Přispěvatelé</h3><p class="small muted">Děkujeme. Jméno, jak ho přispěvatel uvedl ve sloupci <code>cetl</code> nebo u přepsaných řádků.</p>
         ${tab(["", "zápisů", "přepsaných řádků"], S.prispevatele.map(r => [r[0] === "pe-pan" ? "pe-pan (správce)" : esc(r[0]), r[1], r[2]]))}</div>
@@ -1300,15 +1435,21 @@ async function statistiky() {
           ["knih, o jejichž přečtení se žádá", (G.zadosti_knih || {}).ceka || 0],
           ["žádostí o knihu s novým čtením", ((G.zadosti_knih || {}).precteno || 0) + ((G.zadosti_knih || {}).uzavreno || 0)]] : [])])}</div>
     </div></div>`;
-  bublinyGrafu(app.querySelector(".graf"), S.tydny);
+  bublinyGrafu(document.querySelector("#g-tydny .graf"), i => {
+    const [od, zapisu, radku] = S.tydny[i];
+    return `týden od ${od}: <b>${num(zapisu)}</b> zápisů${radku ? `, ${num(radku)} přepsaných řádků` : ""}`;
+  });
+  if (Z) poGrafech(Z);
 }
 
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   window.scrollTo(0, 0);
   // Úvodní stránka: úvod a hledání, knihy, mapa. #knihy, #mapa, #jak, #hledat-predka a #radky posunou stránku k části;
-  // #mapa?… nese výřez mapy, který mapa sama zapisuje do adresy, a stránku neposouvá.
-  if (["", "knihy", "mapa", "jak", "hledat-predka", "radky"].includes(h) || h.startsWith("mapa?")) return uvod(h.split("?")[1], h);
+  // #mapa?z=… nese výřez mapy, který mapa sama zapisuje do adresy, a stránku neposouvá; odkaz bez výřezu
+  // (#mapa?jmeno=…) ano.
+  if (["", "knihy", "mapa", "jak", "hledat-predka", "radky"].includes(h)) return uvod("", h);
+  if (h.startsWith("mapa?")) return uvod(h.slice(5), /(^|&)z=/.test(h.slice(5)) ? "" : "mapa");
   if (h === "statistiky") return statistiky();
   if (h.startsWith("misto/")) return sDaty(() => nactiMisto(h.slice(6)), () => misto(h.slice(6)));
   if (h.startsWith("kniha/")) {

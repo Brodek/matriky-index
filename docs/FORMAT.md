@@ -64,6 +64,7 @@ tools/
   ruian_body.py   definiční body částí obcí z RÚIAN pro mapu čtení (ciselniky/ruian_casti_obci_body.tsv)
   mista.py        tabulka míst a farních kostelů pro mapu čtení (ciselniky/mista.tsv, fary.tsv; návrhy z RÚIAN a Wikidat)
   web.py          vyrobí webovou stránku indexu do _site/ (GitHub Pages), i soubory po obcích s okresem podle RÚIAN
+  statistiky_zapisu.py  podklady grafů na stránce statistik: měsíce, zlé roky, věk zemřelých, jména, okresy, novinky
   ocr/            čtení celé knihy modelem doladěným na ruku písaře (ocr.py priprav a dokonci, kandidati.py,
                   install.ps1 a install.sh) – viz CTENI-KNIHY.md
   pero/           balik.py (skeny do balíků ≤ 9,4 MB), pero.js (nahrávání a export ve stránce PERO) – viz PERO.md

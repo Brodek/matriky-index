@@ -33,6 +33,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import statistiky_zapisu  # noqa: E402
 from cteni import MODEL_EFFORT, PRODUKT, kdo_cetl, stavy  # noqa: E402
 from mapa import kniha as kniha_mapy  # noqa: E402
 
@@ -999,9 +1000,11 @@ def main():
             seznam[klic]["vyskyty"] = [{**v, "knihy": len(v["knihy"])}
                                        for v in sorted(vyskyty.values(), key=lambda v: (-v["zapisu"], v["farnost"]))]
     dump("obce.json", seznam)
-    dump("mapa.json", mapa.json())
-    stat = statistiky(knihy, precteno, vyklad)
-    dump("statistiky.json", {"datum": dt.date.today().isoformat(), **stat})
+    body = mapa.json()
+    dump("mapa.json", body)
+    stat, dnes = statistiky(knihy, precteno, vyklad), dt.date.today()
+    zapisy_rikaji = statistiky_zapisu.souhrn(precteno, knihy, body["body"], set().union(*ruian.values()), dnes, SPRAVCE)
+    dump("statistiky.json", {"datum": dnes.isoformat(), **stat, "zapisy_rikaji": zapisy_rikaji})
     (out / "index.html").write_text(
         stranka((REPO / "web" / "index.html").read_text(encoding="utf-8"),
                 uvod(knihy, precteno, len(stat["prispevatele"]), verze.hexdigest()[:12])), encoding="utf-8")
