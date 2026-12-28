@@ -6,6 +6,15 @@ farnost: "Mirošov"
 roky: "1752–1764"
 obsah: "N a Z 1752–1764 (Mirošov, Dobřív, Hrádek, Kolvín, Nová Huť, Padrť, Příkosice, Skořice, Štítov, Trokavec, Veselá, Vísky); snímek = pořadí snímku na portálu"
 url: "https://www.portafontium.eu/register/soap-pn/mirosov-04"
+precteno_cele:
+  - snimky: "3–74, 121–170"
+    typ: N
+    cetl: chalda + claude-opus-5-6/medium 2026-12-28
+    poznamka: křty 20. 3. 1752 – 1764; na sn. 167–170 zvláštní oddíl nemanželských dětí od 10/1759; sn. 166R a 167L jsou prázdné
+  - snimky: "75–120, 168–169"
+    typ: Z
+    cetl: chalda + claude-opus-5-6/medium 2026-12-28
+    poznamka: zemřelí 11. 7. 1754 – 1764; na sn. 168–169 zemřelé nemanželské děti od 10/1759
 import:
   prefix: "mirosov-04"
 ocr:
