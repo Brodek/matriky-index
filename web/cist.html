@@ -96,6 +96,8 @@ ul.knihy li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .pole label { display: block; }
 select, textarea { font: inherit; padding: 8px 10px; border: 2px solid var(--line); border-radius: 8px; background: var(--panel);
   color: var(--text); width: 100%; }
+pre.zadani { white-space: pre-wrap; max-height: 20em; overflow: auto; margin: 10px 0; padding: 10px 12px; border-radius: 8px;
+  background: var(--accent-bg); font: 15px/1.5 ui-monospace, Consolas, monospace; }
 textarea.doslovne { font-family: ui-monospace, Consolas, monospace; font-size: 17px; min-height: 7em; }
 .vyber-knihy button { display: block; width: 100%; text-align: left; margin: 4px 0; background: var(--panel); color: var(--text);
   border: 1px solid var(--line); font-size: 17px; padding: 8px 12px; }
@@ -842,6 +844,46 @@ async function davkaZIssue(cislo) {
   return rozeberDavku(i.body || "");
 }
 
+const ZADANI_PREVODU = `Mám přečtené zápisy z matriky a chci je sdílet ve veřejném indexu na https://pe-pan.github.io/matriky-index/. Převeď moje poznámky pod zadáním na text, který vložím do jeho formuláře.
+
+Když něco chybí (odkaz na knihu, její název a roky nebo čísla snímků), nejdřív se mě zeptej. Odkaz na FamilySearch musí být https://www.familysearch.org/search/film/ a za ním číslo filmu; vypadá-li můj jinak, zeptej se mě na číslo filmu.
+
+Pak mi dej jeden blok kódu:
+- první řádek: odkaz na knihu, mezera, její název a roky
+- pod ním na každém řádku jeden zápis, mezi sloupci znak TABULÁTOR:
+  1. číslo snímku (vím-li stranu, hned za ním L pro levou nebo R pro pravou)
+  2. datum jako RRRR-MM-DD, nebo jen RRRR-MM či RRRR
+  3. typ: N = narození nebo křest, O = sňatek, Z = úmrtí nebo pohřeb, P = převod gruntu, S = soupis nebo sčítání, J = jiné
+  4. obec a číslo domu
+  5. osoby s rolemi, například „dítě: Jan; otec: Josef Novák, sedlák; matka: Anna“, „ženich: Jan Novák; nevěsta: Anna Malá“ nebo „zemřelý: Jan Novák“
+  6. všechno ostatní: kmotři, svědci, věk, příčina smrti
+  7. jistota čtení: vysoká, střední nebo nízká; prázdná být nesmí, takže když ji v poznámkách nemám, zeptej se mě jednou na všechny zápisy
+  8. doslovný text zápisu, pokud ho mám, s | na konci každého řádku předlohy
+Je-li knih víc, dej je do téhož bloku pod sebe, každou s vlastním řádkem s odkazem.
+
+Použij jen to, co je v mých poznámkách. Nic neodhaduj, neopravuj ani nepřidávej. Jména nech tak, jak jsem je napsal(a), a za nejistými slovy nech [?]. Co nemám, nech prázdné, ale TABULÁTOR zachovej.
+
+Moje poznámky:`;
+
+function navodPrevodu(otevreny) {
+  return `<details class="small" ${otevreny ? "open" : ""}><summary><b>Máte zápisy v poznámkách? Převede je i bezplatný Claude</b></summary>
+    <p>Zápisy jste už přečetli, zbývá je dostat do tvaru, kterému index rozumí. To zvládne chat na claude.ai i v bezplatném
+      tarifu, nic neinstalujete. Výsledek se vkládá do formuláře na GitHubu, k tomu potřebujete účet (je zdarma). Bez účtu
+      vyplňte formulář na této stránce.</p>
+    <ol class="kroky">
+      <li>Zkopírujte zadání do nového chatu na <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai ↗</a>, přidejte
+        za něj svoje poznámky, jak je máte, a odpovězte na otázky.</li>
+      <li>Výsledek porovnejte s poznámkami a vložte ho do pole „Knihy a zápisy“ ve formuláři
+        <a href="https://github.com/${esc(repo())}/issues/new?template=nove-cteni.yml" target="_blank" rel="noopener">Nové čtení ↗</a>.
+        Stovky zápisů převádějte asi po 50 a pošlete víc formulářů.</li>
+      <li>Do pole „Kdo a čím četl“ napište jméno, pod kterým chcete být uvedeni, a datum čtení, třeba „Jan Novák 2026-12-28“.
+        Clauda neuvádějte, jen převedl poznámky. Četl-li zápisy jazykový model, uveďte ho a přidejte u každého zápisu doslovný
+        text.</li>
+    </ol>
+    <button id="kopirovat">Zkopírovat zadání</button>
+    <pre class="zadani" id="zadani" tabindex="0" translate="no">${esc(ZADANI_PREVODU)}</pre></details>`;
+}
+
 async function formularZapisu(param) {
   app.innerHTML = `<div class="panel">Načítám knihy…</div>`;
   if (!(await nactiVsechny())) return;
@@ -873,7 +915,8 @@ async function formularZapisu(param) {
         <li>Nejistá místa označte [?], nepřečtené kusy …</li>
         <li>Zápisy se zveřejní pod licencí CC BY 4.0 se jménem, které napíšete. Co se s nimi děje dál, popisuje
           <a href="https://github.com/${esc(CONFIG.repo || "pe-pan/matriky-index")}/blob/main/JAK-TO-FUNGUJE.md#poslání-vlastního-čtení">Jak to funguje</a>.</li>
-      </ul></details></div>
+      </ul></details>
+      ${oprava || prosba ? "" : navodPrevodu(param.prevod)}</div>
     <div class="panel" id="zapisForm">
       <h3 style="margin-top:0">Kniha</h3>
       <div id="kniha"></div>
@@ -902,6 +945,14 @@ async function formularZapisu(param) {
       <div id="z-chyba" aria-live="polite"></div>
     </div>
     <div class="panel" id="davka"></div>`;
+
+  const kopirovat = document.getElementById("kopirovat");
+  // Bez práva ke schránce se text aspoň označí.
+  if (kopirovat) kopirovat.onclick = async e => {
+    const zadani = document.getElementById("zadani");
+    try { await navigator.clipboard.writeText(zadani.textContent); e.target.textContent = "Zkopírováno"; }
+    catch { getSelection().selectAllChildren(zadani); e.target.textContent = "Označeno, stiskněte Ctrl+C"; }
+  };
 
   const kresliRole = () => {
     document.getElementById("z-role").innerHTML = ROLE[document.getElementById("z-typ").value].map(r =>

@@ -15,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import statistiky_zapisu as sz  # noqa: E402
 import web  # noqa: E402
+import z_issue  # noqa: E402
 
 chyb = 0
 
@@ -119,6 +120,13 @@ over("en.html" in web.STRANKY and en.count(web.UVOD) == 1 and set(re.findall(r'd
 adresy = re.findall(r'href="(\./|cist\.html)#([\w-]+)', en)
 nezname = [a for a in adresy if not re.search(rf'h === "{a[1]}"|h\.startsWith\("{a[1]}/"\)', html if a[0] == "./" else cist)]
 over(len(adresy) >= 8 and not nezname, f"web/en.html: odkazy vedou na známé adresy (neznámé: {nezname})")
+# Zadání pro převod poznámek (cist.html česky, en.html anglicky) popisuje tvar, který bere formulář „Nové čtení“.
+sloupcu = len(z_issue.HLAVICKA) - 2  # cetl a odkaz doplní převod
+for soubor, text, vzor in (("en.html", en, r'<pre class="zadani"[^>]*>(.*?)</pre>'), ("cist.html", cist, r"ZADANI_PREVODU = `(.*?)`;")):
+    zadani = re.search(vzor, text, re.S)[1]
+    adresa = re.search(r"https://www\.familysearch\.org\S+", zadani)[0]
+    over(len(re.findall(r"^  \d\. ", zadani, re.M)) == sloupcu and z_issue.id_z_odkazu(adresa + "004911234 Lhota N 1784–1800"),
+         f"web/{soubor}: zadání pro převod poznámek odpovídá formuláři")
 over(all('<a href="en.html" lang="en" translate="no">English</a>' in x for x in (html, cist)), "odkaz English je v obou nabídkách")
 kod = "\n".join(re.search(vzor, html, re.M | re.S)[0] for vzor in (
     r"^const esc = .*?$", r"^const norm = .*?$", r"^function highlight\(.*?^}$", r"^function lev\(.*?^}$", r"^const STARE_PRAVOPISY = .*?^const prvniOk = .*?$",

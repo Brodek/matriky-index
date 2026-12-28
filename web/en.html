@@ -34,6 +34,8 @@ input[type="search"] { flex: 1 1 260px; }
 input[type="number"] { width: 7.5em; }
 input[type="checkbox"] { padding: 0; }
 button { background: var(--accent); border-color: var(--accent); color: var(--bg); cursor: pointer; }
+pre.zadani { white-space: pre-wrap; max-height: 20em; overflow: auto; margin: 8px 0; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--accent-bg); font: 14px/1.5 ui-monospace, Consolas, monospace; }
 .small { font-size: 14px; }
 .muted { color: var(--muted); }
 .slovnik { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 28px; }
@@ -184,6 +186,40 @@ dd { margin: 0; }
     <p>For each entry we need the link to the book in the archive (or on FamilySearch), the number of the scan, the date, the type,
       the village and the persons with their roles. The word-for-word text of the entry is very welcome. Mark what you are not
       sure of with [?].</p>
+    <h3 id="claude">Let Claude convert your notes</h3>
+    <p>If you have already read the entries, Claude or another AI chat can put your notes into the shape the GitHub form needs.
+      Claude’s free plan is enough and there is nothing to install.</p>
+    <ol>
+      <li>Copy the prompt into a new chat at <a href="https://claude.ai">claude.ai</a>, add your notes in whatever layout you have
+        them, and answer its questions.</li>
+      <li>Compare the result with your notes and paste it into the field “<span lang="cs" translate="no">Knihy a zápisy</span>”
+        (books and entries) of the <a href="https://github.com/pe-pan/matriky-index/issues/new?template=nove-cteni.yml">form</a>.
+        If you have hundreds of entries, do about 50 at a time and send several forms.</li>
+      <li>In the field “<span lang="cs" translate="no">Kdo a čím četl</span>” (who read it and how) write the name you want to be
+        credited under and the date of your reading, for example <span translate="no">John Novak 2026-12-28</span>. Leave Claude out,
+        because the reading is yours.</li>
+    </ol>
+    <button type="button" id="kopirovat">Copy the prompt</button>
+    <pre class="zadani" id="zadani" tabindex="0" translate="no">I have read entries from a Czech parish register and want to share them in the public index at https://pe-pan.github.io/matriky-index/. Turn my notes below into text I can paste into its form.
+
+If something is missing (the link to the register, its title and years, or the image numbers), ask me first. A FamilySearch link must look like https://www.familysearch.org/search/film/ followed by the film number; if mine looks different, ask me for the film number.
+
+Then give me one code block:
+- first line: the link to the register, a space, its title and years
+- below it one line per entry, with a TAB character between the columns:
+  1. image number (add L or R for the left or right page if I know it)
+  2. date as YYYY-MM-DD, or just YYYY-MM or YYYY
+  3. type: N = birth or baptism, O = marriage, Z = death or burial
+  4. village and house number
+  5. persons with their roles in Czech, for example "dítě: Jan; otec: Josef Novák, sedlák; matka: Anna", "ženich: Jan Novák; nevěsta: Anna Malá" or "zemřelý: Jan Novák" ("zemřelá" for a woman)
+  6. everything else in Czech: kmotři (godparents), svědci (witnesses), věk (age), příčina (cause of death)
+  7. certainty of the reading: vysoká, střední or nízká (high, medium or low); never empty, so if my notes do not say, ask me once for all entries
+  8. the word-for-word text of the entry if I have it, with | at the end of each line of the original
+
+Use only what is in my notes. Do not guess, correct or add anything. Keep names spelled as I wrote them, and keep [?] after doubtful words. If I do not have something, leave its column empty but keep the TAB.
+
+My notes:</pre>
+    <h3>Help the computer read a whole book</h3>
     <p>You can also <a href="cist.html">transcribe about 70 lines</a> written by one scribe. The computer learns the handwriting
       from them and then reads the rest of the book.</p>
     <h3>Questions</h3>
@@ -195,6 +231,12 @@ dd { margin: 0; }
 // Počty vkládá tools/web.py (uvod).
 const UVOD = /*UVOD*/{};
 document.querySelectorAll("[data-pocet]").forEach(b => { b.textContent = Number(UVOD[b.dataset.pocet] || 0).toLocaleString("en-GB"); });
+// Bez práva ke schránce se text aspoň označí.
+document.getElementById("kopirovat").onclick = async e => {
+  const zadani = document.getElementById("zadani");
+  try { await navigator.clipboard.writeText(zadani.textContent); e.target.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren(zadani); e.target.textContent = "Selected, now press Ctrl+C"; }
+};
 // Adresa hledání má stejný tvar jako na české stránce (index.html, search).
 document.getElementById("hledani").onsubmit = e => {
   e.preventDefault();
