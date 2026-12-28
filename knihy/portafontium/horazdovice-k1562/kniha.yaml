@@ -3,3 +3,13 @@ kniha: "horazdovice-k1562"
 druh: "pozemková kniha"
 url: "https://www.portafontium.eu/amtsbuch/soap-pn/horazdovice-k1562"
 poznamka: "zápisy přečtené očima"
+ocr:
+- soubor: "ocr-pp6-grunt.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla; skeny 2400 px"
+  model: "PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na přepsaných řádcích matrik Porta fontium a na 860 řádcích knih K 1559 a K 1564; soubor modelu sha256 78724b5590d3202d"
+  nastaveni: "bez doladění na této knize"
+  datum: "2026-12-28"
+  snimky: "1–184"
+  stranek: 184
+  radku: 18215
+  poznamka: "na zápisech ze 71 stran přečtených očima najde 76,9 % jmen a slov s velkým písmenem a 85,3 % jmen osob, chyby znaků 27,2 %; souřadnice v pixelech obrázku (viz stranky-pp6-grunt.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

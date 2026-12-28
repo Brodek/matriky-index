@@ -3,3 +3,13 @@ kniha: "vs-horazdovice-k1567"
 druh: "pozemková kniha"
 url: "https://www.portafontium.eu/amtsbuch/soap-pn/vs-horazdovice/k1567"
 poznamka: "zápisy přečtené očima"
+ocr:
+- soubor: "ocr-pp6-grunt.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla; skeny 2400 px"
+  model: "PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na přepsaných řádcích matrik Porta fontium a na 860 řádcích knih K 1559 a K 1564; soubor modelu sha256 78724b5590d3202d"
+  nastaveni: "bez doladění na této knize"
+  datum: "2026-12-28"
+  snimky: "1–322"
+  stranek: 322
+  radku: 24473
+  poznamka: "na zápisech ze 64 stran přečtených očima najde 81,7 % jmen a slov s velkým písmenem a 87,9 % jmen osob, chyby znaků 23,6 %; souřadnice v pixelech obrázku (viz stranky-pp6-grunt.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
