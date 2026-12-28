@@ -4,7 +4,7 @@ Stav k 28. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5847 knih** (matrika 5677, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **35 613 stran** převedených strojově (PERO OCR), **6 928 899 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **410 666 zápisů přečtených očima**: narození 167241, sňatky 66919, úmrtí 131278, převody gruntů 1394, soupisy 5903, katastrální mapy 42, jiné 37889
+- **410 668 zápisů přečtených očima**: narození 167241, sňatky 66920, úmrtí 131279, převody gruntů 1394, soupisy 5903, katastrální mapy 42, jiné 37889
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4541,9 +4541,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Nové Veselí 1747–1784, kniha č. 15951](https://www.mza.cz/actapublica/matrika/detail/6820) | matrika | 1747–1784 |  |  | 6 (N 6) |
 | [N Nové Veselí 1784–1833, kniha č. 15952](https://www.mza.cz/actapublica/matrika/detail/6821) | matrika | 1595–1833 |  |  | 10 (N 10) |
 | [N Nové Veselí 1834–1873, kniha č. 15953](https://www.mza.cz/actapublica/matrika/detail/6822) | matrika | 1595–1873 |  |  | 4 (N 4) |
-| [O Nové Veselí 1747–1784, kniha č. 15957](https://www.mza.cz/actapublica/matrika/detail/6823) | matrika | 1747–1784 |  |  | 8 (O 8) |
+| [O Nové Veselí 1747–1784, kniha č. 15957](https://www.mza.cz/actapublica/matrika/detail/6823) | matrika | 1747–1784 |  |  | 9 (O 9) |
 | [O Nové Veselí 1784–1874, kniha č. 15958](https://www.mza.cz/actapublica/matrika/detail/6824) | matrika | 1595–1874 |  |  | 8 (O 8) |
-| [Z Nové Veselí 1747–1784, kniha č. 15961](https://www.mza.cz/actapublica/matrika/detail/6827) | matrika | 1596–1784 |  |  | 3 (Z 3) |
+| [Z Nové Veselí 1747–1784, kniha č. 15961](https://www.mza.cz/actapublica/matrika/detail/6827) | matrika | 1596–1784 |  |  | 4 (Z 4) |
 | [Z Nové Veselí 1784–1848, kniha č. 15962 (po obcích; Markt Neu Wessely)](https://www.mza.cz/actapublica/matrika/detail/6828) | matrika | 1596–1848 |  |  | 8 (Z 8) |
 | [Z Nové Veselí 1848–1901, kniha č. 15963](https://www.mza.cz/actapublica/matrika/detail/6830) | matrika | 1848–1901 |  |  | 1 (Z 1) |
 | [Brtnice, kniha 6280, narození 1804–1852](https://www.mza.cz/actapublica/matrika/detail/6846) | matrika | 1804–1852 |  |  | 1 (N 1) |
