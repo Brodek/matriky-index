@@ -2,13 +2,13 @@
 
 Stav k 28. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5937 knih** (matrika 5767, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5956 knih** (matrika 5786, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **35 613 stran** převedených strojově (PERO OCR), **6 928 899 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **415 841 zápisů přečtených očima**: narození 170308, sňatky 67574, úmrtí 132705, převody gruntů 1420, soupisy 5903, katastrální mapy 42, jiné 37889
+- **415 970 zápisů přečtených očima**: narození 170394, sňatky 67605, úmrtí 132717, převody gruntů 1420, soupisy 5903, katastrální mapy 42, jiné 37889
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
-## SOA Plzeň – Porta fontium (754)
+## SOA Plzeň – Porta fontium (762)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -51,8 +51,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Bukovník 05, Matrika N 1720–1763](https://www.portafontium.eu/register/soap-pn/bukovnik-05) | matrika | 1720–1763 |  |  | 5 (O 1 Z 4) |
 | [Bukovník 06, Matrika O 1763–1779](https://www.portafontium.eu/register/soap-pn/bukovnik-06) | matrika | 1763–1779 |  |  | 1 (O 1) |
 | [Bukovník 21, Matrika Z 1780–1784](https://www.portafontium.eu/register/soap-pn/bukovnik-21) | matrika | 1780–1784 |  |  | 1 (Z 1) |
+| [Čachrov 01 (O a Z 1720–1784)](https://www.portafontium.eu/register/soap-pn/cachrov-01) | matrika | 1720–1784 |  |  | 5 (O 2 Z 3) |
 | [Čachrov 17](https://www.portafontium.eu/register/soap-pn/cachrov-17) | matrika |  |  |  | 3 (Z 3) |
 | [Čachrov 26](https://www.portafontium.eu/register/soap-pn/cachrov-26) | matrika |  |  |  | 4 (N 3 Z 1) |
+| [Čachrov 28 (N a O 1677–1729)](https://www.portafontium.eu/register/soap-pn/cachrov-28) | matrika | 1677–1729 |  |  | 1 (O 1) |
+| [Čachrov 29 (N 1702–1770)](https://www.portafontium.eu/register/soap-pn/cachrov-29) | matrika | 1702–1770 |  |  | 6 (N 6) |
 | [Černošín 03](https://www.portafontium.eu/register/soap-pn/cernosin-03) | matrika | 1731–1758 | 171 | 26521 | 17 (J 5 N 5 Z 7) |
 | [Černošín 04](https://www.portafontium.eu/register/soap-pn/cernosin-04) | matrika | 1759–1784 |  |  | 13 (J 11 N 2) |
 | [Chlístov 01, Matrika narozených Matrika oddaných Matrika zemřelých Index narozených Index oddaných Index zemřelých](https://www.portafontium.eu/register/soap-pn/chlistov-01) | matrika |  |  |  | 10 (N 3 O 2 Z 5) |
@@ -95,6 +98,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Čížkov 01](https://www.portafontium.eu/register/soap-pn/cizkov-01) | matrika | 1701–1720 | 61 | 4999 |  |
 | [Čížkov 04, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/cizkov-04) | matrika |  |  |  | 1 (N 1) |
 | [Čížkov 10](https://www.portafontium.eu/register/soap-pn/cizkov-10) | matrika | 1723–1750 |  |  | 370 (O 370) |
+| [Dešenice 01 (N, O a Z 1681–1714)](https://www.portafontium.eu/register/soap-pn/desenice-01) | matrika | 1681–1714 |  |  | 8 (N 5 O 3) |
 | [Dnešice 01](https://www.portafontium.eu/register/soap-pn/dnesice-01) | matrika | 1685–1735 | 190 | 16490 | 115 (J 5 N 6 O 2 Z 102) |
 | [Dnešice 02](https://www.portafontium.eu/register/soap-pn/dnesice-02) | matrika | 1735–1770 | 33 | 4242 | 198 (J 10 N 112 O 76) |
 | [Dnešice 03, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/dnesice-03) | matrika |  |  |  | 4 (N 4) |
@@ -387,10 +391,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Mirošov 04](https://www.portafontium.eu/register/soap-pn/mirosov-04) | matrika | 1752–1764 | 170 | 19984 | 7 (N 7) |
 | [Mirošov 05](https://www.portafontium.eu/register/soap-pn/mirosov-05) | matrika | 1740–1811 | 163 | 35352 | 1235 (O 1235) |
 | [Mirošov 06](https://www.portafontium.eu/register/soap-pn/mirosov-06) | matrika | 1765–1845 | 363 | 114480 | 27 (N 27) |
-| [Mirošov 08, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/mirosov-08) | matrika |  |  |  | 1 (N 1) |
+| [Mirošov 08, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/mirosov-08) | matrika |  |  |  | 2 (N 2) |
 | [Mirošov 10, Matrika narozených](https://www.portafontium.eu/register/soap-pn/mirosov-10) | matrika |  |  |  | 1 (N 1) |
 | [Mirošov 14, Matrika oddaných Index oddaných](https://www.portafontium.eu/register/soap-pn/mirosov-14) | matrika |  |  |  | 1 (O 1) |
-| [Mirošov 17, Matrika zemřelých Index zemřelých](https://www.portafontium.eu/register/soap-pn/mirosov-17) | matrika |  |  |  | 1 (Z 1) |
+| [Mirošov 17, Matrika zemřelých Index zemřelých](https://www.portafontium.eu/register/soap-pn/mirosov-17) | matrika |  |  |  | 4 (Z 4) |
 | [Mirošov 19, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/mirosov-19) | matrika |  |  |  | 2 (Z 2) |
 | [Mirošov 27, Matrika zemřelých Index zemřelých](https://www.portafontium.eu/register/soap-pn/mirosov-27) | matrika |  |  |  | 1 (Z 1) |
 | [Mysliv 01](https://www.portafontium.eu/register/soap-pn/mysliv-01) | matrika | 1643–1690 | 21 | 1798 | 310 (N 69 O 227 S 14) |
@@ -461,8 +465,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Osek 23, Matrika oddaných Index oddaných](https://www.portafontium.eu/register/soap-pn/osek-23) | matrika |  |  |  | 3 (O 3) |
 | [Osek 24, Matrika zemřelých Index zemřelých](https://www.portafontium.eu/register/soap-pn/osek-24) | matrika |  |  |  | 6 (Z 6) |
 | [Osek 29, Matrika zemřelých Index zemřelých](https://www.portafontium.eu/register/soap-pn/osek-29) | matrika |  |  |  | 2 (Z 2) |
-| [Petrovice 01](https://www.portafontium.eu/register/soap-pn/petrovice-01) | matrika | 1704–1768 | 137 | 13796 | 555 (N 5 O 550) |
+| [Petrovice 01](https://www.portafontium.eu/register/soap-pn/petrovice-01) | matrika | 1704–1768 | 137 | 13796 | 560 (N 10 O 550) |
 | [Petrovice 07 (Z 1769–1785)](https://www.portafontium.eu/register/soap-pn/petrovice-07) | matrika | 1769–1785 |  |  | 1 (Z 1) |
+| [Petrovice 08 (Z 1853–1880)](https://www.portafontium.eu/register/soap-pn/petrovice-08) | matrika | 1853–1880 |  |  | 1 (Z 1) |
 | [Petrovice 35](https://www.portafontium.eu/register/soap-pn/petrovice-35) | matrika | 1740–1784 |  |  | 9 (J 9) |
 | [Petrovice 40 (dříve Hlavňovice 12), Zámyšl N/O/Z 1784–1800](https://www.portafontium.eu/register/soap-pn/petrovice-40) | matrika | 1784–1800 |  |  | 2 (O 2) |
 | [Planá (PS) 01, Matrika narozených Matrika oddaných Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/plana-ps-01) | matrika |  |  |  | 6 (N 4 O 1 Z 1) |
@@ -591,6 +596,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Staňkov 02, matrika II , asi 1680–1725](https://www.portafontium.eu/register/soap-pn/stankov-02) | matrika | 1680–1725 |  |  | 3 (N 2 O 1) |
 | [Starý Plzenec 04, Matrika narozených, oddaných a zemřelých](https://www.portafontium.eu/register/soap-pn/stary-plzenec-04) | matrika |  |  |  | 2 (N 2) |
 | [Starý Plzenec 05, Matrika narozených, oddaných a zemřelých](https://www.portafontium.eu/register/soap-pn/stary-plzenec-05) | matrika |  |  |  | 2 (N 1 Z 1) |
+| [Starý Plzenec 07 (N 1782–1814)](https://www.portafontium.eu/register/soap-pn/stary-plzenec-07) | matrika | 1782–1814 |  |  | 2 (N 2) |
 | [Starý Plzenec 45](https://www.portafontium.eu/register/soap-pn/stary-plzenec-45) | matrika | 1708–1945 |  |  | 46 (O 46) |
 | [Stod 02](https://www.portafontium.eu/register/soap-pn/stod-02) | matrika | 1724–1750 |  |  | 182 (O 182) |
 | [Stod 03, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/stod-03) | matrika |  |  |  | 2 (N 2) |
@@ -610,7 +616,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Strašín 06, Matrika narozených](https://www.portafontium.eu/register/soap-pn/strasin-06) | matrika | 1784–1793 |  |  | 3 (N 3) |
 | [Strašín 07](https://www.portafontium.eu/register/soap-pn/strasin-07) | matrika |  |  |  | 5 (O 5) |
 | [Strašín 08, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/strasin-08) | matrika | 1784–1793 |  |  | 2 (Z 2) |
-| [Strašín 09, Matrika narozených](https://www.portafontium.eu/register/soap-pn/strasin-09) | matrika | 1793–1836 |  |  | 16 (N 16) |
+| [Strašín 09, Matrika narozených](https://www.portafontium.eu/register/soap-pn/strasin-09) | matrika | 1793–1836 |  |  | 18 (N 18) |
 | [Strašín 10, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/strasin-10) | matrika | 1793–1844 |  |  | 5 (O 5) |
 | [Strašín 11, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/strasin-11) | matrika | 1793–1836 |  |  | 12 (Z 12) |
 | [Strašín 12, Matrika narozených](https://www.portafontium.eu/register/soap-pn/strasin-12) | matrika | 1824–1844 |  |  | 1 (N 1) |
@@ -621,7 +627,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Strašín 21, Matrika narozených](https://www.portafontium.eu/register/soap-pn/strasin-21) | matrika | 1878–1901 |  |  | 1 (N 1) |
 | [Strašín 23](https://www.portafontium.eu/register/soap-pn/strasin-23) | matrika |  |  |  | 1 (O 1) |
 | [Strašín 24](https://www.portafontium.eu/register/soap-pn/strasin-24) | matrika |  |  |  | 35 (Z 35) |
-| [Strážov 03, Matrika narozených Matrika oddaných Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/strazov-03) | matrika |  |  |  | 2 (N 2) |
+| [Strážov 02 (N, O a Z 1671–1706)](https://www.portafontium.eu/register/soap-pn/strazov-02) | matrika | 1671–1706 |  |  | 12 (N 9 O 3) |
+| [Strážov 03, Matrika narozených Matrika oddaných Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/strazov-03) | matrika |  |  |  | 8 (N 6 O 2) |
 | [Strážov 04, Matrika oddaných Index oddaných](https://www.portafontium.eu/register/soap-pn/strazov-04) | matrika |  |  |  | 2 (O 2) |
 | [Strážov 06, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/strazov-06) | matrika |  |  |  | 2 (N 2) |
 | [Stříbro 03, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/stribro-03) | matrika |  |  |  | 2 (N 2) |
@@ -670,6 +677,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Sušice 28, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/susice-28) | matrika | 1904–1911 |  |  | 2 (N 2) |
 | [Sušice 29, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/susice-29) | matrika |  |  |  | 2 (O 2) |
 | [Sušice 31, Matrika zemřelých Index zemřelých](https://www.portafontium.eu/register/soap-pn/susice-31) | matrika |  |  |  | 4 (Z 4) |
+| [Svatý Mouřenec 13 (N, O a Z 1687–1725)](https://www.portafontium.eu/register/soap-pn/svaty-mourenec-13) | matrika | 1687–1725 |  |  | 6 (N 5 O 1) |
 | [Švihov 02, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/svihov-02) | matrika |  |  |  | 1 (O 1) |
 | [Švihov 04, Matrika narozených](https://www.portafontium.eu/register/soap-pn/svihov-04) | matrika |  |  |  | 1 (N 1) |
 | [Švihov 12, Matrika narozených Matrika oddaných Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/svihov-12) | matrika |  |  |  | 4 (N 2 Z 2) |
@@ -696,11 +704,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Velhartice 01 (N 1624–1670, O 1624–1658)](https://www.portafontium.eu/register/soap-pn/velhartice-01) | matrika | 1624–1670 |  |  | 2 (N 2) |
 | [Velhartice 02 (N 1670–1675, O 1670–1675)](https://www.portafontium.eu/register/soap-pn/velhartice-02) | matrika | 1670–1675 |  |  | 1 (N 1) |
 | [Velhartice 03 (N 1675–1692, O 1675–1692, Z 1688–1692)](https://www.portafontium.eu/register/soap-pn/velhartice-03) | matrika | 1675–1692 |  |  | 1 (N 1) |
-| [Velhartice 05 (N 1692–1702, O 1692–1714, Z 1692–1723)](https://www.portafontium.eu/register/soap-pn/velhartice-05) | matrika | 1692–1723 | 28 | 2491 | 351 (N 7 O 344) |
+| [Velhartice 05 (N 1692–1702, O 1692–1714, Z 1692–1723)](https://www.portafontium.eu/register/soap-pn/velhartice-05) | matrika | 1692–1723 | 28 | 2491 | 356 (N 11 O 345) |
 | [velhartice-06](https://www.portafontium.eu/register/soap-pn/velhartice-06) | matrika | 1702–1740 |  |  | 6 (N 6) |
 | [Velhartice 07](https://www.portafontium.eu/register/soap-pn/velhartice-07) | matrika | 1715–1740 | 39 | 4031 | 437 (O 437) |
 | [Velhartice 08](https://www.portafontium.eu/register/soap-pn/velhartice-08) | matrika |  |  |  | 11 (N 6 O 3 Z 2) |
-| [Velhartice 09 (N 1765–1784, O a Z 1770–1784)](https://www.portafontium.eu/register/soap-pn/velhartice-09) | matrika | 1765–1784 |  |  | 5 (N 2 O 3) |
+| [Velhartice 09 (N 1765–1784, O a Z 1770–1784)](https://www.portafontium.eu/register/soap-pn/velhartice-09) | matrika | 1765–1784 |  |  | 8 (N 5 O 3) |
 | [Velhartice 17](https://www.portafontium.eu/register/soap-pn/velhartice-17) | matrika |  |  |  | 1 (N 1) |
 | [Velhartice 21](https://www.portafontium.eu/register/soap-pn/velhartice-21) | matrika |  |  |  | 3 (N 3) |
 | [Velký Bor 01](https://www.portafontium.eu/register/soap-pn/velky-bor-01) | matrika | 1707–1754 | 226 | 32078 | 2065 (J 27 N 1919 O 115 Z 4) |
@@ -2196,7 +2204,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Sbírka matrik Východočeského kraje, sign.: 25-5 (poř.č. 1715), 1784-1808 – římskokatolická matrika ZEMŘELÝCH, Dobré (6.1784-4.1808), Hlinné (5.1784-5.1808), Kamenice (5.1784-4.1808), Lomy (8.1784-4.1808), Netřeba (12.1786-2.1807), Rovné (5.1784-3.1808), Dolní Spáleniště (9.1784-7.1807), Osečnice (5.1784-5.1808), Žákovec (4.1785-10.1806)](https://aron.vychodoceskearchivy.cz/apu/e6917004-eb15-47cb-a91a-0afc18fa79b4) | matrika | 1784–1808 |  |  | 26 (Z 26) |
 | [Sbírka matrik Východočeského kraje, sign.: 116-16 (poř.č. 8077), 1784-1841](https://aron.vychodoceskearchivy.cz/apu/e6a16a37-dc5b-4ecd-8d88-4e2a74b48e05) | matrika | 1784–1841 |  |  | 1 (Z 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 6797 , 7.1805-1905](https://aron.vychodoceskearchivy.cz/apu/e6ca2f72-a303-4c95-866a-68dfa8880914) | matrika | 1805–1905 |  |  | 4 (Z 4) |
-| [Sbírka matrik Východočeského kraje, sign.: 135-4 (poř.č. 9028), 1789-1824 – římskokatolická matrika NAROZENÝCH, římskokatolický index NAROZENÝCH, Bor + Probluz (11.1789-3.1824), Dolní Přím + Nový Přím (11.1789-3.1824), Horní Přím (12.1789-4.1824), Popovice (1790-4.1824), Střezetice (9.1789-3.1824), Stěžírky (10.1789-11.1824), Charbuzice (12.1789-6.1823)](https://aron.vychodoceskearchivy.cz/apu/e6d4f77f-b76e-4404-90e0-639128a48a3e) | matrika | 1789–1824 |  |  | 2 (N 2) |
+| [Sbírka matrik Východočeského kraje, sign.: 135-4 (poř.č. 9028), 1789-1824 – římskokatolická matrika NAROZENÝCH, římskokatolický index NAROZENÝCH, Bor + Probluz (11.1789-3.1824), Dolní Přím + Nový Přím (11.1789-3.1824), Horní Přím (12.1789-4.1824), Popovice (1790-4.1824), Střezetice (9.1789-3.1824), Stěžírky (10.1789-11.1824), Charbuzice (12.1789-6.1823)](https://aron.vychodoceskearchivy.cz/apu/e6d4f77f-b76e-4404-90e0-639128a48a3e) | matrika | 1789–1824 |  |  | 8 (N 8) |
 | [Sbírka matrik Východočeského kraje, sign.: 135-2 (poř.č. 9026), 1743-1781 – římskokatolická matrika NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, římskokatolický index NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, pouze N - Probluz (od 3.1743), Dolní Přím (7.1743-9.1781), Horní Přím, Charbuzice + Stěžírky (do 10.1781), Popovice (od 2.1743), Střezetice (2.1743-11.1781), farnost (Dolní Přím, Horní Pří](https://aron.vychodoceskearchivy.cz/apu/e723f4a7-343d-4954-b1fa-08eb33944130) | matrika | 1743–1781 |  |  | 3 (N 2 O 1) |
 | [Sbírka matrik Východočeského kraje, sign.: R 11-14 (poř.č. 13265), 1874-11.1910](https://aron.vychodoceskearchivy.cz/apu/e74b95a4-f8e3-4870-ab84-55c7a5d60ea8) | matrika | 1326–1910 |  |  | 2 (Z 2) |
 | [Sbírka matrik Východočeského kraje, sign.: 101-16 (poř.č. 7077), 1804-1882](https://aron.vychodoceskearchivy.cz/apu/e7614284-6cfb-4c3e-8156-12921431c597) | matrika | 1804–1882 |  |  | 2 (Z 2) |
@@ -2499,7 +2507,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kolín, židovská matrika Z 1847–1865 (NA HBMa inv. 835)](https://zayt.org/collections/jewish-registers-1784-1949/z-835) | matrika | 1847–1865 |  |  | 5 (J 2 Z 3) |
 | [Kolín, židovská matrika Z 1866–1915, 1917–1949, NA HBMa inv. 836](https://zayt.org/collections/jewish-registers-1784-1949/z-836) | matrika | 1866–1915 |  |  | 1 (Z 1) |
 
-## SOA Praha – eBadatelna (596)
+## SOA Praha – eBadatelna (603)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2583,9 +2591,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Slabce 02 (Hracholusky, Hřebečníky, Kostelík, Modřejovice, Slabce, Svinařov, Týřovice, Malý Újezd, …: N 1710–1731, O 1710–1731, Z 1710–1731)](https://ebadatelna.soapraha.cz/d/11980/) | matrika | 1710–1731 |  |  | 4 (N 1 O 3) |
 | [Slabce 01 (Hracholusky, Hřebečníky, Kostelík, Modřejovice, Slabce, Svinařov, Týřovice, Malý Újezd, …: N 1669–1710, O 1669–1710, Z 1669–1707)](https://ebadatelna.soapraha.cz/d/11981/) | matrika | 1669–1710 |  |  | 14 (N 9 O 3 Z 2) |
 | [Slivice 21 – Z 1802–1821](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/12082) | matrika |  |  |  | 5 (Z 5) |
+| [Slivice 04 (N 1737–1765, Z 1738–1765)](https://ebadatelna.soapraha.cz/d/12099/) | matrika | 1737–1765 |  |  | 1 (N 1) |
+| [Slivice 15 (O 1737–1786)](https://ebadatelna.soapraha.cz/d/12101/) | matrika | 1737–1786 |  |  | 3 (O 3) |
 | [Popovičky 06 (kniha VI), kniha narozených 1822–1842 s rejstříkem (Čenětice, Huntovice, Doubravice, Herink, Hlubočinka, Ovčáry aj.)](https://ebadatelna.soapraha.cz/d/12126/) | matrika | 1822–1842 |  |  | 1 (N 1) |
 | [Popovičky 09, kniha oddaných 1834–1873 po vsích (Čenětice, Huntovice, Nebřenice, Popovičky, Radějovice aj.), s rejstříkem](https://ebadatelna.soapraha.cz/d/12129/) | matrika | 1834–1873 |  |  | 1 (O 1) |
-| [Sluštice 10 – N 1785–1832, Z 1785–1838, O 1785–1850](https://ebadatelna.soapraha.cz/d/12201/) | matrika | 1785–1850 |  |  | 1 (N 1) |
+| [Sluštice 10 – N 1785–1832, Z 1785–1838, O 1785–1850](https://ebadatelna.soapraha.cz/d/12201/) | matrika | 1785–1850 |  |  | 3 (N 1 O 2) |
 | [Smečno 49, kniha zemřelých 1875–1898](https://ebadatelna.soapraha.cz/d/12219/) | matrika | 1875–1898 |  |  | 3 (Z 3) |
 | [Smečno 45, kniha oddaných 1850–1883 (Smečno s Muncifajem)](https://ebadatelna.soapraha.cz/d/12223/) | matrika | 1850–1883 |  |  | 1 (O 1) |
 | [Smečno 44, kniha narozených 1877–1897 (Smečno s Muncifajem)](https://ebadatelna.soapraha.cz/d/12224/) | matrika | 1877–1897 |  |  | 1 (N 1) |
@@ -2614,6 +2624,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Střezimíř 20, Z 1834–1892](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/12578) | matrika | 1834–1892 |  |  | 1 (Z 1) |
 | [Střezimíř 13, Z 1805–1833](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/12584) | matrika | 1805–1833 |  |  | 1 (Z 1) |
 | [Střezimíř 03, N 1760–1795](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/12595) | matrika | 1760–1795 |  |  | 4 (N 4) |
+| [Stříbrná Skalice 03 (N, O, Z 1778–1785)](https://ebadatelna.soapraha.cz/d/12607/) | matrika | 1778–1785 |  |  | 1 (N 1) |
+| [Stříbrná Skalice 01 (N, O, Z 1731–1759)](https://ebadatelna.soapraha.cz/d/12609/) | matrika | 1731–1759 |  |  | 1 (N 1) |
 | [Svárov 05, O 1784–1863 (s rejstříkem), Červený Újezd, Hájek](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/12654) | matrika | 1784–1863 |  |  | 1 (O 1) |
 | [Svárov 03, N 1784–1829 (s rejstříkem), Červený Újezd, Hájek](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/12656) | matrika | 1784–1829 |  |  | 2 (N 2) |
 | [Svaté Pole 01 (N 1785–1805)](https://ebadatelna.soapraha.cz/d/12689/) | matrika | 1785–1805 |  |  | 2 (N 2) |
@@ -2662,6 +2674,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Veleliby 03, O 1799–1860](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13541) | matrika | 1799–1860 |  |  | 1 (O 1) |
 | [Višňová 03 – N 1807–1821](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13635) | matrika | 1807–1821 |  |  | 1 (N 1) |
 | [Višňová 06 – N 1834–1846](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13638) | matrika | 1834–1846 |  |  | 1 (N 1) |
+| [Višňová 08 (N 1788–1799, O 1785–1821)](https://ebadatelna.soapraha.cz/d/13640/) | matrika | 1785–1821 |  |  | 3 (O 3) |
 | [Višňová 10 – O 1826–1850](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13642) | matrika | 1826–1850 |  |  | 1 (O 1) |
 | [Višňová 11 – O 1851–1863](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13643) | matrika | 1851–1863 |  |  | 1 (O 1) |
 | [Višňová 19 – N 1859–1892](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/13651) | matrika | 1859–1892 |  |  | 1 (N 1) |
@@ -2746,6 +2759,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Beroun 15, kniha narozených 1852–1861 (Beroun, Jarov)](https://ebadatelna.soapraha.cz/d/3917/) | matrika | 1852–1861 |  |  | 1 (N 1) |
 | [Beroun 18 (O 1758–1784)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/3919) | matrika | 1758–1784 |  |  | 2 (O 2) |
 | [Beroun 17 (O 1734–1757)](https://ebadatelna.soapraha.cz/d/3921/) | matrika |  |  |  | 1 (O 1) |
+| [Bohutín 01 (N 1784–1831)](https://ebadatelna.soapraha.cz/d/3991/) | matrika | 1784–1831 |  |  | 3 (N 3) |
 | [Bohutín 02 – N 1832–1846](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/3992) | matrika | 1832–1846 |  |  | 1 (N 1) |
 | [Bohdaneč, N 1778-1807](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4010) | matrika |  |  |  | 2 (N 2) |
 | [Bohdaneč 03, N 1807–1832](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4011) | matrika | 1807–1832 |  |  | 12 (N 12) |
@@ -2756,9 +2770,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Borek 17 (N 1882–1900)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4086) | matrika | 1882–1900 |  |  | 1 (N 1) |
 | [Borotice 03 (N 1734–1749, O, Z 1734–1757)](https://ebadatelna.soapraha.cz/d/4089/) | matrika | 1734–1757 |  |  | 4 (N 2 O 2) |
 | [Borotice 04 (N 1750–1757)](https://ebadatelna.soapraha.cz/d/4090/) | matrika | 1750–1757 |  |  | 2 (N 2) |
-| [Borotice 05 (N, O, Z 1758–1770)](https://ebadatelna.soapraha.cz/d/4091/) | matrika | 1758–1770 |  |  | 5 (N 3 O 2) |
-| [Borotice 07 (N 1821–1848)](https://ebadatelna.soapraha.cz/d/4093/) | matrika | 1821–1848 |  |  | 1 (N 1) |
-| [Borotice 08 (O 1771–1855)](https://ebadatelna.soapraha.cz/d/4094/) | matrika | 1771–1855 |  |  | 3 (O 3) |
+| [Borotice 05 (N, O, Z 1758–1770)](https://ebadatelna.soapraha.cz/d/4091/) | matrika | 1758–1770 |  |  | 6 (N 3 O 3) |
+| [Borotice 07 (N 1821–1848)](https://ebadatelna.soapraha.cz/d/4093/) | matrika | 1821–1848 |  |  | 3 (N 3) |
+| [Borotice 08 (O 1771–1855)](https://ebadatelna.soapraha.cz/d/4094/) | matrika | 1771–1855 |  |  | 5 (O 5) |
 | [Borotice 09 (Z 1771–1845)](https://ebadatelna.soapraha.cz/d/4095/) | matrika | 1771–1845 |  |  | 1 (Z 1) |
 | [Borotice 10 (Z 1846–1880)](https://ebadatelna.soapraha.cz/d/4096/) | matrika | 1846–1880 |  |  | 3 (Z 3) |
 | [Borotice 16 (N 1849–1875)](https://ebadatelna.soapraha.cz/d/4102/) | matrika | 1849–1875 |  |  | 3 (N 3) |
@@ -2826,7 +2840,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Dobrovice 46, O 1906–1931](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4992) | matrika | 1906–1931 |  |  | 1 (O 1) |
 | [Dobřichovice 02 – N 1704–1765](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5037) | matrika | 1704–1765 |  |  | 1 (N 1) |
 | [Dobřichovice 05 – Lety N/O/Z 1770–1799](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5040) | matrika | 1770–1799 |  |  | 1 (O 1) |
-| [Dolní Hbity 01 – N 1783–1821](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5123) | matrika | 1783–1821 |  |  | 1 (N 1) |
+| [Dolní Hbity 01 – N 1783–1821](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5123) | matrika | 1783–1821 |  |  | 4 (N 4) |
 | [Dolní Hbity 03 – N 1827–1843](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5125) | matrika | 1827–1843 |  |  | 1 (N 1) |
 | [Dolní Hbity 05 – O 1783–1839 (řazeno po obcích; Jelence sn. 26–34 a 78–79, Luhy sn. 56–68 a 92–93, Smolotely sn. 95–115)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5127) | matrika | 1783–1839 |  |  | 1 (O 1) |
 | [Dolní Hbity 16 – O 1871–1918](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5138) | matrika | 1871–1918 |  |  | 1 (O 1) |
@@ -2954,7 +2968,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Liteň 17 (O 1851–1868)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7929) | matrika | 1851–1868 |  |  | 1 (O 1) |
 | [Loukov 02 – N 1672–1703, O 1681–1703, Z 1686, 1700–1703](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/8090) | matrika | 1672–1703 |  |  | 4 (N 2 O 1 Z 1) |
 | [Loukov 03 – N 1701–1784, O 1701–1784, Z 1701–1784](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/8091) | matrika | 1701–1784 |  |  | 6 (N 1 O 1 Z 4) |
-| [Louňovice pod Blaníkem 03 (N/O/Z 1719–1770)](https://ebadatelna.soapraha.cz/d/8167/) | matrika | 1719–1770 |  |  | 2 (N 1 O 1) |
+| [Louňovice pod Blaníkem 02 (N, O, Z 1685–1719)](https://ebadatelna.soapraha.cz/d/8166/) | matrika | 1685–1719 |  |  | 2 (N 1 O 1) |
+| [Louňovice pod Blaníkem 03 (N/O/Z 1719–1770)](https://ebadatelna.soapraha.cz/d/8167/) | matrika | 1719–1770 |  |  | 4 (N 3 O 1) |
 | [Lužná 01 (Lužná: N 1784–1829)](https://ebadatelna.soapraha.cz/d/8223/) | matrika | 1784–1829 |  |  | 3 (N 3) |
 | [Lužná 02 (Lužná, Belšanka: N 1830–1870)](https://ebadatelna.soapraha.cz/d/8224/) | matrika | 1830–1870 |  |  | 2 (N 2) |
 | [Lužná 03 (Lužná: O 1784–1846)](https://ebadatelna.soapraha.cz/d/8225/) | matrika | 1784–1846 |  |  | 8 (O 8) |
@@ -4928,7 +4943,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [596](http://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=596&folium=258) | policejní přihlášky |  |  |  | 4 (S 4) |
 | [Konskripce pražského policejního ředitelství 1850–1914, karton 735 (Národní archiv, Policejní ředitelství Praha I)](https://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=735&folium=84) | policejní přihlášky |  |  |  | 4 (S 4) |
 
-## FamilySearch – digitalizované fondy českých archivů (279)
+## FamilySearch – digitalizované fondy českých archivů (283)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -5116,6 +5131,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Volenice, sňatky 1640–1701 (Marriages v. 14; SOA Třeboň, Volenice)](https://www.familysearch.org/search/film/005688275) | matrika | 1640–1701 |  |  | 42 (O 42) |
 | [Volenice, sňatky 1720–1784 (Marriages v. 15; SOA Třeboň, Volenice)](https://www.familysearch.org/search/film/005688277) | matrika | 1720–1784 |  |  | 35 (O 35) |
 | [Vrcholtovice, N, O, Z 1687–1717 (kniha 1) – snímky SOA Třeboň na FamilySearch, film DGS 005690577](https://www.familysearch.org/search/film/005690577) | matrika | 1687–1717 |  |  | 3 (N 2 O 1) |
+| [Vrcholtovice, Z 1816–1878 (kniha 15) – snímky SOA Třeboň na FamilySearch, film DGS 005690581](https://www.familysearch.org/search/film/005690581) | matrika | 1816–1878 |  |  | 2 (Z 2) |
 | [Vrcholtovice, N, O, Z 1717–1734 (kniha 2) – snímky SOA Třeboň na FamilySearch, film DGS 005690585](https://www.familysearch.org/search/film/005690585) | matrika | 1717–1734 |  |  | 3 (N 2 O 1) |
 | [Vrcholtovice, N, O, Z 1735–1768 (kniha 3) – snímky SOA Třeboň na FamilySearch, film DGS 005690586](https://www.familysearch.org/search/film/005690586) | matrika | 1735–1768 |  |  | 6 (N 5 O 1) |
 | [Vrcholtovice, N, O, Z 1769–1797 (kniha 4) – snímky SOA Třeboň na FamilySearch, film DGS 005690587](https://www.familysearch.org/search/film/005690587) | matrika | 1769–1797 |  |  | 2 (O 2) |
@@ -5126,26 +5142,29 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Sedlice, křty, sňatky a úmrtí 1695–1718 (Baptisms, marriages, burials v. 3; SOA Třeboň, Sedlice)](https://www.familysearch.org/search/film/005694126) | matrika | 1695–1718 |  |  | 107 (O 107) |
 | [Sedlice, křty, sňatky a úmrtí 1750–1770 (Baptisms, marriages, burials v. 5; SOA Třeboň, Sedlice)](https://www.familysearch.org/search/film/005694130) | matrika | 1750–1770 |  |  | 26 (O 26) |
 | [Záboří, sňatky 1741–1784 (v. 12; SOA Třeboň, Záboří)](https://www.familysearch.org/search/film/005694560) | matrika | 1741–1784 |  |  | 31 (O 31) |
-| [Milevsko, N 1831–1850 (kniha 11) – snímky SOA Třeboň na FamilySearch, film DGS 005695559](https://www.familysearch.org/search/film/005695559) | matrika | 1831–1850 |  |  | 1 (N 1) |
-| [Milevsko, O 1749–1784 (kniha 19) – snímky SOA Třeboň na FamilySearch, film DGS 005695572](https://www.familysearch.org/search/film/005695572) | matrika | 1749–1784 |  |  | 1 (O 1) |
+| [Milevsko, N 1831–1850 (kniha 11) – snímky SOA Třeboň na FamilySearch, film DGS 005695559](https://www.familysearch.org/search/film/005695559) | matrika | 1831–1850 |  |  | 3 (N 3) |
+| [Milevsko, O 1749–1784 (kniha 19) – snímky SOA Třeboň na FamilySearch, film DGS 005695572](https://www.familysearch.org/search/film/005695572) | matrika | 1749–1784 |  |  | 4 (O 4) |
 | [Milevsko, O 1784–1801 (kniha 20) – snímky SOA Třeboň na FamilySearch, film DGS 005695573](https://www.familysearch.org/search/film/005695573) | matrika | 1784–1801 |  |  | 1 (O 1) |
 | [Milevsko, Z 1784–1799 (kniha 28) – snímky SOA Třeboň na FamilySearch, film DGS 005695585](https://www.familysearch.org/search/film/005695585) | matrika | 1784–1799 |  |  | 6 (Z 6) |
-| [Milevsko, N, O, Z 1692–1735 (kniha 3) – snímky SOA Třeboň na FamilySearch, film DGS 005695589](https://www.familysearch.org/search/film/005695589) | matrika | 1692–1735 |  |  | 12 (N 8 O 2 Z 2) |
-| [Milevsko, Z 1814–1832 (kniha 32) – snímky SOA Třeboň na FamilySearch, film DGS 005695590](https://www.familysearch.org/search/film/005695590) | matrika | 1814–1832 |  |  | 2 (Z 2) |
+| [Milevsko, N, O, Z 1692–1735 (kniha 3) – snímky SOA Třeboň na FamilySearch, film DGS 005695589](https://www.familysearch.org/search/film/005695589) | matrika | 1692–1735 |  |  | 20 (N 14 O 4 Z 2) |
+| [Milevsko, Z 1814–1832 (kniha 32) – snímky SOA Třeboň na FamilySearch, film DGS 005695590](https://www.familysearch.org/search/film/005695590) | matrika | 1814–1832 |  |  | 3 (Z 3) |
 | [Milevsko, Z 1703–1714 (kniha 3a, konec knihy 3) – snímky SOA Třeboň na FamilySearch, film DGS 005695602](https://www.familysearch.org/search/film/005695602) | matrika | 1703–1714 |  |  | 1 (Z 1) |
-| [Milevsko, N, O, Z 1736–1764 (kniha 4) – snímky SOA Třeboň na FamilySearch, film DGS 005695605](https://www.familysearch.org/search/film/005695605) | matrika | 1736–1764 |  |  | 1 (O 1) |
-| [Milevsko, N 1746–1784 (kniha 5) – snímky SOA Třeboň na FamilySearch, film DGS 005695612](https://www.familysearch.org/search/film/005695612) | matrika | 1746–1784 |  |  | 6 (N 6) |
+| [Milevsko, N, O, Z 1736–1764 (kniha 4) – snímky SOA Třeboň na FamilySearch, film DGS 005695605](https://www.familysearch.org/search/film/005695605) | matrika | 1736–1764 |  |  | 8 (N 5 O 1 Z 2) |
+| [Milevsko, N 1746–1784 (kniha 5) – snímky SOA Třeboň na FamilySearch, film DGS 005695612](https://www.familysearch.org/search/film/005695612) | matrika | 1746–1784 |  |  | 10 (N 10) |
 | [Milevsko, N 1746–1784 (kniha 5a) – snímky SOA Třeboň na FamilySearch, film DGS 005695613](https://www.familysearch.org/search/film/005695613) | matrika | 1746–1784 |  |  | 1 (N 1) |
+| [Milevsko, N 1784–1794 (kniha 6) – snímky SOA Třeboň na FamilySearch, film DGS 005695614](https://www.familysearch.org/search/film/005695614) | matrika | 1784–1794 |  |  | 2 (N 2) |
 | [Milevsko, N 1795–1802 (kniha 7) – snímky SOA Třeboň na FamilySearch, film DGS 005695615](https://www.familysearch.org/search/film/005695615) | matrika | 1795–1802 |  |  | 2 (N 2) |
 | [Mirotice, křty, sňatky, pohřby 1727–1769 (v. 5; SOA Třeboň, Mirotice)](https://www.familysearch.org/search/film/005695638) | matrika | 1727–1769 |  |  | 26 (O 26) |
 | [Mirovice, křty, sňatky, pohřby 1646–1684 (Baptisms, marriages, burials v. 1; SOA Třeboň, Mirovice 1)](https://www.familysearch.org/search/film/005695646) | matrika | 1646–1684 |  |  | 170 (N 6 O 164) |
 | [Mirovice, křty, sňatky, pohřby 1708–1742 (Baptisms, marriages, burials v. 2; SOA Třeboň, Mirovice 2)](https://www.familysearch.org/search/catalog/film?dgs=005695647&cat=3041160&i=0) | matrika | 1708–1742 |  |  | 37 (N 24 O 4 Z 9) |
 | [Mirovice, křty, sňatky, pohřby 1743–1760 (v. 3; SOA Třeboň, Mirovice 3)](https://www.familysearch.org/search/catalog/film?dgs=005695648&cat=3041160&i=0) | matrika | 1743–1760 |  |  | 9 (O 5 Z 4) |
 | [Mirovice, křty 1751–1784 (Baptisms v. 4; SOA Třeboň, Mirovice 4)](https://www.familysearch.org/search/catalog/film?dgs=005695649&cat=3041160&i=0) | matrika | 1751–1784 |  |  | 15 (N 15) |
+| [Stachy, N 1798–1813 (kniha 2) – snímky SOA Třeboň na FamilySearch, film DGS 005695877](https://www.familysearch.org/search/film/005695877) | matrika | 1798–1813 |  |  | 1 (N 1) |
 | [Katovice, křty a sňatky 1688–1759 (Baptisms, marriages v. 4; SOA Třeboň, Katovice)](https://www.familysearch.org/search/film/005696132) | matrika | 1688–1759 |  |  | 71 (O 71) |
 | [Katovice, sňatky 11/1709–1759 a dodatky (Baptisms, marriages v. 4a; SOA Třeboň, Katovice)](https://www.familysearch.org/search/film/005696133) | matrika | 1709–1759 |  |  | 34 (O 34) |
 | [Kestřany, křty, sňatky a úmrtí 1739–1784 (Baptisms, marriages, burials v. 3; SOA Třeboň, Kestřany)](https://www.familysearch.org/search/film/005696152) | matrika | 1739–1784 |  |  | 31 (O 31) |
 | [Kostelec nad Vltavou, oddaní 1785–1828 (Marriages v. 5; SOA Třeboň, Kostelec nad Vltavou 5)](https://www.familysearch.org/search/catalog/olib:3041041) | matrika | 1785–1828 |  |  | 35 (O 35) |
+| [Stachy, O 1814–1865 (kniha 10) – snímky SOA Třeboň na FamilySearch, film DGS 005696255](https://www.familysearch.org/search/film/005696255) | matrika | 1814–1865 |  |  | 1 (O 1) |
 | [Mirovice, pohřby 1753–1781 (Burials v. 14; SOA Třeboň, Mirovice 14)](https://www.familysearch.org/search/catalog/film?dgs=005696335&cat=3041160&i=0) | matrika | 1753–1781 |  |  | 26 (Z 26) |
 | [Mirovice, pohřby 1784–1806 (Burials v. 16; SOA Třeboň, Mirovice 16)](https://www.familysearch.org/search/catalog/film?dgs=005696337&cat=3041160&i=0) | matrika | 1784–1806 |  |  | 1 (Z 1) |
 | [Strakonice, sňatky 1664–1704 (Marriages v. 20; SOA Třeboň, Strakonice)](https://www.familysearch.org/search/film/005696929) | matrika | 1664–1704 |  |  | 1 (O 1) |
