@@ -11,6 +11,10 @@ precteno_cele:
     typ: O
     cetl: chalda + claude-opus-5-6/medium 2026-12-28
     poznamka: svatby 1740 – 10. 2. 1784; na sn. 6 a 7 chybí utržený horní okraj listu
+  - snimky: "137–138, 142–145"
+    typ: O
+    cetl: chalda + claude-opus-5-6/medium 2026-12-28
+    poznamka: svatby 4. 5. 1784 – 1811 po obcích (Nová Huť, konec Příkosic, Veselá s Kamýkem, začátek Mýtě)
 import:
   prefix: "mirosov-05"
 ocr:
