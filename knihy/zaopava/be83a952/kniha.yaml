@@ -1,9 +1,21 @@
 archiv: "zaopava"
 kniha: "be83a952"
 nazev: "N, Z, O Klimkovice 1698–1716, inv. č. 277, sign. Bi VI 1"
+signatura: "Bi VI 1"
 druh: "matrika"
 farnost: "Klimkovice"
 roky: "1698–1716"
 url: "https://digi.archives.cz/da/permalink?xid=be83a952-f13c-102f-8255-0050568c0263"
-obsah: "snímek = pořadové číslo skenu v prohlížeči ZA Opava"
-poznamka: "jen vybrané zápisy, ne celá kniha"
+obsah: "N snímky 2–51, O snímky 51–68, Z snímky 69–88 (Klimkovice, Polanka, Svinov, Lagnov, Hýlov, Josefovice); snímek = pořadové číslo skenu v prohlížeči ZA Opava"
+pismo: "latina, latinka 17./18. st., tabulka a text"
+poznamka: "celá kniha přečtená; na snímku 1 je jen titulní list"
+precteno_cele:
+  - snimky: "2–51"
+    typ: N
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-28
+  - snimky: "51–68"
+    typ: O
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-28
+  - snimky: "69–88"
+    typ: Z
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-28
