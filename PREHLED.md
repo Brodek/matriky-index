@@ -1,10 +1,10 @@
 # Přehled indexu
 
-Stav k 27. 12. 2026 (generuje `python tools/prehled.py`).
+Stav k 28. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5630 knih** (matrika 5460, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5631 knih** (matrika 5461, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **34 632 stran** převedených strojově (PERO OCR), **6 862 515 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **393 906 zápisů přečtených očima**: narození 162026, sňatky 64663, úmrtí 122001, převody gruntů 1384, soupisy 5903, katastrální mapy 42, jiné 37887
+- **393 908 zápisů přečtených očima**: narození 162027, sňatky 64664, úmrtí 122001, převody gruntů 1384, soupisy 5903, katastrální mapy 42, jiné 37887
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3545,7 +3545,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [DEJ N7 O4 Z3 1800–1840 – fara Dejvice, Lysolaje](https://katalog.ahmp.cz/pragapublica/permalink?xid=FD11D92A50274F529AC18A0202EB7AD4) | matrika | 1800–1840 |  |  | 1 (N 1) |
 | [Praha Holešovice, kostel sv. Antonína, HOL O4, kniha oddaných 1908–1911](https://katalog.ahmp.cz/pragapublica/permalink?xid=FEB65928A8164A179838C257B63211E9) | matrika | 1908–1911 |  |  | 1 (O 1) |
 
-## Moravský zemský archiv – Acta Publica (1065)
+## Moravský zemský archiv – Acta Publica (1066)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -4404,6 +4404,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matrika, MZA Acta Publica detail 7594 (vybrané přečtené zápisy)](https://www.mza.cz/actapublica/matrika/detail/7594) | matrika | 1773–1773 |  |  | 1 (O 1) |
 | [Matrika, MZA Acta Publica detail 7597 (vybrané přečtené zápisy)](https://www.mza.cz/actapublica/matrika/detail/7597) | matrika | 1810–1810 |  |  | 1 (Z 1) |
 | [Matrika, MZA Acta Publica detail 7598 (vybrané přečtené zápisy)](https://www.mza.cz/actapublica/matrika/detail/7598) | matrika | 1839–1839 |  |  | 1 (Z 1) |
+| [O Kostelec (u Jihlavy) 1785–1865 (fara Kostelec, kniha 6628)](https://www.mza.cz/actapublica/matrika/detail/7600) | matrika | 1785–1865 |  |  | 1 (O 1) |
 | [Kostelní Myslová, kniha 6639, oddaní 1784–1860](https://www.mza.cz/actapublica/matrika/detail/7604) | matrika | 1784–1860 |  |  | 1 (O 1) |
 | [Kostelní Myslová, kniha 6642, zemřelí 1784–1860](https://www.mza.cz/actapublica/matrika/detail/7605) | matrika | 1784–1860 |  |  | 1 (Z 1) |
 | [Krasonice, kniha 6648, narození, oddaní a zemřelí 1657–1751](https://www.mza.cz/actapublica/matrika/detail/7609) | matrika | 1657–1751 |  |  | 1 (Z 1) |
@@ -4488,7 +4489,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z Tuřany 1865–1905, kniha č. 17742 (325 sn., po obcích; Chrlice str. 156–157 = sn. 80, str. 182 = sn. 93 (1877), str. 198–199 = sn. 101 (1884), str. 205 = sn. 104 (1886); Nenovice 1871 = sn. 209–210, ](https://www.mza.cz/actapublica/matrika/detail/8393) | matrika | 1774–1905 |  |  | 5 (Z 5) |
 | [N Brno-Žebětín 1784–1828, kniha č. 17757 (123 sn., dvoustrana = snímek, tištěné tabulky „Geburtsbuch von Schebetein“, bez rejstříku; sn. 56 = 1809, sn. 57 = 1810, sn. 58 = 1811, str. 93 = sn. 59 (III–](https://www.mza.cz/actapublica/matrika/detail/8402) | matrika | 1775–1828 |  |  | 1 (N 1) |
 | [E 67, kniha 12536, oddaní 1836–1913 (s rejstříkem)](https://www.mza.cz/actapublica/matrika/detail/841) | matrika | 1253–1913 |  |  | 1 (O 1) |
-| [N, O, Z Třešť 1767–1779 (fara Třešť, kniha 7013)](https://www.mza.cz/actapublica/matrika/detail/8473) | matrika | 1767–1779 |  |  | 1 (N 1) |
+| [N, O, Z Třešť 1767–1779 (fara Třešť, kniha 7013)](https://www.mza.cz/actapublica/matrika/detail/8473) | matrika | 1767–1779 |  |  | 2 (N 2) |
 | [N Třešť 1796–1806 (fara Třešť, kniha 7015)](https://www.mza.cz/actapublica/matrika/detail/8475) | matrika | 1796–1806 |  |  | 2 (N 2) |
 | [O Třešť 1780–1827 (fara Třešť, kniha 7029)](https://www.mza.cz/actapublica/matrika/detail/8483) | matrika | 1780–1827 |  |  | 1 (O 1) |
 | [O Třešť 1828–1858 (fara Třešť, kniha 7030)](https://www.mza.cz/actapublica/matrika/detail/8484) | matrika | 1828–1858 |  |  | 1 (O 1) |
@@ -5672,6 +5673,15 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
+
 ## soalitomerice (32)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -5708,12 +5718,3 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z 1795–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/14](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f10) | matrika | 1795–1837 |  |  | 3 (Z 3) |
 | [O 1785–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/9](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f1b) | matrika | 1785–1837 |  |  | 3 (O 3) |
 | [N 1795–1815, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/2](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f22) | matrika | 1795–1815 |  |  | 1 (N 1) |
-
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
