@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index matrik – index of Czech parish registers</title>
+<meta name="description" content="A free, volunteer-made index of entries read from Czech parish registers (matriky): baptisms, marriages and burials with a link to the scan. How to search it, a glossary of Czech terms, and how to contribute.">
+<style>
+:root {
+  --bg: #fbfaf7; --panel: #ffffff; --text: #1f2328; --muted: #646d76; --line: #e3e0d8; --accent: #8a4b16; --accent-bg: #f6ede3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191c; --panel: #1f2226; --text: #e6e3dd; --muted: #9aa1a8; --line: #33373c; --accent: #e3a066; --accent-bg: #2c241d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+header, main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 18px; }
+h1 { font-size: 24px; margin: 0 0 6px; }
+h1 a { color: inherit; text-decoration: none; }
+nav a { margin-right: 14px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+h2 { font-size: 21px; margin: 0 0 8px; }
+h3 { font-size: 17px; margin: 18px 0 4px; }
+p { margin: 8px 0; }
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin: 4px 0; }
+form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 4px; }
+input, select, button { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); }
+input[type="search"] { flex: 1 1 260px; }
+input[type="number"] { width: 7.5em; }
+input[type="checkbox"] { padding: 0; }
+button { background: var(--accent); border-color: var(--accent); color: var(--bg); cursor: pointer; }
+.small { font-size: 14px; }
+.muted { color: var(--muted); }
+.slovnik { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 28px; }
+dl { display: grid; grid-template-columns: minmax(110px, 45%) 1fr; gap: 3px 12px; margin: 4px 0 8px; font-size: 15px; }
+dl.sloupce { grid-template-columns: 8.5em 1fr; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="./" translate="no">Index matrik</a></h1>
+  <nav aria-label="Main menu"><a href="./#hledat/">Search</a> <a href="./#mapa">What has been read</a>
+    <a href="cist.html">Help with reading</a> <a href="./#statistiky">Statistics</a>
+    <a href="https://github.com/pe-pan/matriky-index/discussions">Discussions</a>
+    <a href="./" lang="cs" translate="no">Česky</a></nav>
+</header>
+<main>
+  <div class="panel">
+    <h2>An index of Czech parish registers, built by its readers</h2>
+    <p>Czech archives have put their parish registers (<i lang="cs" translate="no">matriky</i>) online as scans, mostly without
+      any index of names. Here volunteers share the baptisms, marriages and burials they have read, each with a link to the
+      scan in the archive, so that nobody has to read the same page twice. It is free and you need no account.</p>
+    <p><b data-pocet="zapisu"></b> entries from <b data-pocet="knih"></b> books have been read so far, and
+      <b data-pocet="ocr_knih"></b> books have a searchable machine-read text. That is still a small part of all registers:
+      if your family is not here, it may simply not have been read yet.</p>
+    <form id="hledani">
+      <input type="search" id="q" placeholder="Surname, or surname and village" aria-label="Surname, or surname and village">
+      <select id="typ" aria-label="Type of entry"><option value="">all types</option><option value="N">baptisms, births</option>
+        <option value="O">marriages</option><option value="Z">burials, deaths</option></select>
+      <input type="number" id="od" placeholder="from year" aria-label="From year">
+      <input type="number" id="do" placeholder="to year" aria-label="To year">
+      <label class="small"><input type="checkbox" id="fuzzy"> also similar spellings</label>
+      <button>Search</button>
+    </form>
+    <p class="small muted">The results open on the Czech site. Your browser can translate it (in Chrome: right-click, then
+      “Translate to English”); surnames, places and word-for-word transcriptions stay in the original.</p>
+  </div>
+
+  <div class="panel">
+    <h2>How to search</h2>
+    <ul>
+      <li><b>You can leave out the accents:</b> Dvorak finds Dvořák.</li>
+      <li><b>The beginning of the name is enough:</b> Novák also finds Nováková. Women’s surnames usually end in -ová, in older
+        records also -owa, -in or -ka.</li>
+      <li><b>Tick “also similar spellings”</b> for names spelled the old or the German way (Swoboda, Dworzak) or one letter off.
+        The names it found are listed above the results and you can untick those that do not belong.</li>
+      <li><b>Given names</b> may be Czech, Latin or German: Jan, Joannes and Johann are the same name, and so are Václav,
+        Wenceslaus and Wenzel.</li>
+      <li><b>Add the village</b> to narrow the results down. Many villages share a name, so check the district as well.</li>
+      <li><b>Machine-read text</b> is not part of this search. You search it on the page of each book, under
+        <i lang="cs" translate="no">Strojový text</i>; it is uncorrected, so try several spellings.</li>
+      <li><b>Always check the scan.</b> Nearly all entries were read by AI language models that volunteers ran on the scans. Each
+        entry says who read it and how certain the reading is; <b>[?]</b> marks a doubtful word and <b>[…]</b> an illegible one.</li>
+    </ul>
+    <h3>Columns of the results</h3>
+    <dl class="sloupce">
+      <dt lang="cs" translate="no">kniha</dt><dd>book (register)</dd>
+      <dt lang="cs" translate="no">snímek</dt><dd>number of the scan in the archive; L = left page, R = right page</dd>
+      <dt lang="cs" translate="no">datum, typ</dt><dd>date and type: N = birth or baptism, O = marriage, Z = death or burial</dd>
+      <dt lang="cs" translate="no">obec</dt><dd>village or town, often with the house number</dd>
+      <dt lang="cs" translate="no">osoby, ostatní</dt><dd>persons; other details such as godparents, witnesses, age or cause of death</dd>
+      <dt lang="cs" translate="no">jistota</dt><dd>certainty: <span lang="cs" translate="no">vysoká</span> = high,
+        <span lang="cs" translate="no">střední</span> = medium, <span lang="cs" translate="no">nízká</span> = low</dd>
+    </dl>
+  </div>
+
+  <div class="panel">
+    <h2>Glossary</h2>
+    <p>The words you will meet most often in the entries.</p>
+    <div class="slovnik">
+      <section><h3>Baptisms</h3><dl>
+        <dt lang="cs" translate="no">dítě</dt><dd>child</dd>
+        <dt lang="cs" translate="no">otec, matka</dt><dd>father, mother</dd>
+        <dt lang="cs" translate="no">syn, dcera</dt><dd>son, daughter</dd>
+        <dt lang="cs" translate="no">rozená, roz.</dt><dd>née (maiden name)</dd>
+        <dt lang="cs" translate="no">kmotr, kmotra</dt><dd>godfather, godmother</dd>
+        <dt lang="cs" translate="no">levans</dt><dd>godparent holding the child (Latin)</dd>
+        <dt lang="cs" translate="no">křtil</dt><dd>baptised by</dd>
+        <dt lang="cs" translate="no">bába</dt><dd>midwife</dd>
+        <dt lang="cs" translate="no">nemanželské</dt><dd>born out of wedlock</dd>
+      </dl></section>
+      <section><h3>Marriages</h3><dl>
+        <dt lang="cs" translate="no">ženich, nevěsta</dt><dd>groom, bride</dd>
+        <dt lang="cs" translate="no">svobodný, svobodná</dt><dd>single (man, woman)</dd>
+        <dt lang="cs" translate="no">mládenec, panna</dt><dd>bachelor, maiden</dd>
+        <dt lang="cs" translate="no">vdovec, vdova</dt><dd>widower, widow</dd>
+        <dt lang="cs" translate="no">svědek, svědci</dt><dd>witness, witnesses</dd>
+        <dt lang="cs" translate="no">družba, družička</dt><dd>best man, bridesmaid</dd>
+        <dt lang="cs" translate="no">ohlášky</dt><dd>banns</dd>
+        <dt lang="cs" translate="no">oddal, oddával</dt><dd>married by</dd>
+      </dl></section>
+      <section><h3>Burials</h3><dl>
+        <dt lang="cs" translate="no">zemřelý, zemřelá</dt><dd>deceased (man, woman)</dd>
+        <dt lang="cs" translate="no">manžel, manželka</dt><dd>husband, wife</dd>
+        <dt lang="cs" translate="no">věk</dt><dd>age (<span lang="cs" translate="no">let</span> = years,
+          <span lang="cs" translate="no">měsíců</span> = months, <span lang="cs" translate="no">dní</span> = days)</dd>
+        <dt lang="cs" translate="no">příčina, nemoc</dt><dd>cause of death, illness</dd>
+        <dt lang="cs" translate="no">psotník</dt><dd>convulsions (of infants)</dd>
+        <dt lang="cs" translate="no">souchotiny</dt><dd>consumption, tuberculosis</dd>
+        <dt lang="cs" translate="no">zaopatřen</dt><dd>given the last rites</dd>
+        <dt lang="cs" translate="no">pohřbil, hřbitov</dt><dd>buried by, cemetery</dd>
+        <dt>†</dt><dd>already deceased</dd>
+      </dl></section>
+      <section><h3>People and places</h3><dl>
+        <dt lang="cs" translate="no">sedlák</dt><dd>farmer with a full farm</dd>
+        <dt lang="cs" translate="no">chalupník, zahradník</dt><dd>smallholder</dd>
+        <dt lang="cs" translate="no">domkář</dt><dd>cottager with little or no land</dd>
+        <dt lang="cs" translate="no">podruh</dt><dd>lodger, usually a farm labourer (Latin <span translate="no">inquilinus</span>)</dd>
+        <dt lang="cs" translate="no">nádeník</dt><dd>day labourer</dd>
+        <dt lang="cs" translate="no">měšťan</dt><dd>burgher, townsman</dd>
+        <dt lang="cs" translate="no">rychtář</dt><dd>village reeve</dd>
+        <dt lang="cs" translate="no">mlynář, kovář</dt><dd>miller, blacksmith</dd>
+        <dt lang="cs" translate="no">krejčí, švec, tkadlec</dt><dd>tailor, shoemaker, weaver</dd>
+        <dt lang="cs" translate="no">panství, poddaný</dt><dd>estate, subject (serf) of an estate</dd>
+        <dt lang="cs" translate="no">čp., č.</dt><dd>house number</dd>
+      </dl></section>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>What has been read</h2>
+    <p>The <a href="./#mapa">map</a> shows where the entries come from and the <a href="./#knihy">list of books</a> is sorted by
+      region and archive. The <a href="./#statistiky">statistics</a> show, among other things, when people married, how long they
+      lived and what they named their children.</p>
+    <h3>Nothing about your village?</h3>
+    <ul>
+      <li>Found an entry on a scan but cannot read it? <a href="cist.html#prosba">Ask for it to be read</a>. You need to know
+        the book and the number of the scan.</li>
+      <li>Want a whole book read? <a href="cist.html#kniha-prosba">Request it</a>. Volunteers choose what to read partly by
+        these requests, but nobody can promise a date.</li>
+    </ul>
+    <p>You can leave an e-mail address with both and you will hear when the reading is done. The forms are in Czech; you can fill
+      them in in English.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Share what you have read</h2>
+    <p>Have you read entries for your own family tree? Please share them, including those that do not concern your family. They
+      appear in the index under your name, usually within a few days, and are published under the
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> licence.</p>
+    <ul>
+      <li><b>Without an account:</b> fill in the <a href="cist.html#zapis">form on this site</a>, up to 50 entries at a time.</li>
+      <li><b>With a GitHub account:</b> paste a whole table, for example from Excel, into the
+        <a href="https://github.com/pe-pan/matriky-index/issues/new?template=nove-cteni.yml">“<span lang="cs" translate="no">Nové
+        čtení</span>” (new reading) form</a>.</li>
+    </ul>
+    <p>For each entry we need the link to the book in the archive (or on FamilySearch), the number of the scan, the date, the type,
+      the village and the persons with their roles. The word-for-word text of the entry is very welcome. Mark what you are not
+      sure of with [?].</p>
+    <p>You can also <a href="cist.html">transcribe about 70 lines</a> written by one scribe. The computer learns the handwriting
+      from them and then reads the rest of the book.</p>
+    <h3>Questions</h3>
+    <p>Ask in the <a href="https://github.com/pe-pan/matriky-index/discussions">discussions</a> on GitHub, in English if you like.</p>
+  </div>
+</main>
+<script>
+"use strict";
+// Počty vkládá tools/web.py (uvod).
+const UVOD = /*UVOD*/{};
+document.querySelectorAll("[data-pocet]").forEach(b => { b.textContent = Number(UVOD[b.dataset.pocet] || 0).toLocaleString("en-GB"); });
+// Adresa hledání má stejný tvar jako na české stránce (index.html, search).
+document.getElementById("hledani").onsubmit = e => {
+  e.preventDefault();
+  const p = new URLSearchParams();
+  for (const id of ["typ", "od", "do"]) { const v = document.getElementById(id).value; if (v) p.set(id, v); }
+  if (document.getElementById("fuzzy").checked) p.set("fuzzy", "1");
+  location.href = "./#hledat/" + encodeURIComponent(document.getElementById("q").value.trim()) + (p.toString() ? "?" + p : "");
+};
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Index matrik</title>
+<title translate="no">Index matrik</title>
 <style>
 :root {
   --bg: #fbfaf7; --panel: #ffffff; --text: #1f2328; --muted: #646d76; --line: #e3e0d8; --accent: #8a4b16;
@@ -163,13 +163,14 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 </head>
 <body>
 <header>
-  <h1><a href="./">Index matrik</a></h1>
+  <h1><a href="./" translate="no">Index matrik</a></h1>
   <!-- Stejné menu má cist.html. -->
   <nav class="menu" aria-label="Hlavní nabídka"><a href="./#hledat/">Hledat</a> <a href="./#mapa">Co je přečtené</a>
     <a href="cist.html">Pomoci číst</a>
     <a href="cist.html#zapis">Poslat čtení</a>
     <a href="./#jak">Jak to funguje</a> <a href="./#statistiky">Statistiky</a>
-    <a href="https://github.com/pe-pan/matriky-index/discussions">Diskuze</a></nav>
+    <a href="https://github.com/pe-pan/matriky-index/discussions">Diskuze</a>
+    <a href="en.html" lang="en" translate="no">English</a></nav>
 </header>
 <main id="app"><div class="panel">Načítám data…</div></main>
 <script>
@@ -184,6 +185,8 @@ const PRECTENO = new Array(UVOD.zapisu || 0);
 const app = document.getElementById("app");
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Jméno, obec nebo doslovný text: překladač prohlížeče by z Černého udělal Black. Popisy a role se překládat mají.
+const jm = s => `<span translate="no">${esc(s)}</span>`;
 const norm = s => String(s ?? "").replace(/[ſʃ]/g, "s").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const num = n => Number(n).toLocaleString("cs-CZ");
 const MIL_RADKU = num(Math.round(UVOD.ocr_radku / 1e5) / 10);
@@ -334,7 +337,9 @@ function highlight(text, query) {
   // NFD normalization of composed Czech letters keeps the length, so positions map back to the original text
   let out = "", pos = 0;
   for (const [a, b] of marks) { if (a < pos) continue; out += esc(text.slice(pos, a)) + "<mark>" + esc(text.slice(a, b)) + "</mark>"; pos = b; }
-  return out + esc(text.slice(pos));
+  // Zvýraznění vytrhne slovo z věty a překladač by ho přeložil samotné, proto se celé slovo nepřekládá; mezery kolem
+  // patří k němu, jinak je překladač spolkne.
+  return (out + esc(text.slice(pos))).replace(/ ?(?:[\p{L}\p{N}]*<mark>[^<]*<\/mark>)+[\p{L}\p{N}]* ?/gu, `<span translate="no">$&</span>`);
 }
 
 // Indexy knihy jinde (kniha.yaml `indexovano`): kde, typy, roky, celá nebo část, s odkazem.
@@ -380,13 +385,13 @@ function entryRows(rows, query, showBook) {
     const [b, snimek, datum, typ, obec, osoby, ostatni, jistota, cetl, odkaz] = g[0];
     const kniha = KNIHY[b];
     const vyk = vykladyFor(b, snimek, datum).map(v =>
-      `<div class="vyklad">Výklad: <b>${esc(v[3])}</b> – zapsáno „${esc(v[4])}“, správně <b>${esc(v[5])}</b> (${esc(v[8])}; ${esc(v[7])})<br><span class="muted">doklady: ${esc(v[6])}</span></div>`).join("");
+      `<div class="vyklad">Výklad: <b>${jm(v[3])}</b> – zapsáno „${jm(v[4])}“, správně <b>${jm(v[5])}</b> (${esc(v[8])}; ${esc(v[7])})<br><span class="muted">doklady: ${esc(v[6])}</span></div>`).join("");
     const older = g.slice(1).map(o => `<div class="old">${esc(o[4])} · ${highlight(o[5], query)}<br>${highlight(o[6], query)}<br><i>${esc(o[7])}, ${esc(o[8])}</i></div>`).join("");
     const verze = older ? `<details class="verze"><summary>další čtení téhož zápisu (${g.length - 1})</summary>${older}</details>` : "";
-    return `<tr>${showBook ? `<td><a href="#kniha/${esc(kniha.id)}">${esc(kniha.nazev)}</a><div class="small muted">${esc(kniha.archiv_nazev)}</div></td>` : ""}
-      <td>${linkSnimek(kniha, snimek)}</td><td>${esc(datum)}</td><td class="typ" title="${esc(TYP[typ] || typ)}">${esc(typ)}</td>
-      <td>${highlight(obec, query)}</td><td class="osoby">${highlight(osoby, query)}${vyk}</td>
-      <td class="ostatni">${highlight(ostatni, query)}${verze}</td><td class="small">${esc(jistota)}<br><span class="muted">${esc(cetl)}</span>${stavBadge(g[0])}</td></tr>`;
+    return `<tr>${showBook ? `<td><a href="#kniha/${esc(kniha.id)}">${jm(kniha.nazev)}</a><div class="small muted">${esc(kniha.archiv_nazev)}</div></td>` : ""}
+      <td>${linkSnimek(kniha, snimek)}</td><td>${esc(datum)}</td><td class="typ" translate="no" title="${esc(TYP[typ] || typ)}">${esc(typ)}</td>
+      <td translate="no">${highlight(obec, query)}</td><td class="osoby">${highlight(osoby, query)}${vyk}</td>
+      <td class="ostatni">${highlight(ostatni, query)}${verze}</td><td class="small">${esc(jistota)}<br><span class="muted">${jm(cetl)}</span>${stavBadge(g[0])}</td></tr>`;
   }).join("");
   return `<div class="tablewrap"><table>${head}${body}</table></div>`;
 }
@@ -562,7 +567,7 @@ function seznamKnih(cil) {
   const polozka = i => {
     const k = KNIHY[i];
     const meta = [k.farnost && k.farnost !== k.nazev ? k.farnost : "", k.roky].filter(Boolean).join(", ");
-    return `<li><a href="#kniha/${esc(k.id)}">${esc(k.nazev)}</a> ${meta ? `<span class="small muted">${esc(meta)}</span>` : ""}
+    return `<li><a href="#kniha/${esc(k.id)}">${jm(k.nazev)}</a> ${meta ? `<span class="small muted">${esc(meta)}</span>` : ""}
       ${k.precteno ? `<span class="badge">${num(k.precteno)} přečteno</span>` : ""}${k.ocr_stran ? `<span class="badge">OCR ${num(k.ocr_stran)} str.</span>` : ""}${k.vyklad ? `<span class="badge">výklady ${k.vyklad}</span>` : ""}${k.rozpory ? `<span class="badge rozpor">rozpory ${k.rozpory}</span>` : ""}${k.indexovano ? `<span class="badge" title="${esc((k.indexovano || []).map(j => j.kde).join(", "))}">indexováno jinde</span>` : ""}</li>`;
   };
   const archivyKnih = [];  // indexy knih archivu podle data-a
@@ -692,7 +697,7 @@ function search(query, opts) {
   const radekTvaru = (t, nadpis) => !t.length ? "" : `<div class="tvary">${nadpis}${t.slice(0, VIDET_SKUPIN).map(stitek).join("")}${
     t.length > VIDET_SKUPIN ? `<details><summary>další (${t.length - VIDET_SKUPIN})</summary>${t.slice(VIDET_SKUPIN).map(stitek).join("")}</details>` : ""}</div>`;
   const stitek = s => `<label title="${esc(s.slova.map(([x, n]) => `${x} (${num(n)})`).join(", "))}"><input type="checkbox" data-k="${esc(s.k)}" ${bez.has(s.k) ? "" : "checked"}>
-    ${esc(s.slova[0][0])}${s.slova.length > 1 ? ` <span class="muted">+${s.slova.length - 1}</span>` : ""} <span class="muted">(${num(s.n)})</span></label>`;
+    ${jm(s.slova[0][0])}${s.slova.length > 1 ? ` <span class="muted">+${s.slova.length - 1}</span>` : ""} <span class="muted">(${num(s.n)})</span></label>`;
   app.innerHTML = `
     <div class="panel">
       <form id="f" class="row">
@@ -781,7 +786,7 @@ async function book(id, tab, param) {
   app.innerHTML = `
     <div class="panel">
       <div class="small muted">${esc(k.oblast)} · ${esc(k.archiv_nazev)} · ${esc(k.druh)}</div>
-      <h2 style="margin:2px 0 4px">${esc(k.nazev)}</h2>
+      <h2 style="margin:2px 0 4px">${jm(k.nazev)}</h2>
       <div>${[k.farnost, k.roky, k.signatura ? "sign. " + k.signatura : ""].filter(Boolean).map(esc).join(" · ")}</div>
       ${k.indexovano ? `<p class="small">Indexováno jinde: ${jindeHtml(k)}</p>` : ""}
       ${k.obsah ? `<p class="small">${esc(k.obsah)}</p>` : ""}${k.poznamka ? `<p class="small muted">${esc(k.poznamka)}</p>` : ""}
@@ -836,13 +841,13 @@ async function book(id, tab, param) {
       const m = matcher(query, fuzzy);
       const hits = m ? ocr.filter(r => m(r.text)) : [];
       html = `<p>Ve strojovém textu knihy nalezeno <b>${num(hits.length)}</b> řádků${hits.length > 400 ? " (zobrazeno 400)" : ""}.</p><div class="ocr">` +
-        hits.slice(0, 400).map(r => `<div class="ln${r.text_ocr ? " fixed" : ""}"><span class="no"><a href="#kniha/${esc(k.id)}/ocr/${encodeURIComponent(r.soubor)}">${esc(r.snimek)}${esc(r.strana)}</a></span><span>${highlight(r.text, query)}</span></div>`).join("") + "</div>";
+        hits.slice(0, 400).map(r => `<div class="ln${r.text_ocr ? " fixed" : ""}"><span class="no"><a href="#kniha/${esc(k.id)}/ocr/${encodeURIComponent(r.soubor)}">${esc(r.snimek)}${esc(r.strana)}</a></span><span translate="no">${highlight(r.text, query)}</span></div>`).join("") + "</div>";
     } else {
       const lines = byPage.get(soubor) || [];
       const s = stranky.find(x => x.soubor === soubor);
       html = `<p class="small">Snímek ${linkSnimek(k, s ? s.snimek : "")} · soubor ${esc(soubor)} · ${lines.length} řádků. Text je strojový a nekontrolovaný;
         <span class="fixed" style="padding:0 4px">zeleně</span> řádky opravené člověkem (najetím myší se ukáže původní čtení).</p><div class="ocr">` +
-        lines.map(r => `<div class="ln${r.text_ocr ? " fixed" : ""}" ${r.text_ocr ? `title="OCR: ${esc(r.text_ocr)} – opravil ${esc(r.oprava)}"` : ""}><span class="no">${esc(r.strana)}${esc(r.radek)}</span><span>${esc(r.text)}</span>${odkazProsby(k, r)}</div>`).join("") + "</div>";
+        lines.map(r => `<div class="ln${r.text_ocr ? " fixed" : ""}" ${r.text_ocr ? `title="OCR: ${esc(r.text_ocr)} – opravil ${esc(r.oprava)}"` : ""}><span class="no">${esc(r.strana)}${esc(r.radek)}</span><span translate="no">${esc(r.text)}</span>${odkazProsby(k, r)}</div>`).join("") + "</div>";
     }
     document.getElementById("ocrview").innerHTML = html;
   };
@@ -942,7 +947,7 @@ async function mapa(param, cil = app) {
       zápisů. Zápis, jehož obec se nedá dohledat, leží u fary své knihy (čárkovaný okraj). Zápis s víc obcemi se počítá u každé z nich.</p>
       <form id="mf" class="row small" onsubmit="return false">
         <label>Barva <select id="mbarva"><option value="kdo">přispěvatel</option><option value="model">čím četl</option><option value="rok">rok zápisů</option></select></label>
-        <label>Přispěvatel <select id="mkdo"><option value="">všichni</option>${C.map((c, i) => `<option value="${i}">${esc(c)} (${num(celkem[i])})</option>`).join("")}</select></label>
+        <label>Přispěvatel <select id="mkdo"><option value="">všichni</option>${C.map((c, i) => `<option value="${i}" translate="no">${esc(c)} (${num(celkem[i])})</option>`).join("")}</select></label>
         <label>Typ <select id="mtyp"><option value="">všechny</option>${Object.entries(TYP).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
         <label>Příjmení <input type="search" id="mjmeno" placeholder="např. Novák, Svoboda"></label>
         <input type="number" id="mod" placeholder="od roku"><input type="number" id="mdo" placeholder="do roku">
@@ -997,9 +1002,9 @@ async function mapa(param, cil = app) {
     const radku = p.knihy.reduce((s, k) => s + k[3], 0), strana = Math.round(polomer(radku / 30) * 1.6);
     const doladeno = p.knihy.some(k => k[6]);
     L.marker([p.lat, p.lon], { icon: L.divIcon({ className: `pero-ico${doladeno ? " doladeno" : ""}`, iconSize: [strana, strana] }), keyboard: false })
-      .bindTooltip(`${esc(p.nazev)}: strojový text ${p.knihy.length === 1 ? "1 knihy" : p.knihy.length + " knih"}${doladeno ? ", i model doladěný na ruku písaře" : ""}`)
-      .bindPopup(`<b>${esc(p.nazev)}</b> <span class="muted">${esc(p.okres)}</span><div class="muted">Knihy se strojovým textem u fary:</div>
-        <table>${p.knihy.map(k => `<tr><td><a href="#kniha/${esc(k[0])}/ocr">${esc(k[1])}</a><div class="small muted">${esc(k[5] || "")}${k[6] ? " · doladěný na ruku" : ""}</div></td><td class="num">${num(k[2])} str.</td><td class="num">${num(k[4])} oprav</td></tr>`).join("")}</table>`)
+      .bindTooltip(`${jm(p.nazev)}: strojový text ${p.knihy.length === 1 ? "1 knihy" : p.knihy.length + " knih"}${doladeno ? ", i model doladěný na ruku písaře" : ""}`)
+      .bindPopup(`<b>${jm(p.nazev)}</b> <span class="muted">${jm(p.okres)}</span><div class="muted">Knihy se strojovým textem u fary:</div>
+        <table>${p.knihy.map(k => `<tr><td><a href="#kniha/${esc(k[0])}/ocr">${jm(k[1])}</a><div class="small muted">${esc(k[5] || "")}${k[6] ? " · doladěný na ruku" : ""}</div></td><td class="num">${num(k[2])} str.</td><td class="num">${num(k[4])} oprav</td></tr>`).join("")}</table>`)
       .addTo(vrstvaPero);
   }
 
@@ -1115,12 +1120,12 @@ async function mapa(param, cil = app) {
       L.circleMarker([b.lat, b.lon], {
         radius: x.kontext ? 3 : polomer(velikost), fillColor: barva, fillOpacity: x.kontext ? 0.35 : 0.85,
         color: cele ? text : barva === sedaSpravce ? prstenSpravce : prsten, weight: cele ? 1.2 : 1.5, dashArray: cele ? "3 3" : null,
-      }).bindTooltip(`${esc(b.nazev)}: ${num(x.n)} zápisů`)
-        .bindPopup(`<b>${esc(b.nazev)}</b> <span class="muted">${esc(b.okres)}</span>
-          ${cele ? `<div class="muted">Přibližně – u fary knihy. Obce v zápisech: ${esc(b.nazvy.join(", ") || "neuvedeny")}</div>`
+      }).bindTooltip(`${jm(b.nazev)}: ${num(x.n)} zápisů`)
+        .bindPopup(`<b>${jm(b.nazev)}</b> <span class="muted">${jm(b.okres)}</span>
+          ${cele ? `<div class="muted">Přibližně – u fary knihy. Obce v zápisech: ${b.nazvy.length ? jm(b.nazvy.join(", ")) : "neuvedeny"}</div>`
             : x.pribl ? `<div class="muted">Z toho ${num(x.pribl)} přibližně – obec zápisu se nedá dohledat, leží u fary knihy.</div>` : ""}
-          <div>${num(x.n)} zápisů${hledac ? ` se jménem „${esc(f.jmeno)}“` : ""}${x.rokOd ? `, ${x.rokOd}–${x.rokDo}` : ""}${x.rok ? ` (průměr ${x.rok})` : ""}</div>
-          <table>${kdo.slice(0, 6).map(([c, n]) => `<tr><td>${esc(C[c])}</td><td class="num">${num(n)}</td></tr>`).join("")}
+          <div>${num(x.n)} zápisů${hledac ? ` se jménem „${jm(f.jmeno)}“` : ""}${x.rokOd ? `, ${x.rokOd}–${x.rokDo}` : ""}${x.rok ? ` (průměr ${x.rok})` : ""}</div>
+          <table>${kdo.slice(0, 6).map(([c, n]) => `<tr><td>${jm(C[c])}</td><td class="num">${num(n)}</td></tr>`).join("")}
           ${kdo.length > 6 ? `<tr><td class="muted">další přispěvatelé (${kdo.length - 6})</td><td class="num">${num(kdo.slice(6).reduce((s, k) => s + k[1], 0))}</td></tr>` : ""}</table>
           <div class="muted">${M.map((m, i) => x.model[i] ? `${m} ${num(x.model[i])}` : "").filter(Boolean).join(" · ")}</div>
           <div class="muted">${[...x.typ].map(([t, n]) => `${TYP[t] || t} ${num(n)}`).join(" · ")}</div>
@@ -1144,7 +1149,7 @@ async function mapa(param, cil = app) {
     const tab = jeho.sort((a, b) => b.n - a.n).slice(0, 300);
     const sloupec = f.barva === "rok" ? "Rok" : f.barva === "model" ? "Převládá model" : vybrany !== null ? "Přispěvatel" : "Převládá (bez správce)";
     document.getElementById("mtab").innerHTML = `<table><thead><tr><th>Místo</th><th>Okres</th><th class="num">Zápisů</th><th>${sloupec}</th><th>Poloha</th></tr></thead><tbody>
-      ${tab.map(x => `<tr><td><a href="#misto/${x.idx}${poJmenu}">${esc(x.b.nazev)}</a></td><td>${esc(x.b.okres)}</td><td class="num">${num(x.n)}</td><td>${esc(x.popis)}</td><td>${x.pribl === x.n ? "přibližně" : x.pribl ? "obec, část přibližně" : "obec"}</td></tr>`).join("")}
+      ${tab.map(x => `<tr><td><a href="#misto/${x.idx}${poJmenu}">${jm(x.b.nazev)}</a></td><td>${jm(x.b.okres)}</td><td class="num">${num(x.n)}</td><td>${esc(x.popis)}</td><td>${x.pribl === x.n ? "přibližně" : x.pribl ? "obec, část přibližně" : "obec"}</td></tr>`).join("")}
       </tbody></table>${mista.length > tab.length ? `<p class="small muted">Prvních ${tab.length} míst podle počtu zápisů.</p>` : ""}`;
   }
   // Překreslení všech míst trvá desetiny sekundy: u textových polí až po chvíli bez psaní.
@@ -1172,10 +1177,10 @@ function misto(param) {
   const radky = hledac ? b.r.filter(i => hledac(textRadku(i))) : b.r, limit = MISTO_LIMIT;
   app.innerHTML = `
     <div class="panel"><a href="${esc(posledniMapa)}">← Mapa čtení</a>
-      <h2 style="margin:4px 0">${esc(b.nazev)} <span class="small muted">${esc(b.okres)}</span></h2>
-      ${b.pribl === b.r.length ? `<p class="small muted">Přibližná poloha: zápisy, jejichž obec se nedá dohledat, leží u fary knihy. Obce v zápisech: ${esc(b.nazvy.join(", ") || "neuvedeny")}</p>`
+      <h2 style="margin:4px 0">${jm(b.nazev)} <span class="small muted">${jm(b.okres)}</span></h2>
+      ${b.pribl === b.r.length ? `<p class="small muted">Přibližná poloha: zápisy, jejichž obec se nedá dohledat, leží u fary knihy. Obce v zápisech: ${b.nazvy.length ? jm(b.nazvy.join(", ")) : "neuvedeny"}</p>`
         : b.pribl ? `<p class="small muted">${num(b.pribl)} z ${num(b.r.length)} zápisů leží u fary knihy přibližně, protože jejich obec se nedá dohledat.</p>` : ""}
-      <p>${num(radky.length)} zápisů${jmeno ? ` se jménem „${esc(jmeno)}“` : ""}${radky.length > limit ? ` (zobrazeno prvních ${limit})` : ""}.</p></div>
+      <p>${num(radky.length)} zápisů${jmeno ? ` se jménem „${jm(jmeno)}“` : ""}${radky.length > limit ? ` (zobrazeno prvních ${limit})` : ""}.</p></div>
     <div class="panel">${entryRows(radky.slice(0, limit).map(i => PRECTENO[i]), jmeno.replace(/,/g, " "), true)}</div>`;
 }
 
@@ -1234,9 +1239,9 @@ function novinkyHtml(N) {
       <div class="stat"><b>${num(N.knih)}</b>knih, ve kterých se četlo</div>
       <div class="stat"><b>${num(N.lide.length)}</b>přispěvatelů${N.novi.length ? `, z toho ${num(N.novi.length)} poprvé` : ""}</div>
     </div>
-    ${lide.length ? `<h4>Kdo četl nejvíc</h4>${pruhy([...lide.map(([k, n]) => [esc(k), n, num(n)]),
+    ${lide.length ? `<h4>Kdo četl nejvíc</h4>${pruhy([...lide.map(([k, n]) => [jm(k), n, num(n)]),
       ...(zbytek ? [[`<span class="muted">dalších ${num(N.lide.length - 8)}</span>`, zbytek, num(zbytek)]] : [])], "--accent")}` : ""}
-    ${N.novi.length ? `<p class="small">Poprvé přispěli: <b>${N.novi.map(esc).join(", ")}</b>. Vítejte!</p>` : ""}
+    ${N.novi.length ? `<p class="small">Poprvé přispěli: <b>${jm(N.novi.join(", "))}</b>. Vítejte!</p>` : ""}
     <p class="small muted">Od ${esc(N.od)}, podle data čtení, které je u zápisu uvedené.</p>
     <details class="tabulky" id="naposledy"><summary>Naposledy přečtené zápisy</summary><div>Načítám…</div></details></div>`;
 }
@@ -1300,23 +1305,23 @@ function zapisyRikajiHtml(Z) {
     <div class="panel"><h3 style="margin-top:0">Jak se jmenovali</h3>
       <h4>Křestní jména dětí podle století</h4>
       <div class="grafy">${Z.krestni.stoleti.map(([s, n, j]) => `<div><h4>${s}. století <span class="small muted">(${num(n)} křtů)</span></h4>
-        ${pruhy(j.map(([k, x]) => [esc(k), x, procent(x, n)]), "--s1", Math.max(...Z.krestni.stoleti.map(k => 100 * k[2][0][1] / k[1])) * n / 100)}</div>`).join("")}</div>
+        ${pruhy(j.map(([k, x]) => [jm(k), x, procent(x, n)]), "--s1", Math.max(...Z.krestni.stoleti.map(k => 100 * k[2][0][1] / k[1])) * n / 100)}</div>`).join("")}</div>
       <p class="small muted">První jméno dítěte. České, latinské a německé tvary téhož jména jsou sečtené (Jan, Joannes i Johann).</p>
       <details class="small"><summary>Které tvary jsou sečtené</summary><ul>${Z.krestni.tvary.filter(x => x[1].length).map(([k, t]) =>
-        `<li><b>${esc(k)}</b>: ${t.map(esc).join(", ")}</li>`).join("")}</ul></details>
+        `<li><b>${jm(k)}</b>: ${jm(t.join(", "))}</li>`).join("")}</ul></details>
       <h4>Nejrozšířenější příjmení</h4>
       <div class="grafy">${[Z.prijmeni.slice(0, 10), Z.prijmeni.slice(10)].map(c => `<div>${pruhy(c.map(([k, n, o]) =>
-        [`<a href="#mapa?jmeno=${encodeURIComponent(k)}" title="Ukázat na mapě">${esc(k)}</a>`, o, `${sklonuj(o, "obec", "obce", "obcí")} <span class="muted small">(${num(n)})</span>`]), "--s2", Z.prijmeni[0]?.[2])}</div>`).join("")}</div>
+        [`<a href="#mapa?jmeno=${encodeURIComponent(k)}" title="Ukázat na mapě">${jm(k)}</a>`, o, `${sklonuj(o, "obec", "obce", "obcí")} <span class="muted small">(${num(n)})</span>`]), "--s2", Z.prijmeni[0]?.[2])}</div>`).join("")}</div>
       <p class="small muted">Otcové, ženiši a zemřelí muži; pořadí podle počtu obcí, v závorce zápisů. Různé pravopisy jednoho příjmení
         (Swoboda, Svoboda) jsou spolu pod tím nejčastějším. Příjmení otevře mapu; ta ukáže i příjmení, která jím jen začínají.</p></div>`;
 }
 function kdeHtml(Z, celkem) {
   const O = Z.okresy.map(([o, n]) => [o.replace("území Hlavního města Prahy", "Praha"), n]), malo = O.filter(x => x[1] && x[1] < 100), nic = O.filter(x => !x[1]);
-  const radek = ([o, n]) => [esc(o), n, num(n)], naMape = O.reduce((s, x) => s + x[1], 0), hodne = O.filter(x => x[1] >= 100);
+  const radek = ([o, n]) => [jm(o), n, num(n)], naMape = O.reduce((s, x) => s + x[1], 0), hodne = O.filter(x => x[1] >= 100);
   return `<div class="panel"><div class="grafy">
       <div><h3>Kde se čte</h3>${pruhy(hodne.slice(0, 12).map(radek), "--accent")}
         <details class="small"><summary>Dalších ${num(Math.max(0, hodne.length - 12))} okresů</summary>${pruhy(hodne.slice(12).map(radek), "--accent", hodne[0]?.[1])}</details>
-        <p class="small">${malo.length ? `Méně než 100 zápisů: ${malo.map(([o, n]) => `${esc(o)} (${n})`).join(", ")}. ` : ""}${nic.length ? `Zatím nic: <b>${nic.map(x => esc(x[0])).join(", ")}</b>.` : ""}</p>
+        <p class="small">${malo.length ? `Méně než 100 zápisů: ${malo.map(([o, n]) => `${jm(o)} (${n})`).join(", ")}. ` : ""}${nic.length ? `Zatím nic: <b>${jm(nic.map(x => x[0]).join(", "))}</b>.` : ""}</p>
         <p class="small muted">Podle okresu obce; počítá se ${procent(naMape, celkem)} zápisů, jejichž obec web najde na mapě.</p></div>
       <div><h3>Jak moc jsou knihy přečtené</h3>${pruhy(Z.hloubka.map(([k, n]) => [esc(k), n, sklonuj(n, "kniha", "knihy", "knih")]), "--accent")}
         <p class="small">Z většiny knih je tu jen pár zápisů, které někdo potřeboval pro svůj rodokmen.
@@ -1442,7 +1447,7 @@ async function statistiky() {
         <th class="num">doladěný PP-OCRv6</th><th class="num">startovní PP-OCRv6</th><th class="num">TužkaOCR</th>
         <th>jiná čtení</th><th class="num">náskok (body)</th></tr></thead><tbody>
       ${S.doladeni.map(r => `<tr class="${r.vysledek === "zapsáno" ? "" : "nevede"}" title="${esc(bublinaPokusu(r))}">
-        <td><a href="#kniha/${esc(r.kniha)}/ocr">${esc(r.nazev)}</a> <span class="muted">${esc(r.ruka)}</span></td>
+        <td><a href="#kniha/${esc(r.kniha)}/ocr">${jm(r.nazev)}</a> <span class="muted">${esc(r.ruka)}</span></td>
         <td>${esc(r.pismo)}</td><td class="num">${esc(r.trenink)} / ${esc(r.kontrola)}</td>
         <td class="num">${sModelem(r.doladeny, r)}</td><td class="num">${sModelem(r.startovni, r)}</td><td class="num">${cislo(r.tuzka)}</td>
         <td>${r.jina_cteni.map(([n, v]) => `${esc(n)}&nbsp;${esc(v)}`).join("<br>")}</td>
@@ -1450,7 +1455,7 @@ async function statistiky() {
       </tbody></table></div></details></div>
     <div class="panel"><div class="dve">
       <div><h3>Přispěvatelé</h3><p class="small muted">Děkujeme. Jméno, jak ho přispěvatel uvedl ve sloupci <code>cetl</code> nebo u přepsaných řádků.</p>
-        ${tab(["", "zápisů", "přepsaných řádků"], S.prispevatele.map(r => [r[0] === "pe-pan" ? "pe-pan (správce)" : esc(r[0]), r[1], r[2]]))}</div>
+        ${tab(["", "zápisů", "přepsaných řádků"], S.prispevatele.map(r => [r[0] === "pe-pan" ? "pe-pan (správce)" : jm(r[0]), r[1], r[2]]))}</div>
       <div><h3>Archivy</h3>${tab(["", "knih", "zápisů", "stran strojového textu"], S.archivy.map(r => [esc(r[0]), r[1], r[2], r[3]]))}
         <h3>Další</h3>${tab(["", ""], [["knih s přečtenými zápisy", S.knihy.s_zapisy], ["knih se strojovým textem", S.knihy.se_strojovym],
           ["knih s modelem doladěným na ruku", S.knihy.s_doladenym], ["knih indexovaných jinde", S.knihy.jinde], ["oprav strojového čtení", S.oprav],

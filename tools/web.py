@@ -2,7 +2,8 @@
 
     python tools/web.py [--out _site]
 
-Writes <out>/index.html (web/index.html with the numbers of its first screen filled in, see uvod), <out>/data/knihy.json
+Writes <out>/index.html and <out>/en.html (from web/, with the numbers of the first screen filled in, see uvod; en.html is
+the only page in English, an introduction and a glossary), <out>/data/knihy.json
 (one entry per book), <out>/data/precteno.json and <out>/data/vyklad.json (all eye-read entries and interpretations, rows
 referring to a book by its position in knihy.json), <out>/data/precteno/<n>.json (the same entries in parts of
 CAST_ZAPISU rows, which the page loads as it needs them), <out>/data/obce/<obec>.json (one village's eye-read entries and interpretations with their books, so a
@@ -830,7 +831,8 @@ def statistiky(knihy, precteno, vyklad):
 
 
 CAST_ZAPISU = 5000  # zápisů v jednom souboru data/precteno/<n>.json
-UVOD = "/*UVOD*/{}"  # místo ve web/index.html, kam se vloží data z uvod()
+STRANKY = ("index.html", "en.html")  # stránky ve web/ s místem pro data z uvod()
+UVOD = "/*UVOD*/{}"  # to místo
 
 
 def uvod(knihy, precteno, prispevatelu, verze):
@@ -845,9 +847,9 @@ def uvod(knihy, precteno, prispevatelu, verze):
 
 
 def stranka(html, data):
-    """web/index.html s daty z uvod(); „<“ v datech nesmí ukončit skript stránky."""
+    """Stránka z web/ s daty z uvod(); „<“ v datech nesmí ukončit skript stránky."""
     if html.count(UVOD) != 1:
-        raise ValueError(f"web/index.html musí mít právě jedno místo {UVOD}")
+        raise ValueError(f"stránka musí mít právě jedno místo {UVOD}")
     return html.replace(UVOD, json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
 
 
@@ -1000,9 +1002,9 @@ def main():
     stat, dnes = statistiky(knihy, precteno, vyklad), dt.date.today()
     zapisy_rikaji = statistiky_zapisu.souhrn(precteno, knihy, body["body"], set().union(*ruian.values()), dnes, SPRAVCE)
     dump("statistiky.json", {"datum": dnes.isoformat(), **stat, "zapisy_rikaji": zapisy_rikaji})
-    (out / "index.html").write_text(
-        stranka((REPO / "web" / "index.html").read_text(encoding="utf-8"),
-                uvod(knihy, precteno, len(stat["prispevatele"]), verze.hexdigest()[:12])), encoding="utf-8")
+    data = uvod(knihy, precteno, len(stat["prispevatele"]), verze.hexdigest()[:12])
+    for jmeno in STRANKY:
+        (out / jmeno).write_text(stranka((REPO / "web" / jmeno).read_text(encoding="utf-8"), data), encoding="utf-8")
     shutil.copytree(REPO / "knihy", out / "knihy", ignore=shutil.ignore_patterns("testy", "precteno.tsv"))
     (out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"{out}: {len(knihy)} knih, {len(precteno)} přečtených zápisů, {len(vyklad)} výkladů, {len(obce)} obcí")

@@ -106,19 +106,22 @@ textarea.doslovne { font-family: ui-monospace, Consolas, monospace; font-size: 1
 </head>
 <body>
 <header>
-  <h1><a href="./">Index matrik</a></h1>
+  <h1><a href="./" translate="no">Index matrik</a></h1>
   <!-- Stejné menu má index.html. -->
   <nav class="menu" aria-label="Hlavní nabídka"><a href="./#hledat/">Hledat</a> <a href="./#mapa">Co je přečtené</a>
     <a href="cist.html">Pomoci číst</a>
     <a href="cist.html#zapis">Poslat čtení</a>
     <a href="./#jak">Jak to funguje</a> <a href="./#statistiky">Statistiky</a>
-    <a href="https://github.com/pe-pan/matriky-index/discussions">Diskuze</a></nav>
+    <a href="https://github.com/pe-pan/matriky-index/discussions">Diskuze</a>
+    <a href="en.html" lang="en" translate="no">English</a></nav>
 </header>
 <main id="app"><div class="panel">Načítám…</div></main>
 <script>
 "use strict";
 const app = document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Jméno, obec nebo doslovný text: překladač prohlížeče by z Černého udělal Black. Popisy a role se překládat mají.
+const jm = s => `<span translate="no">${esc(s)}</span>`;
 const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const num = n => Number(n || 0).toLocaleString("cs-CZ");
 const pct = v => v == null || v === "" ? "–" : `${Number(v).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`;
@@ -225,7 +228,7 @@ function mojeKnihy() {
       else if (v && ["zapsáno", "bez tréninku", "nevede"].includes(v.stav)) stav = "přečteno, čeká na kontrolu správce";
       else if (v) stav = "přepis převzatý, čeká na trénink";
       if (o) stav = `<span class="stitek varovani">správce má dotaz nebo chce opravu</span> · <a href="#oprava/${esc(z.kniha)}/${esc(z.ruka)}">opravit přepis</a>`;
-      return `<li>${esc(nazevKnihy(k) || z.kniha)}, písař ${esc(z.ruka)}: ${stav}
+      return `<li>${jm(nazevKnihy(k) || z.kniha)}, písař ${esc(z.ruka)}: ${stav}
         · <a href="#vysledek/${esc(z.kniha)}/${esc(z.ruka)}">podrobnosti</a>${issue
           ? ` · <a href="${esc(issueUrl(issue))}" target="_blank" rel="noopener">issue #${esc(issue)} ↗</a>` : ""}</li>`;
     }
@@ -233,7 +236,7 @@ function mojeKnihy() {
     const text = k && k.precteno ? `<span class="stitek ok">přečtená</span>`
       : st === "pripraveno" ? `<span class="stitek ok">připravená</span> · <a href="#cist/${esc(z.kniha)}">číst</a>`
       : st === "ceka" ? "čeká, až ji správce připraví" : "připravuje se (zkuste to za pár hodin)";
-    return `<li>${esc(nazevKnihy(k) || z.kniha)}: ${text}</li>`;
+    return `<li>${jm(nazevKnihy(k) || z.kniha)}: ${text}</li>`;
   }).join("");
   return `<div class="panel"><h2>Moje knihy</h2><ul>${radky}</ul>
     <p class="small muted">Seznam si pamatuje jen tento prohlížeč.</p></div>${mojeZapisy()}${mojeProsby()}`;
@@ -292,10 +295,10 @@ function knihaHtml(k) {
   const akce = k.precteno ? `<a href="./#kniha/${esc(k.id)}/ocr">prohlédnout přečtený text</a>`
     : k.stav === "pripraveno" ? `<a class="tlacitko" href="#cist/${esc(k.id)}">Číst</a>`
     : k.stav ? "" : `<button data-chci="${esc(k.id)}">Chci číst tuto knihu</button>`;
-  return `<li><b>${esc(nazevKnihy(k))}</b> ${stavKnihy(k)}<br>
+  return `<li><b>${jm(nazevKnihy(k))}</b> ${stavKnihy(k)}<br>
     <div class="small">${pismoKnihy(k)}${spravce(k.id) && !k.precteno && !k.stav
       ? ` <span class="stitek">připraví správce, může trvat dny</span>` : ""}</div>
-    <span class="small muted">${esc(k.nazev)}</span>${vIndexu(k)}
+    <span class="small muted">${jm(k.nazev)}</span>${vIndexu(k)}
     ${k.obsah ? `<details class="small"><summary>co v knize je</summary>${esc(k.obsah)}</details>` : ""}
     <div class="small">${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">Prohlédnout knihu v archivu ↗</a>` : ""}</div>
     <div style="margin-top:6px">${akce}</div><div class="misto-zadosti"></div></li>`;
@@ -361,7 +364,7 @@ async function zadost(id, misto, tlacitko) {
   tlacitko.disabled = true;
   const k = kniha(id);
   misto.innerHTML = `<div class="zadost">
-    <p><b>Žádost o knihu ${esc(nazevKnihy(k))}</b></p>
+    <p><b>Žádost o knihu ${jm(nazevKnihy(k))}</b></p>
     ${k && k.nemecky ? `<div class="zprava chyba small">Tato kniha je podle popisu psaná německy. Německý kurent model,
       který se tu ladí (PP-OCRv6), čte hůř než PERO: váš přepis se do indexu uloží, ale čtení celé knihy nejspíš nevyjde.
       Lépe ho čte TrOCR, který se zatím ladí jen se skripty; váš přepis poslouží i jemu. Máte-li na
@@ -426,7 +429,7 @@ function cist(jen) {
       ${jen ? `<p><a href="#cist">Ukázat všechny připravené knihy</a></p>` : ""}</div>
     <div class="panel">${knihy.length ? knihy.map(id => {
       const k = kniha(id);
-      return `<h3>${esc(nazevKnihy(k) || id)}</h3><p class="small muted">${esc(k ? k.nazev : "")}
+      return `<h3>${jm(nazevKnihy(k) || id)}</h3><p class="small muted">${jm(k ? k.nazev : "")}
         ${k && k.url ? ` · <a href="${esc(k.url)}" target="_blank" rel="noopener">kniha v archivu ↗</a>` : ""}</p><ul>${
         ruce.filter(r => r.kniha === id).map(r => `<li style="margin:8px 0">Písař ${esc(r.ruka)}: v knize ${num(r.radku)} řádků
           (snímky ${esc(r.useky)}) <a class="tlacitko" href="#prepis/${esc(r.kniha)}/${esc(r.ruka)}">Číst</a></li>`).join("")}</ul>`;
@@ -464,7 +467,7 @@ async function prepis(id, ruka, oprava = false) {
     if (strana !== predchozi) {
       const n = F.napovedy[strana];
       hlava = `<h3>Snímek ${x.snimek}, ${x.strana === "L" ? "levá" : "pravá"} strana</h3>` + (n ? `<div class="napoveda"><b>Zápisy této strany,
-        které už někdo do indexu přečetl</b> (nápověda ke jménům; přepisujte podle obrázku):<br>${n.map(esc).join("<br>")}</div>` : "");
+        které už někdo do indexu přečetl</b> (nápověda ke jménům; přepisujte podle obrázku):<br>${n.map(jm).join("<br>")}</div>` : "");
       predchozi = strana;
     }
     const u = ulozeno[x.id] || {};
@@ -482,7 +485,7 @@ async function prepis(id, ruka, oprava = false) {
       <div class="snimek-misto"></div></div>`;
   }).join("");
   app.innerHTML = `
-    <div class="panel"><h2>${esc(nazevKnihy(k) || id)}, písař ${esc(ruka)}</h2>
+    <div class="panel"><h2>${jm(nazevKnihy(k) || id)}, písař ${esc(ruka)}</h2>
       ${oprava ? `<div class="zprava">Správce má k tomuto přepisu dotaz nebo chce opravu:
         <a href="${esc(issueUrl(r.issue))}" target="_blank" rel="noopener">přečtěte si, co píše ↗</a>. Upravte řádky
         a přepis odešlete znovu celý.</div>` : ""}
@@ -707,7 +710,7 @@ function rozdil(a, b) {
 
 async function vysledek(id, ruka) {
   const v = VYSLEDKY.find(x => x.kniha === id && x.ruka === ruka), k = kniha(id);
-  const titul = `<h2>${esc(nazevKnihy(k) || id)}, písař ${esc(ruka)}</h2>`;
+  const titul = `<h2>${jm(nazevKnihy(k) || id)}, písař ${esc(ruka)}</h2>`;
   if (!v) {
     app.innerHTML = `<div class="panel">${titul}<p>Přepis zatím index nepřevzal; obvykle to trvá pár minut, výjimečně déle.
       Zkuste to prosím později.</p><p><a href="#">Úvodní stránka</a></p></div>`;
@@ -741,9 +744,9 @@ async function vysledek(id, ruka) {
     document.getElementById("kontrolni").innerHTML = `<div class="panel"><h2>Jak čte kontrolní řádky</h2>
       <p class="small">Vaše čtení a čtení počítače pod sebou; <mark class="rozdil">zvýrazněné</mark> znaky počítač přečetl jinak než vy.</p>
       ${K.radky.map(x => `<div class="radek"><img class="vyrez" src="${x.img}" alt="kontrolní řádek"><div class="srovnani">
-        <div class="r"><span>vaše čtení</span><span>${esc(x.prepis)}</span></div>
-        <div class="r"><span>počítač po učení</span><span>${rozdil(x.prepis, x.model)}</span></div>
-        <div class="r"><span>počítač předtím</span><span>${rozdil(x.prepis, x.start)}</span></div></div></div>`).join("")}</div>`;
+        <div class="r"><span>vaše čtení</span><span translate="no">${esc(x.prepis)}</span></div>
+        <div class="r"><span>počítač po učení</span><span translate="no">${rozdil(x.prepis, x.model)}</span></div>
+        <div class="r"><span>počítač předtím</span><span translate="no">${rozdil(x.prepis, x.start)}</span></div></div></div>`).join("")}</div>`;
   } catch { /* bez kontrolních řádků zůstane jen souhrn */ }
 }
 
@@ -764,7 +767,7 @@ let VSECHNY = null;  // všechny knihy indexu (data/knihy.json), načtou se až 
 function vyberKnihy(el, vybrana, param = {}) {
   const kresli = () => {
     if (vybrana) {
-      el.innerHTML = `<p><b>${esc(vybrana.nazev)}</b><br><span class="small muted">${esc(vybrana.archiv_nazev)}${vybrana.roky ? ` · ${esc(vybrana.roky)}` : ""}${
+      el.innerHTML = `<p><b>${jm(vybrana.nazev)}</b><br><span class="small muted">${esc(vybrana.archiv_nazev)}${vybrana.roky ? ` · ${esc(vybrana.roky)}` : ""}${
         vybrana.signatura ? ` · sign. ${esc(vybrana.signatura)}` : ""}</span>
         ${vybrana.url ? ` · <a class="small" href="${esc(vybrana.url)}" target="_blank" rel="noopener">kniha v archivu ↗</a>` : ""}
         <button class="ghost" id="z-zmenit">Změnit</button></p>`;
@@ -781,7 +784,7 @@ function vyberKnihy(el, vybrana, param = {}) {
     document.getElementById("z-hledat").oninput = e => {
       const q = norm(e.target.value).trim();
       const n = q.length < 2 ? [] : VSECHNY.filter(k => norm(`${k.nazev} ${k.farnost} ${k.id} ${k.signatura || ""}`).includes(q)).slice(0, 8);
-      nalez.innerHTML = n.map(k => `<button data-id="${esc(k.id)}">${esc(k.nazev)}<br><span class="small muted">${esc(k.archiv_nazev)}${k.roky ? ` · ${esc(k.roky)}` : ""}</span></button>`).join("")
+      nalez.innerHTML = n.map(k => `<button data-id="${esc(k.id)}">${jm(k.nazev)}<br><span class="small muted">${esc(k.archiv_nazev)}${k.roky ? ` · ${esc(k.roky)}` : ""}</span></button>`).join("")
         || (q.length >= 2 ? `<p class="small">Nic nenalezeno. Zkuste jiný tvar jména, nebo knihu zadejte odkazem níže.</p>` : "");
     };
     nalez.onclick = e => { const b = e.target.closest("button[data-id]"); if (b) { vybrana = VSECHNY.find(k => k.id === b.dataset.id); kresli(); } };
@@ -917,8 +920,8 @@ async function formularZapisu(param) {
     if (!d.length) { el.innerHTML = `<p class="muted">Dávka je zatím prázdná. Zápisy, které přidáte, si pamatuje tento prohlížeč.</p>`; return; }
     el.innerHTML = `<h3 style="margin-top:0">Dávka k odeslání (${d.length})</h3><div style="overflow-x:auto"><table class="davka">
       <tr><th>kniha</th><th>snímek</th><th>datum</th><th>typ</th><th>obec</th><th>osoby</th><th></th></tr>
-      ${d.map((z, i) => `<tr><td>${esc(z.kniha || z.nazev)}</td><td>${esc(z.snimek)}</td><td>${esc(z.datum)}</td><td>${esc(z.typ)}</td>
-        <td>${esc(z.obec)}</td><td>${esc(z.osoby)}</td><td><button class="ghost" data-uprav="${i}">Upravit</button>
+      ${d.map((z, i) => `<tr><td>${jm(z.kniha || z.nazev)}</td><td>${esc(z.snimek)}</td><td>${esc(z.datum)}</td><td>${esc(z.typ)}</td>
+        <td>${jm(z.obec)}</td><td>${esc(z.osoby)}</td><td><button class="ghost" data-uprav="${i}">Upravit</button>
         <button class="ghost" data-smaz="${i}">Odebrat</button></td></tr>`).join("")}</table></div>
       <h3>Odeslat</h3>
       <div class="pole">
@@ -1072,7 +1075,7 @@ async function formularProsby(param) {
         <label>Kolikátý zápis shora (nepovinné)<input type="text" id="p-poradi" inputmode="numeric"></label>
         <label>Datum, pokud ho znáte<input type="text" id="p-datum" placeholder="1790-03-01"></label>
       </div>
-      ${zRadku ? `<p class="small">Řádek ${esc(param.radek)} strojového textu této strany${param.ocr ? `: <i>${esc(param.ocr)}</i>` : ""}</p>` : ""}
+      ${zRadku ? `<p class="small">Řádek ${esc(param.radek)} strojového textu této strany${param.ocr ? `: <i>${jm(param.ocr)}</i>` : ""}</p>` : ""}
       <div class="pole">
         <label>Typ zápisu<select id="p-typ">${Object.entries(TYPY_ZAPISU).map(([k, v]) => `<option value="${k}">${k} – ${v}</option>`).join("")}</select></label>
         <label>Rok zápisu (povinný)<input type="text" id="p-rok" inputmode="numeric" placeholder="1790"></label>
@@ -1209,7 +1212,7 @@ function seznamZadostiKnih() {
         s Claudem či se skripty (<a href="https://github.com/${esc(CONFIG.repo || "pe-pan/matriky-index")}/blob/main/CTENI-KNIHY.md">CTENI-KNIHY.md</a>).</p>
       <p><a class="tlacitko ghost" href="#kniha-prosba">Požádat o přečtení knihy</a></p></div>
     <div class="panel">${otevrene.length ? `<ul class="knihy">${otevrene.map(z => `<li>
-      <b>${esc(z.nazev || z.kniha || z.url)}</b> <span class="stitek">${z.pocet === 1 ? "žádá 1 člověk" : `žádá ${num(z.pocet)} lidí`}</span>
+      <b>${jm(z.nazev || z.kniha || z.url)}</b> <span class="stitek">${z.pocet === 1 ? "žádá 1 člověk" : `žádá ${num(z.pocet)} lidí`}</span>
       ${z.stav === "precteno" ? `<span class="stitek ok">má nové čtení</span>` : ""}
       ${z.useky && z.useky.length ? `<div class="small">${z.useky.map(usek).join("<br>")}</div>` : ""}
       <div class="small" style="margin-top:4px">${z.kniha ? `<a href="./#kniha/${esc(z.kniha)}">stránka knihy v indexu</a> · ` : ""}${/^https?:\/\//.test(z.odkaz || "")
@@ -1227,10 +1230,10 @@ function seznamProseb() {
         a pošlete ho tlačítkem „Přečíst“: uloží se do indexu a žadatel dostane zprávu.</p>
       <p><a class="tlacitko ghost" href="#prosba">Požádat o přečtení zápisu</a></p></div>
     <div class="panel">${otevrene.length ? `<ul class="knihy">${otevrene.map(p => `<li>
-      <b>${esc(p.nazev || p.kniha)}</b>, snímek ${esc(p.snimek)}${p.poradi ? `, ${esc(p.poradi)}. zápis shora` : ""}${p.radek ? `, řádek ${esc(p.radek)} strojového textu` : ""}
+      <b>${jm(p.nazev || p.kniha)}</b>, snímek ${esc(p.snimek)}${p.poradi ? `, ${esc(p.poradi)}. zápis shora` : ""}${p.radek ? `, řádek ${esc(p.radek)} strojového textu` : ""}
       ${p.stav === "precteno" ? `<span class="stitek ok">přečteno, potvrďte druhým čtením</span>` : ""}<br>
-      <span class="small">${esc(TYPY_ZAPISU[p.typ] || p.typ)}, ${esc(p.datum || p.rok)}${p.obec ? ` · ${esc(p.obec)}` : ""}${p.osoby ? ` · přečteno: ${esc(p.osoby)}` : ""}</span>
-      ${p.ocr ? `<div class="small muted">strojový text řádku: ${esc(p.ocr)}</div>` : ""}
+      <span class="small">${esc(TYPY_ZAPISU[p.typ] || p.typ)}, ${esc(p.datum || p.rok)}${p.obec ? ` · ${jm(p.obec)}` : ""}${p.osoby ? ` · přečteno: ${esc(p.osoby)}` : ""}</span>
+      ${p.ocr ? `<div class="small muted">strojový text řádku: ${jm(p.ocr)}</div>` : ""}
       ${p.poznamka ? `<div class="small">Poznámka žadatele: ${esc(p.poznamka)}</div>` : ""}
       <div style="margin-top:6px">${/^https?:\/\//.test(p.odkaz || "") ? `<a href="${esc(p.odkaz)}" target="_blank" rel="noopener">Otevřít v archivu ↗</a> ` : ""}
         <a class="tlacitko" href="${esc(zapisUrl(p))}">Přečíst</a>

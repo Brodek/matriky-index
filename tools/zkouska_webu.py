@@ -111,8 +111,17 @@ over(stranka.count("</script>") == 1 and json.loads(re.search(r"UVOD = (.*);</sc
 # Hledání na webu (web/index.html): přibližné tvary jména a sjednocení starých pravopisů, spuštěné v Node.
 html = (Path(__file__).resolve().parent.parent / "web" / "index.html").read_text(encoding="utf-8")
 over(html.count(web.UVOD) == 1, "web/index.html má jedno místo pro data úvodu")
+
+# Anglická stránka: čísla z úvodu, odkazy na adresy, které české stránky znají, a odkaz na ni v obou nabídkách.
+en, cist = ((Path(__file__).resolve().parent.parent / "web" / x).read_text(encoding="utf-8") for x in ("en.html", "cist.html"))
+over("en.html" in web.STRANKY and en.count(web.UVOD) == 1 and set(re.findall(r'data-pocet="(\w+)"', en)) <= set(u),
+     "web/en.html: čísla vkládá web.py z úvodu")
+adresy = re.findall(r'href="(\./|cist\.html)#([\w-]+)', en)
+nezname = [a for a in adresy if not re.search(rf'h === "{a[1]}"|h\.startsWith\("{a[1]}/"\)', html if a[0] == "./" else cist)]
+over(len(adresy) >= 8 and not nezname, f"web/en.html: odkazy vedou na známé adresy (neznámé: {nezname})")
+over(all('<a href="en.html" lang="en" translate="no">English</a>' in x for x in (html, cist)), "odkaz English je v obou nabídkách")
 kod = "\n".join(re.search(vzor, html, re.M | re.S)[0] for vzor in (
-    r"^const norm = .*?$", r"^function lev\(.*?^}$", r"^const STARE_PRAVOPISY = .*?^const prvniOk = .*?$",
+    r"^const esc = .*?$", r"^const norm = .*?$", r"^function highlight\(.*?^}$", r"^function lev\(.*?^}$", r"^const STARE_PRAVOPISY = .*?^const prvniOk = .*?$",
     r"^function podobne\(.*?^}$", r"^function matcher\(.*?^}$"))
 zkouska_js = kod + """
 const m = matcher("Kratochvíl", true), tvary = t => m.tvary(t).map(x => x[1]), kral = matcher("Král", true);
@@ -122,6 +131,7 @@ console.log(JSON.stringify({
   ano: ano.filter(x => !m(x)), ne: ne.filter(x => m(x)),
   presne: [matcher("Kratochvíl", false)("Kratochvil"), matcher("Kratochvíl", false)("Kratochwil")],
   stare: [matcher("Dvořák", true)("Dworzak"), matcher("Svoboda", true)("Swoboda"), matcher("Jan", true)("Bogan")],
+  zvyrazni: [highlight("otec Jan Králíček z Lhoty", "Král"), highlight("Jan & Anna", "Novák")],
   tvary: tvary("otec Kratochwil z Lhoty, kmotr Novák"),
   dve: [matcher("Novák Lhota", true)("Nowak z Lhoty"), matcher("Novák Lhota", true)("Nowak z Brodu")],
   skupiny: [...ano.map(x => m.skupina(0, x)), ...["Král", "Králová", "Kralowa", "Králík", "králová"].map(x => kral.skupina(0, x))],
@@ -146,6 +156,8 @@ over(v.get("ano") == [], f"přibližně najde staré tvary a koncovky jména (ne
 over(v.get("ne") == [], f"přibližně nenajde jiná jména (našlo: {v.get('ne')})")
 over(v.get("presne") == [True, False], "bez „přibližně“ jen přesně, bez ohledu na diakritiku")
 over(v.get("stare") == [True, True, False], "starý pravopis Dworzak a Swoboda; krátké Jan jen od začátku slova")
+over(v.get("zvyrazni") == ['otec Jan<span translate="no"> <mark>Král</mark>íček </span>z Lhoty', "Jan &amp; Anna"],
+     f"zvýrazněné slovo se celé i s mezerami nepřekládá ({v.get('zvyrazni')})")
 over(v.get("tvary") == ["Kratochwil"], "tvary: slovo textu, které se našlo")
 over(v.get("dve") == [True, False], "víc slov dotazu: musí se najít všechna")
 over(v.get("skupiny") == ["kratochvil"] * 7 + ["kral", "kral", "kral", "kralik", "_kral"],
