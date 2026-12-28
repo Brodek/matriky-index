@@ -165,7 +165,8 @@ def zapis(kniha, datum, typ, osoby, obec="Lhota", cetl="Jan Novák 2026-12-20"):
 
 
 zemreli = [zapis("k", "1750", "Z", f"zemřelý: Jan; věk {v}") for v in ("3 dny", "1 rok", "4 roky", "5 let", "61 let", "90 let", "101 let")]
-over([x for x in sz.veky(zemreli) if x[1]] == [[0, 1], [1, 2], [5, 1], [60, 1], [90, 2]], "věk: první rok zvlášť, pak skupiny po pěti letech")
+over([x for x in sz.veky(zemreli) if x[1]] == [[0, 1], [1, 1], [4, 1], [5, 1], [60, 1], [90, 2]],
+     "věk: do deseti let po roce, pak po desetiletích")
 svatby = [zapis("k", d, "O", "ženich: Jan Novák") for d in ("1750-02-01", "1750-02-10", "1750-11-05", "1750", "1750-13-01")]
 over(sz.mesice(svatby)["O"] == [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "měsíce: jen úplné datum s platným měsícem")
 

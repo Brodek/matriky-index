@@ -14,7 +14,7 @@ DATUM = re.compile(r"(1[4-9]\d\d)-(\d\d)")
 ROK = re.compile(r"(?<!\d)(1[4-9]\d\d)(?!\d)")
 CTENO = re.compile(r"\d{4}-\d{2}-\d{2}")
 
-VEKY = (0, 1, *range(5, 95, 5))  # dolní meze věkových skupin: první rok zvlášť, pak po pěti letech
+VEKY = (*range(10), *range(10, 100, 10))  # dolní meze věkových skupin: do deseti let po roce, pak po desetiletích
 JEDNOTKA = r"(let\w*|lét\w*|rok\w*|r\.|měs\w*|týd\w*|dn\w*|den)"
 POCET = r"(?:(?:asi|přibližně|cca|okolo|kolem|skoro|téměř)\s+)?(\d{1,3})?\s*(\d/\d+)?\s*" + JEDNOTKA
 # Věk za slovem věk nebo stáří kdekoli, bez něj jen jako celý údaj mezi středníky a čárkami: „4 dny“ uvnitř věty

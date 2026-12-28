@@ -68,7 +68,8 @@ ul.books li { padding: 3px 0; border-bottom: 1px dotted var(--line); }
 .pruh .plocha { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
 .pruh .plocha { white-space: nowrap; }
 .pruh i { flex: none; height: 14px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--barva, var(--accent)); }
-.pruh i.slabsi { opacity: .5; }
+.pruh.slabsi i { opacity: .5; }
+.pruh:not(.slabsi) + .pruh.slabsi { margin-top: 16px; }
 details.tabulky > summary { cursor: pointer; font-size: 17px; font-weight: 600; }
 .graf .osa { stroke: var(--line); stroke-width: 1; }
 th.num { text-align: right; }
@@ -1206,11 +1207,11 @@ function bublinyGrafu(el, bublina) {
     r.onmouseleave = () => { bub.hidden = true; };
   });
 }
-// Vodorovné pruhy: [popisek (HTML), hodnota, text za pruhem, třída pruhu]; délka je poměr k max a zbyde za ní místo na nejdelší text.
+// Vodorovné pruhy: [popisek (HTML), hodnota, text za pruhem, třída řádku]; délka je poměr k max a zbyde za ní místo na nejdelší text.
 function pruhy(radky, barva, max = Math.max(1, ...radky.map(r => r[1]))) {
   const text = 20 + 8 * Math.max(0, ...radky.map(r => r[2].replace(/<[^>]*>/g, "").length));
   return `<div style="--barva:var(${barva})">${radky.map(([popisek, x, t, trida]) =>
-    `<div class="pruh"><span>${popisek}</span><span class="plocha"><i class="${trida || ""}" style="width:calc((100% - ${text}px) * ${(x / max).toFixed(4)})"></i><span>${t}</span></span></div>`).join("")}</div>`;
+    `<div class="pruh ${trida || ""}"><span>${popisek}</span><span class="plocha"><i style="width:calc((100% - ${text}px) * ${(x / max).toFixed(4)})"></i><span>${t}</span></span></div>`).join("")}</div>`;
 }
 const procent = (x, z) => { const p = 100 * x / Math.max(1, z); return `${(p < 1 ? Math.round(p * 10) / 10 : Math.round(p)).toLocaleString("cs-CZ")} %`; };
 const MESICE = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
@@ -1231,19 +1232,11 @@ function novinkyHtml(N) {
     <p class="small muted">Od ${esc(N.od)}, podle data čtení, které je u zápisu uvedené.</p>
     <details class="tabulky" id="naposledy"><summary>Naposledy přečtené zápisy</summary><div>Načítám…</div></details></div>`;
 }
-// Věk zemřelých po 5 nebo 10 letech, první rok zvlášť; V = [[dolní mez skupiny, zemřelých]] po pěti letech. Skupiny,
-// které celé leží pod pátým rokem, jsou zvýrazněné.
-function vekyHtml(V, krok) {
-  const skupiny = new Map(), vn = V.reduce((s, x) => s + x[1], 0), posledni = V.at(-1)[0];
-  V.forEach(([od, n]) => {
-    const mez = od && Math.max(1, od - od % krok);
-    skupiny.set(mez, (skupiny.get(mez) || 0) + n);
-  });
-  const popis = od => !od ? "do 1 roku" : od === posledni ? `${od} a víc let` : od === 1 && krok === 5 ? "1–4 roky" : `${od}–${od - od % krok + krok - 1} let`;
-  return pruhy([...skupiny].map(([od, n]) => [popis(od), n, `${procent(n, vn)} <span class="muted small">(${num(n)})</span>`,
-    od && od - od % krok + krok > 5 ? "slabsi" : ""]), "--s5")
-    + (krok === 5 ? `<p class="small">Skupiny od 50, 60 a 70 let vyčnívají, protože písaři věk zaokrouhlovali: šedesátiletých je
-      v zápisech mnohem víc než jednašedesátiletých.</p>` : "");
+// Věk zemřelých: V = [[dolní mez skupiny, zemřelých]], do deseti let po roce, pak po desetiletích (odlišené pruhy).
+function vekyHtml(V) {
+  const vn = V.reduce((s, x) => s + x[1], 0), posledni = V.at(-1)[0];
+  const popis = od => !od ? "do 1 roku" : od < 10 ? sklonuj(od, "rok", "roky", "let") : od === posledni ? `${od} a víc let` : `${od}–${od + 9} let`;
+  return pruhy(V.map(([od, n]) => [popis(od), n, `${procent(n, vn)} <span class="muted small">(${num(n)})</span>`, od < 10 ? "" : "slabsi"]), "--s5");
 }
 // Souvislá řada let: rok, pro který je knih málo, má 0 % a 0 knih, aby osa zůstala rovnoměrná.
 function rokyUmrti(Z) {
@@ -1275,10 +1268,10 @@ function zapisyRikajiHtml(Z) {
         těch letech, na jeden rok jich je ${Math.min(...knih)} až ${Math.max(...knih)}; roky, pro které jich je méně, v grafu chybí.</p>
       <details class="small"><summary>Tabulka po letech</summary><div class="tablewrap"><table><thead><tr><th>rok</th><th class="num">% obvyklého počtu</th><th class="num">knih</th></tr></thead>
         <tbody>${Z.umrtnost.map(x => `<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td class="num">${x[2]}</td></tr>`).join("")}</tbody></table></div></details>` : ""}
-      <div class="row" style="margin-top:16px"><h3 style="margin:0">Kolik let bylo zemřelým</h3>
-        <span class="small" id="vek-krok">${[5, 10].map(k => `<label style="margin-right:12px"><input type="radio" name="vek-krok" value="${k}" ${k === 5 ? "checked" : ""}> po ${k} letech</label>`).join("")}</span></div>
-      <div id="g-veky">${vekyHtml(V, 5)}</div>
-      <p class="small">Z ${num(vn)} zemřelých s uvedeným věkem se ${procent(V[0][1] + V[1][1], vn)} nedožilo pěti let.</p></div>
+      <h3>Kolik let bylo zemřelým</h3>
+      ${vekyHtml(V)}
+      <p class="small">Horní řádky jsou po jednom roce, spodní po deseti letech, takže je mezi sebou srovnávat nejde. Z ${num(vn)} zemřelých
+        s uvedeným věkem se ${procent(soucet(V.filter(x => x[0] < 5).map(x => x[1])), vn)} nedožilo pěti let.</p></div>
     <div class="panel"><h3 style="margin-top:0">Jak se jmenovali</h3>
       <h4>Křestní jména dětí podle století</h4>
       <div class="grafy">${Z.krestni.map(([s, n, j]) => `<div><h4>${s}. století <span class="small muted">(${num(n)} křtů)</span></h4>
@@ -1313,7 +1306,6 @@ function poGrafech(Z) {
     const m = Z.mesice["NOZ"[j]], n = m.reduce((a, b) => a + b, 0);
     bublinyGrafu(g, i => `${MESICE[i]}: <b>${procent(m[i], n)}</b> (${num(m[i])} zápisů)`);
   });
-  document.getElementById("vek-krok").onchange = e => { document.getElementById("g-veky").innerHTML = vekyHtml(Z.veky, +e.target.value); };
   const u = document.querySelector("#g-umrtnost .graf"), roky = rokyUmrti(Z);
   if (u) bublinyGrafu(u, i => roky[i][2] ? `${roky[i][0]}: <b>${roky[i][1]} %</b> obvyklého počtu úmrtí (${roky[i][2]} knih)` : `${roky[i][0]}: málo knih`);
 }
