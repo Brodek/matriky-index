@@ -1,3 +1,5 @@
-snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
+snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
 424	1745-01-22	N		anno 1745, str. 841: Januarius 22. | Capellanus | Veronica | Bonaventura Kryžal, Anna | Joannes Koch, Barbara Scherin (?) | Hranicii:		střední	docek + claude-opus-5-5/medium 2026-12-15	
 314	1712-02-29	N		anno 1712, str. 622; únor: 29. | Idem | Franci: scum: | Georgio Reich, Mater: Rosalia | Dominus: Joanne Hoffman pro: tempore: Burggravio: hujate, Anna Schmaßka | Hranicii: mane		vysoká	docek + claude-opus-5-5/medium 2026-12-15	
+424	1745-01-22	N		Januarius 22.; Capellanus; Veronica; Bonaventura Krczal, Anna; Joannes Koch, Barbara Scherin; Hranitz	nové čtení ze zvětšeného snímku, zpřesňuje čtení z 2026-12-15	vysoká	docek + claude-opus-5-6/max 2026-12-24		Januarius 22.|Capellanus|Veronica|Bonaventura Krczal, Anna|Joannes Koch, Barbara Scherin|Hranitz
+314	1712-02-29	N		29.; Idem; Franciscu; Georgio Reich, M Rosalia; D Joanne Hoffman p t Burg: hujate, Anna Schmaßka[?]; Hran mane	nové čtení ze zvětšeného snímku, zpřesňuje čtení z 2026-12-15	střední	docek + claude-opus-5-6/max 2026-12-24		29.|Idem|Franciscu|Georgio Reich, M Rosalia|D Joanne Hoffman p t Burg: hujate, Anna Schmaßka[?]|Hran mane

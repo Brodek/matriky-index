@@ -1,2 +1,3 @@
-snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
+snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
 140	1708-09-24	N		[Consignatio Baptizatorum ex Pago Nětčiz, Anno 1708, Mense Septembri]; die: 24; infans: Antonius; parentes: Joan. Jemela, Mater Mariana; patrini: Joannes Kořený (?), Catharina ux. ejus; patria: ex pago Nětčiz; baptizans: qui supra		střední	docek + claude-opus-5-5/medium 2026-11-03	
+140	1708-09-24	N	Nětčice	dítě: Antonius; rodiče: Joan. Gemela[?], Mater Marianna; kmotři: Joannes Kočzy, Uxor Catharina	nové čtení ze zvětšeného snímku, zpřesňuje čtení z 2026-11-03	střední	docek + claude-opus-5-6/max 2026-12-24		24|Antonius|Joan. Gemela[?], Mater Marianna|Joannes Kočzy, Uxor Catharina|ex pago Nietzicz|qui supra
