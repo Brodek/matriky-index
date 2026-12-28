@@ -2,13 +2,13 @@
 
 Stav k 28. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5988 knih** (matrika 5815, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, urbář 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **5990 knih** (matrika 5817, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, urbář 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **36 531 stran** převedených strojově (PERO OCR), **7 023 805 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **423 029 zápisů přečtených očima**: narození 173717, sňatky 68953, úmrtí 134632, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38039
+- **423 039 zápisů přečtených očima**: narození 173726, sňatky 68954, úmrtí 134632, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38039
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
-## SOA Plzeň – Porta fontium (767)
+## SOA Plzeň – Porta fontium (769)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -89,6 +89,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Chříč 17 – Z 1832–1944 (Lhota, Dubjanský Dvůr, Polanec, U Marka)](https://www.portafontium.eu/register/soap-pn/chric-17) | matrika | 1832–1944 |  |  | 1 (Z 1) |
 | [Chříč 24 (Dolany, Hlince, Ptyč: Z 1828–1946)](https://www.portafontium.eu/register/soap-pn/chric-24) | matrika | 1828–1946 |  |  | 1 (Z 1) |
 | [Chříč 26 – O 1861–1949 (Chříč a farní obvod)](https://www.portafontium.eu/register/soap-pn/chric-26) | matrika | 1861–1949 |  |  | 1 (O 1) |
+| [Chudenice 01 – N 1670–1789 (římskokatolická fara Chudenice)](https://www.portafontium.eu/register/soap-pn/chudenice-01) | matrika | 1670–1789 |  |  | 9 (N 9) |
+| [Chudenice 02 – O 1670–1798 (římskokatolická fara Chudenice)](https://www.portafontium.eu/register/soap-pn/chudenice-02) | matrika | 1670–1798 |  |  | 1 (O 1) |
 | [Chválenice 01, Matrika narozených](https://www.portafontium.eu/register/soap-pn/chvalenice-01) | matrika |  |  |  | 1 (N 1) |
 | [Chválenice 03](https://www.portafontium.eu/register/soap-pn/chvalenice-03) | matrika | 1717–1797 |  |  | 114 (O 114) |
 | [Chválenice 06, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/chvalenice-06) | matrika |  |  |  | 1 (O 1) |
