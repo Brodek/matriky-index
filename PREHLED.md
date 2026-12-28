@@ -2,9 +2,9 @@
 
 Stav k 28. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5987 knih** (matrika 5814, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, urbář 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **5988 knih** (matrika 5815, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, urbář 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **36 531 stran** převedených strojově (PERO OCR), **7 023 805 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **420 107 zápisů přečtených očima**: narození 172143, sňatky 68623, úmrtí 133614, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38039
+- **420 281 zápisů přečtených očima**: narození 172317, sňatky 68623, úmrtí 133614, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38039
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -5262,7 +5262,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Josefský katastr 1787–1789, Babolky (obec Chlum, panství Letovice, Jihlavský kraj) – DGS 105918481, 121 snímků](https://www.familysearch.org/search/film/105918481) | pozemková kniha | 1787–1789 |  |  | 1 (K 1) |
 | [Babolky, stabilní katastr 1826 (D10, B00036) – protokoly parcel, DGS 106430968, 51 snímků](https://www.familysearch.org/search/film/106430968) | pozemková kniha | 1826 |  |  | 1 (K 1) |
 
-## Zemský archiv v Opavě (713)
+## Zemský archiv v Opavě (714)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -5321,6 +5321,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O Klimkovice, Lagnov 1859–1879, inv. č. 302, sign. Bi VI 26](https://digi.archives.cz/da/permalink?xid=be83b4ec-f13c-102f-8255-0050568c0263) | matrika | 1859–1879 |  |  | 1 (O 1) |
 | [Z, I-Z Lagnov 1788–1835, inv. č. 303, sign. Bi VI 27](https://digi.archives.cz/da/permalink?xid=be83b56e-f13c-102f-8255-0050568c0263) | matrika | 1788–1835 |  |  | 707 (Z 707) |
 | [N Klimkovice 1880–1906, inv. č. 305, sign. Bi VI 29](https://digi.archives.cz/da/permalink?xid=be83b686-f13c-102f-8255-0050568c0263) | matrika | 1880–1906 |  |  | 230 (N 230) |
+| [N Lagnov 1881–1906, inv. č. 306, sign. Bi VI 30](https://digi.archives.cz/da/permalink?xid=be83b6f4-f13c-102f-8255-0050568c0263) | matrika | 1881–1906 |  |  | 174 (N 174) |
 | [Lubojaty, Bítov, Lhotka u Lubojat](https://digi.archives.cz/da/permalink?xid=be83b938-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
 | [Lubojaty, Bítov, Lhotka u Lubojat](https://digi.archives.cz/da/permalink?xid=be83ba1e-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 3 (Z 3) |
 | [N, I-N • 1784 - 1831 • 313 • Bi VIII 1 • Olbramice, Janovice, sign. Bi VIII 1](https://digi.archives.cz/da/permalink?xid=be83bafa-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 2 (N 2) |
