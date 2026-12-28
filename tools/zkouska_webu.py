@@ -86,8 +86,29 @@ with tempfile.TemporaryDirectory() as tmp:
           web.model_doladeni({"poznamka": "startovní model doladěný na jiné knize"}), web.model_doladeni({})]
          == ["TrOCR", "german_handwriting", "", ""], "doladěný model, když to není PP-OCRv6")
 
+# Data první obrazovky přímo v index.html
+def zapis(kniha, cetl):
+    return [kniha, "1L", "1700-01-01", "N", "Lhota", "dítě: Jan", "", "vysoká", cetl, ""]
+
+
+def kniha_webu(id_, stran, doladeno):
+    return {"id": id_, "nazev": f"</script> {id_}", "ocr_stran": stran, "ocr_radku_pokryti": stran * 30,
+            "ocr_cteni": [{"doladeno": doladeno}] if stran else []}
+
+
+zapisy = [zapis(0, "Jan 2026-12-02"), zapis(0, "bez data"), zapis(1, "Jan 2026-12-05"), zapis(1, "Jan 2026-12-02")]
+u = web.uvod([kniha_webu("a/1", 0, False), kniha_webu("a/2", 9, False), kniha_webu("a/3", 5, True)], zapisy, 7, "abc")
+over(u["posledni"] == [zapisy[2], zapisy[3], zapisy[0], zapisy[1]],
+     "naposledy přečtené: podle data čtení, ve stejný den poslední řádek napřed, bez data na konci")
+over([u[x] for x in ("knih", "zapisu", "prispevatelu", "ocr_knih", "ocr_stran", "ocr_radku")] == [3, 4, 7, 2, 14, 420]
+     and u["priklad"]["id"] == "a/3", "úvod: počty a ukázka s doladěným modelem")
+stranka = web.stranka(f"<script>const UVOD = {web.UVOD};</script>", u)
+over(stranka.count("</script>") == 1 and json.loads(re.search(r"UVOD = (.*);</script>", stranka)[1]) == u,
+     "data v index.html neukončí skript a přečtou se beze změny")
+
 # Hledání na webu (web/index.html): přibližné tvary jména a sjednocení starých pravopisů, spuštěné v Node.
 html = (Path(__file__).resolve().parent.parent / "web" / "index.html").read_text(encoding="utf-8")
+over(html.count(web.UVOD) == 1, "web/index.html má jedno místo pro data úvodu")
 kod = "\n".join(re.search(vzor, html, re.M | re.S)[0] for vzor in (
     r"^const norm = .*?$", r"^function lev\(.*?^}$", r"^const STARE_PRAVOPISY = .*?^const prvniOk = .*?$",
     r"^function podobne\(.*?^}$", r"^function matcher\(.*?^}$"))

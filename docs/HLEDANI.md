@@ -26,7 +26,7 @@ Zásah v zápisu, který četlo víc lidí, nese stav jejich čtení (`[shoda]`,
 
 ## Soubory obcí pro AI asistenty
 
-Hledání podle obce (třeba z AI asistenta) nemusí stahovat celé `data/precteno.json` (několik MB): web má pro každou obec
+Hledání podle obce (třeba z AI asistenta) nemusí stahovat celé `data/precteno.json` (přes 150 MB): web má pro každou obec
 malý soubor s jejími přečtenými zápisy a výklady i s knihami, ve kterých stojí, např.
 [data/obce/damnikov.json](https://pe-pan.github.io/matriky-index/data/obce/damnikov.json). Název souboru je obec ze
 sloupce `obec` bez čísla domu, bez diakritiky, malými písmeny, mezery jako pomlčky (`panska-ves`). Seznam obcí s počty

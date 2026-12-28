@@ -158,7 +158,11 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 "use strict";
 const TYP = { N: "narození", O: "sňatek", Z: "úmrtí", P: "převod gruntu", S: "soupis", K: "katastr", J: "jiné" };
 const REPO = "https://github.com/pe-pan/matriky-index";
-let KNIHY = [], PRECTENO = [], VYKLAD = [], BYID = new Map();
+// Čísla a poslední zápisy první obrazovky; vkládá je tools/web.py (uvod), takže se na nic dalšího nečeká.
+const UVOD = /*UVOD*/{};
+let KNIHY = [], VYKLAD = [], BYID = new Map();
+// Zápisy mají přes 100 MB: stahují se po částech, až když je stránka potřebuje. Nenačtená část je v poli prázdná.
+const PRECTENO = new Array(UVOD.zapisu || 0);
 const app = document.getElementById("app");
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -166,6 +170,48 @@ const norm = s => String(s ?? "").replace(/[ſʃ]/g, "s").normalize("NFD").repla
 const num = n => Number(n).toLocaleString("cs-CZ");
 const cetlDatum = c => (String(c).match(/\d{4}-\d{2}-\d{2}/) || [""])[0];
 const rok = d => { const m = String(d).match(/(?<!\d)(1[4-9]\d\d)(?!\d)/); return m ? +m[1] : null; };
+
+// Každý soubor se stáhne jednou; po chybě se další pokus stahuje znovu.
+const NACTENE = new Map();
+function jednou(klic, nacti) {
+  if (!NACTENE.has(klic)) NACTENE.set(klic, nacti().catch(e => { NACTENE.delete(klic); throw e; }));
+  return NACTENE.get(klic);
+}
+// Verze v adrese drží pohromadě soubory jednoho sestavení: mapa i části zápisů odkazují na pořadí zápisu.
+async function nactiJson(cesta) {
+  const r = await fetch(`data/${cesta}.json?v=${UVOD.verze}`);
+  if (!r.ok) throw new Error(`data/${cesta}.json: ${r.status}`);
+  return r.json();
+}
+const nactiKnihy = () => jednou("knihy", async () => {
+  [KNIHY, VYKLAD] = await Promise.all([nactiJson("knihy"), nactiJson("vyklad")]);
+  // Zápisy jdou za sebou po knihách: k.od = pořadí prvního zápisu knihy.
+  let od = 0;
+  KNIHY.forEach((k, i) => { BYID.set(k.id, i); k.od = od; od += k.precteno; });
+});
+const nactiMapu = () => jednou("mapa", async () => { MAPA = await nactiJson("mapa"); });
+const CASTI = Math.ceil(PRECTENO.length / UVOD.cast) || 0;
+let castiHotove = 0, zapisyVsechny = false;
+const nactiCast = c => jednou("cast " + c, async () => {
+  (await nactiJson("precteno/" + c)).forEach((r, i) => { PRECTENO[c * UVOD.cast + i] = r; });
+  castiHotove++;
+  document.querySelectorAll("progress.zapisy").forEach(p => { p.value = castiHotove; });
+});
+const nactiZapisy = poradi => Promise.all([...new Set(poradi.map(i => Math.floor(i / UVOD.cast)))].map(nactiCast));
+const nactiVsechny = () => jednou("vsechny", async () => {
+  await Promise.all(Array.from({ length: CASTI }, (_, c) => nactiCast(c)));
+  zapisyVsechny = true;
+});
+const predemVsechny = () => { nactiVsechny().catch(() => {}); };  // chybu ukáže až stránka, která zápisy potřebuje
+const prubehZapisu = () => `<progress class="zapisy" max="${CASTI}" value="${castiHotove}"></progress>`;
+const chybaDat = e => `<div class="panel">Data se nepodařilo načíst (${esc(e.message)}). Zkuste stránku obnovit.</div>`;
+// Stránka, která potřebuje data: ukáže, na co se čeká, a vykreslí se, jen když mezitím čtenář neodešel jinam.
+async function sDaty(nacti, vykresli, text = "Načítám data…") {
+  const h = location.hash;
+  app.innerHTML = `<div class="panel">${text}</div>`;
+  try { await nacti(); } catch (e) { if (location.hash === h) app.innerHTML = chybaDat(e); return; }
+  if (location.hash === h) vykresli();
+}
 
 function lev(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -328,17 +374,18 @@ function entryRows(rows, query, showBook) {
 
 // Úvod: co index dělá, hledání, cesty podle toho, s čím kdo přichází, a krátce jak to funguje.
 function hlava(cil) {
-  const pokryto = KNIHY.reduce((s, k) => s + (k.ocr_stran ? 1 : 0), 0);
-  // Ukázka strojového textu: kniha s modelem doladěným na ruku písaře, nejvíc stran.
-  const priklad = KNIHY.filter(k => (k.ocr_cteni || []).some(c => c.doladeno)).sort((a, b) => b.ocr_stran - a.ocr_stran)[0];
+  const priklad = UVOD.priklad;
   const gh = soubor => `${REPO}/blob/main/${soubor}`;
   cil.innerHTML = `
     <div class="panel hero" id="jak">
       <h2>Společný index matrik: co jeden přečte, nemusí číst nikdo další.</h2>
-      <p>Pokud hledáte předky, pátráte v matrikách. Doslovné přepisy zápisů z matrik s odkazem na snímek v archivu
-        přidáte sem, čímž pomůžete jednak všem ostatním, kteří luští stejnou matriku, a jednak se z přepsaných řádků
-        počítač učí číst celé knihy. Možná ne dokonale, ale na vyhledávání (s překlepy) to stačí. Z příspěvků čtenářů je
-        tu už ${num(PRECTENO.length)} přečtených zápisů a strojový text pokrývá ${num(pokryto)} knih.</p>
+      <p>Svůj rodokmen sestavíte čtením zápisů z matrik a gruntovních knih. Jejich doslovné přepisy s odkazem na snímek
+        v archivu můžete sdílet zde, čímž jednak pomůžete všem badatelům procházejícím stejnou matriku, a jednak se
+        z přepsaných řádků učí AI model číst celé knihy. Strojové čtení sice není dokonalé, ale na hrubé vyhledávání
+        stačí, hodně záleží na čitelnosti rukopisu. Výhodou strojového čtení je poměr ceny a výkonu – za pár přepsaných
+        řádků a CPU cyklů lze získat (nedokonalý) obsah celé knihy. U pěkného rukopisu dosahuje přesnost strojového čtení
+        až 95 % znaků. Z příspěvků čtenářů je tu už ${num(UVOD.zapisu)} přečtených zápisů a strojový text pokrývá
+        ${num(UVOD.ocr_knih)} knih a ${num(Math.round(UVOD.ocr_radku / 1e5) / 10)} mil. řádků.</p>
       <div class="cesty">
         <div class="cesta"><h3>Sdílím zápisy, které jsem přečetl</h3>
           <p>Pro svůj rodokmen i jen tak. Hodí se i zápisy, které se vaší rodiny netýkají.</p>
@@ -432,7 +479,7 @@ function hlava(cil) {
         <input type="search" id="q" placeholder="Jméno a obec, např. Novák Lhota" aria-label="Hledat jméno a obec" autocomplete="off">
         <button>Hledat</button>
       </form>
-      <p class="note">Hledá v ${num(PRECTENO.length)} přečtených zápisech bez ohledu na diakritiku; stačí začátek jména (Novák
+      <p class="note">Hledá v ${num(UVOD.zapisu)} přečtených zápisech bez ohledu na diakritiku; stačí začátek jména (Novák
         najde i Nováková). Strojový text celé knihy prohledáte na stránce knihy.</p>
       <ul class="small" style="margin:8px 0 0;padding-left:20px">
         <li>Našli jste zápis, který nepřečtete? <a href="cist.html#prosba">Požádejte o přečtení</a>, přečtou ho dobrovolníci.</li>
@@ -449,28 +496,29 @@ function hlava(cil) {
         <li><b>Uložíme ho i s místem na skenu</b>: archiv, kniha, snímek a obdélník řádku. Kdokoli si přepis ověří
           v archivu a počítač ví, který kus obrázku je který text. Skeny zůstávají v archivech.</li>
         <li><b>Počítač se naučí ruku písaře.</b> Ze 70 přepsaných řádků se model doladí na jednoho písaře a přečte jeho
-          část knihy, zatím zhruba 76–90 % znaků správně (<a href="${gh("docs/STROJOVE-CTENI.md")}">výsledky</a>).</li>
+          část knihy, většinou 75–90 % znaků správně, u pěkného rukopisu až 95 % (<a href="${gh("docs/STROJOVE-CTENI.md")}">výsledky</a>).</li>
         <li><b>V celé knize se dá hledat</b> podle jména, i přibližně. Přečtené zápisy, přepsané řádky i strojový text
           jsou veřejné pod licencí CC BY 4.0.</li>
       </ol>
     </div>
     <div class="panel">
       <div class="stats">
-        <div class="stat"><b>${num(KNIHY.length)}</b>knih</div>
-        <div class="stat"><b>${num(PRECTENO.length)}</b>přečtených zápisů</div>
-        <div class="stat"><b>${num(KNIHY.reduce((s, k) => s + k.ocr_stran, 0))}</b>stran strojového textu</div>
-        <div class="stat"><b class="pocet-lidi">…</b>přispěvatelů</div>
+        <div class="stat"><b>${num(UVOD.knih)}</b>knih</div>
+        <div class="stat"><b>${num(UVOD.zapisu)}</b>přečtených zápisů</div>
+        <div class="stat"><b>${num(UVOD.ocr_stran)}</b>stran strojového textu</div>
+        <div class="stat"><b>${num(UVOD.prispevatelu)}</b>přispěvatelů</div>
       </div>
       <p class="small" style="margin:10px 0 0"><a href="#statistiky">Všechny statistiky</a> · data, pravidla a návody
         jsou na <a href="${REPO}">GitHubu</a>.</p>
     </div>`;
-  document.getElementById("hledej").onsubmit = e => { e.preventDefault(); location.hash = "hledat/" + encodeURIComponent(document.getElementById("q").value); };
-  fetch("data/statistiky.json").then(r => r.json()).then(S => cil.querySelectorAll(".pocet-lidi")
-    .forEach(e => { e.textContent = num(S.prispevatele.length); })).catch(() => {});
+  const q = document.getElementById("q");
+  document.getElementById("hledej").onsubmit = e => { e.preventDefault(); location.hash = "hledat/" + encodeURIComponent(q.value); };
+  q.addEventListener("focus", predemVsechny, { once: true });  // zápisy se stahují, zatímco čtenář píše jméno
 }
 
-function home(cil = app) {
-  const posledni = [...PRECTENO].map((r, i) => ({ r, i })).sort((a, b) => cetlDatum(b.r[8]).localeCompare(cetlDatum(a.r[8])) || b.i - a.i).slice(0, 12).map(x => x.r);
+// Knihy podle oblasti a archivu a naposledy přečtené zápisy. Položky knih (je jich několik tisíc) se vykreslí až
+// v rozbaleném archivu.
+function home(cil) {
   const regions = new Map();
   KNIHY.forEach((k, i) => {
     if (!regions.has(k.oblast)) regions.set(k.oblast, new Map());
@@ -478,18 +526,20 @@ function home(cil = app) {
     if (!a.has(k.archiv_nazev)) a.set(k.archiv_nazev, []);
     a.get(k.archiv_nazev).push(i);
   });
+  const polozka = i => {
+    const k = KNIHY[i];
+    const meta = [k.farnost && k.farnost !== k.nazev ? k.farnost : "", k.roky].filter(Boolean).join(", ");
+    return `<li><a href="#kniha/${esc(k.id)}">${esc(k.nazev)}</a> ${meta ? `<span class="small muted">${esc(meta)}</span>` : ""}
+      ${k.precteno ? `<span class="badge">${num(k.precteno)} přečteno</span>` : ""}${k.ocr_stran ? `<span class="badge">OCR ${num(k.ocr_stran)} str.</span>` : ""}${k.vyklad ? `<span class="badge">výklady ${k.vyklad}</span>` : ""}${k.rozpory ? `<span class="badge rozpor">rozpory ${k.rozpory}</span>` : ""}${k.indexovano ? `<span class="badge" title="${esc((k.indexovano || []).map(j => j.kde).join(", "))}">indexováno jinde</span>` : ""}</li>`;
+  };
+  const archivyKnih = [];  // indexy knih archivu podle data-a
   const tree = [...regions.entries()].sort((a, b) => a[0].localeCompare(b[0], "cs")).map(([oblast, archivy]) => {
-    const all = [...archivy.values()].flat();
     const inner = [...archivy.entries()].map(([archiv, idx]) => {
-      const items = idx.sort((a, b) => KNIHY[a].nazev.localeCompare(KNIHY[b].nazev, "cs")).map(i => {
-        const k = KNIHY[i];
-        const meta = [k.farnost && k.farnost !== k.nazev ? k.farnost : "", k.roky].filter(Boolean).join(", ");
-        return `<li data-k="${i}"><a href="#kniha/${esc(k.id)}">${esc(k.nazev)}</a> ${meta ? `<span class="small muted">${esc(meta)}</span>` : ""}
-          ${k.precteno ? `<span class="badge">${num(k.precteno)} přečteno</span>` : ""}${k.ocr_stran ? `<span class="badge">OCR ${num(k.ocr_stran)} str.</span>` : ""}${k.vyklad ? `<span class="badge">výklady ${k.vyklad}</span>` : ""}${k.rozpory ? `<span class="badge rozpor">rozpory ${k.rozpory}</span>` : ""}${k.indexovano ? `<span class="badge" title="${esc((k.indexovano || []).map(j => j.kde).join(", "))}">indexováno jinde</span>` : ""}</li>`;
-      }).join("");
-      return `<details class="archiv"><summary>${esc(archiv)} <span class="muted small">(${idx.length})</span></summary><ul class="books">${items}</ul></details>`;
+      archivyKnih.push(idx.sort((a, b) => KNIHY[a].nazev.localeCompare(KNIHY[b].nazev, "cs")));
+      return `<details class="archiv" data-a="${archivyKnih.length - 1}"><summary>${esc(archiv)} <span class="muted small">(${idx.length})</span></summary><ul class="books"></ul></details>`;
     }).join("");
-    return `<details class="region"><summary>${esc(oblast)} <span class="muted small">(${all.length} knih)</span></summary>${inner}</details>`;
+    const pocet = [...archivy.values()].reduce((s, idx) => s + idx.length, 0);
+    return `<details class="region"><summary>${esc(oblast)} <span class="muted small">(${pocet} knih)</span></summary>${inner}</details>`;
   }).join("");
   cil.innerHTML = `
     <div class="panel">
@@ -497,17 +547,28 @@ function home(cil = app) {
         <input type="search" id="fk" placeholder="Filtrovat knihy (název, farnost)…"></div>
       <div id="tree">${tree}</div>
     </div>
-    <div class="panel"><h2 style="margin:0 0 6px;font-size:18px">Naposledy přečteno</h2>${entryRows(posledni, "", true)}</div>`;
-  document.getElementById("fk").oninput = e => {
+    <div class="panel"><h2 style="margin:0 0 6px;font-size:18px">Naposledy přečteno</h2>${entryRows(UVOD.posledni, "", true)}</div>`;
+  const strom = cil.querySelector("#tree"), archivy = [...strom.querySelectorAll("details.archiv")];
+  let videt = archivyKnih;  // knihy archivů, které vyhovují filtru
+  const vypis = d => { d.querySelector("ul").innerHTML = videt[+d.dataset.a].map(polozka).join(""); };
+  // Událost toggle nebublá, zachytí se cestou dolů.
+  strom.addEventListener("toggle", e => { if (e.target.open && e.target.dataset.a) vypis(e.target); }, true);
+  cil.querySelector("#fk").oninput = e => {
     const m = matcher(e.target.value, false);
-    document.querySelectorAll("#tree li").forEach(li => {
-      const k = KNIHY[+li.dataset.k];
-      li.hidden = m ? !m(`${k.nazev} ${k.farnost} ${k.kniha} ${k.obsah} ${k.signatura || ""}`) : false;
-    });
-    document.querySelectorAll("#tree details").forEach(d => {
-      const visible = [...d.querySelectorAll("li")].some(li => !li.hidden);
-      d.hidden = !visible;
-      d.open = !!m && visible;
+    videt = !m ? archivyKnih : archivyKnih.map(idx => idx.filter(i => {
+      const k = KNIHY[i];
+      return m(`${k.nazev} ${k.farnost} ${k.kniha} ${k.obsah} ${k.signatura || ""}`);
+    }));
+    for (const d of archivy) {
+      const nejake = videt[+d.dataset.a].length > 0, otevrene = d.open;
+      d.hidden = !nejake;
+      d.open = !!m && nejake;
+      if (otevrene && d.open) vypis(d);
+    }
+    strom.querySelectorAll("details.region").forEach(d => {
+      const nejake = [...d.querySelectorAll("details.archiv")].some(a => !a.hidden);
+      d.hidden = !nejake;
+      d.open = !!m && nejake;
     });
   };
 }
@@ -709,7 +770,9 @@ async function book(id, tab, param) {
     });
   const box = document.getElementById("obsah");
   if (tab === "precteno") {
-    const rows = PRECTENO.filter(r => r[0] === i);
+    try { await nactiZapisy([...Array(k.precteno).keys()].map(j => k.od + j)); } catch (e) { box.innerHTML = chybaDat(e); return; }
+    if (!box.isConnected) return;
+    const rows = PRECTENO.slice(k.od, k.od + k.precteno);
     box.innerHTML = rows.length
       ? `<div class="row"><input type="search" id="fq" placeholder="Filtrovat zápisy této knihy…"></div><div id="tab">${entryRows(rows, "", false)}</div>`
       : `<p class="muted">Z této knihy zatím nikdo nepřepsal žádný zápis.${k.ocr_stran ? " Je tu ale strojový text – viz druhá záložka." : ""}</p>`;
@@ -808,7 +871,7 @@ function hledacJmen(text) {
 }
 const TEXTY_RADKU = [];  // osoby a ostatní zápisu sjednocené na tvar(), počítané až při prvním hledání jména
 const textRadku = i => TEXTY_RADKU[i] ??= tvar(`${PRECTENO[i][5]} ${PRECTENO[i][6]}`);
-// Texty zápisů pro filtr příjmení se připraví po kouscích, když prohlížeč nemá co dělat; první hledání pak nečeká.
+// Texty zápisů pro filtr příjmení se připraví po kouscích, když prohlížeč nemá co dělat; hledání pak nečeká.
 function pripravTextyRadku(od = 0) {
   if (od >= PRECTENO.length) return;
   (window.requestIdleCallback || (f => setTimeout(f, 50)))(() => {
@@ -830,11 +893,12 @@ async function mapa(param, cil = app) {
   cil.innerHTML = `<div class="panel">Načítám mapu…</div>`;
   let L;
   try {
-    [L, MAPA] = await Promise.all([nactiLeaflet(), MAPA || fetch("data/mapa.json").then(r => r.json())]);
+    [L] = await Promise.all([nactiLeaflet(), nactiMapu()]);
   } catch (e) {
     cil.innerHTML = `<div class="panel">Mapu se nepodařilo načíst (${esc(e.message)}).</div>`;
     return;
   }
+  if (!cil.isConnected) return;
   const C = MAPA.ctenari, M = MAPA.modely;
   const celkem = C.map(() => 0);
   MAPA.body.forEach(b => b.g.forEach(g => { celkem[g[0]] += g[4]; }));
@@ -842,7 +906,7 @@ async function mapa(param, cil = app) {
   cil.innerHTML = `
     <div class="panel">
       <h2 style="margin:0 0 4px;font-size:18px">Mapa čtení</h2>
-      <p style="margin:0 0 4px">V indexu je <b>${num(PRECTENO.length)}</b> přečtených zápisů z <b>${num(KNIHY.length)}</b> knih; přispět může
+      <p style="margin:0 0 4px">V indexu je <b>${num(UVOD.zapisu)}</b> přečtených zápisů z <b>${num(UVOD.knih)}</b> knih; přispět může
       kdokoli, i bez gitu (<a href="${REPO}">${REPO.replace("https://", "")}</a>).</p>
       <p class="small muted" style="margin:0 0 8px">Kde leží přečtené zápisy. Tečka je obec ze zápisu (bod z RÚIAN), velikost podle počtu
       zápisů. Zápis, jehož obec se nedá dohledat, leží u fary své knihy (čárkovaný okraj). Zápis s víc obcemi se počítá u každé z nich.</p>
@@ -935,6 +999,12 @@ async function mapa(param, cil = app) {
     const vybrany = f.kdo === "" ? null : +f.kdo, od = f.od ? +f.od : null, doo = f.do ? +f.do : null;
     // Jedno písmeno vyhoví skoro všem zápisům a jen by zdrželo překreslení.
     const jmeno = f.jmeno.trim().length >= 2 ? f.jmeno : "";
+    if (jmeno && !zapisyVsechny) {
+      const souhrn = document.getElementById("msouhrn"), zivy = () => mapaL.getContainer().isConnected;
+      souhrn.innerHTML = `Načítám zápisy k hledání příjmení… ${prubehZapisu()}`;
+      nactiVsechny().then(() => { if (zivy()) kresli(); }, e => { if (zivy()) souhrn.textContent = `Zápisy se nepodařilo načíst (${e.message}).`; });
+      return;
+    }
     const hledac = hledacJmen(jmeno), poJmenu = jmeno ? "?jmeno=" + encodeURIComponent(jmeno) : "";
     const paleta = ["--s1", "--s2", "--s3", "--s4", "--s5"].map(barvaMapy), prsten = barvaMapy("--ring"), text = barvaMapy("--text");
     const sedaSpravce = barvaMapy("--s-spravce"), sedaOstatni = barvaMapy("--s0"), spravce = C.indexOf(SPRAVCE);
@@ -1055,24 +1125,28 @@ async function mapa(param, cil = app) {
     else kresli();
   };
   kresli();
-  pripravTextyRadku();
+  document.getElementById("mjmeno").addEventListener("focus", () => { nactiVsechny().then(() => pripravTextyRadku(), () => {}); }, { once: true });
 }
 
-// Zápisy jednoho bodu mapy: přesně ty řádky, které web.py do bodu dal (b.r = indexy do precteno.json).
-async function misto(param) {
-  app.innerHTML = `<div class="panel">Načítám…</div>`;
-  if (!MAPA) MAPA = await fetch("data/mapa.json").then(r => r.json());
+// Zápisy jednoho bodu mapy: přesně ty řádky, které web.py do bodu dal (b.r = pořadí zápisů).
+const MISTO_LIMIT = 1000;
+async function nactiMisto(param) {
+  await Promise.all([nactiKnihy(), nactiMapu()]);
+  const [n, dotaz] = param.split("?"), radky = MAPA.body[+n]?.r || [];
+  await nactiZapisy(/jmeno=./.test(dotaz) ? radky : radky.slice(0, MISTO_LIMIT));
+}
+function misto(param) {
   const [n, dotaz] = param.split("?"), jmeno = new URLSearchParams(dotaz || "").get("jmeno") || "", hledac = hledacJmen(jmeno);
   const b = MAPA.body[+n];
   if (!b) { app.innerHTML = `<div class="panel">Místo ${esc(n)} v mapě není.</div>`; return; }
-  const rows = b.r.filter(i => !hledac || hledac(textRadku(i))).map(i => PRECTENO[i]).filter(Boolean), limit = 1000;
+  const radky = hledac ? b.r.filter(i => hledac(textRadku(i))) : b.r, limit = MISTO_LIMIT;
   app.innerHTML = `
     <div class="panel"><a href="${esc(posledniMapa)}">← Mapa čtení</a>
       <h2 style="margin:4px 0">${esc(b.nazev)} <span class="small muted">${esc(b.okres)}</span></h2>
       ${b.pribl === b.r.length ? `<p class="small muted">Přibližná poloha: zápisy, jejichž obec se nedá dohledat, leží u fary knihy. Obce v zápisech: ${esc(b.nazvy.join(", ") || "neuvedeny")}</p>`
         : b.pribl ? `<p class="small muted">${num(b.pribl)} z ${num(b.r.length)} zápisů leží u fary knihy přibližně, protože jejich obec se nedá dohledat.</p>` : ""}
-      <p>${num(rows.length)} zápisů${jmeno ? ` se jménem „${esc(jmeno)}“` : ""}${rows.length > limit ? ` (zobrazeno prvních ${limit})` : ""}.</p></div>
-    <div class="panel">${entryRows(rows.slice(0, limit), jmeno.replace(/,/g, " "), true)}</div>`;
+      <p>${num(radky.length)} zápisů${jmeno ? ` se jménem „${esc(jmeno)}“` : ""}${radky.length > limit ? ` (zobrazeno prvních ${limit})` : ""}.</p></div>
+    <div class="panel">${entryRows(radky.slice(0, limit).map(i => PRECTENO[i]), jmeno.replace(/,/g, " "), true)}</div>`;
 }
 
 // Weekly growth as one-series bars; a hover bubble and a table under it carry the numbers.
@@ -1236,43 +1310,52 @@ function route() {
   // #mapa?… nese výřez mapy, který mapa sama zapisuje do adresy, a stránku neposouvá.
   if (["", "knihy", "mapa", "jak", "hledat-predka", "radky"].includes(h) || h.startsWith("mapa?")) return uvod(h.split("?")[1], h);
   if (h === "statistiky") return statistiky();
-  if (h.startsWith("misto/")) return misto(h.slice(6));
+  if (h.startsWith("misto/")) return sDaty(() => nactiMisto(h.slice(6)), () => misto(h.slice(6)));
   if (h.startsWith("kniha/")) {
     // ?cteni=<soubor> vybere strojové čtení, např. doladěný model ze stránky výsledku přepisu (cist.html)
     const [cesta, dotaz] = h.slice(6).split("?");
     const cteni = new URLSearchParams(dotaz || "").get("cteni");
     if (cteni) window.ocrCteni = cteni;
     const parts = cesta.split("/");
-    return book(parts.slice(0, 2).join("/"), parts[2], parts.slice(3).join("/"));
+    return sDaty(nactiKnihy, () => book(parts.slice(0, 2).join("/"), parts[2], parts.slice(3).join("/")));
   }
   if (h.startsWith("hledat/")) {
     const [q, p] = h.slice(7).split("?");
     const o = Object.fromEntries(new URLSearchParams(p || ""));
-    return search(q, { ...o, fuzzy: o.fuzzy === "1" });
+    const hledej = () => search(q, { ...o, fuzzy: o.fuzzy === "1" });
+    // Prázdné hledání ukáže formulář hned a zápisy stahuje, zatímco čtenář píše.
+    if (!q.trim()) { predemVsechny(); return sDaty(nactiKnihy, hledej); }
+    return sDaty(() => Promise.all([nactiKnihy(), nactiVsechny()]), hledej, `Načítám ${num(UVOD.zapisu)} zápisů k hledání… ${prubehZapisu()}`);
   }
   uvod();
 }
 
+// Úvod se ukáže hned, knihy po stažení jejich seznamu a mapa, až se k ní čtenář přiblíží.
 async function uvod(param, cast) {
-  app.innerHTML = `<section id="cast-uvod"></section><section id="cast-knihy"></section><section id="cast-mapa"></section>`;
-  hlava(document.getElementById("cast-uvod"));
-  home(document.getElementById("cast-knihy"));
+  app.innerHTML = `<section></section><section id="cast-knihy"><div class="panel">Načítám knihy…</div></section>
+    <section id="cast-mapa"><div class="panel">Načítám mapu…</div></section>`;
+  const [castUvod, castKnihy, castMapa] = app.children;
+  hlava(castUvod);
   const posun = () => document.getElementById({ knihy: "cast-knihy", mapa: "cast-mapa" }[cast] || cast || "-")?.scrollIntoView();
   posun();
-  await mapa(param, document.getElementById("cast-mapa"));
-  if (cast === "mapa") posun();
+  const knihy = nactiKnihy().then(() => { if (castKnihy.isConnected) home(castKnihy); }, e => { castKnihy.innerHTML = chybaDat(e); });
+  if (cast === "mapa") {
+    // Seznam knih nad mapou by ji po vykreslení odsunul.
+    await knihy;
+    await mapa(param, castMapa);
+    if (castMapa.isConnected) posun();
+    return;
+  }
+  const hlidac = new IntersectionObserver(zmeny => {
+    if (!zmeny.some(z => z.isIntersecting)) return;
+    hlidac.disconnect();
+    mapa(param, castMapa);
+  }, { rootMargin: "800px" });
+  hlidac.observe(castMapa);
 }
 
-(async () => {
-  try {
-    [KNIHY, PRECTENO, VYKLAD] = await Promise.all(["knihy", "precteno", "vyklad"].map(n => fetch(`data/${n}.json`).then(r => r.json())));
-    KNIHY.forEach((k, i) => BYID.set(k.id, i));
-    window.onhashchange = route;
-    route();
-  } catch (e) {
-    app.innerHTML = `<div class="panel">Data se nepodařilo načíst (${esc(e.message)}). Stránka potřebuje soubory data/*.json, které vyrábí tools/web.py.</div>`;
-  }
-})();
+if (UVOD.zapisu) { window.onhashchange = route; route(); }
+else app.innerHTML = `<div class="panel">Stránka potřebuje data, která vyrábí tools/web.py.</div>`;
 </script>
 </body>
 </html>

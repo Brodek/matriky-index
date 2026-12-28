@@ -2,13 +2,15 @@
 
     python tools/web.py [--out _site]
 
-Writes <out>/index.html (copied from web/index.html), <out>/data/knihy.json (one entry per book), <out>/data/precteno.json
-and <out>/data/vyklad.json (all eye-read entries and interpretations, rows referring to a book by its position in
-knihy.json), <out>/data/obce/<obec>.json (one village's eye-read entries and interpretations with their books, so a
+Writes <out>/index.html (web/index.html with the numbers of its first screen filled in, see uvod), <out>/data/knihy.json
+(one entry per book), <out>/data/precteno.json and <out>/data/vyklad.json (all eye-read entries and interpretations, rows
+referring to a book by its position in knihy.json), <out>/data/precteno/<n>.json (the same entries in parts of
+CAST_ZAPISU rows, which the page loads as it needs them), <out>/data/obce/<obec>.json (one village's eye-read entries and interpretations with their books, so a
 search by village need not download precteno.json) with the list of villages <out>/data/obce.json (with vyskyty: archive
 and parish of the books the entries come from), <out>/data/mapa.json (entries per village point for the map, see
-mapa_json) and copies knihy/ so the page can load a book's OCR and corrections on demand. Run by the GitHub Action .github/workflows/pages.yml on every push to main; locally: python tools/web.py &&
-python -m http.server -d _site.
+Mapa) and copies knihy/ without precteno.tsv so the page can load a book's OCR and corrections on demand. GitHub Pages
+allows a site of 1 GB: mind the size before adding another copy of the entries. Run by the GitHub Action
+.github/workflows/pages.yml on every push to main; locally: python tools/web.py && python -m http.server -d _site.
 
 Villages of one name: where RÚIAN (ciselniky/ruian_casti_obci.tsv) knows the name in several districts, an entry goes
 to <obec>-<okres>.json when its book points to one of them (okres_obce); the rest stay in <obec>.json. An entry read by
@@ -18,6 +20,8 @@ import argparse
 import collections
 import csv
 import datetime as dt
+import hashlib
+import heapq
 import json
 import math
 import re
@@ -825,6 +829,32 @@ def statistiky(knihy, precteno, vyklad):
     }
 
 
+CAST_ZAPISU = 5000  # zápisů v jednom souboru data/precteno/<n>.json
+UVOD = "/*UVOD*/{}"  # místo ve web/index.html, kam se vloží data z uvod()
+
+
+def uvod(knihy, precteno, prispevatelu, verze):
+    """Data první obrazovky, která jsou přímo v index.html, aby se ukázala bez čekání na další soubory: počty, kniha
+    na ukázku strojového textu (doladěný model, nejvíc stran), naposledy přečtené zápisy a verze dat do adres souborů."""
+    datum = re.compile(r"\d{4}-\d{2}-\d{2}")
+    doladene = [k for k in knihy if any(c["doladeno"] for c in k["ocr_cteni"])]
+    priklad = max(doladene, key=lambda k: k["ocr_stran"], default=None)
+    posledni = heapq.nlargest(12, range(len(precteno)),
+                              key=lambda i: ((m := datum.search(precteno[i][8])) and m[0] or "", i))
+    return {"verze": verze, "cast": CAST_ZAPISU, "knih": len(knihy), "zapisu": len(precteno), "prispevatelu": prispevatelu,
+            "ocr_knih": sum(1 for k in knihy if k["ocr_stran"]), "ocr_stran": sum(k["ocr_stran"] for k in knihy),
+            "ocr_radku": sum(k["ocr_radku_pokryti"] for k in knihy),
+            "priklad": priklad and {"id": priklad["id"], "nazev": priklad["nazev"]},
+            "posledni": [precteno[i] for i in posledni]}
+
+
+def stranka(html, data):
+    """web/index.html s daty z uvod(); „<“ v datech nesmí ukončit skript stránky."""
+    if html.count(UVOD) != 1:
+        raise ValueError(f"web/index.html musí mít právě jedno místo {UVOD}")
+    return html.replace(UVOD, json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default=str(REPO / "_site"))
@@ -921,12 +951,19 @@ def main():
             for soubor in sorted(mista.get((r[0], r[1]), ())):
                 obec(soubor)["vyklad"].append((i, r))
 
+    verze = hashlib.sha256()
+
     def dump(name, value):
-        (out / "data" / name).write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        text = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+        verze.update(text.encode("utf-8"))
+        (out / "data" / name).write_text(text, encoding="utf-8")
 
     dump("knihy.json", knihy)
     dump("precteno.json", precteno)
     dump("vyklad.json", vyklad)
+    (out / "data" / "precteno").mkdir()
+    for od in range(0, len(precteno), CAST_ZAPISU):
+        dump(f"precteno/{od // CAST_ZAPISU}.json", precteno[od:od + CAST_ZAPISU])
     (out / "data" / "obce").mkdir()
     seznam = {}
     for klic in sorted(obce):
@@ -963,9 +1000,12 @@ def main():
                                        for v in sorted(vyskyty.values(), key=lambda v: (-v["zapisu"], v["farnost"]))]
     dump("obce.json", seznam)
     dump("mapa.json", mapa.json())
-    dump("statistiky.json", {"datum": dt.date.today().isoformat(), **statistiky(knihy, precteno, vyklad)})
-    shutil.copy(REPO / "web" / "index.html", out / "index.html")
-    shutil.copytree(REPO / "knihy", out / "knihy", ignore=shutil.ignore_patterns("testy"))
+    stat = statistiky(knihy, precteno, vyklad)
+    dump("statistiky.json", {"datum": dt.date.today().isoformat(), **stat})
+    (out / "index.html").write_text(
+        stranka((REPO / "web" / "index.html").read_text(encoding="utf-8"),
+                uvod(knihy, precteno, len(stat["prispevatele"]), verze.hexdigest()[:12])), encoding="utf-8")
+    shutil.copytree(REPO / "knihy", out / "knihy", ignore=shutil.ignore_patterns("testy", "precteno.tsv"))
     (out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"{out}: {len(knihy)} knih, {len(precteno)} přečtených zápisů, {len(vyklad)} výkladů, {len(obce)} obcí")
 
