@@ -5,6 +5,7 @@ odkaz…]). Zápisy nejsou náhodný vzorek, lidé čtou hlavně své předky: �
 """
 import collections
 import datetime as dt
+import heapq
 import re
 
 import cteni
@@ -13,7 +14,7 @@ DATUM = re.compile(r"(1[4-9]\d\d)-(\d\d)")
 ROK = re.compile(r"(?<!\d)(1[4-9]\d\d)(?!\d)")
 CTENO = re.compile(r"\d{4}-\d{2}-\d{2}")
 
-VEKY = ((1, "do 1 roku"), (5, "1–4 roky"), (15, "5–14 let"), (40, "15–39 let"), (60, "40–59 let"), (106, "60 a víc let"))
+VEKY = (0, 1, *range(5, 95, 5))  # dolní meze věkových skupin: první rok zvlášť, pak po pěti letech
 JEDNOTKA = r"(let\w*|lét\w*|rok\w*|r\.|měs\w*|týd\w*|dn\w*|den)"
 POCET = r"(?:(?:asi|přibližně|cca|okolo|kolem|skoro|téměř)\s+)?(\d{1,3})?\s*(\d/\d+)?\s*" + JEDNOTKA
 # Věk za slovem věk nebo stáří kdekoli, bez něj jen jako celý údaj mezi středníky a čárkami: „4 dny“ uvnitř věty
@@ -73,12 +74,12 @@ def vek(text):
 
 
 def veky(zapisy):
-    """[[věková skupina, zemřelých]]"""
+    """[[dolní mez věkové skupiny, zemřelých]]"""
     c = collections.Counter()
     for r in zapisy:
         if r[3] == "Z" and (v := vek(f"{r[5]}; {r[6]}")) is not None:
-            c[next(n for mez, n in VEKY if v < mez)] += 1
-    return [[n, c[n]] for _, n in VEKY]
+            c[max(mez for mez in VEKY if mez <= v)] += 1
+    return [[mez, c[mez]] for mez in VEKY]
 
 
 def _jmena(text):
@@ -155,8 +156,17 @@ def novinky(zapisy, dnes, spravce, dni=7):
             "lide": [[k, n] for k, n in lide.most_common()], "novi": sorted(k for k in lide if prvni[k] >= od and k != "Anonym")}
 
 
+def naposledy(zapisy, pocet=12):
+    """Zápisy s nejnovějším datem čtení, při shodě ty, které jsou v indexu dál."""
+    def poradi(i):
+        den = CTENO.search(zapisy[i][8])
+        return den[0] if den else "", i
+
+    return [zapisy[i] for i in heapq.nlargest(pocet, range(len(zapisy)), key=poradi)]
+
+
 def souhrn(zapisy, knihy, mista, vsechny_okresy, dnes, spravce):
     """Všechny podklady najednou, jak je web čeká v data/statistiky.json pod klíčem zapisy_rikaji."""
     return {"mesice": mesice(zapisy), "umrtnost": umrtnost(zapisy), "veky": veky(zapisy), "krestni": krestni(zapisy),
             "prijmeni": prijmeni(zapisy), "okresy": okresy(mista, vsechny_okresy), "hloubka": hloubka(knihy),
-            "novinky": novinky(zapisy, dnes, spravce)}
+            "novinky": novinky(zapisy, dnes, spravce), "naposledy": naposledy(zapisy)}

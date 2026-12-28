@@ -68,6 +68,7 @@ ul.books li { padding: 3px 0; border-bottom: 1px dotted var(--line); }
 .pruh .plocha { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
 .pruh .plocha { white-space: nowrap; }
 .pruh i { flex: none; height: 14px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--barva, var(--accent)); }
+.pruh i.slabsi { opacity: .5; }
 details.tabulky > summary { cursor: pointer; font-size: 17px; font-weight: 600; }
 .graf .osa { stroke: var(--line); stroke-width: 1; }
 th.num { text-align: right; }
@@ -130,9 +131,6 @@ tr[title] { cursor: help; }
   color: #fff; text-decoration: none; }
 ol.kroky { margin: 0; padding-left: 22px; }
 ol.kroky li { margin: 0 0 10px; }
-.radek-vzor { margin: 6px 0; padding: 8px 10px; background: var(--accent-bg); border-radius: 6px; }
-.radek-vzor img { max-width: 100%; display: block; background: #fff; border-radius: 4px; }
-.radek-vzor code { font-size: 15px; }
 #mapa { height: min(70vh, 640px); border-radius: 6px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; font-size: 13px; margin-top: 8px; }
 .legend .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
@@ -162,7 +160,8 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 <header>
   <h1><a href="./">Index matrik</a></h1>
   <!-- Stejné menu má cist.html. -->
-  <nav class="menu" aria-label="Hlavní nabídka"><a href="./#hledat/">Hledat</a> <a href="cist.html">Pomoci číst</a>
+  <nav class="menu" aria-label="Hlavní nabídka"><a href="./#hledat/">Hledat</a> <a href="./#mapa">Co je přečtené</a>
+    <a href="cist.html">Pomoci číst</a>
     <a href="cist.html#zapis">Poslat čtení</a>
     <a href="./#jak">Jak to funguje</a> <a href="./#statistiky">Statistiky</a>
     <a href="https://github.com/pe-pan/matriky-index/discussions">Diskuze</a></nav>
@@ -172,7 +171,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 "use strict";
 const TYP = { N: "narození", O: "sňatek", Z: "úmrtí", P: "převod gruntu", S: "soupis", K: "katastr", J: "jiné" };
 const REPO = "https://github.com/pe-pan/matriky-index";
-// Čísla a poslední zápisy první obrazovky; vkládá je tools/web.py (uvod), takže se na nic dalšího nečeká.
+// Čísla první obrazovky; vkládá je tools/web.py (uvod), takže se na nic dalšího nečeká.
 const UVOD = /*UVOD*/{};
 let KNIHY = [], VYKLAD = [], BYID = new Map();
 // Zápisy mají přes 100 MB: stahují se po částech, až když je stránka potřebuje. Nenačtená část je v poli prázdná.
@@ -386,7 +385,7 @@ function entryRows(rows, query, showBook) {
   return `<div class="tablewrap"><table>${head}${body}</table></div>`;
 }
 
-// Úvod: co index dělá, hledání, cesty podle toho, s čím kdo přichází, a krátce jak to funguje.
+// Úvodní stránka: co index dělá, cesty podle toho, s čím kdo přichází, a hledání předka. Žádná další data nestahuje.
 function hlava(cil) {
   const priklad = UVOD.priklad;
   const gh = soubor => `${REPO}/blob/main/${soubor}`;
@@ -457,7 +456,7 @@ function hlava(cil) {
           <p>Bez instalace a bez účtu. Hodina až dvě práce pro jednoho písaře.</p>
           <ol class="kroky">
             <li>Vyberete <a href="cist.html#vybrat">knihu</a> a písaře, jehož řádky čekají na přepis.</li>
-            <li>Přepíšete 70 řádků doslova (<a href="#radky">ukázka</a>).</li>
+            <li>Přepíšete 70 řádků doslova (<a href="cist.html#radky">ukázka</a>).</li>
             <li><a href="${REPO}/actions/workflows/cteni-trenink.yml">GitHub</a> na nich doladí model, ten přečte písařovu
               část knihy a ve strojovém textu se dá ${priklad ? `<a href="#kniha/${esc(priklad.id)}/ocr" title="Například ${esc(priklad.nazev)}">hledat</a>` : "hledat"}.</li>
           </ol>
@@ -524,23 +523,10 @@ function hlava(cil) {
         najde i Nováková). Strojový text celé knihy prohledáte na stránce knihy.</p>
       <ul class="small" style="margin:8px 0 0;padding-left:20px">
         <li>Našli jste zápis, který nepřečtete? <a href="cist.html#prosba">Požádejte o přečtení</a>, přečtou ho dobrovolníci.</li>
-        <li>Kniha vaší farnosti ještě přečtená není? <a href="cist.html#kniha-prosba">Požádejte o přečtení celé knihy</a>.</li>
+        <li>Je kniha vaší farnosti přečtená? Ukáže to <a href="#mapa">mapa</a> a <a href="#knihy">seznam knih</a>. Když
+          není, <a href="cist.html#kniha-prosba">požádejte o přečtení celé knihy</a>.</li>
         <li>Knihy, které indexoval někdo jinde, mají odkaz na stránce knihy.</li>
       </ul>
-    </div>
-    <div class="panel" id="radky">
-      <h2 style="margin:0 0 8px;font-size:20px">Jak se počítač naučí ruku písaře</h2>
-      <ol class="kroky">
-        <li><b>Přepíšete řádek doslova</b>, jak ho písař napsal, i se starým pravopisem a zkratkami:
-          <div class="radek-vzor"><img src="vzor/spravne.png" alt="řádek z matriky" onerror="this.remove()">
-            <code>ditie Dorotha, Bartholomiege Kossnarze, zewsy</code></div></li>
-        <li><b>Uložíme ho i s místem na skenu</b>: archiv, kniha, snímek a obdélník řádku. Kdokoli si přepis ověří
-          v archivu a počítač ví, který kus obrázku je který text. Skeny zůstávají v archivech.</li>
-        <li><b>Počítač se naučí ruku písaře.</b> Ze 70 přepsaných řádků se model doladí na jednoho písaře a přečte jeho
-          část knihy, většinou 75–90 % znaků správně, u pěkného rukopisu až 95 % (<a href="${gh("docs/STROJOVE-CTENI.md")}">výsledky</a>).</li>
-        <li><b>V celé knize se dá hledat</b> podle jména, i přibližně. Přečtené zápisy, přepsané řádky i strojový text
-          jsou veřejné pod licencí CC BY 4.0.</li>
-      </ol>
     </div>
     <div class="panel">
       <div class="stats">
@@ -549,7 +535,8 @@ function hlava(cil) {
         <div class="stat"><b>${num(UVOD.ocr_stran)}</b>stran strojového textu</div>
         <div class="stat"><b>${num(UVOD.prispevatelu)}</b>přispěvatelů</div>
       </div>
-      <p class="small" style="margin:10px 0 0"><a href="#statistiky">Všechny statistiky</a> · data, pravidla a návody
+      <p class="small" style="margin:10px 0 0"><a href="#mapa">Mapa a seznam přečtených knih</a> ·
+        <a href="#statistiky">Všechny statistiky</a> · data, pravidla a návody
         jsou na <a href="${REPO}">GitHubu</a>.</p>
     </div>`;
   const q = document.getElementById("q");
@@ -557,9 +544,8 @@ function hlava(cil) {
   q.addEventListener("focus", predemVsechny, { once: true });  // zápisy se stahují, zatímco čtenář píše jméno
 }
 
-// Knihy podle oblasti a archivu a naposledy přečtené zápisy. Položky knih (je jich několik tisíc) se vykreslí až
-// v rozbaleném archivu.
-function home(cil) {
+// Knihy podle oblasti a archivu. Položky knih (je jich několik tisíc) se vykreslí až v rozbaleném archivu.
+function seznamKnih(cil) {
   const regions = new Map();
   KNIHY.forEach((k, i) => {
     if (!regions.has(k.oblast)) regions.set(k.oblast, new Map());
@@ -587,8 +573,7 @@ function home(cil) {
       <div class="row"><h2 style="margin:0;font-size:18px">Knihy podle oblasti a archivu</h2>
         <input type="search" id="fk" placeholder="Filtrovat knihy (název, farnost)…"></div>
       <div id="tree">${tree}</div>
-    </div>
-    <div class="panel"><h2 style="margin:0 0 6px;font-size:18px">Naposledy přečteno</h2>${entryRows(UVOD.posledni, "", true)}</div>`;
+    </div>`;
   const strom = cil.querySelector("#tree"), archivy = [...strom.querySelectorAll("details.archiv")];
   let videt = archivyKnih;  // knihy archivů, které vyhovují filtru
   const vypis = d => { d.querySelector("ul").innerHTML = videt[+d.dataset.a].map(polozka).join(""); };
@@ -947,8 +932,6 @@ async function mapa(param, cil = app) {
   cil.innerHTML = `
     <div class="panel">
       <h2 style="margin:0 0 4px;font-size:18px">Mapa čtení</h2>
-      <p style="margin:0 0 4px">V indexu je <b>${num(UVOD.zapisu)}</b> přečtených zápisů z <b>${num(UVOD.knih)}</b> knih; přispět může
-      kdokoli, i bez gitu (<a href="${REPO}">${REPO.replace("https://", "")}</a>).</p>
       <p class="small muted" style="margin:0 0 8px">Kde leží přečtené zápisy. Tečka je obec ze zápisu (bod z RÚIAN), velikost podle počtu
       zápisů. Zápis, jehož obec se nedá dohledat, leží u fary své knihy (čárkovaný okraj). Zápis s víc obcemi se počítá u každé z nich.</p>
       <form id="mf" class="row small" onsubmit="return false">
@@ -1027,7 +1010,7 @@ async function mapa(param, cil = app) {
     p.set("c", `${c.lat.toFixed(4)},${c.lng.toFixed(4)}`);
     posledniMapa = "#mapa?" + p;
     // Posun mapy doběhnutý až po odchodu z mapy (otevřené okno se posune) nesmí přepsat adresu jiné stránky.
-    if (!location.hash || location.hash.startsWith("#mapa")) history.replaceState(null, "", posledniMapa);
+    if (location.hash.startsWith("#mapa")) history.replaceState(null, "", posledniMapa);
   }
   mapaL.on("moveend", ulozStav);
 
@@ -1223,11 +1206,11 @@ function bublinyGrafu(el, bublina) {
     r.onmouseleave = () => { bub.hidden = true; };
   });
 }
-// Vodorovné pruhy: [popisek (HTML), hodnota, text za pruhem]; délka je poměr k max a zbyde za ní místo na nejdelší text.
+// Vodorovné pruhy: [popisek (HTML), hodnota, text za pruhem, třída pruhu]; délka je poměr k max a zbyde za ní místo na nejdelší text.
 function pruhy(radky, barva, max = Math.max(1, ...radky.map(r => r[1]))) {
   const text = 20 + 8 * Math.max(0, ...radky.map(r => r[2].replace(/<[^>]*>/g, "").length));
-  return `<div style="--barva:var(${barva})">${radky.map(([popisek, x, t]) =>
-    `<div class="pruh"><span>${popisek}</span><span class="plocha"><i style="width:calc((100% - ${text}px) * ${(x / max).toFixed(4)})"></i><span>${t}</span></span></div>`).join("")}</div>`;
+  return `<div style="--barva:var(${barva})">${radky.map(([popisek, x, t, trida]) =>
+    `<div class="pruh"><span>${popisek}</span><span class="plocha"><i class="${trida || ""}" style="width:calc((100% - ${text}px) * ${(x / max).toFixed(4)})"></i><span>${t}</span></span></div>`).join("")}</div>`;
 }
 const procent = (x, z) => { const p = 100 * x / Math.max(1, z); return `${(p < 1 ? Math.round(p * 10) / 10 : Math.round(p)).toLocaleString("cs-CZ")} %`; };
 const MESICE = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
@@ -1245,7 +1228,22 @@ function novinkyHtml(N) {
     ${lide.length ? `<h4>Kdo četl nejvíc</h4>${pruhy([...lide.map(([k, n]) => [esc(k), n, num(n)]),
       ...(zbytek ? [[`<span class="muted">dalších ${num(N.lide.length - 8)}</span>`, zbytek, num(zbytek)]] : [])], "--accent")}` : ""}
     ${N.novi.length ? `<p class="small">Poprvé přispěli: <b>${N.novi.map(esc).join(", ")}</b>. Vítejte!</p>` : ""}
-    <p class="small muted" style="margin-bottom:0">Od ${esc(N.od)}, podle data čtení, které je u zápisu uvedené.</p></div>`;
+    <p class="small muted">Od ${esc(N.od)}, podle data čtení, které je u zápisu uvedené.</p>
+    <details class="tabulky" id="naposledy"><summary>Naposledy přečtené zápisy</summary><div>Načítám…</div></details></div>`;
+}
+// Věk zemřelých po 5 nebo 10 letech, první rok zvlášť; V = [[dolní mez skupiny, zemřelých]] po pěti letech. Skupiny,
+// které celé leží pod pátým rokem, jsou zvýrazněné.
+function vekyHtml(V, krok) {
+  const skupiny = new Map(), vn = V.reduce((s, x) => s + x[1], 0), posledni = V.at(-1)[0];
+  V.forEach(([od, n]) => {
+    const mez = od && Math.max(1, od - od % krok);
+    skupiny.set(mez, (skupiny.get(mez) || 0) + n);
+  });
+  const popis = od => !od ? "do 1 roku" : od === posledni ? `${od} a víc let` : od === 1 && krok === 5 ? "1–4 roky" : `${od}–${od - od % krok + krok - 1} let`;
+  return pruhy([...skupiny].map(([od, n]) => [popis(od), n, `${procent(n, vn)} <span class="muted small">(${num(n)})</span>`,
+    od && od - od % krok + krok > 5 ? "slabsi" : ""]), "--s5")
+    + (krok === 5 ? `<p class="small">Skupiny od 50, 60 a 70 let vyčnívají, protože písaři věk zaokrouhlovali: šedesátiletých je
+      v zápisech mnohem víc než jednašedesátiletých.</p>` : "");
 }
 // Souvislá řada let: rok, pro který je knih málo, má 0 % a 0 knih, aby osa zůstala rovnoměrná.
 function rokyUmrti(Z) {
@@ -1277,8 +1275,9 @@ function zapisyRikajiHtml(Z) {
         těch letech, na jeden rok jich je ${Math.min(...knih)} až ${Math.max(...knih)}; roky, pro které jich je méně, v grafu chybí.</p>
       <details class="small"><summary>Tabulka po letech</summary><div class="tablewrap"><table><thead><tr><th>rok</th><th class="num">% obvyklého počtu</th><th class="num">knih</th></tr></thead>
         <tbody>${Z.umrtnost.map(x => `<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td class="num">${x[2]}</td></tr>`).join("")}</tbody></table></div></details>` : ""}
-      <h3>Kolik let bylo zemřelým</h3>
-      ${pruhy(V.map(([k, n]) => [esc(k), n, `${procent(n, vn)} <span class="muted small">(${num(n)})</span>`]), "--s5")}
+      <div class="row" style="margin-top:16px"><h3 style="margin:0">Kolik let bylo zemřelým</h3>
+        <span class="small" id="vek-krok">${[5, 10].map(k => `<label style="margin-right:12px"><input type="radio" name="vek-krok" value="${k}" ${k === 5 ? "checked" : ""}> po ${k} letech</label>`).join("")}</span></div>
+      <div id="g-veky">${vekyHtml(V, 5)}</div>
       <p class="small">Z ${num(vn)} zemřelých s uvedeným věkem se ${procent(V[0][1] + V[1][1], vn)} nedožilo pěti let.</p></div>
     <div class="panel"><h3 style="margin-top:0">Jak se jmenovali</h3>
       <h4>Křestní jména dětí podle století</h4>
@@ -1305,10 +1304,16 @@ function kdeHtml(Z, celkem) {
     </div></div>`;
 }
 function poGrafech(Z) {
+  const nej = document.getElementById("naposledy"), cil = nej.querySelector("div");
+  // Názvy knih k zápisům jsou až v seznamu knih; stáhne se, když si čtenář zápisy rozbalí.
+  nej.addEventListener("toggle", () => {
+    nactiKnihy().then(() => { cil.innerHTML = entryRows(Z.naposledy, "", true); }, e => { cil.innerHTML = chybaDat(e); });
+  }, { once: true });
   document.querySelectorAll("#g-mesice .graf").forEach((g, j) => {
     const m = Z.mesice["NOZ"[j]], n = m.reduce((a, b) => a + b, 0);
     bublinyGrafu(g, i => `${MESICE[i]}: <b>${procent(m[i], n)}</b> (${num(m[i])} zápisů)`);
   });
+  document.getElementById("vek-krok").onchange = e => { document.getElementById("g-veky").innerHTML = vekyHtml(Z.veky, +e.target.value); };
   const u = document.querySelector("#g-umrtnost .graf"), roky = rokyUmrti(Z);
   if (u) bublinyGrafu(u, i => roky[i][2] ? `${roky[i][0]}: <b>${roky[i][1]} %</b> obvyklého počtu úmrtí (${roky[i][2]} knih)` : `${roky[i][0]}: málo knih`);
 }
@@ -1445,11 +1450,10 @@ async function statistiky() {
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   window.scrollTo(0, 0);
-  // Úvodní stránka: úvod a hledání, knihy, mapa. #knihy, #mapa, #jak, #hledat-predka a #radky posunou stránku k části;
-  // #mapa?z=… nese výřez mapy, který mapa sama zapisuje do adresy, a stránku neposouvá; odkaz bez výřezu
-  // (#mapa?jmeno=…) ano.
-  if (["", "knihy", "mapa", "jak", "hledat-predka", "radky"].includes(h)) return uvod("", h);
-  if (h.startsWith("mapa?")) return uvod(h.slice(5), /(^|&)z=/.test(h.slice(5)) ? "" : "mapa");
+  // #mapa?… nese filtry a výřez mapy, které mapa sama zapisuje do adresy.
+  if (h === "mapa" || h.startsWith("mapa?")) return precteno(h.slice(5));
+  if (h === "knihy") return precteno("", true);
+  if (h === "radky") return location.replace("cist.html#radky");
   if (h === "statistiky") return statistiky();
   if (h.startsWith("misto/")) return sDaty(() => nactiMisto(h.slice(6)), () => misto(h.slice(6)));
   if (h.startsWith("kniha/")) {
@@ -1468,31 +1472,23 @@ function route() {
     if (!q.trim()) { predemVsechny(); return sDaty(nactiKnihy, hledej); }
     return sDaty(() => Promise.all([nactiKnihy(), nactiVsechny()]), hledej, `Načítám ${num(UVOD.zapisu)} zápisů k hledání… ${prubehZapisu()}`);
   }
-  uvod();
+  hlava(app);
+  if (h) document.getElementById(h)?.scrollIntoView();  // #jak, #hledat-predka
 }
 
-// Úvod se ukáže hned, knihy po stažení jejich seznamu a mapa, až se k ní čtenář přiblíží.
-async function uvod(param, cast) {
-  app.innerHTML = `<section></section><section id="cast-knihy"><div class="panel">Načítám knihy…</div></section>
-    <section id="cast-mapa"><div class="panel">Načítám mapu…</div></section>`;
-  const [castUvod, castKnihy, castMapa] = app.children;
-  hlava(castUvod);
-  const posun = () => document.getElementById({ knihy: "cast-knihy", mapa: "cast-mapa" }[cast] || cast || "-")?.scrollIntoView();
-  posun();
-  const knihy = nactiKnihy().then(() => { if (castKnihy.isConnected) home(castKnihy); }, e => { castKnihy.innerHTML = chybaDat(e); });
-  if (cast === "mapa") {
-    // Seznam knih nad mapou by ji po vykreslení odsunul.
-    await knihy;
-    await mapa(param, castMapa);
-    if (castMapa.isConnected) posun();
-    return;
-  }
-  const hlidac = new IntersectionObserver(zmeny => {
-    if (!zmeny.some(z => z.isIntersecting)) return;
-    hlidac.disconnect();
-    mapa(param, castMapa);
-  }, { rootMargin: "800px" });
-  hlidac.observe(castMapa);
+// Stránka „Co je přečtené“: mapa a pod ní seznam knih, ke kterému se stránka posune, když si o něj adresa řekne.
+async function precteno(param, kKniham) {
+  app.innerHTML = `<div class="panel"><h2 style="margin:0 0 6px">Co je přečtené</h2>
+      <p style="margin:0">V indexu je <b>${num(UVOD.zapisu)}</b> přečtených zápisů z <b>${num(UVOD.knih)}</b> knih. Kde leží, ukazuje mapa,
+        pod ní je <a href="#knihy">seznam knih podle oblasti a archivu</a>. Kniha vaší farnosti tu není?
+        <a href="cist.html#kniha-prosba">Požádejte o její přečtení</a>.</p></div>
+    <section></section><section><div class="panel">Načítám knihy…</div></section>`;
+  const [, castMapa, castKnihy] = app.children;
+  app.querySelector("a").onclick = e => { e.preventDefault(); castKnihy.scrollIntoView(); };
+  const knihy = nactiKnihy().then(() => { if (castKnihy.isConnected) seznamKnih(castKnihy); }, e => { castKnihy.innerHTML = chybaDat(e); });
+  await Promise.all([mapa(param, castMapa), knihy]);
+  // Až když jsou mapa i seznam na stránce, jinak by mapa seznam po vykreslení odsunula.
+  if (kKniham && castKnihy.isConnected) castKnihy.scrollIntoView();
 }
 
 if (UVOD.zapisu) { window.onhashchange = route; route(); }

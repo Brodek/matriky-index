@@ -100,7 +100,7 @@ def kniha_webu(id_, stran, doladeno):
 
 zapisy = [zapis(0, "Jan 2026-12-02"), zapis(0, "bez data"), zapis(1, "Jan 2026-12-05"), zapis(1, "Jan 2026-12-02")]
 u = web.uvod([kniha_webu("a/1", 0, False), kniha_webu("a/2", 9, False), kniha_webu("a/3", 5, True)], zapisy, 7, "abc")
-over(u["posledni"] == [zapisy[2], zapisy[3], zapisy[0], zapisy[1]],
+over(sz.naposledy(zapisy) == [zapisy[2], zapisy[3], zapisy[0], zapisy[1]],
      "naposledy přečtené: podle data čtení, ve stejný den poslední řádek napřed, bez data na konci")
 over([u[x] for x in ("knih", "zapisu", "prispevatelu", "ocr_knih", "ocr_stran", "ocr_radku")] == [3, 4, 7, 2, 14, 420]
      and u["priklad"]["id"] == "a/3", "úvod: počty a ukázka s doladěným modelem")
@@ -164,6 +164,8 @@ def zapis(kniha, datum, typ, osoby, obec="Lhota", cetl="Jan Novák 2026-12-20"):
     return [kniha, "1", datum, typ, obec, osoby, "", "vysoká", cetl, ""]
 
 
+zemreli = [zapis("k", "1750", "Z", f"zemřelý: Jan; věk {v}") for v in ("3 dny", "1 rok", "4 roky", "5 let", "61 let", "90 let", "101 let")]
+over([x for x in sz.veky(zemreli) if x[1]] == [[0, 1], [1, 2], [5, 1], [60, 1], [90, 2]], "věk: první rok zvlášť, pak skupiny po pěti letech")
 svatby = [zapis("k", d, "O", "ženich: Jan Novák") for d in ("1750-02-01", "1750-02-10", "1750-11-05", "1750", "1750-13-01")]
 over(sz.mesice(svatby)["O"] == [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "měsíce: jen úplné datum s platným měsícem")
 

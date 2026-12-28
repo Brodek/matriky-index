@@ -49,6 +49,8 @@ input[type=text], input[type=search], input[type=email] { font: inherit; padding
 input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
 label.zaskrt { display: inline-flex; gap: 8px; align-items: center; margin-right: 18px; cursor: pointer; }
 label.zaskrt input { width: 22px; height: 22px; }
+ol.kroky { padding-left: 26px; }
+ol.kroky li { margin: 10px 0; }
 details > summary { cursor: pointer; padding: 6px 0; }
 details.kraj > summary { font-weight: 700; font-size: 21px; }
 details.okres { margin-left: 18px; }
@@ -106,7 +108,8 @@ textarea.doslovne { font-family: ui-monospace, Consolas, monospace; font-size: 1
 <header>
   <h1><a href="./">Index matrik</a></h1>
   <!-- Stejné menu má index.html. -->
-  <nav class="menu" aria-label="Hlavní nabídka"><a href="./#hledat/">Hledat</a> <a href="cist.html">Pomoci číst</a>
+  <nav class="menu" aria-label="Hlavní nabídka"><a href="./#hledat/">Hledat</a> <a href="./#mapa">Co je přečtené</a>
+    <a href="cist.html">Pomoci číst</a>
     <a href="cist.html#zapis">Poslat čtení</a>
     <a href="./#jak">Jak to funguje</a> <a href="./#statistiky">Statistiky</a>
     <a href="https://github.com/pe-pan/matriky-index/discussions">Diskuze</a></nav>
@@ -188,6 +191,21 @@ function uvod() {
       </div>
     </div>
     ${mojeKnihy()}
+    <div class="panel" id="radky">
+      <h2>Jak se počítač naučí ruku písaře</h2>
+      <ol class="kroky">
+        <li><b>Přepíšete řádek doslova</b>, jak ho písař napsal, i se starým pravopisem a zkratkami:
+          <div class="vzor"><img src="vzor/spravne.png" alt="řádek z matriky" onerror="this.remove()">
+            <code>ditie Dorotha, Bartholomiege Kossnarze, zewsy</code></div></li>
+        <li><b>Uložíme ho i s místem na skenu</b>: archiv, kniha, snímek a obdélník řádku. Kdokoli si přepis ověří
+          v archivu a počítač ví, který kus obrázku je který text. Skeny zůstávají v archivech.</li>
+        <li><b>Počítač se naučí ruku písaře.</b> Ze 70 přepsaných řádků se model doladí na jednoho písaře a přečte jeho
+          část knihy, většinou 75–90 % znaků správně, u pěkného rukopisu až 95 %
+          (<a href="https://github.com/${esc(repo())}/blob/main/docs/STROJOVE-CTENI.md">výsledky</a>).</li>
+        <li><b>V celé knize se dá hledat</b> podle jména, i přibližně. Přečtené zápisy, přepsané řádky i strojový text
+          jsou veřejné pod licencí CC BY 4.0.</li>
+      </ol>
+    </div>
     <div class="panel small muted">Nic se neinstaluje a nepotřebujete žádný účet. Rozpracovaný přepis si stránka pamatuje
       v tomto prohlížeči, takže můžete pokračovat jindy. Podrobnosti o postupu:
       <a href="https://github.com/${esc(CONFIG.repo || "pe-pan/matriky-index")}/blob/main/CTENI-KNIHY.md">CTENI-KNIHY.md</a>.</div>`;
@@ -1254,6 +1272,7 @@ function route() {
   if (h === "kniha-prosba" || h.startsWith("kniha-prosba?")) return formularKnihy(dotaz());
   if (h === "knihy-zadosti") return seznamZadostiKnih();
   uvod();
+  if (h === "radky") document.getElementById("radky").scrollIntoView();
 }
 
 // GitHub Pages nechá prohlížeč držet soubory 10 minut; stav knih, zápisů a proseb musí být čerstvý.

@@ -21,7 +21,6 @@ import collections
 import csv
 import datetime as dt
 import hashlib
-import heapq
 import json
 import math
 import re
@@ -836,17 +835,13 @@ UVOD = "/*UVOD*/{}"  # místo ve web/index.html, kam se vloží data z uvod()
 
 def uvod(knihy, precteno, prispevatelu, verze):
     """Data první obrazovky, která jsou přímo v index.html, aby se ukázala bez čekání na další soubory: počty, kniha
-    na ukázku strojového textu (doladěný model, nejvíc stran), naposledy přečtené zápisy a verze dat do adres souborů."""
-    datum = re.compile(r"\d{4}-\d{2}-\d{2}")
+    na ukázku strojového textu (doladěný model, nejvíc stran) a verze dat do adres souborů."""
     doladene = [k for k in knihy if any(c["doladeno"] for c in k["ocr_cteni"])]
     priklad = max(doladene, key=lambda k: k["ocr_stran"], default=None)
-    posledni = heapq.nlargest(12, range(len(precteno)),
-                              key=lambda i: ((m := datum.search(precteno[i][8])) and m[0] or "", i))
     return {"verze": verze, "cast": CAST_ZAPISU, "knih": len(knihy), "zapisu": len(precteno), "prispevatelu": prispevatelu,
             "ocr_knih": sum(1 for k in knihy if k["ocr_stran"]), "ocr_stran": sum(k["ocr_stran"] for k in knihy),
             "ocr_radku": sum(k["ocr_radku_pokryti"] for k in knihy),
-            "priklad": priklad and {"id": priklad["id"], "nazev": priklad["nazev"]},
-            "posledni": [precteno[i] for i in posledni]}
+            "priklad": priklad and {"id": priklad["id"], "nazev": priklad["nazev"]}}
 
 
 def stranka(html, data):
