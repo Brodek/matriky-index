@@ -1,0 +1,16 @@
+archiv: "zaopava"
+kniha: "be83b6f4"
+nazev: "N Lagnov 1881–1906, inv. č. 306, sign. Bi VI 30"
+signatura: "Bi VI 30"
+druh: "matrika"
+farnost: "Klimkovice"
+roky: "1881–1906"
+url: "https://digi.archives.cz/da/permalink?xid=be83b6f4-f13c-102f-8255-0050568c0263"
+obsah: "N (narození a křty 1881–1906, obec Lagnov); snímek = pořadové číslo skenu v prohlížeči ZA Opava"
+pismo: "čeština, latinka, tabulka"
+poznamka: "přečteno 32 vybraných snímků, ne celá kniha; všechny jsou přečtené úplně"
+precteno_cele:
+  - snimky: "1, 2, 9, 14, 22, 30, 37, 43, 49, 53, 60, 61, 64, 66, 69, 70, 71, 75, 77, 78, 89, 91, 101, 104, 109, 116, 121, 123, 124, 132, 136, 138"
+    typ: N
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-28
+    poznamka: pozdější přípisky o úmrtích od roku 1952 jsou vynechané
