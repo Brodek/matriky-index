@@ -1,6 +1,16 @@
 archiv: "zaopava"
 kniha: "be83b686"
 nazev: "N Klimkovice 1880–1906, inv. č. 305, sign. Bi VI 29"
+signatura: "Bi VI 29"
 druh: "matrika"
+farnost: "Klimkovice"
+roky: "1880–1906"
 url: "https://digi.archives.cz/da/permalink?xid=be83b686-f13c-102f-8255-0050568c0263"
-poznamka: "zápisy přečtené očima při práci na dějinách domu; jen vybrané zápisy, ne celá kniha"
+obsah: "N (narození a křty 1880–1906); snímek = pořadové číslo skenu v prohlížeči ZA Opava"
+pismo: "čeština, zčásti němčina, latinka, tabulka"
+poznamka: "přečteno 42 vybraných snímků, ne celá kniha; úplně jsou přečtené snímky uvedené v precteno_cele, ze snímku 188 jen jeden zápis"
+precteno_cele:
+  - snimky: "2, 5, 8, 19, 21, 22, 26, 28, 35, 40, 42, 43, 51, 52, 54, 59, 65, 70, 81, 85, 91, 94, 103, 110, 124, 126, 128, 132, 138, 141, 155, 159, 162, 170, 176, 185, 186, 196, 198, 215, 232"
+    typ: N
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-28
+    poznamka: pozdější přípisky o sňatcích a úmrtích od roku 1952 jsou vynechané
