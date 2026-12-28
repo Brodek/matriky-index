@@ -1,0 +1,77 @@
+archiv: "portafontium"
+kniha: "vejprnice-13"
+nazev: "Vejprnice 13, Matrika zemřelých"
+url: "https://www.portafontium.eu/register/soap-pn/vejprnice-13"
+mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/soa-plzen/vejprnice-13.json"
+roky: "1734–1779"
+snimku: 171
+farnost: "Vejprnice"
+obsah: "zemřelí 31. 12. 1734 – 26. 12. 1779 na snímcích 3–163, nemanželské děti 1741–1772 na snímcích 164–168, nalezenci 1749 a 1751 na snímku 169; snímky 1, 2, 170 a 171 jsou bez zápisů; snímek = pořadí snímku na portálu, 171 snímků"
+poznamka: "strojový text sloužil jako pomůcka, zápisy v precteno.tsv přečetl chalda s modelem Claude Opus ze snímků; roční součty faráře (1737, 1743, 1763–1769 a 1774–1776) souhlasí s počtem zápisů na sn. 3–163"
+pismo:
+  r2: "latina 1. pol. 18. st., text"
+  r8: "čeština 18. st., text"
+  r4: "čeština 18. st., text"
+  r6: "latina 2. pol. 18. st., text"
+  r1: "latina 2. pol. 18. st., text a tabulka"
+  r7: "latina 2. pol. 18. st., tabulka"
+precteno_cele:
+  - snimky: "3–169"
+    typ: Z
+    cetl: chalda + claude-opus-5-6/high 2026-12-27
+    poznamka: včetně škrtnutých zápisů a oddílů nemanželských dětí a nalezenců
+ocr:
+- soubor: "ocr-pp6-vejprnice-13-r2.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-vejprnice-13-r2: PP-OCRv6 medium (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doučený na 45 237 řádcích pěti knih fary Bohdaneč a potom doladěný na jedné ruce této knihy; soubor modelu sha256 1746aecaf2bf16d6"
+  nastaveni: "doladěno na 47 řádcích (strany 8R, 15L, 21R; přepis chalda + claude-opus-5-6/low) od modelu sha256 2be5b357ccab26da, 20 epoch; na 19 kontrolních řádcích přesnost znaků 98,2 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-27"
+  snimky: "4–25"
+  stranek: 22
+  radku: 1830
+  poznamka: "jen úseky jedné ruky (4R – 9R; 9R – 23L; 23L – 25R); souřadnice v pixelech obrázku (viz stranky-pp6-vejprnice-13-r2.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-vejprnice-13-r8.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-vejprnice-13-r8: PP-OCRv6 medium (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doučený na 45 237 řádcích pěti knih fary Bohdaneč a potom doladěný na jedné ruce této knihy; soubor modelu sha256 c912f0215169e97a"
+  nastaveni: "doladěno na 44 řádcích (strany 27L, 29L, 31L; přepis chalda + claude-opus-5-6/low) od modelu sha256 2be5b357ccab26da, 20 epoch; na 20 kontrolních řádcích přesnost znaků 95,8 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-27"
+  snimky: "25–32"
+  stranek: 8
+  radku: 768
+  poznamka: "jen úseky jedné ruky (25R – 27R; 27R – 32R); souřadnice v pixelech obrázku (viz stranky-pp6-vejprnice-13-r8.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-vejprnice-13-r4.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-vejprnice-13-r4: PP-OCRv6 medium (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doučený na 45 237 řádcích pěti knih fary Bohdaneč a potom doladěný na jedné ruce této knihy; soubor modelu sha256 7d99a42d70f7bde6"
+  nastaveni: "doladěno na 40 řádcích (strany 44R, 64L, 75L; přepis chalda + claude-opus-5-6/low) od modelu sha256 2be5b357ccab26da, 20 epoch; na 19 kontrolních řádcích přesnost znaků 97,9 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-27"
+  snimky: "37–46, 55–80, 164–166"
+  stranek: 39
+  radku: 3986
+  poznamka: "jen úseky jedné ruky (37L – 45R; 46L – 80R; 164R – 166L); souřadnice v pixelech obrázku (viz stranky-pp6-vejprnice-13-r4.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-vejprnice-13-r7.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-vejprnice-13-r7: PP-OCRv6 medium (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doučený na 45 237 řádcích pěti knih fary Bohdaneč a potom doladěný na jedné ruce této knihy; soubor modelu sha256 ef70f1656f3bd3d9"
+  nastaveni: "doladěno na 46 řádcích (strany 155L, 158L, 161R; přepis chalda + claude-opus-5-6/low) od modelu sha256 2be5b357ccab26da, 20 epoch; na 17 kontrolních řádcích přesnost znaků 91,6 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-27"
+  snimky: "152–163"
+  stranek: 12
+  radku: 3029
+  poznamka: "jen úseky jedné ruky (152L – 163R); souřadnice v pixelech obrázku (viz stranky-pp6-vejprnice-13-r7.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6start-vejprnice-13-r1.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6start-vejprnice-13-r1: PP-OCRv6 medium (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doučený na 45 237 řádcích pěti knih fary Bohdaneč, bez doladění na tuto knihu; soubor modelu sha256 2be5b357ccab26da"
+  nastaveni: "startovní model bez doladění; shoda se čtením TužkaOCR na 222 řádcích ruky 91,9 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-27"
+  snimky: "91–151, 166–168"
+  stranek: 64
+  radku: 8171
+  poznamka: "jen úseky jedné ruky (91L – 104R; 104R – 127R; 128L – 151R; 166L – 168R); souřadnice v pixelech obrázku (viz stranky-pp6start-vejprnice-13-r1.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6start-vejprnice-13-r6.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6start-vejprnice-13-r6: PP-OCRv6 medium (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doučený na 45 237 řádcích pěti knih fary Bohdaneč, bez doladění na tuto knihu; soubor modelu sha256 2be5b357ccab26da"
+  nastaveni: "startovní model bez doladění; shoda se čtením TužkaOCR na 265 řádcích ruky 85,1 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-27"
+  snimky: "81–91"
+  stranek: 11
+  radku: 1210
+  poznamka: "jen úseky jedné ruky (81L – 91L); souřadnice v pixelech obrázku (viz stranky-pp6start-vejprnice-13-r6.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"

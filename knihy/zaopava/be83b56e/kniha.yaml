@@ -1,0 +1,17 @@
+archiv: "zaopava"
+kniha: "be83b56e"
+nazev: "Z, I-Z Lagnov 1788–1835, inv. č. 303, sign. Bi VI 27"
+signatura: "Bi VI 27"
+druh: "matrika"
+farnost: "Klimkovice"
+roky: "1788–1835"
+url: "https://digi.archives.cz/da/permalink?xid=be83b56e-f13c-102f-8255-0050568c0263"
+snimku: 46
+obsah: "Z 1–30 (úmrtí 1788–1835), rejstřík a prázdné listy 30–46; snímek = pořadové číslo skenu v prohlížeči ZA Opava"
+pismo: "němčina, kurent a latinka, tabulka"
+poznamka: "jména kněží jsou ve sloupci text zapsána jednotnou podobou, v knize se jejich zápis střídá (celé jméno, zkratka, jen Pfarrer nebo Coop.)"
+precteno_cele:
+  - snimky: "1–30"
+    typ: Z
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-28
+    poznamka: počty zápisů porovnány s ročními součty farářů (1788–1833 souhlasí) a jména se jmenným rejstříkem na konci knihy

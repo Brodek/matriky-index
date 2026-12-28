@@ -6,6 +6,15 @@ farnost: "Mirošov"
 roky: "1740–1811"
 obsah: "O 1740–1811 (Mirošov, Dobřív, Hrádek, Kolvín, Nová Huť, Padrť, Příkosice, Skořice, Štítov, Trokavec, Veselá, Vísky); snímek = pořadí snímku na portálu"
 url: "https://www.portafontium.eu/register/soap-pn/mirosov-05"
+precteno_cele:
+  - snimky: "3–118"
+    typ: O
+    cetl: chalda + claude-opus-5-6/medium 2026-12-28
+    poznamka: svatby 1740 – 10. 2. 1784; na sn. 6 a 7 chybí utržený horní okraj listu
+  - snimky: "137–138, 142–145"
+    typ: O
+    cetl: chalda + claude-opus-5-6/medium 2026-12-28
+    poznamka: svatby 4. 5. 1784 – 1811 po obcích (Nová Huť, konec Příkosic, Veselá s Kamýkem, začátek Mýtě)
 import:
   prefix: "mirosov-05"
 ocr:
