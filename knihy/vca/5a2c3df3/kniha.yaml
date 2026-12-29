@@ -5,8 +5,13 @@ druh: "matrika"
 farnost: "Veliš"
 signatura: "169-3"
 roky: "1753–1776"
-obsah: "křty po vsích, každá ves má vlastní oddíl let 1756–1776; Veliš (Starý Veliš) od sn. 3 = str. 1 (1756)"
+obsah: "narození po vsích, každá ves má vlastní oddíl s vlastním během let. Veliš (Starý Veliš) od sn. 3 = str. 1 (1756); Slatiny od sn. 188R = str. 405 (nadpis „Ze Wsy Slatin od Leta 1756 Pokrztieni gsau“, 188L prázdná) do II/1769: 188R = II–VIII/1756, 189 = IX/1756 – IX/1757, 190 = IX/1757 – IX/1758, 191 = X/1758 – VIII/1759, 192 = X/1759 – VII/1760, 193 = VIII/1760 – V/1761, 194 = VI/1761 – V/1762, 195 = VI/1762 – III/1763, 196 = III/1763 – I/1764, 197 = I–VII/1764, 198 = VII/1764 – VI/1765, 199 = VII/1765 – II/1766, 200 = III–XII/1766; po Slatinách následují Liběšice a oddaní. V oddílu Slatin je levá strana = 2 × snímek + 28, folio tužkou vpravo dole = snímek − 2. Podle popisu archivu dále narození Vokšice, Podhradí, Bukvice, Hlásná Lhota, Křelina, Vesec, Nadslav, Střevač, Štidla, Chyjice, Kostelec, Jičíněves, Dolany a Žitětín, oddaní 1756–1776, zemřelí podle kostelů, fol. 388–390 mrtvě narození 1757–1775, fol. 391–392 nemanželské děti 1757–1762, fol. 397–452 zkoušky snoubenců 1755–1776"
 snimku: 454
 url: "https://aron.vychodoceskearchivy.cz/apu/5a2c3df3-cff6-42a2-8c96-2993506e3800"
 pismo: "čeština, kurent 18. st., text"
-poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
+poznamka: "zápisy přečtené očima při práci na rodokmenu; jen křty ze Slatin 1756–1766 a začátek oddílu Veliš, ne celá kniha"
+precteno_cele:
+  - snimky: "3R, 188–200"
+    typ: N
+    cetl: claude-opus-5-6/xhigh 2026-12-29
+    poznamka: křty ze Slatin II/1756 – XII/1766 (sn. 188–200), začátek oddílu Veliš (sn. 3)
