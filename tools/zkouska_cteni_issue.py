@@ -590,6 +590,10 @@ over(set(_ADRESY) == {p[0] for p in z_issue.PORTALY + z_issue.PORTALY_S_ID} and 
      f"odkaz na knihu každého archivu se pozná i s názvem knihy za adresou (nepozná se: {_spatne})")
 over({_odkaz(u) for u in (_ADRESY["portafontium"] + "_x", _ADRESY["portafontium"] + "-", _ADRESY["soatrebon"] + "abc")} == {(None,) * 4},
      "začátek delšího slova v adrese není id knihy")
+_ROKY = {"Lhota 01, narození 1679–1696, oddaní 1680–1726, zemřelí 1699–1726": "1679–1726", "Lhota 05, N, O, Z a indexy 1777–1829": "1777–1829",
+         "O Lhota 1919–1928, kniha č. 17485; rejstřík O 1911–1949": "1919–1928", "Lhota, index N 1784–1949": "1784–1949",
+         "Z Lhota 1866 - 1915, 1917-1949, inv. 836": "1866–1949", "Lhota 1900": ""}
+over({n: z_issue.roky_knihy(n) for n in _ROKY} == _ROKY, "roky nové knihy: přes všechny rozsahy v názvu, bez rejstříku uvedeného zvlášť")
 over(_odkaz("https://digi.soalitomerice.cz/digitalnibadatelna/") == (None,) * 4
      and _odkaz("https://aron.vychodoceskearchivy.cz/apu/hledani") == (None,) * 4, "adresa portálu bez id knihy nedá knihu")
 

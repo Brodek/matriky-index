@@ -67,6 +67,7 @@ ARCHIVY_S_ID = {archiv for archiv, _, _ in PORTALY_S_ID}
 # Interpunkce, kterou věta nebo Markdown přilepí na konec adresy; id knihy jí nikdy nekončí.
 ZA_ADRESOU = ".,;:!?*_"
 ARCHIV_KNIHA = re.compile(r"^([a-z]+)/([A-Za-z0-9][A-Za-z0-9._-]{0,79})(?=\s|$)")
+REJSTRIK = re.compile(r"\s*(?:rejst|index)", re.I)
 ROKY = re.compile(r"\b(1[0-9]{3})\s*[–-]\s*(1[0-9]{3})\b")
 DATUM = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 
@@ -104,6 +105,14 @@ def odkazy(text):
 def id_z_odkazu(text):
     """(archiv, id, složka, kanonická url) podle prvního známého odkazu v textu, jinak None."""
     return next(odkazy(text), None)
+
+
+def roky_knihy(nazev):
+    """Od nejstaršího po nejmladší rok všech rozsahů v názvu knihy („N 1709–1739, Z 1727–1740“ → 1709–1740), "" bez nich.
+    Rejstřík uvedený zvlášť („O 1919–1928, rejstřík 1911–1949“) se počítá, jen když jiný rozsah v názvu není."""
+    rozsahy = [(m[1], m[2], bool(REJSTRIK.match(re.split(r"[,;(]", nazev[:m.start()])[-1]))) for m in ROKY.finditer(nazev)]
+    kniha = [r for r in rozsahy if not r[2]] or rozsahy
+    return f"{min(r[0] for r in kniha)}–{max(r[1] for r in kniha)}" if kniha else ""
 
 
 def knihy_v_indexu(knihy=KNIHY):
@@ -172,9 +181,8 @@ def nacti(zapisy, znamo):
                 kniha = None
                 continue
             else:
-                r = ROKY.search(popis)
                 kniha = {"archiv": archiv, "kniha": slozka, "nova": True, "nazev": popis,
-                         "roky": f"{r[1]}–{r[2]}" if r else "", "url": url, "radky": []}
+                         "roky": roky_knihy(popis), "url": url, "radky": []}
         elif re.search(r"https?://", radek):
             chyby.append(f"řádek {n}: odkaz na knihu se nepodařilo rozpoznat – použijte adresu knihy na portálu "
                          f"archivu (eBadatelna, Acta Publica, ARON, FamilySearch, Porta fontium …) nebo "
