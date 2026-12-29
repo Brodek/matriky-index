@@ -1,0 +1,16 @@
+archiv: "vca"
+kniha: "51698742"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 984 (poř.č. 4348), 1647-1784 – římskokatolický index ODDANÝCH, farnost Chrudim a filiální obvod Slatiňany"
+druh: "rejstřík"
+farnost: "Chrudim"
+signatura: "984"
+roky: "1647–1784"
+obsah: "rejstřík oddaných podle ženichů, latinsky; uvnitř písmene podle let s nadpisy „Anno 1773“, jen příjmení, křestní jméno a folio, bez nevěsty a obce. Folia se počítají v každé matrice znovu, od roku 1773 jde o matriku 954. Podle archivu nejsou zapsány roky 1656–1658. B končí na sn. 10 (1773–1784, za rokem 1784 prázdné místo), C začíná na sn. 11 vpravo rokem 1647"
+snimku: 82
+url: "https://aron.vychodoceskearchivy.cz/apu/51698742-058c-429d-a797-f60f67c79e7b"
+poznamka: "řádky rejstříku přečtené při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
+precteno_cele:
+  - snimky: "10, 11"
+    typ: O
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: ženiši na B 1773–1784 a na C 1647–1670

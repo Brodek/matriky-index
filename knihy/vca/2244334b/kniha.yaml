@@ -1,0 +1,16 @@
+archiv: "vca"
+kniha: "2244334b"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 979 (poř.č. 4341), 1757-1783 – římskokatolický index NAROZENÝCH, farnost Chrudim a filiální obvod Slatiňany"
+druh: "rejstřík"
+farnost: "Chrudim"
+signatura: "979"
+roky: "1757–1783"
+obsah: "rejstřík narozených k matrikám 953 (1757–1772, vca/f0c90481) a 954 (1773–1784), latinsky; uvnitř písmene podle let s nadpisy „Anno 1757“, u dítěte jen příjmení, křestní jméno a folio, bez obce a rodičů. Folia 209–225 odkazují na oddíl nemanželských dětí 1757–1772. A končí na sn. 5 vlevo (1776–1783, tam v letech 1779–1782 „Nihil“), B začíná na sn. 5 vpravo rokem 1757, sn. 6 = 1758–1762, sn. 7 = 1762–1767, dál od sn. 8"
+snimku: 88
+url: "https://aron.vychodoceskearchivy.cz/apu/2244334b-0f67-4014-a035-7696a51d83c7"
+poznamka: "řádky rejstříku přečtené při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
+precteno_cele:
+  - snimky: "5, 6, 7"
+    typ: N
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: konec písmene A 1776–1783 a písmeno B 1757–1767 (začátek roku 1767)
