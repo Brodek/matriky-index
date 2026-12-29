@@ -26,11 +26,16 @@ znovu. Hodí se i zápisy, které se vaší rodiny netýkají.
 | plugin `do-indexu` | s Claude Code a skillem [rodokmen](https://github.com/sarsonj/rodokmen-skill) | zápisy přečtené při práci na rodokmenu pošle pull requestem, nebo bez gitu formulářem „Nové čtení“ ([README](README.md#tady-na-githubu)) |
 | formulář zápisu na webu | bez účtu | [Poslat čtení](https://pe-pan.github.io/matriky-index/cist.html#zapis): kniha z indexu nebo odkaz na portál archivu, zápis po polích a doslovný text po řádcích, nebo celá tabulka vložená najednou (i poznámky převedené bezplatným Claudem podle zadání na stránce); zápisy se sbírají do dávky |
 
+**Spletl se písař?** Dokazují-li jiné zápisy v indexu, že farář zapsal špatné jméno, věk nebo datum, pošlete to odkazem
+„Písař se spletl?“ u zápisu na webu, i bez účtu. Ve [formuláři](https://pe-pan.github.io/matriky-index/cist.html#vyklad)
+napíšete, co je napsáno a co je správně, a z indexu vyberete zápisy, které to dokazují. Zápis zůstane, jak je v matrice,
+a po přijetí u něj bude stát i správný údaj (`vyklad.tsv` knihy). Cesta je dál stejná jako u zápisů.
+
 Co se pak stane:
 
 | krok | kdo | jak dlouho | co se stane |
 |---|---|---|---|
-| odeslání z webu | prostředník, bot | sekundy | ověří, že odesílá člověk, zkontroluje tvar a lhůty a založí issue se štítkem `nové čtení` ve stejném tvaru jako formulář na GitHubu; nejvýš 20 dávek denně za celý web |
+| odeslání z webu | prostředník, bot | sekundy | ověří, že odesílá člověk, zkontroluje tvar a lhůty a založí issue se štítkem `nové čtení` ve stejném tvaru jako formulář na GitHubu; nejvýš 20 dávek a 20 chyb písaře denně za celý web |
 | převod | workflow | minuty | z issue „Nové čtení“ vznikne pull request sám; issue dostane komentář s odkazem na něj |
 | kontrola dat | workflow | minuty | `tools/kontrola.py` ověří formát a pravidla a dá pull requestu štítek (viz [Kontrola a sloučení](#kontrola-a-sloučení)) |
 | oprava | vy | | při štítku `kontrola-chyby` opravíte pull request nebo issue (Edit); kontrola proběhne znovu. Zápisy z webu opravíte, až o to správce požádá (viz [Odpověď na příspěvek z webu](#odpověď-na-příspěvek-z-webu)) |
@@ -127,7 +132,7 @@ Kniha vaší farnosti ještě přečtená není a hledat v ní nejde? Požádejt
 | žádost | žadatel | | na stránce knihy „Požádat o přečtení celé knihy“, nebo [formulář žádosti](https://pe-pan.github.io/matriky-index/cist.html#kniha-prosba): kniha z indexu nebo odkaz na portál archivu, nepovinně roky, typ zápisů, obec a krátká poznámka; e-mail nepovinně |
 | zveřejnění | prostředník, bot | sekundy | ověří, že odesílá člověk, a založí issue „Žádost o knihu: <archiv>/<kniha>“ se štítkem `žádost o knihu`; další žádost téže knihy jen zvýší počet v tomtéž issue a doplní svůj úsek; tentýž e-mail se u knihy počítá jednou; nejvýš 20 žádostí denně za celý web |
 | seznam | workflow | při nejbližší aktualizaci webu | kniha se objeví v [seznamu knih, o které se žádá](https://pe-pan.github.io/matriky-index/cist.html#knihy-zadosti), seřazená podle počtu žádostí; stránka knihy ukáže, kolik lidí o ni žádá |
-| čtení | čtenář, správce | dny až měsíce | kdokoli knihu přečte [přepisem řádků](#přečtení-celé-knihy-přepis-řádků-v-prohlížeči) nebo [s Claudem či se skripty](#čtení-celé-knihy-s-claudem-nebo-se-skripty); správce ji může připravit ke strojovému čtení |
+| čtení | čtenář, správce | dny až měsíce | číst může kdokoli: tlačítka u knihy v seznamu vedou na [přepis řádků](#přečtení-celé-knihy-přepis-řádků-v-prohlížeči) a na formulář zápisu, kde už je kniha vybraná; celou knihu jde přečíst [s Claudem či se skripty](#čtení-celé-knihy-s-claudem-nebo-se-skripty); správce ji může připravit ke strojovému čtení |
 | oznámení | workflow, prostředník | minuty po sloučení | když kniha dostane v `main` nové strojové čtení (aspoň 500 řádků) nebo aspoň 20 přečtených zápisů, přibude do žádosti komentář a štítek `přečteno`; kdo nechal e-mail, dostane zprávu s odkazem na knihu |
 | uzavření | správce | | žádost zůstává otevřená, dokud není přečtené, o co se žádalo; zavírá ji správce |
 
@@ -141,7 +146,7 @@ prostředník:
 
 | co udělá správce v issue příspěvku | co dostane přispěvatel |
 |---|---|
-| napíše komentář a přidá štítek `k opravě` | e-mail s komentářem; u přepisu řádků a u zápisů i odkaz, kterým příspěvek opraví ve formuláři a pošle znovu |
+| napíše komentář a přidá štítek `k opravě` | e-mail s komentářem; u přepisu řádků, zápisů a chyby písaře i odkaz, kterým příspěvek opraví ve formuláři a pošle znovu |
 | napíše komentář a zavře issue jako „not planned“ (nebo přidá štítek `nepřijato`) | e-mail s komentářem, že příspěvek přijat nebyl |
 | sloučí pull request se zápisy z webu | e-mail, že zápisy jsou v indexu |
 

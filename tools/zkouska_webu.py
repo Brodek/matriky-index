@@ -245,6 +245,45 @@ knihy_issue, chyby_issue = z_issue.nacti(z_issue.pole_formulare(t.get("telo", ""
 over(not chyby_issue and [(k["archiv"], len(k["radky"])) for k in knihy_issue] == [("mza", 2), ("familysearch", 1)],
      f"tabulka: issue z dávky převod přečte ({chyby_issue})")
 
+# Chyba písaře (web/cist.html): hledání zápisu v částech dat, výběr podle snímku a jména a cesta issue a zpátky.
+over(f"const CAST_ZAPISU = {web.CAST_ZAPISU};" in cist, "chyba písaře: stejně velké části zápisů jako v tools/web.py")
+vyklad_js = "\n".join((*(re.search(rf"^const {f} = .*$", cist, re.M)[0] for f in ("esc", "norm", "num")), cast,
+                       cist[cist.index("// --- chyba písaře"):cist.index("async function formularVykladu")], """
+import { overVyklad, teloVykladu } from %s;
+const zapisy = [["12L", "1790-03-01", "Jan Dvořák"], ["12R", "1790-03-02", "Anna"], ["112", "1791", "Jan Novák"], ["13", "1790 [?]", "Jan"]]
+  .map(([snimek, datum, osoby]) => ({ kniha: "vca/abc", snimek, datum, typ: "Z", obec: "Lhota", osoby, ostatni: "" }));
+const najdi = q => najdiZapisy(zapisy, q).map(z => z.snimek);
+const doklady = [{ kniha: "vca/def", snimek: "88R", datum: "1735-02-04", popis: "křest (dvojče)" }, { kniha: "vca/abc", snimek: "13", datum: "1760", popis: "sňatek" }];
+const v = { kniha: "vca/abc", snimek: "12L", datum: "1790-03-01", napsano: "50", spravne: "54", jistota: "střední", doklady };
+const knihy = [4999, 2, 0, 12000].map(precteno => ({ precteno }));
+console.log(JSON.stringify({ casti: knihy.map((_, i) => castiKnihy(knihy, i)), najdi: ["12", "12l", "dvorak", "jan lhota", "", "1791"].map(najdi),
+  dolozit: zapisy.map(jdeDolozit),
+  zpet: rozeberVyklad(teloVykladu(overVyklad({ ...v, udaj: "věk zemřelého (Jan Dvořák)" }), "Eva Malá + claude-opus-5-5/xhigh 2026-12-28")),
+  ma: { ...v, udaj: "věk zemřelého", osoba: "Jan Dvořák", jmeno: "Eva Malá", model: "claude-opus-5-5/xhigh" },
+  chyby: [chybyVykladu({ ...v, zapis: zapisy[0], udaj: "věk", osoba: "Jan" }).length, chybyVykladu({ zapis: null, udaj: "", osoba: "", napsano: "", spravne: "", doklady: [] }).length] }));
+""" % json.dumps((Path(__file__).resolve().parent / "cteni_relay" / "worker.js").as_uri())))
+with tempfile.TemporaryDirectory() as tmp:
+    (Path(tmp) / "vyklad.mjs").write_text(vyklad_js, encoding="utf-8")
+    vystup = subprocess.run(["node", str(Path(tmp) / "vyklad.mjs")], capture_output=True, text=True, encoding="utf-8")
+    p = json.loads(vystup.stdout or "{}") or print(vystup.stderr) or {}
+over(p.get("casti") == [[0], [0, 1], [], [1, 2, 3]], f"chyba písaře: části dat, ve kterých kniha leží ({p.get('casti')})")
+over(p.get("najdi") == [["12L", "12R"], ["12L"], ["12L"], ["12L", "112", "13"], [], []],
+     f"chyba písaře: zápis podle snímku, strany a jména ({p.get('najdi')})")
+over(p.get("dolozit") == [True, True, True, False], "chyba písaře: zápis s nejistým datem důkazem být nemůže")
+over(p and {k: x for k, x in p["zpet"].items()} == p["ma"], f"chyba písaře: z issue se přečte zpátky beze změny ({p.get('zpet')})")
+over(p.get("chyby") == [0, 5], f"chyba písaře: co ve formuláři chybí ({p.get('chyby')})")
+over("cist.html#vyklad?" in html and 'h === "vyklad"' in cist, "u zápisu v indexu je odkaz na formulář chyby písaře")
+
+# Kniha, o kterou se žádá: odkaz na formulář zápisu s předvyplněnou knihou.
+zadost_js = re.search(r"^function zapisDoKnihy\(.*?^}$", cist, re.M | re.S)[0] + """
+console.log(JSON.stringify([{ kniha: "vca/abc", nazev: "Lhota", useky: [{ typ: "N", obec: "Lhota" }] },
+  { kniha: "vca/abc", useky: [{ typ: "NZ", obec: "Lhota, Brod" }] }, { url: "https://a.cz/1", nazev: "Lhota N 1800–1850", useky: [] }].map(zapisDoKnihy)
+  .map(u => Object.fromEntries(new URLSearchParams(u.split("?")[1])))));"""
+vystup = subprocess.run(["node", "-e", zadost_js], capture_output=True, text=True, encoding="utf-8")
+over(json.loads(vystup.stdout or "[]") == [{"kniha": "vca/abc", "typ": "N", "obec": "Lhota"}, {"kniha": "vca/abc"},
+                                           {"url": "https://a.cz/1", "nazev": "Lhota N 1800–1850"}],
+     f"žádaná kniha: formulář zápisu s předvyplněnou knihou ({vystup.stdout or vystup.stderr})")
+
 # Kdo zápis četl (cteni.kdo_cetl): jméno před prvním modelem nebo datem, poznámka za ním jménem není.
 for cetl, kdo in (("Jan Novák + claude-opus-5-5/xhigh 2026-11-05", "Jan Novák"), ("Jan Novák 2026-11-05", "Jan Novák"),
                   ("claude-opus-5-5/high 2026-12-23, druhé čtení claude-opus-5-5/xhigh 2026-12-23", ""),

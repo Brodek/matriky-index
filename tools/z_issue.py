@@ -1,6 +1,6 @@
 """Převod issue z formuláře „Nové čtení“ na data v knihy/ (pro workflow cteni-z-issue.yml).
 
-    python -I tools/z_issue.py <událost issues (JSON)> <složka pro pr.md a chyby.md>
+    python -I tools/z_issue.py <událost issues (JSON)> <složka pro pr.md, titulek.txt a chyby.md>
 
 Pole „Knihy a zápisy“: řádek s odkazem na knihu na portálu archivu (nebo <archiv>/<kniha> knihy, která v indexu
 je), u nové knihy za odkazem název a roky; pod ním zápisy té knihy, sloupce oddělené tabulátorem: snimek, datum,
@@ -8,12 +8,16 @@ typ, obec, osoby, ostatni, jistota. Sloupec cetl je u všech zápisů text pole 
 Pole „Prosba“ (jen z formuláře zápisu na webu) nese číslo prosby o přečtení; popis pull requestu ho uvede, aby po
 sloučení workflow prosba-precteno.yml dal žadateli vědět.
 
+Pole „Chyby písaře“ (jen z formuláře výkladu na webu, místo pole „Knihy a zápisy“): řádek <archiv>/<kniha> a pod ním
+řádky vyklad.tsv té knihy bez sloupce kdo: snimek, datum, udaj, napsano, spravne, doklady, jistota. Každý musí projít
+kontrolou výkladů z kontrola.py; popis pull requestu k němu vypíše, jak vykládaný zápis i doklady v indexu znějí.
+
 Kniha se hledá nejdřív v indexu podle id v odkazu (docs/FORMAT.md, „Kniha podle id v adrese“); složku z id dostane
 jen kniha, která v indexu ještě není.
 
 Text issue je nedůvěryhodný: skript z něj jen zapisuje do knihy/<archiv>/<kniha>/ (složka vzniká z id v odkazu,
 nikdy z volného textu) a co z něj vrací do komentářů, escapuje.
-Návratový kód: 0 převedeno (pr.md), 1 chyby ve formuláři (chyby.md), 2 issue není z formuláře, nic se nedělá.
+Návratový kód: 0 převedeno (pr.md, titulek.txt), 1 chyby ve formuláři (chyby.md), 2 issue není z formuláře, nic se nedělá.
 """
 import html
 import json
@@ -25,12 +29,16 @@ import yaml
 
 # Běží s -I; id knih bere z kontrola.py ve vlastní složce, aby knihu poznal stejně jako kontrola.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kontrola import id_knihy, klic_knihy, url_zaopava  # noqa: E402
+import tsv  # noqa: E402
+from kontrola import (Hlaseni, id_knihy, klic_knihy, kontrola_vykladu, rozeber_doklady,  # noqa: E402
+                      url_zaopava)
+from vyklad import pridej  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 KNIHY = ROOT / "knihy"
 HLAVICKA = ["snimek", "datum", "typ", "obec", "osoby", "ostatni", "jistota", "cetl", "odkaz", "text"]
 POLE_ZAPISY = "Knihy a zápisy"
+POLE_VYKLAD = "Chyby písaře"
 POLE_CETL = "Kdo a čím četl"
 POLE_PROSBA = "Prosba"
 MAX_ZAPISU = 10000
@@ -232,30 +240,61 @@ def zapis(knihy, cetl, cislo):
     return vysledek
 
 
-def main():
-    sys.stdout.reconfigure(encoding="utf-8")
-    udalost, ven = Path(sys.argv[1]), Path(sys.argv[2])
-    issue = json.loads(udalost.read_text(encoding="utf-8"))["issue"]
-    cislo, autor = int(issue["number"]), str(issue["user"]["login"])
-    pole = pole_formulare(issue.get("body"))
-    if POLE_ZAPISY not in pole:
-        print("issue není z formuláře Nové čtení (chybí pole „Knihy a zápisy“)")
-        return 2
-    ven.mkdir(parents=True, exist_ok=True)
-    cetl = " ".join(pole.get(POLE_CETL, "").split())
-    knihy, chyby = nacti(pole[POLE_ZAPISY], knihy_v_indexu())
-    if not DATUM.search(cetl):
-        chyby.append(f"pole „{POLE_CETL}“ potřebuje jméno, čím se četlo a datum čtení, např. "
-                     f"„Jan Novák + claude-opus-5-5/xhigh 2026-11-05“ (je tam: „{cetl[:80]}“)")
-    pocet = sum(len(k["radky"]) for k in knihy)
-    if not pocet and not chyby:
-        chyby.append("ve formuláři není žádný zápis")
-    if pocet > MAX_ZAPISU:
-        chyby.append(f"{pocet} zápisů – víc než {MAX_ZAPISU} pošlete prosím jako pull request")
-    if chyby:
-        (ven / "chyby.md").write_text("\n".join(f"- {bezpecne(c)}" for c in chyby) + "\n", encoding="utf-8")
-        print("\n".join(chyby))
-        return 1
+def nacti_vyklady(text, kdo):
+    """Pole „Chyby písaře“. Vrací ([(archiv, kniha, řádek vyklad.tsv)], [chyba])."""
+    vyklady, chyby, kniha = [], [], None
+    for n, radek in enumerate(re.sub(r"^```[a-z]*\n|\n```$", "", text.strip()).split("\n"), 1):
+        bunky = [b.strip() for b in radek.split("\t")]
+        if not any(bunky):
+            continue
+        if len(bunky) == 1:
+            m = ARCHIV_KNIHA.fullmatch(bunky[0])
+            kniha = (m[1], m[2]) if m and (KNIHY / m[1] / m[2] / "kniha.yaml").exists() else None
+            if not kniha:
+                chyby.append(f"řádek {n}: kniha {bunky[0][:80]} v indexu není")
+        elif len(bunky) != 7:
+            chyby.append(f"řádek {n}: {len(bunky)} sloupců místo 7 (snimek, datum, udaj, napsano, spravne, doklady, "
+                         f"jistota): {radek[:80]}")
+        elif kniha:
+            h = Hlaseni()
+            r = [*bunky[:6], kdo, bunky[6]]
+            kontrola_vykladu(KNIHY / kniha[0] / kniha[1] / "vyklad.tsv", r, f"řádek {n}", h)
+            chyby += h.chyby
+            vyklady.append((*kniha, r))
+        elif not chyby:
+            chyby.append(f"řádek {n}: chyba písaře bez knihy – nad ni patří řádek <archiv>/<kniha>")
+    return vyklady, chyby
+
+
+def bunka_md(text):
+    return bezpecne(text).replace("|", "/")
+
+
+def zapis_v_indexu(archiv, kniha, snimek, datum):
+    """Jak zápis v indexu zní, do popisu pull requestu; u víc zápisů s týmž snímkem a datem všechny."""
+    radky = [r for r in tsv.radky(KNIHY / archiv / kniha / "precteno.tsv")[1:] if r[:2] == [snimek, datum]]
+    return "<br>".join(f"{bunka_md(r[2])}, {bunka_md(r[3])}: {bunka_md(r[4])}" for r in radky)
+
+
+def preved_vyklady(vyklady, cislo, autor, cetl):
+    """Zapíše výklady do vyklad.tsv; vrací řádky popisu pull requestu."""
+    pr = [f"Chyba písaře z formuláře na webu v issue #{cislo} (přispěvatel: {bezpecne(autor)}), převedená automaticky.", ""]
+    for archiv, kniha, r in vyklady:
+        p = KNIHY / archiv / kniha / "vyklad.tsv"
+        if p.exists() and any(s[:6] == r[:6] for s in tsv.radky(p)[1:]):
+            pr += [f"{archiv}/{kniha} {bunka_md(r[0])}: tento výklad už v indexu je.", ""]
+            continue
+        pridej(p, r)
+        pr += [f"**{bunka_md(r[2])}**: zapsáno „{bunka_md(r[3])}“, správně „{bunka_md(r[4])}“ (jistota {bunka_md(r[7])})", "",
+               "| | zápis | jak zní v indexu | co dokazuje |", "|---|---|---|---|",
+               f"| vykládaný | {archiv}/{kniha}/{bunka_md(r[0])} {bunka_md(r[1])} | {zapis_v_indexu(archiv, kniha, *r[:2])} | |",
+               *(f"| doklad | {bunka_md('/'.join(d[:3]))} {bunka_md(d[3])} | {zapis_v_indexu(*d[:4])} | {bunka_md(d[4] or '')} |"
+                 for d in rozeber_doklady(r[5])), ""]
+    return [*pr, f"Poslal: {bezpecne(cetl)}", ""]
+
+
+def preved_zapisy(knihy, pole, cislo, autor, cetl):
+    """Zapíše knihy a jejich zápisy; vrací řádky popisu pull requestu."""
     vysledek = zapis(knihy, cetl, cislo)
     tabulka = ["| kniha | přidáno | už v indexu | |", "|---|---|---|---|"]
     for k in knihy:
@@ -264,11 +303,46 @@ def main():
         tabulka.append(f"| {k['archiv']}/{k['kniha']} | {pridano} | {bylo} | {popis.replace('|', '/')} |")
     prosba = pole.get(POLE_PROSBA, "").strip()
     prosba = int(prosba) if re.fullmatch(r"\d{1,7}", prosba) else None
-    pr = [f"Zápisy z formuláře Nové čtení v issue #{cislo} (přispěvatel: {bezpecne(autor)}), převedené automaticky.",
-          "", *tabulka, "", f"Četl: {bezpecne(cetl)}", "",
-          *([f"Čtení k prosbě o přečtení #{prosba}.", f"<!-- prosba: {prosba} -->", ""] if prosba else []),
-          f"<!-- prispevatel-issue: {bezpecne(autor)} -->", f"Closes #{cislo}"]
+    return [f"Zápisy z formuláře Nové čtení v issue #{cislo} (přispěvatel: {bezpecne(autor)}), převedené automaticky.",
+            "", *tabulka, "", f"Četl: {bezpecne(cetl)}", "",
+            *([f"Čtení k prosbě o přečtení #{prosba}.", f"<!-- prosba: {prosba} -->", ""] if prosba else [])]
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    udalost, ven = Path(sys.argv[1]), Path(sys.argv[2])
+    issue = json.loads(udalost.read_text(encoding="utf-8"))["issue"]
+    cislo, autor = int(issue["number"]), str(issue["user"]["login"])
+    pole = pole_formulare(issue.get("body"))
+    if POLE_ZAPISY not in pole and POLE_VYKLAD not in pole:
+        print("issue není z formuláře Nové čtení (chybí pole „Knihy a zápisy“)")
+        return 2
+    ven.mkdir(parents=True, exist_ok=True)
+    cetl = " ".join(pole.get(POLE_CETL, "").split())
+    je_vyklad = POLE_ZAPISY not in pole
+    knihy, vyklady = [], []
+    if je_vyklad:
+        vyklady, chyby = nacti_vyklady(pole[POLE_VYKLAD], cetl)
+    else:
+        knihy, chyby = nacti(pole[POLE_ZAPISY], knihy_v_indexu())
+    if not DATUM.search(cetl):
+        chyby.append(f"pole „{POLE_CETL}“ potřebuje jméno, čím se četlo a datum čtení, např. "
+                     f"„Jan Novák + claude-opus-5-5/xhigh 2026-11-05“ (je tam: „{cetl[:80]}“)")
+    pocet = sum(len(k["radky"]) for k in knihy)
+    if not pocet and not vyklady and not chyby:
+        chyby.append(f"ve formuláři není žádn{'á chyba písaře' if je_vyklad else 'ý zápis'}")
+    if pocet > MAX_ZAPISU:
+        chyby.append(f"{pocet} zápisů – víc než {MAX_ZAPISU} pošlete prosím jako pull request")
+    if chyby:
+        (ven / "chyby.md").write_text("\n".join(f"- {bezpecne(c)}" for c in chyby) + "\n", encoding="utf-8")
+        print("\n".join(chyby))
+        return 1
+    paticka = [f"<!-- prispevatel-issue: {bezpecne(autor)} -->", f"Closes #{cislo}"]
+    titulek = f"Chyba písaře z issue #{cislo}" if je_vyklad else f"Nové čtení z issue #{cislo}"
+    pr = [*(preved_vyklady(vyklady, cislo, autor, cetl) if je_vyklad else preved_zapisy(knihy, pole, cislo, autor, cetl)),
+          *paticka]
     (ven / "pr.md").write_text("\n".join(pr) + "\n", encoding="utf-8")
+    (ven / "titulek.txt").write_text(titulek + "\n", encoding="utf-8")
     print("\n".join(pr))
     return 0
 

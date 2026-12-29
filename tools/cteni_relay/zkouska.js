@@ -322,6 +322,37 @@ r = await posli("/oznam", { issue: oi.number, udalost: "prijato" }, AUTH);
 over(r.data.odeslano === 1 && gh.emaily.length === pocet + 1 && posledniEmail().subject === "Vaše zápisy jsou v indexu"
   && cekajici(oi.number) === 0, "přijaté zápisy: jedna zpráva na adresu a adresa smazaná");
 
+// Chyba písaře: issue pro z_issue.py, odmítnuté tvary, oprava a zprávy vedou na formulář výkladu.
+const vykladN = { kniha: "vca/abc", snimek: "12L", datum: "1790-03-01", udaj: "věk zemřelého (Jan Novák)", napsano: "50",
+  spravne: "54", jistota: "střední", doklady: [{ kniha: "vca/def", snimek: "88R", datum: "1735-02-04", popis: "křest; otec Václav" }] };
+const vykladDat = (zmena = {}, dalsi = {}) => ({ vyklad: { ...vykladN, ...zmena }, jmeno: "Eva Malá", souhlas: true, turnstile: "ok", ...dalsi });
+r = await posli("/vyklad", vykladDat({}, { email: "eva@example.org", souhlasEmail: 2 }));
+const vi = gh.issues[gh.issues.length - 1], klicV = r.data.klic;
+over(r.kod === 200 && vi.title === "Chyba písaře z webu: vca/abc sn. 12L" && vi.labels.map(l => l.name).join() === "nové čtení"
+  && vi.body.startsWith("<!-- zapis-web -->") && vi.body.includes("### Chyby písaře\n\n```\nvca/abc\n12L\t1790-03-01\t"
+    + "věk zemřelého (Jan Novák)\t50\t54\tvca/def/88R 1735-02-04 (křest, otec Václav)\tstřední\n```")
+  && vi.body.includes(`### Kdo a čím četl\n\nEva Malá ${dnes}\n`) && !vi.body.includes("eva@"),
+  "chyba písaře: issue se zápisem, údaji a dokladem; středník v popisu doklady nerozdělí");
+pred = pocetIssue();
+const spatne = [{ kniha: "vca/nic" }, { spravne: "50" }, { napsano: "5[?]" }, { doklady: [] }, { jistota: "nízká" }, { udaj: "a\tb|c" },
+  { snimek: "### 1" }, { doklady: [{ ...vykladN.doklady[0], popis: " " }] }, { doklady: [{ ...vykladN.doklady[0], datum: "1735 [?]" }] },
+  { doklady: [{ ...vykladN.doklady[0], kniha: "vca/nic" }] }, { doklady: [{ ...vykladN, popis: "tentýž zápis" }] },
+  { doklady: Array(6).fill(vykladN.doklady[0]) }];
+const kody = [];
+for (const z of spatne) kody.push((await posli("/vyklad", vykladDat(z))).kod);
+over(kody.every(k => k === 400) && pocetIssue() === pred, `chyba písaře: chybné tvary se odmítnou (${kody})`);
+r = await posli("/oznam", { issue: vi.number, udalost: "oprava", text: "Který Jan?" }, AUTH);
+over(posledniEmail().text.includes(`cist.html#vyklad?oprava=${vi.number}&klic=${klicV}`), "chyba písaře: odkaz na opravu vede na její formulář");
+vi.labels.push({ name: "k opravě" });
+r = await posli("/zapis", zapisDat([zapisN], { oprava: vi.number, klic: klicV }));
+over(r.kod === 400 && vi.body.includes("### Chyby písaře"), "chybu písaře nejde přepsat dávkou zápisů");
+r = await posli("/vyklad", vykladDat({ spravne: "55" }, { oprava: vi.number, klic: klicV }));
+over(r.kod === 200 && r.data.issue === vi.number && pocetIssue() === pred && vi.body.includes("\t50\t55\t")
+  && !vi.labels.some(l => l.name === "k opravě"), "oprava chyby písaře přepíše totéž issue");
+r = await posli("/oznam", { issue: vi.number, udalost: "prijato" }, AUTH);
+over(r.data.odeslano === 1 && posledniEmail().subject === "Chyba písaře, kterou jste našli, je v indexu" && cekajici(vi.number) === 0,
+  "přijatá chyba písaře: vlastní zpráva a adresa smazaná");
+
 r = await posli("/zapis", zapisDat([zapisN], { email: "eva@example.org", souhlasEmail: 2 }));
 const ni = gh.issues[gh.issues.length - 1];
 env.EMAILY.m.set(`ceka:${ni.number}:prijato:stare`, JSON.stringify({ email: "stary@example.org" }));

@@ -414,6 +414,38 @@ try:
                               "Eva Malá + claude-opus-5-5/xhigh 2026-12-16\t\tDne 1. Března|pokřtěn Jan",
              "zápis z webu: tělo issue od prostředníka převede z_issue.py na řádek precteno.tsv")
 
+        # chyba písaře z webu: řádek vyklad.tsv a v popisu pull requestu oba zápisy, jak v indexu znějí
+        def chyba_pisare(zmena, cislo):
+            v = {"kniha": KNIHA, "snimek": "3R", "datum": "1790-03-01", "udaj": "jméno otce (Jan)", "napsano": "Václav",
+                 "spravne": "Josef", "jistota": "vysoká",
+                 "doklady": [{"kniha": KNIHA, "snimek": "9L", "datum": "1788-02-02", "popis": "sňatek rodičů"}], **zmena}
+            telo = subprocess.run(["node", "--input-type=module", "-e",
+                                   "import { overVyklad, teloVykladu } from './tools/cteni_relay/worker.js';"
+                                   "process.stdout.write(teloVykladu(overVyklad(JSON.parse(process.argv[1])), 'Eva Malá 2026-12-16'));",
+                                   json.dumps(v, ensure_ascii=False)], cwd=INDEX, capture_output=True, text=True, encoding="utf-8")
+            udalost.write_text(json.dumps({"issue": {"number": cislo, "user": {"login": "matriky-index-prepis[bot]"},
+                                                     "body": telo.stdout}}, ensure_ascii=False), encoding="utf-8")
+            z = subprocess.run([sys.executable, "-I", str(INDEX / "tools" / "z_issue.py"), str(udalost), str(tmp / f"vyklad{cislo}")],
+                               capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"})
+            soubor = tmp / f"vyklad{cislo}" / ("pr.md" if z.returncode == 0 else "chyby.md")
+            return z.returncode, soubor.read_text(encoding="utf-8") if soubor.exists() else telo.stderr + z.stderr
+        precteno, vyklad_tsv = kniha_dir / "precteno.tsv", kniha_dir / "vyklad.tsv"
+        kod, zprava = chyba_pisare({}, 130)
+        over(kod == 1 and "9L 1788-02-02 není v precteno.tsv" in zprava and not vyklad_tsv.exists(),
+             f"chyba písaře: doklad, který v indexu není, se odmítne ({zprava[:200]})")
+        with open(precteno, "a", encoding="utf-8", newline="") as f:
+            f.write("9L\t1788-02-02\tO\tLhota\tženich: Josef Novák\t\tvysoká\tEva Malá 2026-12-16\n")
+        kod, zprava = chyba_pisare({}, 131)
+        radky = vyklad_tsv.read_text(encoding="utf-8").splitlines() if vyklad_tsv.exists() else []
+        over(kod == 0 and radky[1:] == [f"3R\t1790-03-01\tjméno otce (Jan)\tVáclav\tJosef\t{KNIHA}/9L 1788-02-02 (sňatek rodičů)\t"
+                                        "Eva Malá 2026-12-16\tvysoká"] and "dítě: Jan; otec: Václav Novák" in zprava
+             and "ženich: Josef Novák | sňatek rodičů" in zprava and "Closes #131" in zprava
+             and (tmp / "vyklad131" / "titulek.txt").read_text(encoding="utf-8").strip() == "Chyba písaře z issue #131",
+             f"chyba písaře: řádek vyklad.tsv a popis se zněním zápisů ({zprava[:300]})")
+        kod, zprava = chyba_pisare({}, 132)
+        over(kod == 0 and "už v indexu je" in zprava and len(vyklad_tsv.read_text(encoding="utf-8").splitlines()) == 2,
+             "chyba písaře: tentýž výklad podruhé nepřibude")
+
         # prosba o přečtení celou cestou: tělo issue od prostředníka → seznam proseb na webu → čtení s číslem prosby
         # → popis pull requestu → číslo prosby pro prosba-precteno.yml
         skript = ("import { overProsbu, teloProsby } from './tools/cteni_relay/worker.js';"

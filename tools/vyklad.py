@@ -13,6 +13,19 @@ import sys
 from kontrola import HLAVICKY, KNIHY, Hlaseni, kontrola_vykladu
 
 
+def pridej(p, radek):
+    """Připojí řádek na konec vyklad.tsv; nový soubor dostane hlavičku."""
+    novy = not p.exists()
+    konec = novy or p.read_bytes().endswith(b"\n")
+    with open(p, "a", encoding="utf-8", newline="") as f:
+        if not konec:
+            f.write("\n")
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
+        if novy:
+            w.writerow(HLAVICKY["vyklad.tsv"])
+        w.writerow(radek)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
@@ -33,12 +46,7 @@ def main():
     if h.chyby:
         print("\n".join(h.chyby))
         sys.exit(1)
-    novy = not p.exists()
-    with open(p, "a", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        if novy:
-            w.writerow(HLAVICKY["vyklad.tsv"])
-        w.writerow(radek)
+    pridej(p, radek)
     print(f"přidáno do {p.relative_to(KNIHY.parent).as_posix()}")
 
 

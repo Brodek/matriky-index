@@ -55,7 +55,8 @@ jedné ze tří skupin:
    stranu téže knihy. Patří do `ostatni`. Příklady: „příjmení čteno podle sn. 46, kde je zřetelně Hrbek“, „měsíc podle
    předchozího zápisu“, „rok podle záhlaví strany“, „věk čten 107 – ověřit“.
 2. **Chyba písaře** – údaj zápisu odporuje jinému zápisu (věk při úmrtí 50, ale křest dokládá 54). Patří do
-   `vyklad.tsv` (nástroj `tools/vyklad.py`), ne do `ostatni`.
+   `vyklad.tsv` (nástroj `tools/vyklad.py`, nebo bez gitu odkaz „Písař se spletl?“ u zápisu
+   na [webu indexu](https://pe-pan.github.io/matriky-index/)), ne do `ostatni`.
 3. **Genealogický výklad** – kdo osoba ve skutečnosti je a s kým je spřízněná nebo co se dělo kolem („bratr
    předchozího“, „tentýž Jan jako ženich 1765“, „rodina Kleinů“, „příbuzný faráře?“, „epidemie cholery 1849“). Do
    indexu nepatří ani do `osoby` a `ostatni`; patří do vašeho rodokmenu, na který jde odkázat sloupcem `odkaz`.

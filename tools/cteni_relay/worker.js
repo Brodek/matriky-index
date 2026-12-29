@@ -1,12 +1,13 @@
 // Prostředník mezi formuláři na webu indexu (cist.html) a GitHubem. Čtenář z webu nemá účet na GitHubu: formulář
 // pošle žádost o knihu, hotový přepis řádků nebo přečtené zápisy sem, prostředník ověří, že odesílá člověk
 // (Cloudflare Turnstile), zkontroluje tvar dat a jako GitHub App vloží issue „Čtu: <archiv>/<kniha>“, komentář
-// s přepisem, issue se zápisy ve tvaru formuláře „Nové čtení“, nebo prosbu o přečtení zápisu. Kontrolu a zápis do indexu dělají dál workflow
+// s přepisem, issue se zápisy ve tvaru formuláře „Nové čtení“ nebo s chybou písaře, nebo prosbu o přečtení zápisu.
+// Kontrolu a zápis do indexu dělají dál workflow
 // cteni-prepis.yml a cteni-z-issue.yml. Volitelný e-mail čtenáře zůstane jen tady (KV); zprávy mu posílá na pokyn
 // workflow (POST /oznam) a po poslední z nich adresu smaže. Nastavení a nasazení: README.md v této složce.
 //
 // Proměnné (vars): GITHUB_REPO, POVOLENY_PUVOD, GH_APP_ID, GH_INSTALLATION_ID, PRIPRAV_ARCHIVY, PRIPRAV_ZA_DEN,
-// ZADOSTI_ZA_DEN, PREPISY_ZA_DEN, ZAPISY_ZA_DEN, PROSBY_ZA_DEN, KNIHY_ZA_DEN, ODESILATEL, WEB. Tajemství (secrets): GH_APP_KEY, TURNSTILE_SECRET, OZNAM_TAJEMSTVI a volitelně
+// ZADOSTI_ZA_DEN, PREPISY_ZA_DEN, ZAPISY_ZA_DEN, VYKLADY_ZA_DEN, PROSBY_ZA_DEN, KNIHY_ZA_DEN, ODESILATEL, WEB. Tajemství (secrets): GH_APP_KEY, TURNSTILE_SECRET, OZNAM_TAJEMSTVI a volitelně
 // RESEND_API_KEY nebo BREVO_API_KEY. KV: EMAILY.
 
 const KNIHA = /^(portafontium|vca)\/[a-z0-9][a-z0-9-]{0,63}$/;
@@ -35,6 +36,7 @@ export default {
       if (cesta === "/zadost") return odpoved(await zadost(data, env), 200, cors);
       if (cesta === "/prepis") return odpoved(await prepis(data, env), 200, cors);
       if (cesta === "/zapis") return odpoved(await zapis(data, env), 200, cors);
+      if (cesta === "/vyklad") return odpoved(await vyklad(data, env), 200, cors);
       if (cesta === "/prosba") return odpoved(await prosba(data, env), 200, cors);
       if (cesta === "/zadost-knihy") return odpoved(await zadostKnihy(data, env), 200, cors);
       throw new Chyba(404, "neznámá adresa");
@@ -354,35 +356,53 @@ export async function klicOpravy(env, cislo) {
   return hex(await crypto.subtle.sign("HMAC", klic, new TextEncoder().encode(`oprava-zapisu:${cislo}`))).slice(0, 32);
 }
 
-// Issue se zápisy z webu, které smí přepsat opravená dávka: otevřené a se štítkem správce „k opravě“.
-async function issueKOprave(env, data) {
+// Issue z webu, které smí přepsat oprava stejného formuláře (zápisy, nebo chyba písaře): otevřené a se štítkem správce
+// „k opravě“.
+async function issueKOprave(env, data, jeVyklad = false) {
   const cislo = Number(data.oprava);
   const klic = await klicOpravy(env, cislo);
   if (!Number.isInteger(cislo) || cislo <= 0 || !klic || !stejne(String(data.klic || ""), klic)) {
-    throw new Chyba(403, "odkaz na opravu neplatí; pošlete prosím zápisy jako novou dávku");
+    throw new Chyba(403, `odkaz na opravu neplatí; pošlete prosím ${jeVyklad ? "chybu písaře znovu" : "zápisy jako novou dávku"}`);
   }
   const issue = await gh(env, `repos/${env.GITHUB_REPO}/issues/${cislo}`);
   const stitky = (issue?.labels || []).map(l => l.name);
   if (!issue || issue.pull_request || issue.state !== "open" || !String(issue.body || "").startsWith(ZNACKA_ZAPISU)
-      || !stitky.includes("nové čtení") || !stitky.includes(STITEK_OPRAVY)) {
-    throw new Chyba(400, "tahle dávka už na opravu nečeká");
+      || !stitky.includes("nové čtení") || !stitky.includes(STITEK_OPRAVY)
+      || String(issue.body).includes(`\n### ${POLE_VYKLAD}\n`) !== jeVyklad) {
+    throw new Chyba(400, "tenhle příspěvek už na opravu nečeká");
   }
   return cislo;
+}
+
+// Založí issue „nové čtení“, nebo (oprava) přepíše to, ke kterému má správce dotaz. Vrací číslo issue.
+async function vlozCteni(env, obsah, oprava, komentar) {
+  const issues = `repos/${env.GITHUB_REPO}/issues`;
+  if (!oprava) return (await gh(env, issues, { method: "POST", body: JSON.stringify({ ...obsah, labels: ["nové čtení"] }) })).number;
+  await gh(env, `${issues}/${oprava}`, { method: "PATCH", body: JSON.stringify(obsah) });
+  await gh(env, `${issues}/${oprava}/labels/${encodeURIComponent(STITEK_OPRAVY)}`, { method: "DELETE" });
+  // úprava těla issue nikoho neupozorní, komentář ano
+  await gh(env, `${issues}/${oprava}/comments`, { method: "POST", body: JSON.stringify({ body: komentar }) });
+  return oprava;
+}
+
+// Kdo a čím četl, do sloupce cetl nebo kdo.
+function podpis(data) {
+  const kdo = jmeno(data.jmeno);
+  if (!kdo) throw new Chyba(400, "napište prosím své jméno, jak chcete být uvedeni v indexu");
+  const model = String(data.model || "").trim();
+  if (model && !MODEL.test(model)) throw new Chyba(400, "model: id a effort, např. claude-opus-5-5/xhigh");
+  return `${kdo}${model ? ` + ${model}` : ""} ${new Date().toISOString().slice(0, 10)}`;
 }
 
 async function zapis(data, env) {
   if (data.souhlas !== true) throw new Chyba(400, "chybí souhlas se zveřejněním pod CC BY 4.0");
   const adresa = email(data, data.souhlasEmail);
-  const kdo = jmeno(data.jmeno);
-  if (!kdo) throw new Chyba(400, "napište prosím své jméno, jak chcete být uvedeni v indexu");
-  const model = String(data.model || "").trim();
-  if (model && !MODEL.test(model)) throw new Chyba(400, "model: id a effort, např. claude-opus-5-5/xhigh");
+  const cetl = podpis(data);
   const prosba = data.prosba == null || data.prosba === "" ? 0 : Number(data.prosba);
   if (!Number.isInteger(prosba) || prosba < 0) throw new Chyba(400, "neznámá prosba");
   if (!Array.isArray(data.zapisy) || !data.zapisy.length) throw new Chyba(400, "chybí zápisy");
   if (data.zapisy.length > MAX_ZAPISU) throw new Chyba(400, `nejvýš ${MAX_ZAPISU} zápisů najednou`);
-  const dnes = new Date().toISOString().slice(0, 10);
-  const zapisy = data.zapisy.map(z => overZapis(z, Number(dnes.slice(0, 4))));
+  const zapisy = data.zapisy.map(z => overZapis(z, new Date().getUTCFullYear()));
   const knihy = [...new Set(zapisy.map(z => z.kniha || z.url))];
   if (knihy.length > MAX_KNIH) throw new Chyba(400, `nejvýš ${MAX_KNIH} knih najednou`);
   for (const k of knihy.filter(k => KNIHA_INDEXU.test(k))) {
@@ -396,26 +416,78 @@ async function zapis(data, env) {
   if (!(await pocitadlo(env, "zapisy", Number(env.ZAPISY_ZA_DEN || 20)))) {
     throw new Chyba(429, "dnes už přišlo hodně zápisů; zkuste to prosím zítra");
   }
-  const cetl = `${kdo}${model ? ` + ${model}` : ""} ${dnes}`;
   const prvni = zapisy[0].kniha || "nová kniha";
   const obsah = {
     title: `Čtení z webu: ${prvni}${knihy.length > 1 ? ` a další (${knihy.length - 1})` : ""}`,
     body: teloZapisu(zapisy, cetl, prosba),
   };
-  let cislo = oprava;
-  if (oprava) {
-    await gh(env, `repos/${env.GITHUB_REPO}/issues/${oprava}`, { method: "PATCH", body: JSON.stringify(obsah) });
-    await gh(env, `repos/${env.GITHUB_REPO}/issues/${oprava}/labels/${encodeURIComponent(STITEK_OPRAVY)}`, { method: "DELETE" });
-    // úprava těla issue nikoho neupozorní, komentář ano
-    await gh(env, `repos/${env.GITHUB_REPO}/issues/${oprava}/comments`, { method: "POST",
-      body: JSON.stringify({ body: "Přispěvatel poslal z webu opravenou dávku; text issue je přepsaný." }) });
-  } else {
-    cislo = (await gh(env, `repos/${env.GITHUB_REPO}/issues`, {
-      method: "POST", body: JSON.stringify({ ...obsah, labels: ["nové čtení"] }),
-    })).number;
-  }
+  const cislo = await vlozCteni(env, obsah, oprava, "Přispěvatel poslal z webu opravenou dávku; text issue je přepsaný.");
   if (adresa) await cekej(env, cislo, "prijato", adresa, {}, 365);
   return { ok: true, issue: cislo, zapisu: zapisy.length, klic: await klicOpravy(env, cislo) };
+}
+
+// --- chyba písaře (formulář výkladu) --------------------------------------------------------------------------------
+
+export const POLE_VYKLAD = "Chyby písaře";  // nadpis pole v těle issue; čte ho tools/z_issue.py
+const MAX_DOKLADU = 5;
+const JISTOTY_VYKLADU = ["vysoká", "střední"];
+// Snímek a datum se jen opisují ze zápisu v indexu, kde mají i volnější tvar (73L-73R; 1784–1830 [?]).
+const SNIMEK_INDEXU = /^[\p{L}\p{N}][\p{L}\p{N} _+,.–-]{0,39}$/u;
+const DATUM_INDEXU = /^[\p{L}\p{N}~\[?][\p{L}\p{N}~\[\]? ,./–-]{0,39}$/u;
+
+// Jeden řádek vyklad.tsv bez sloupce kdo. Že vykládaný zápis i doklady v indexu jsou, ověří až tools/z_issue.py.
+export function overVyklad(v) {
+  if (!v || typeof v !== "object") throw new Chyba(400, "chyba písaře nemá správný tvar");
+  const kniha = String(v.kniha || ""), snimek = String(v.snimek || "").trim(), datum = String(v.datum || "").trim();
+  if (!KNIHA_INDEXU.test(kniha) || !SNIMEK_INDEXU.test(snimek) || (datum && !DATUM_INDEXU.test(datum))) {
+    throw new Chyba(400, "vyberte zápis, ve kterém se písař spletl");
+  }
+  const udaj = bunka(v.udaj, 200, "chybný údaj"), napsano = bunka(v.napsano, 200, "co je napsáno"),
+    spravne = bunka(v.spravne, 200, "co je správně");
+  if (!udaj || !napsano || !spravne) throw new Chyba(400, "vyplňte, který údaj je chybný, co je napsáno a co je správně");
+  if (napsano === spravne) throw new Chyba(400, "co je napsáno a co je správně, je stejné");
+  if (/\[(\?|…|\.\.\.)\]/.test(napsano)) throw new Chyba(400, "nejisté čtení [?] není chyba písaře; pošlete nové čtení zápisu");
+  if (!Array.isArray(v.doklady) || !v.doklady.length) throw new Chyba(400, "vyberte aspoň jeden zápis, který chybu dokazuje");
+  if (v.doklady.length > MAX_DOKLADU) throw new Chyba(400, `nejvýš ${MAX_DOKLADU} zápisů jako důkaz`);
+  const doklady = v.doklady.map(d => {
+    const k = String(d?.kniha || ""), sn = String(d?.snimek || ""), den = String(d?.datum || "");
+    // docs/FORMAT.md: doklad je „<archiv>/<kniha>/<snimek> <datum> (popis)“, doklady odděluje středník
+    if (!KNIHA_INDEXU.test(k) || !SNIMEK_INDEXU.test(sn) || !DATUM_INDEXU.test(den) || /\s/.test(sn + den)) {
+      throw new Chyba(400, "důkaz: vyberte zápis z indexu");
+    }
+    if (k === kniha && sn === snimek && den === datum) throw new Chyba(400, "důkazem nemůže být ten samý zápis");
+    const popis = bunka(d.popis, 300, "co zápis dokazuje").replace(/\s*;\s*/g, ", ");
+    if (!popis) throw new Chyba(400, "u každého důkazu napište, co dokazuje");
+    return { kniha: k, text: `${k}/${sn} ${den} (${popis})` };
+  });
+  const jistota = String(v.jistota || "");
+  if (!JISTOTY_VYKLADU.includes(jistota)) throw new Chyba(400, "jistota: vysoká nebo střední");
+  return { kniha, knihy: [...new Set([kniha, ...doklady.map(d => d.kniha)])],
+    radek: [snimek, datum, udaj, napsano, spravne, doklady.map(d => d.text).join("; "), jistota] };
+}
+
+export function teloVykladu(v, cetl) {
+  return [ZNACKA_ZAPISU, "Chyba písaře z formuláře na webu indexu, vložená prostředníkem.", "", `### ${POLE_VYKLAD}`, "",
+    "```", v.kniha, v.radek.join("\t"), "```", "", "### Kdo a čím četl", "", cetl, "", "### Souhlas", "",
+    "- [X] Souhlasím se zveřejněním pod CC BY 4.0.", ""].join("\n");
+}
+
+async function vyklad(data, env) {
+  if (data.souhlas !== true) throw new Chyba(400, "chybí souhlas se zveřejněním pod CC BY 4.0");
+  const adresa = email(data, data.souhlasEmail);
+  const cetl = podpis(data);
+  const v = overVyklad(data.vyklad);
+  for (const k of v.knihy) {
+    if (!(await gh(env, `repos/${env.GITHUB_REPO}/contents/knihy/${k}/kniha.yaml`))) throw new Chyba(400, `kniha ${k} v indexu není`);
+  }
+  const oprava = data.oprava ? await issueKOprave(env, data, true) : 0;
+  if (!(await pocitadlo(env, "vyklady", Number(env.VYKLADY_ZA_DEN || 20)))) {
+    throw new Chyba(429, "dnes už přišlo hodně chyb písaře; zkuste to prosím zítra");
+  }
+  const cislo = await vlozCteni(env, { title: `Chyba písaře z webu: ${v.kniha} sn. ${v.radek[0]}`, body: teloVykladu(v, cetl) },
+    oprava, "Přispěvatel poslal z webu opravenou chybu písaře; text issue je přepsaný.");
+  if (adresa) await cekej(env, cislo, "prijato", adresa, { vyklad: true }, 365);
+  return { ok: true, issue: cislo, klic: await klicOpravy(env, cislo) };
 }
 
 // --- prosba o přečtení zápisu -------------------------------------------------------------------------------------
@@ -630,8 +702,9 @@ const ZPRAVY = {
       + `v indexu. Najdete ho zde:\n${odkaz}\n\nIndex matrik`,
   }),
   prijato: (z, odkaz) => ({
-    predmet: "Vaše zápisy jsou v indexu",
-    text: `Dobrý den,\n\nzápisy, které jste poslal(a) z webu Indexu matrik, správce přijal a jsou v indexu:\n`
+    predmet: z.vyklad ? "Chyba písaře, kterou jste našli, je v indexu" : "Vaše zápisy jsou v indexu",
+    text: `Dobrý den,\n\n${z.vyklad ? "chybu písaře, kterou jste poslal(a) z webu Indexu matrik, správce přijal a je v indexu u zápisu"
+      : "zápisy, které jste poslal(a) z webu Indexu matrik, správce přijal a jsou v indexu"}:\n`
       + `${odkaz}\n\nDěkujeme!\nIndex matrik`,
   }),
   oprava: (z, odkaz, { komentar, issue }) => ({
@@ -676,7 +749,7 @@ async function odkazZpravy(env, udalost, puvod, z, cislo, issue) {
   if (udalost === "kniha") return z.kniha ? `${web}#kniha/${z.kniha}` : `${web}cist.html#knihy-zadosti`;
   if (udalost === "oprava" && puvod === "precteno") return `${web}cist.html#oprava/${z.kniha}/${z.ruka}`;
   if (udalost === "oprava" && puvod === "prijato") {
-    return `${web}cist.html#zapis?oprava=${cislo}&klic=${await klicOpravy(env, cislo)}`;
+    return `${web}cist.html#${z.vyklad ? "vyklad" : "zapis"}?oprava=${cislo}&klic=${await klicOpravy(env, cislo)}`;
   }
   return issue;
 }

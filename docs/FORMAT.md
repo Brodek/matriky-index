@@ -306,7 +306,7 @@ dokáže jinými zápisy, zapíše to do `vyklad.tsv` téže knihy. Sloupce odd�
 | sloupec | obsah |
 |---|---|
 | snimek, datum | vykládaný zápis, přesně jako v `precteno.tsv` téže knihy |
-| udaj | který údaj je chybný: `věk zemřelého`, `jméno matky`, `jméno babičky (matky matky)`, … |
+| udaj | který údaj je chybný: `věk zemřelého`, `jméno matky`, …; je-li na snímku k témuž dni víc zápisů, v závorce i koho se týká: `věk zemřelého (Jan Novák)` |
 | napsano | co je v zápisu čitelně napsáno (`67`, `Anna`), bez `[?]` |
 | spravne | co je správně (`63`, `Rozina`) |
 | doklady | zápisy v indexu, které to dokazují: `<archiv>/<kniha>/<snimek> <datum> (popis)`, víc dokladů oddělených `; ` |
@@ -324,7 +324,9 @@ Pravidla:
 - **Jen čitelně napsaný údaj.** Je-li zapsaná hodnota nejistá (`24 [?]`), může jít o chybu čtení, ne písaře; pak
   patří do `precteno.tsv` nové, lepší čtení zápisu, ne výklad.
 - **Původní čtení se nemění.** Kdo s výkladem nesouhlasí, přidá vlastní řádek.
-- Přidává se nástrojem, který řádek před zápisem zkontroluje:
+- Bez gitu i bez účtu na GitHubu: odkaz „Písař se spletl?“ u zápisu na webu indexu otevře
+  [formulář](https://pe-pan.github.io/matriky-index/cist.html#vyklad), ve kterém se zápis i doklady vybírají z indexu.
+- V klonu indexu se přidává nástrojem, který řádek před zápisem zkontroluje:
 
       python tools/vyklad.py <archiv>/<kniha> <snimek> <datum> "<udaj>" "<napsano>" "<spravne>" \
           --doklad "<archiv>/<kniha>/<snimek> <datum> (popis)" --kdo "Jan Novák 2026-11-05" [--jistota střední]
