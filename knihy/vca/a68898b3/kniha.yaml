@@ -1,0 +1,16 @@
+archiv: "vca"
+kniha: "a68898b3"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 978 (poř.č. 4340), 1715-1756 – římskokatolický index NAROZENÝCH, farnost Chrudim a filiální obvod Slatiňany"
+druh: "rejstřík"
+farnost: "Chrudim"
+signatura: "978"
+roky: "1715–1756"
+obsah: "rejstřík narozených k matrikám 950 (1715–1736, vca/33d9eb27), 951 (1735–1750, vca/4a3273fd) a 952 (1747–1756, vca/693bc596), latinsky; uvnitř písmene podle let s nadpisy „Anno 1735“, jen příjmení, křestní jméno a folio, bez obce a rodičů. V roce 1735 folia po čísle 157 začínají znovu od 1. B: sn. 10 = 1735–1741, další roky od sn. 11"
+snimku: 93
+url: "https://aron.vychodoceskearchivy.cz/apu/a68898b3-e52e-46b6-9644-d024d21b266d"
+poznamka: "řádky rejstříku přečtené při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
+precteno_cele:
+  - snimky: "10"
+    typ: N
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: písmeno B 1735–1741
