@@ -2,9 +2,9 @@
 
 Stav k 29. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5996 knih** (matrika 5823, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, urbář 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **5997 knih** (matrika 5824, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, urbář 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **36 531 stran** převedených strojově (PERO OCR), **7 023 805 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **426 521 zápisů přečtených očima**: narození 175322, sňatky 68972, úmrtí 136480, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38059
+- **426 553 zápisů přečtených očima**: narození 175349, sňatky 68977, úmrtí 136480, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38059
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -782,7 +782,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žinkovy 12](https://www.portafontium.eu/register/soap-pn/zinkovy-12) | matrika | 1740–1784 |  |  | 9 (J 9) |
 | [Zvíkovec 07, Matrika oddaných Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/zvikovec-07) | matrika | 1687–1765 |  |  | 1 (O 1) |
 
-## SOA Zámrsk – Východočeské archivy (ARON) (1624)
+## SOA Zámrsk – Východočeské archivy (ARON) (1625)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -856,6 +856,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Okresní úřad Nový Bydžov, inv. č.: 1243, 1890 – Zadražany čp. 1-37](https://aron.vychodoceskearchivy.cz/apu/0bde2d28-fbd6-441d-8a5c-6197c5ac0446) | sčítání lidu | 1890 |  |  | 1 (S 1) |
 | [Sbírka matrik Východočeského kraje, sign. 4898, N+O Horní Štěpanice 1700–1776](https://aron.vychodoceskearchivy.cz/apu/0bf9070f-184b-491c-8518-1a492644d5d7) | matrika | 1700–1776 |  |  | 219 (N 182 O 37) |
 | [Sbírka matrik Východočeského kraje, sign.: 778 (poř.č. 11682), 1735-1760](https://aron.vychodoceskearchivy.cz/apu/0c03b0ef-6a2a-4076-920f-cd27b28ac1c8) | matrika |  |  |  | 4 (N 4) |
+| [Sbírka matrik Východočeského kraje, sign.: 42-26 (poř.č. 2881), 1667-1789 – index NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH farnosti Holohlavy](https://aron.vychodoceskearchivy.cz/apu/0c620b0b-b5ca-40a4-ba50-850b4de5f8f4) | matrika | 1667–1789 |  |  | 32 (N 27 O 5) |
 | [Sbírka matrik Východočeského kraje, sign.: 22-3850 (poř.č. 1414), 3.1872-3.1887](https://aron.vychodoceskearchivy.cz/apu/0c74bff3-f1f1-4603-bda6-c833665aeb3b) | matrika | 1872–1887 |  |  | 1 (N 1) |
 | [Smidary O 1784–1851, sign. 148-12](https://aron.vychodoceskearchivy.cz/apu/0c928b6a-6634-471d-93c4-521c0d54c450) | matrika | 1784–1851 |  |  | 3 (O 3) |
 | [Skuteč N 11/1678–1711, sign. 293](https://aron.vychodoceskearchivy.cz/apu/0d07e9a9-b98f-4797-b92c-a166b4b7d2ea) | matrika | 1678–1711 |  |  | 4 (N 4) |
@@ -6038,6 +6039,15 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
+
 ## soalitomerice (32)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -6074,12 +6084,3 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z 1795–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/14](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f10) | matrika | 1795–1837 |  |  | 3 (Z 3) |
 | [O 1785–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/9](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f1b) | matrika | 1785–1837 |  |  | 3 (O 3) |
 | [N 1795–1815, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/2](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f22) | matrika | 1795–1815 |  |  | 1 (N 1) |
-
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
