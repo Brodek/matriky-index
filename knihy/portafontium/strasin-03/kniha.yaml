@@ -27,3 +27,14 @@ ocr:
   stranek: 188
   radku: 26998
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "85a633ce-cdbb-40d0-86ed-f44208f3e89d"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-29"
+  export: "pf-strasin-03-1970-nz.pagexml.zip"
+  snimky: "197"
+  stranek: 1
+  radku: 102
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
