@@ -4,7 +4,7 @@ Stav k 29. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **6092 knih** (matrika 5913, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, rejstřík 7, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **36 531 stran** převedených strojově (PERO OCR), **7 023 805 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **428 271 zápisů přečtených očima**: narození 176584, sňatky 69135, úmrtí 136749, převody gruntů 1679, soupisy 5970, katastrální mapy 42, jiné 38112
+- **436 151 zápisů přečtených očima**: narození 180561, sňatky 70006, úmrtí 139781, převody gruntů 1679, soupisy 5970, katastrální mapy 42, jiné 38112
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -5353,7 +5353,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Bílovec, Radotín](https://digi.archives.cz/da/permalink?xid=be838dfa-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (O 1) |
 | [N, I-N • inv. č. 249 • sig. Bi III 3 • 1771 - 1832 • Janovice, Olbramice, Zbyslavice, Bravantice](https://digi.archives.cz/da/permalink?xid=be839a84-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
 | [N, Z, O Klimkovice 1698–1716, inv. č. 277, sign. Bi VI 1](https://digi.archives.cz/da/permalink?xid=be83a952-f13c-102f-8255-0050568c0263) | matrika | 1698–1716 |  |  | 2750 (N 1401 O 331 Z 1018) |
-| [N, Z, O Klimkovice 1717–1757, inv. č. 278, sign. Bi VI 2](https://digi.archives.cz/da/permalink?xid=be83a9ca-f13c-102f-8255-0050568c0263) | matrika | 1717–1757 |  |  | 12 (N 7 O 1 Z 4) |
+| [N, Z, O Klimkovice 1717–1757, inv. č. 278, sign. Bi VI 2](https://digi.archives.cz/da/permalink?xid=be83a9ca-f13c-102f-8255-0050568c0263) | matrika | 1717–1757 |  |  | 7892 (N 3984 O 872 Z 3036) |
 | [N, Z, O Klimkovice 1758–1794, inv. č. 279, sign. Bi VI 3](https://digi.archives.cz/da/permalink?xid=be83aa4c-f13c-102f-8255-0050568c0263) | matrika | 1758–1794 |  |  | 12 (N 7 O 2 Z 3) |
 | [Matrika narozených Klimkovice 1784–1860, inv. č. 281](https://digi.archives.cz/da/permalink?xid=be83ab46-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 61 (N 61) |
 | [N Klimkovice 1860–1879, inv. č. 282, sign. Bi VI 6](https://digi.archives.cz/da/permalink?xid=be83abbe-f13c-102f-8255-0050568c0263) | matrika | 1860–1879 |  |  | 856 (N 856) |
