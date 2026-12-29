@@ -8,3 +8,15 @@ obsah: "O 1747–1785 (str. 1–358), po letech; snímek 45 = str. 82–83 (I–
 url: "https://www.portafontium.eu/register/soap-pn/kasejovice-08"
 import:
   prefix: "kasejovice-08"
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "13035829-c860-4bd9-aaef-05883f164b8c"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-29"
+  export: "pf-kasejovice-08-nz.pagexml.zip"
+  snimky: "4–59, 83–183"
+  stranek: 157
+  radku: 19908
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
