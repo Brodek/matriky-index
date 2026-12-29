@@ -6,9 +6,12 @@ roky: "1836–1876"
 farnost: "Kunín"
 url: "https://digi.archives.cz/da/permalink?xid=be873270-f13c-102f-8255-0050568c0263"
 mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/za-opava/be873270-f13c-102f-8255-0050568c0263.json"
-obsah: "snímek = pořadí snímku na portálu; úplně přečteny snímky 47–54"
+obsah: "snímek = pořadí snímku na portálu; úplně přečteny snímky 47–62"
 poznamka: "zápisy přečtené při práci na rodokmenu"
 precteno_cele:
   - snimky: "47–54"
+    typ: Z
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
+  - snimky: "55–62"
     typ: Z
     cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
