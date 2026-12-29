@@ -489,7 +489,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 32	62112025_0032	L	36	313	989	817	75		Cathurina uror Ijnatij anichel omneDeschmu
 32	62112025_0032	L	37	582	1489	443	94		I.:DIr
 32	62112025_0032	R	1	1458	63	471	85		C Annoris.
-32	62112025_0032	R	2	1371	134	53	57		18\"
+32	62112025_0032	R	2	1371	134	53	57		"18"""
 32	62112025_0032	R	3	1438	136	852	67		Per me Ienatium Frantz Curatum æeschuncnnpalnæ
 32	62112025_0032	R	4	1217	143	125	58		Tndeffio.
 32	62112025_0032	R	5	1443	168	765	77		Gaamas Antonius Filuus Joannis Antenij Iu
@@ -1776,7 +1776,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 42	62112025_0042	L	43	317	1070	823	60		ejuss. Lev: Maria uxor Legpoedi Schmornntz. Tett. Gorgnus
 42	62112025_0042	L	44	308	1102	837	62		Piltz Hatharina, uxor Ignatij Michel onmes Deschuna:
 42	62112025_0042	L	45	106	1134	106	50		x off
-42	62112025_0042	L	46	625	1139	140	43		f\"
+42	62112025_0042	L	46	625	1139	140	43		"f"""
 42	62112025_0042	L	47	308	1163	808	55		Per me Ignatumm Frantz baptisatus est gnatuis
 42	62112025_0042	L	48	96	1164	111	54		V.ria
 42	62112025_0042	L	49	226	1175	58	48		.דו
@@ -4304,7 +4304,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 160	62112025_0160	L	10	356	363	794	86		per Examen habitum. Testium Joan
 160	62112025_0160	L	11	361	401	774	77		Hartwich 52 annonmm Tondorffio. et
 160	62112025_0160	L	12	361	438	774	79		Eliæ Junk annomn 44. rdmiscis
-160	62112025_0160	L	13	361	481	779	84		pronulgationibus die 2„ 5„ \"1Feha
+160	62112025_0160	L	13	361	481	779	84		"pronulgationibus die 2„ 5„ ""1Feha"
 160	62112025_0160	L	14	342	515	808	102		Porangmpho Elia Juntz. Testibus Anna Kania
 160	62112025_0160	L	15	414	559	726	82		or Andreæ Ditrich cet Elia Jung ommnes
 160	62112025_0160	L	16	361	606	490	68		Tondorffio. Mense Febraris
@@ -5028,7 +5028,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 166	62112025_0166	L	38	332	1214	847	72		in Enclsiu Filiali Sti DApostoli Mathæi, præmisosis
 166	62112025_0166	L	39	144	1254	149	50		x yb. 12 5. 17
 166	62112025_0166	L	40	327	1249	842	69		tribus pomuegationibus id i: 2. 7. 14 Februan
-166	62112025_0166	L	41	140	1287	163	51		.\" 23.5174.
+166	62112025_0166	L	41	140	1287	163	51		"."" 23.5174."
 166	62112025_0166	L	42	327	1277	842	75		bihonestus Sponsas Josepluus Filins Joanns Walt
 166	62112025_0166	L	43	337	1317	832	69		cun honesta Sponsa Appiollonia Filia Antonij
 166	62112025_0166	L	44	327	1350	832	70		Gischel Tondorffliv. Testes pener copnlalionem

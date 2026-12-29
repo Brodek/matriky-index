@@ -550,7 +550,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 119	a1eb62e1_0119	R	26	2715	427	79	77		apes
 119	a1eb62e1_0119	R	27	2184	451	501	77		Kwasniezky Sauzseda Was Wi
 119	a1eb62e1_0119	R	28	1959	450	170	78		Rabskoooda
-119	a1eb62e1_0119	R	29	2190	511	190	58		\"sleniowic.
+119	a1eb62e1_0119	R	29	2190	511	190	58		"""sleniowic."
 119	a1eb62e1_0119	R	30	1775	598	110	80		visa
 119	a1eb62e1_0119	R	31	1885	599	55	80		i ad
 119	a1eb62e1_0119	R	32	1965	599	152	79		Iden e
@@ -1046,7 +1046,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 122	a1eb62e1_0122	L	6	635	205	213	66		Cchaskuz.
 122	a1eb62e1_0122	L	7	1373	225	122	63		Irancise
 122	a1eb62e1_0122	L	8	903	230	445	77		dorota Meanzceta Jana
-122	a1eb62e1_0122	L	9	311	240	79	61		žčž\"
+122	a1eb62e1_0122	L	9	311	240	79	61		"žčž"""
 122	a1eb62e1_0122	L	10	689	259	196	53		knakiegz Gzer
 122	a1eb62e1_0122	L	11	1379	279	128	57		Carosikkd
 122	a1eb62e1_0122	L	12	903	276	433	79		Hordnarzs Sauska ——
@@ -2564,7 +2564,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 128	a1eb62e1_0128	L	86	567	1253	318	86		Jan Brčen obytny
 128	a1eb62e1_0128	L	87	403	1259	134	84		Anna.
 128	a1eb62e1_0128	L	88	1355	1283	115	61		Franci
-128	a1eb62e1_0128	L	89	921	1287	244	71		\"na Panchartha
+128	a1eb62e1_0128	L	89	921	1287	244	71		"""na Panchartha"
 128	a1eb62e1_0128	L	90	195	1298	159	79		Wolisie.
 128	a1eb62e1_0128	L	91	1355	1326	109	61		sacplus
 128	a1eb62e1_0128	L	92	915	1319	403	77		Anna Manzielka Jakuba Pro
@@ -3220,7 +3220,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 131	a1eb62e1_0131	L	19	915	270	360	54		uskrho Sauseda Wsy Sukorky
 131	a1eb62e1_0131	L	20	1312	295	140	51		Kancihci
 131	a1eb62e1_0131	L	21	561	280	318	79		Pardubskeso poddani
-131	a1eb62e1_0131	L	22	909	302	360	58		\"nna Manzielka Joscha Ko
+131	a1eb62e1_0131	L	22	909	302	360	58		"""nna Manzielka Joscha Ko"
 131	a1eb62e1_0131	L	23	1306	322	164	55		onrentialiu
 131	a1eb62e1_0131	L	24	915	332	342	65		marsa Sattseda Mniesty s
 131	a1eb62e1_0131	L	25	909	373	195	60		Bosdanizik.
@@ -3404,7 +3404,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 131	a1eb62e1_0131	R	69	2300	1005	348	79		L. Anna Manzielka Ja.
 131	a1eb62e1_0131	R	70	2672	1014	116	68		Vlis n
 131	a1eb62e1_0131	R	71	1952	1020	318	77		Waczlaw Bidziowsky
-131	a1eb62e1_0131	R	72	2306	1046	171	66		\"buba hagke
+131	a1eb62e1_0131	R	72	2306	1046	171	66		"""buba hagke"
 131	a1eb62e1_0131	R	73	2685	1051	152	67		oannes Lico
 131	a1eb62e1_0131	R	74	1580	1065	128	60		Be tsyd
 131	a1eb62e1_0131	R	75	1782	1061	122	65		arziMlag.
@@ -4290,7 +4290,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 135	a1eb62e1_0135	L	44	1422	666	55	55		dluh
 135	a1eb62e1_0135	L	45	738	668	141	68		Kanstwi
 135	a1eb62e1_0135	L	46	1379	694	110	58		Lattius
-135	a1eb62e1_0135	L	47	946	694	152	66		\"ba Awas
+135	a1eb62e1_0135	L	47	946	694	152	66		"""ba Awas"
 135	a1eb62e1_0135	L	48	574	700	305	89		Dardtebskeso poddani
 135	a1eb62e1_0135	L	49	452	715	79	71		ndi
 135	a1eb62e1_0135	L	50	287	723	61	74		csia

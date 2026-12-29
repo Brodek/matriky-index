@@ -653,10 +653,14 @@ def kontrola_tsv(p, hlavicka, h, pridane=None):
     # Prázdné poslední sloupce smí chybět: odkaz, v precteno.tsv i volitelné sloupce za ním.
     nejmene = POVINNE_SLOUPCE - 1 if p.name == "precteno.tsv" else len(hlavicka) - 1
     letos = datetime.date.today().year
+    lomitka = b'\\"' in p.read_bytes()
     for i, r in enumerate(radky[1:], start=2):
         kde = f"{rel(p)}:{i}"
         if not any(r):
+            h.varuj(kde, "prázdný řádek – smažte ho")
             continue
+        if lomitka and any('\\"' in c for c in r):
+            h.varuj(kde, "před uvozovkou je zpětné lomítko (\\\") – pište jen uvozovku (docs/FORMAT.md, Uvozovky v tabulkách)")
         if not nejmene <= len(r) <= len(hlavicka):
             if p.name == "precteno.tsv" and len(hlavicka) < len(r) <= len(plna):
                 h.chyba(kde, f"{len(r)} sloupců: do hlavičky patří i sloupce {', '.join(plna[len(hlavicka):len(r)])} "

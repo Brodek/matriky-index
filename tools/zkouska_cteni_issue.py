@@ -658,6 +658,14 @@ with tempfile.TemporaryDirectory() as _t:
         over(len(_nove) == 2 and all(f"https://digi.archives.cz/da/permalink/{XID}" in c for c in _nove),
              "kontrola: vysledekDetail v url nové knihy i v přidaném řádku je chyba s funkčním odkazem")
         over(_chyby_kontroly(False, set()) == [], "kontrola: dřívější knihu a řádky s vysledekDetail nehlásí")
+        with open(_d / "precteno.tsv", "a", encoding="utf-8") as _f:
+            _f.write("\t" * 8 + "\n2\t1800-01-02\tN\t\tdítě: Eva\totec \\\"rusticus\\\"\tvysoká\tEva 2026-12-22\t\n"
+                     "3\t1800-01-03\tN\t\tdítě: Ivo\totec \"rusticus\"\tvysoká\tEva 2026-12-22\t\n")
+        _h = kontrola.Hlaseni()
+        kontrola.kontrola_knihy(_d, _h, prisne=True, pridane={}, nova=False)
+        over([v.split(" ")[0] for v in _h.varovani] == [f"knihy/zaopava/be930f8c/precteno.tsv:{n}:" for n in (3, 4)]
+             and "prázdný řádek" in _h.varovani[0] and "zpětné lomítko" in _h.varovani[1] and not _h.chyby,
+             f"kontrola: prázdný řádek a \\\" hlásí jako varování, samotnou uvozovku ne ({_h.varovani} {_h.chyby})")
     finally:
         kontrola.ROOT, kontrola.KNIHY, kontrola._URLS = _puvodni
 over(kontrola.url_zaopava(f"https://digi.archives.cz/da/vysledekDetail/{STARSI.replace(':', '%3A')}")
