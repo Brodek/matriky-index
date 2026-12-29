@@ -113,6 +113,8 @@ over(stranka.count("</script>") == 1 and json.loads(re.search(r"UVOD = (.*);</sc
 # Hledání na webu (web/index.html): přibližné tvary jména a sjednocení starých pravopisů, spuštěné v Node.
 html = (Path(__file__).resolve().parent.parent / "web" / "index.html").read_text(encoding="utf-8")
 over(html.count(web.UVOD) == 1, "web/index.html má jedno místo pro data úvodu")
+over(html.count("history.replaceState(") == 2 and "history.replaceState(history.state, " in html,
+     "adresu mění jen zmenAdresu, místo na stránce v historii tím nezmizí")
 
 # Zabalené soubory: web.py je zabalí, stránka rozbalí v Node totéž, i když je server pošle už rozbalené.
 with tempfile.TemporaryDirectory() as tmp:

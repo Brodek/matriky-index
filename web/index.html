@@ -241,7 +241,7 @@ async function sDaty(nacti, vykresli, text = "Načítám data…") {
   const h = location.hash;
   app.innerHTML = `<div class="panel">${text}</div>`;
   try { await nacti(); } catch (e) { if (location.hash === h) app.innerHTML = chybaDat(e); return; }
-  if (location.hash === h) vykresli();
+  if (location.hash === h) await vykresli();
 }
 
 function lev(a, b, max) {
@@ -696,8 +696,7 @@ function search(query, opts) {
   if (opts.fuzzy && !SLOVA_ZAPISU && query.trim()) {
     const h = location.hash;
     app.innerHTML = `<div class="panel">Hledám přibližně; poprvé to trvá pár sekund…</div>`;
-    setTimeout(() => { slovaZapisu(); if (location.hash === h) search(query, opts); }, 30);
-    return;
+    return new Promise(hotovo => setTimeout(() => { slovaZapisu(); hotovo(location.hash === h && search(query, opts)); }, 30));
   }
   const { m, radky, tvary } = hledani(query, opts);
   // Bez volby v adrese jsou vypnutá podobná slova psaná malým písmenem: u jména jsou to skoro vždy obecná slova.
@@ -753,11 +752,11 @@ function search(query, opts) {
     e.preventDefault();
     location.hash = adresa(document.getElementById("q").value === query && opts.bez !== undefined ? [...bez] : null);
   };
-  // Odškrtnutí jen přefiltruje uložené výsledky; adresa se změní bez nového hledání (replaceState nespustí hashchange).
+  // Odškrtnutí jen přefiltruje uložené výsledky; adresa se změní bez nového hledání (zmenAdresu nespustí hashchange).
   const prepocti = () => {
     bez.clear();
     document.querySelectorAll("#tvary input[data-k]").forEach(c => { if (!c.checked) bez.add(c.dataset.k); });
-    history.replaceState(null, "", adresa([...bez]));
+    zmenAdresu(adresa([...bez]));
     vysledky();
   };
   document.querySelectorAll("#tvary input[data-k]").forEach(c => { c.onchange = prepocti; });
@@ -876,7 +875,7 @@ async function book(id, tab, param) {
       <input type="search" id="oq" placeholder="Hledat ve strojovém textu knihy…">
       <label class="small"><input type="checkbox" id="ofz"> přibližně</label>
     </div><div id="ocrview"></div>`;
-  const go = s => { current = s; document.getElementById("page").value = s; history.replaceState(null, "", `#kniha/${k.id}/ocr/${encodeURIComponent(s)}`); render(s); };
+  const go = s => { current = s; document.getElementById("page").value = s; zmenAdresu(`#kniha/${k.id}/ocr/${encodeURIComponent(s)}`); render(s); };
   document.getElementById("page").onchange = e => go(e.target.value);
   const sc = document.getElementById("cteni");
   if (sc) sc.onchange = e => { window.ocrCteni = e.target.value; book(id, "ocr", current); };
@@ -1036,7 +1035,7 @@ async function mapa(param, cil = app) {
     p.set("c", `${c.lat.toFixed(4)},${c.lng.toFixed(4)}`);
     posledniMapa = "#mapa?" + p;
     // Posun mapy doběhnutý až po odchodu z mapy (otevřené okno se posune) nesmí přepsat adresu jiné stránky.
-    if (location.hash.startsWith("#mapa")) history.replaceState(null, "", posledniMapa);
+    if (location.hash.startsWith("#mapa")) zmenAdresu(posledniMapa);
   }
   mapaL.on("moveend", ulozStav);
 
@@ -1486,9 +1485,43 @@ async function statistiky() {
   if (Z) poGrafech(Z);
 }
 
-function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
+// Kde čtenář na stránce byl (posun, rozbalené oddíly, filtr knih nebo zápisů), si pamatuje její záznam v historii:
+// zpět a obnovení ji ukážou, jak ji opustil, nové otevření začíná nahoře.
+const FILTR_STRANKY = "#fk, #fq";
+let otevreni = 0, vykresleno = null;  // vykresleno = adresa stránky, která je celá vykreslená
+function ulozMisto() {
+  // Než se nová stránka vykreslí (i mezi změnou adresy a hashchange), platí místo uložené v jejím záznamu.
+  if (location.hash !== vykresleno) return;
+  history.replaceState({ y: scrollY, filtr: app.querySelector(FILTR_STRANKY)?.value || "",
+    otevrene: [...app.querySelectorAll("details")].flatMap((d, i) => d.open ? [i] : []) }, "");
+}
+// Změna adresy bez nového vykreslení; zapamatované místo zůstane.
+function zmenAdresu(hash) {
+  history.replaceState(history.state, "", hash);
+  if (vykresleno !== null) vykresleno = location.hash;
+}
+function obnovMisto({ y, filtr, otevrene }) {
+  const pole = app.querySelector(FILTR_STRANKY);
+  if (pole && filtr) { pole.value = filtr; pole.dispatchEvent(new Event("input")); }
+  app.querySelectorAll("details").forEach((d, i) => {
+    d.open = otevrene.includes(i);
+    // Prohlížeč pošle toggle až později; obsah, který se vykresluje při rozbalení, musí být na místě před posunem.
+    if (d.open) d.dispatchEvent(new Event("toggle"));
+  });
+  window.scrollTo(0, y);
+}
+
+async function route() {
+  const toto = ++otevreni, ulozene = history.state;
+  vykresleno = null;
   window.scrollTo(0, 0);
+  await zobraz(decodeURIComponent(location.hash.slice(1)));
+  if (toto !== otevreni) return;  // čtenář mezitím odešel jinam
+  if (ulozene) obnovMisto(ulozene);
+  vykresleno = location.hash;
+}
+
+function zobraz(h) {
   // #mapa?… nese filtry a výřez mapy, které mapa sama zapisuje do adresy.
   if (h === "mapa" || h.startsWith("mapa?")) return precteno(h.slice(5));
   if (h === "knihy") return precteno("", true);
@@ -1530,7 +1563,13 @@ async function precteno(param, kKniham) {
   if (kKniham && castKnihy.isConnected) castKnihy.scrollIntoView();
 }
 
-if (UVOD.zapisu) { window.onhashchange = route; route(); }
+if (UVOD.zapisu) {
+  history.scrollRestoration = "manual";
+  // Kliknutí se zachytí dřív, než odkaz změní adresu; při odchodu ze stránky (pagehide) už by se stav neuložil.
+  for (const udalost of ["click", "toggle", "scrollend"]) addEventListener(udalost, ulozMisto, true);
+  window.onhashchange = route;
+  route();
+}
 else app.innerHTML = `<div class="panel">Stránka potřebuje data, která vyrábí tools/web.py.</div>`;
 </script>
 </body>
