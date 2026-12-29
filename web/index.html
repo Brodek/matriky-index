@@ -200,11 +200,19 @@ function jednou(klic, nacti) {
   if (!NACTENE.has(klic)) NACTENE.set(klic, nacti().catch(e => { NACTENE.delete(klic); throw e; }));
   return NACTENE.get(klic);
 }
+// Text souboru, i zabaleného gzipem (tools/web.py, zabal). Zabalený se pozná podle prvních dvou bajtů, ne podle přípony:
+// server ho může poslat s hlavičkou Content-Encoding a prohlížeč ho pak rozbalí sám.
+async function textSouboru(r) {
+  const data = await r.arrayBuffer(), [a, b] = new Uint8Array(data);
+  if (a !== 0x1f || b !== 0x8b) return new TextDecoder().decode(data);
+  if (!window.DecompressionStream) throw new Error("tento prohlížeč je příliš starý, neumí rozbalit data");
+  return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+}
 // Verze v adrese drží pohromadě soubory jednoho sestavení: mapa i části zápisů odkazují na pořadí zápisu.
-async function nactiJson(cesta) {
-  const r = await fetch(`data/${cesta}.json?v=${UVOD.verze}`);
-  if (!r.ok) throw new Error(`data/${cesta}.json: ${r.status}`);
-  return r.json();
+async function nactiJson(cesta, pripona = "") {
+  const r = await fetch(`data/${cesta}.json${pripona}?v=${UVOD.verze}`);
+  if (!r.ok) throw new Error(`data/${cesta}.json${pripona}: ${r.status}`);
+  return JSON.parse(await textSouboru(r));
 }
 const nactiKnihy = () => jednou("knihy", async () => {
   [KNIHY, VYKLAD] = await Promise.all([nactiJson("knihy"), nactiJson("vyklad")]);
@@ -216,7 +224,7 @@ const nactiMapu = () => jednou("mapa", async () => { MAPA = await nactiJson("map
 const CASTI = Math.ceil(PRECTENO.length / UVOD.cast) || 0;
 let castiHotove = 0, zapisyVsechny = false;
 const nactiCast = c => jednou("cast " + c, async () => {
-  (await nactiJson("precteno/" + c)).forEach((r, i) => { PRECTENO[c * UVOD.cast + i] = r; });
+  (await nactiJson("precteno/" + c, ".gz")).forEach((r, i) => { PRECTENO[c * UVOD.cast + i] = r; });
   castiHotove++;
   document.querySelectorAll("progress.zapisy").forEach(p => { p.value = castiHotove; });
 });
@@ -761,7 +769,7 @@ function search(query, opts) {
 async function tsv(path) {
   const r = await fetch(path);
   if (!r.ok) return [];
-  const lines = (await r.text()).split(/\r?\n/).filter(Boolean);
+  const lines = (await textSouboru(r)).split(/\r?\n/).filter(Boolean);
   const head = lines.shift().split("\t");
   return lines.map(l => { const c = l.split("\t"); return Object.fromEntries(head.map((h, i) => [h, c[i] ?? ""])); });
 }
@@ -825,7 +833,10 @@ async function book(id, tab, param) {
   const base = `knihy/${k.id}/`;
   const cteni = k.ocr_cteni && k.ocr_cteni.length ? k.ocr_cteni : [{soubor: "ocr-pero.tsv", stranky: "stranky.tsv", popis: "PERO OCR"}];
   const vybrane = cteni.find(c => c.soubor === window.ocrCteni) || cteni[0];
-  const [stranky, ocr, opravy] = await Promise.all([tsv(base + vybrane.stranky), tsv(base + vybrane.soubor), tsv(base + "opravy.tsv")]);
+  let stranky, ocr, opravy;
+  try {
+    [stranky, ocr, opravy] = await Promise.all([tsv(base + vybrane.stranky), tsv(base + vybrane.soubor + ".gz"), tsv(base + "opravy.tsv")]);
+  } catch (e) { box.innerHTML = chybaDat(e); return; }
   const byPage = new Map();
   for (const r of ocr) {
     for (const c of opravy) {

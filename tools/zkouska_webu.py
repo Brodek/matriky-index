@@ -1,10 +1,11 @@
 """Zkouška výpočtů pro web (tools/web.py) bez sestavení celého webu: pořadí strojových čtení knihy, hlavní čtení
-strany a pokrytí, krátký název knihy, údaje pokusů o doladění a modely se effortem do statistik; přibližné hledání
-stránky (web/index.html) v Node; statistiky zápisů (tools/statistiky_zapisu.py).
+strany a pokrytí, krátký název knihy, údaje pokusů o doladění a modely se effortem do statistik; zabalené soubory
+a přibližné hledání stránky (web/index.html) v Node; statistiky zápisů (tools/statistiky_zapisu.py).
 
     python tools/zkouska_webu.py
 """
 import datetime as dt
+import gzip
 import json
 import re
 import subprocess
@@ -112,6 +113,34 @@ over(stranka.count("</script>") == 1 and json.loads(re.search(r"UVOD = (.*);</sc
 # Hledání na webu (web/index.html): přibližné tvary jména a sjednocení starých pravopisů, spuštěné v Node.
 html = (Path(__file__).resolve().parent.parent / "web" / "index.html").read_text(encoding="utf-8")
 over(html.count(web.UVOD) == 1, "web/index.html má jedno místo pro data úvodu")
+
+# Zabalené soubory: web.py je zabalí, stránka rozbalí v Node totéž, i když je server pošle už rozbalené.
+with tempfile.TemporaryDirectory() as tmp:
+    zdroj, cil = Path(tmp) / "knihy", Path(tmp) / "web"
+    kniha, OCR = zdroj / "vca" / "k1", "snimek\ttext\r\n1\tJiří Dvořák z Přívětic\r\n".encode("utf-8")
+    for d in (kniha, zdroj / "testy" / "t1"):
+        d.mkdir(parents=True)
+        for soubor in ("kniha.yaml", "precteno.tsv", "stranky.tsv", "opravy.tsv", "ocr-pero.tsv", "ocr-pp6-x-r1.tsv"):
+            (d / soubor).write_bytes(OCR)
+    web.kopie_knih(zdroj, cil)
+    over(sorted(p.relative_to(cil).as_posix() for p in cil.rglob("*") if p.is_file())
+         == [f"vca/k1/{x}" for x in ("kniha.yaml", "ocr-pero.tsv.gz", "ocr-pp6-x-r1.tsv.gz", "opravy.tsv", "stranky.tsv")],
+         "kopie knih: strojový text jen zabalený, bez precteno.tsv a bez zkušebních knih")
+    zabaleny = cil / "vca" / "k1" / "ocr-pero.tsv.gz"
+    over(gzip.decompress(zabaleny.read_bytes()) == OCR, "zabalený strojový text je beze změny")
+    (Path(tmp) / "gz.mjs").write_text("import { readFileSync } from 'node:fs';\nconst window = globalThis;\n"
+        + re.search(r"^async function textSouboru\(.*?^}$", html, re.M | re.S)[0] + """
+const [gz, tsv] = process.argv.slice(2).map(f => readFileSync(f)), text = b => textSouboru(new Response(b));
+const vysledek = [await text(gz), await text(tsv), await text("")];
+delete window.DecompressionStream;
+vysledek.push(await text(gz).catch(e => e.message), await text(tsv));
+console.log(JSON.stringify(vysledek));
+""", encoding="utf-8")
+    vystup = subprocess.run(["node", str(Path(tmp) / "gz.mjs"), str(zabaleny), str(kniha / "ocr-pero.tsv")],
+                            capture_output=True, text=True, encoding="utf-8")
+    t, v = OCR.decode("utf-8"), json.loads(vystup.stdout or "[]")
+    over(v[:3] == [t, t, ""], f"stránka přečte zabalený i nezabalený soubor {vystup.stderr[-300:]}")
+    over(len(v) == 5 and "příliš starý" in v[3] and v[4] == t, "starý prohlížeč: srozumitelná chyba u zabaleného souboru")
 
 # Anglická stránka: čísla z úvodu, odkazy na adresy, které české stránky znají, a odkaz na ni v obou nabídkách.
 en, cist = ((Path(__file__).resolve().parent.parent / "web" / x).read_text(encoding="utf-8") for x in ("en.html", "cist.html"))

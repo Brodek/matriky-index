@@ -26,8 +26,8 @@ Zásah v zápisu, který četlo víc lidí, nese stav jejich čtení (`[shoda]`,
 
 ## Soubory obcí pro AI asistenty
 
-Hledání podle obce (třeba z AI asistenta) nemusí stahovat celé `data/precteno.json` (přes 150 MB): web má pro každou obec
-malý soubor s jejími přečtenými zápisy a výklady i s knihami, ve kterých stojí, např.
+Hledání podle obce (třeba z AI asistenta) nemusí stahovat celé `data/precteno.json.gz` (přes 20 MB, po rozbalení přes
+150 MB): web má pro každou obec malý soubor s jejími přečtenými zápisy a výklady i s knihami, ve kterých stojí, např.
 [data/obce/damnikov.json](https://pe-pan.github.io/matriky-index/data/obce/damnikov.json). Název souboru je obec ze
 sloupce `obec` bez čísla domu, bez diakritiky, malými písmeny, mezery jako pomlčky (`panska-ves`). Seznam obcí s počty
 zápisů a s tvary, jak stojí v indexu (staré tvary i s dnešním názvem v závorce, např. `Weselcz (Oselce)`), je v
@@ -62,4 +62,6 @@ přegeneruje GitHub Action (`tools/prehled.py`). Totéž po knihách s počty z�
 ## Web lokálně
 
 Stránku (`web/index.html`, `web/cist.html`) i její data vyrábí `python tools/web.py` (GitHub Action `pages.yml` po
-každém pushi do `main`). Lokálně: `python tools/web.py` a `python -m http.server -d _site`.
+každém pushi do `main`). Lokálně: `python tools/web.py` a `python -m http.server -d _site`. Všechny zápisy
+(`data/precteno.json.gz`) a strojový text knih (`knihy/<archiv>/<kniha>/ocr-*.tsv.gz`) jsou na webu zabalené gzipem,
+nezabalený strojový text je v repozitáři.

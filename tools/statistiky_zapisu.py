@@ -1,6 +1,6 @@
 """Co přečtené zápisy říkají o lidech a o indexu samém: podklady grafů na stránce statistik (#statistiky).
 
-Počítá z řádků data/precteno.json (viz tools/web.py: [kniha, snimek, datum, typ, obec, osoby, ostatni, jistota, cetl,
+Počítá z řádků data/precteno.json.gz (viz tools/web.py: [kniha, snimek, datum, typ, obec, osoby, ostatni, jistota, cetl,
 odkaz…]). Zápisy nejsou náhodný vzorek, lidé čtou hlavně své předky: čísla popisují index, ne celou zemi.
 """
 import collections

@@ -4,14 +4,17 @@
 
 Writes <out>/index.html and <out>/en.html (from web/, with the numbers of the first screen filled in, see uvod; en.html is
 the only page in English, an introduction and a glossary), <out>/data/knihy.json
-(one entry per book), <out>/data/precteno.json and <out>/data/vyklad.json (all eye-read entries and interpretations, rows
-referring to a book by its position in knihy.json), <out>/data/precteno/<n>.json (the same entries in parts of
-CAST_ZAPISU rows, which the page loads as it needs them), <out>/data/obce/<obec>.json (one village's eye-read entries and interpretations with their books, so a
-search by village need not download precteno.json) with the list of villages <out>/data/obce.json (with vyskyty: archive
-and parish of the books the entries come from), <out>/data/mapa.json (entries per village point for the map, see
-Mapa) and copies knihy/ without precteno.tsv so the page can load a book's OCR and corrections on demand. GitHub Pages
-allows a site of 1 GB: mind the size before adding another copy of the entries. Run by the GitHub Action
-.github/workflows/pages.yml on every push to main; locally: python tools/web.py && python -m http.server -d _site.
+(one entry per book), <out>/data/precteno.json.gz and <out>/data/vyklad.json (all eye-read entries and interpretations,
+rows referring to a book by its position in knihy.json), <out>/data/precteno/<n>.json.gz (the same entries in parts of
+CAST_ZAPISU rows, which the page loads as it needs them; the page never loads the whole file, it is for scripts),
+<out>/data/obce/<obec>.json (one village's eye-read entries and interpretations with their books, so a search by village
+need not download precteno.json.gz) with the list of villages <out>/data/obce.json (with vyskyty: archive and parish of
+the books the entries come from), <out>/data/mapa.json (entries per village point for the map, see Mapa) and copies
+knihy/ without precteno.tsv, with ocr-*.tsv as ocr-*.tsv.gz, so the page can load a book's OCR and corrections on demand.
+GitHub Pages allows a site of 1 GB, counted unpacked: files that only the page reads are gzipped here and unpacked by the
+page (web/index.html, textSouboru); data/obce stays plain JSON, AI assistants read it by its address. Mind the size before adding
+another copy of the entries. Run by the GitHub Action .github/workflows/pages.yml on every push to main; locally:
+python tools/web.py && python -m http.server -d _site.
 
 Villages of one name: where RÚIAN (ciselniky/ruian_casti_obci.tsv) knows the name in several districts, an entry goes
 to <obec>-<okres>.json when its book points to one of them (okres_obce); the rest stay in <obec>.json. An entry read by
@@ -21,6 +24,7 @@ import argparse
 import collections
 import csv
 import datetime as dt
+import gzip
 import hashlib
 import json
 import math
@@ -568,7 +572,7 @@ class Mapa:
 
     def json(self):
         """{ctenari: [jméno] od nejvíc zápisů, modely, body: [{lat, lon, nazev, okres, nazvy, pribl?, g: [[čtenář,
-        model, typ, desetiletí, počet, přibližně]], r: [řádek precteno.json], rg: [skupina řádku v g]}], pero: [{lat,
+        model, typ, desetiletí, počet, přibližně]], r: [řádek precteno.json.gz], rg: [skupina řádku v g]}], pero: [{lat,
         lon, nazev, okres, knihy: [[id, název, stran, řádků (každá strana jednou), oprav, nástroje, doladěno]]}],
         bez_polohy}. pribl = počet zápisů bodu
         s přibližnou polohou. Skupinu řádku potřebuje stránka, když zápisy filtruje podle jejich textu (příjmení)."""
@@ -830,7 +834,7 @@ def statistiky(knihy, precteno, vyklad):
     }
 
 
-CAST_ZAPISU = 5000  # zápisů v jednom souboru data/precteno/<n>.json
+CAST_ZAPISU = 5000  # zápisů v jednom souboru data/precteno/<n>.json.gz
 STRANKY = ("index.html", "en.html")  # stránky ve web/ s místem pro data z uvod()
 UVOD = "/*UVOD*/{}"  # to místo
 
@@ -851,6 +855,20 @@ def stranka(html, data):
     if html.count(UVOD) != 1:
         raise ValueError(f"stránka musí mít právě jedno místo {UVOD}")
     return html.replace(UVOD, json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
+
+
+def zabal(cesta, obsah):
+    """Zapíše bajty zabalené gzipem do <cesta>.gz; bez času v hlavičce, aby stejná data dala stejný soubor."""
+    cesta.with_name(cesta.name + ".gz").write_bytes(gzip.compress(obsah, 6, mtime=0))
+
+
+def kopie_knih(zdroj, cil):
+    """Složky knih pro web: bez precteno.tsv (zápisy jsou v data/) a se strojovým textem zabaleným (ocr-*.tsv.gz)."""
+    shutil.copytree(zdroj, cil, ignore=shutil.ignore_patterns("testy", "precteno.tsv", "ocr-*.tsv"))
+    for ocr in zdroj.glob("*/*/ocr-*.tsv"):
+        slozka = cil / ocr.parent.relative_to(zdroj)
+        if slozka.is_dir():
+            zabal(slozka / ocr.name, ocr.read_bytes())
 
 
 def main():
@@ -951,17 +969,20 @@ def main():
 
     verze = hashlib.sha256()
 
-    def dump(name, value):
-        text = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
-        verze.update(text.encode("utf-8"))
-        (out / "data" / name).write_text(text, encoding="utf-8")
+    def dump(name, value, gz=False):
+        obsah = json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        verze.update(obsah)
+        if gz:
+            zabal(out / "data" / name, obsah)
+        else:
+            (out / "data" / name).write_bytes(obsah)
 
     dump("knihy.json", knihy)
-    dump("precteno.json", precteno)
+    dump("precteno.json", precteno, gz=True)
     dump("vyklad.json", vyklad)
     (out / "data" / "precteno").mkdir()
     for od in range(0, len(precteno), CAST_ZAPISU):
-        dump(f"precteno/{od // CAST_ZAPISU}.json", precteno[od:od + CAST_ZAPISU])
+        dump(f"precteno/{od // CAST_ZAPISU}.json", precteno[od:od + CAST_ZAPISU], gz=True)
     (out / "data" / "obce").mkdir()
     seznam = {}
     for klic in sorted(obce):
@@ -1005,7 +1026,7 @@ def main():
     data = uvod(knihy, precteno, len(stat["prispevatele"]), verze.hexdigest()[:12])
     for jmeno in STRANKY:
         (out / jmeno).write_text(stranka((REPO / "web" / jmeno).read_text(encoding="utf-8"), data), encoding="utf-8")
-    shutil.copytree(REPO / "knihy", out / "knihy", ignore=shutil.ignore_patterns("testy", "precteno.tsv"))
+    kopie_knih(REPO / "knihy", out / "knihy")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"{out}: {len(knihy)} knih, {len(precteno)} přečtených zápisů, {len(vyklad)} výkladů, {len(obce)} obcí")
 
