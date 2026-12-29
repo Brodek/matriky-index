@@ -2,13 +2,13 @@
 
 Stav k 29. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **6175 knih** (matrika 5996, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, rejstřík 7, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **6176 knih** (matrika 5997, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, rejstřík 7, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **37 633 stran** převedených strojově (PERO OCR), **7 117 335 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **437 882 zápisů přečtených očima**: narození 181537, sňatky 70266, úmrtí 140139, převody gruntů 1679, soupisy 5970, katastrální mapy 42, jiné 38249
+- **437 929 zápisů přečtených očima**: narození 181537, sňatky 70266, úmrtí 140186, převody gruntů 1679, soupisy 5970, katastrální mapy 42, jiné 38249
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
-## SOA Plzeň – Porta fontium (771)
+## SOA Plzeň – Porta fontium (772)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -504,6 +504,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Plzeň 023, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-023) | matrika |  |  |  | 7 (O 7) |
 | [Plzeň 024, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-024) | matrika |  |  |  | 2 (O 2) |
 | [Plzeň 028, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-028) | matrika |  |  |  | 1 (O 1) |
+| [Plzeň 031, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/plzen-031) | matrika | 1648–1728 |  |  | 47 (Z 47) |
 | [Plzeň 035, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/plzen-035) | matrika |  |  |  | 1 (Z 1) |
 | [Plzeň 037, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/plzen-037) | matrika |  |  |  | 2 (Z 2) |
 | [Plzeň 047](https://www.portafontium.eu/register/soap-pn/plzen-047) | matrika | 1733–1901 |  |  | 116 (O 116) |
