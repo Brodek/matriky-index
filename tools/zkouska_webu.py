@@ -4,6 +4,7 @@ a přibližné hledání stránky (web/index.html) v Node; statistiky zápisů (
 
     python tools/zkouska_webu.py
 """
+import csv
 import datetime as dt
 import gzip
 import json
@@ -15,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import statistiky_zapisu as sz  # noqa: E402
+import tsv  # noqa: E402
 import web  # noqa: E402
 import z_issue  # noqa: E402
 
@@ -30,6 +32,26 @@ def over(podminka, popis):
 def pis(cesta, radky):
     cesta.write_text("\n".join("\t".join(map(str, r)) for r in radky) + "\n", encoding="utf-8")
 
+
+# Uvozovky v tabulkách (tools/tsv.py): písařovo „totéž“ na začátku pole nespolkne další řádky a pole zabalené
+# csv.writerem se čte bez obalu, v Pythonu i na stránce knihy (poleTsv ve web/index.html).
+DOSLOVNE = ['" 26ten/28|Xber.|Idem.', 'den 7ten/9|Februar.', '" 23ten/25|August', '"', '""', '"Pannu" škrtnuto', '" oct 28 " "|',
+            '"Letha 1682']
+with tempfile.TemporaryDirectory() as tmp:
+    rucne, zabalene = Path(tmp) / "rucne.tsv", Path(tmp) / "zabalene.tsv"
+    pis(rucne, [["snimek", "text", "odkaz"]] + [[i, t, ""] for i, t in enumerate(DOSLOVNE)])
+    with open(zabalene, "w", encoding="utf-8", newline="") as f:
+        csv.writer(f, delimiter="\t", lineterminator="\n").writerows([["snimek", "text", "odkaz"]]
+                                                                     + [[i, t, ""] for i, t in enumerate(DOSLOVNE)])
+    for soubor in (rucne, zabalene):
+        over(web.read_tsv(soubor) == [[str(i), t, ""] for i, t in enumerate(DOSLOVNE)],
+             f"uvozovky ({soubor.stem}): každý řádek souboru je jeden zápis a text je doslova ({web.read_tsv(soubor)})")
+        over([r["text"] for r in tsv.slovniky(soubor)] == DOSLOVNE, f"uvozovky ({soubor.stem}): totéž podle hlavičky")
+    js = (re.search(r"^function poleTsv\(.*?^}$", (web.REPO / "web" / "index.html").read_text(encoding="utf-8"), re.M | re.S)[0]
+          + "\nconsole.log(JSON.stringify(%s.map(poleTsv)));" % json.dumps(
+              [r.split("\t")[1] for s in (rucne, zabalene) for r in s.read_text(encoding="utf-8").splitlines()[1:]]))
+    vystup = subprocess.run(["node", "-e", js], capture_output=True, text=True, encoding="utf-8")
+    over(json.loads(vystup.stdout or "[]") == DOSLOVNE * 2, f"uvozovky: stránka knihy čte pole stejně ({vystup.stdout or vystup.stderr})")
 
 STRANKY = ["snimek", "soubor", "sirka_obrazku", "vyska_obrazku", "radku"]
 DOLADENI = ["datum", "ruka", "useky", "trenink", "kontrola", "doladeny", "startovni", "tuzka", "jina_cteni", "naskok",

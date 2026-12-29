@@ -2,13 +2,14 @@
 
     python tools/prehled.py
 """
-import csv
 import datetime
 import sys
 from collections import Counter
 from pathlib import Path
 
 import yaml
+
+import tsv
 
 REPO = Path(__file__).resolve().parent.parent
 ARCHIVY = {
@@ -33,8 +34,7 @@ TYPY = {"N": "narození", "O": "sňatky", "Z": "úmrtí", "P": "převody gruntů
 def rows(path):
     if not path.exists():
         return []
-    with path.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+    return tsv.slovniky(path)
 
 
 def lines(path):

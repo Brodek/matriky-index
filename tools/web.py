@@ -40,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import statistiky_zapisu  # noqa: E402
 from cteni import MODEL_EFFORT, PRODUKT, kdo_cetl, stavy  # noqa: E402
 from mapa import kniha as kniha_mapy  # noqa: E402
+import tsv  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 RUIAN = REPO / "ciselniky" / "ruian_casti_obci.tsv"
@@ -146,8 +147,7 @@ def obce_zapisu(obec):
 def read_tsv(path):
     if not path.exists():
         return []
-    with open(path, encoding="utf-8", newline="") as f:
-        return list(csv.reader(f, delimiter="\t"))[1:]
+    return tsv.radky(path)[1:]
 
 
 def nacti_ruian():
@@ -226,8 +226,7 @@ def nacti_mista():
     vyrábí a doplňuje tools/mista.py)."""
     if not MISTA.exists():
         return {}
-    with open(MISTA, encoding="utf-8", newline="") as f:
-        return {(r["fara"], r["obec"]): r for r in csv.DictReader(f, delimiter="\t")}
+    return {(r["fara"], r["obec"]): r for r in tsv.slovniky(MISTA)}
 
 
 # Části názvu knihy, které nejsou jménem fary: signatura AHMP („UH N10“, „ŽKR Z19“), inventární číslo, druh zápisů
@@ -615,15 +614,14 @@ def mereni_cteni(d):
     out = {}
     if not (d / "doladeni.tsv").exists():
         return out
-    with open(d / "doladeni.tsv", encoding="utf-8", newline="") as f:
-        for r in csv.DictReader(f, delimiter="\t"):
-            try:
-                presnost = float(r.get("doladeny") or "")
-            except ValueError:
-                continue
-            soubor = r.get("cteni") or ""
-            if r.get("vysledek") == "zapsáno" and soubor and presnost > out.get(soubor, -1):
-                out[soubor] = presnost
+    for r in tsv.slovniky(d / "doladeni.tsv"):
+        try:
+            presnost = float(r.get("doladeny") or "")
+        except ValueError:
+            continue
+        soubor = r.get("cteni") or ""
+        if r.get("vysledek") == "zapsáno" and soubor and presnost > out.get(soubor, -1):
+            out[soubor] = presnost
     return out
 
 
@@ -784,26 +782,24 @@ def statistiky(knihy, precteno, vyklad):
             hlavni[nastroj][1] += radku
         prepisy = d / "prepisy-radku.tsv"
         if prepisy.exists():
-            with open(prepisy, encoding="utf-8", newline="") as f:
-                for r in csv.DictReader(f, delimiter="\t"):
-                    prepsal = r.get("prepsal") or ""
-                    prispevatele[kdo_cetl(prepsal) or SPRAVCE][1] += 1
-                    rukou.add((k["id"], r.get("ruka") or ""))
-                    if m := datum.search(prepsal):
-                        tydny[tyden(m[0])][1] += 1
+            for r in tsv.slovniky(prepisy):
+                prepsal = r.get("prepsal") or ""
+                prispevatele[kdo_cetl(prepsal) or SPRAVCE][1] += 1
+                rukou.add((k["id"], r.get("ruka") or ""))
+                if m := datum.search(prepsal):
+                    tydny[tyden(m[0])][1] += 1
         if (d / "doladeni.tsv").exists():
             meta = yaml.safe_load((d / "kniha.yaml").read_text(encoding="utf-8")) or {}
             ocr = meta.get("ocr") or []
             ocr = [ocr] if isinstance(ocr, dict) else ocr
-            with open(d / "doladeni.tsv", encoding="utf-8", newline="") as f:
-                for r in csv.DictReader(f, delimiter="\t"):
-                    doladeni.append({
-                        **{x: r.get(x) or "" for x in ("datum", "ruka", "trenink", "kontrola", "doladeny", "startovni",
-                                                      "tuzka", "naskok", "vysledek", "cteni", "start", "prepsal",
-                                                      "poznamka")},
-                        "jina_cteni": nazvy_jinych_cteni(r.get("jina_cteni") or "", ocr),
-                        "model": model_doladeni(r), "pismo": pismo_ruky(meta, r.get("ruka") or ""),
-                        "kniha": k["id"], "nazev": kratky_nazev(k)})
+            for r in tsv.slovniky(d / "doladeni.tsv"):
+                doladeni.append({
+                    **{x: r.get(x) or "" for x in ("datum", "ruka", "trenink", "kontrola", "doladeny", "startovni",
+                                                  "tuzka", "naskok", "vysledek", "cteni", "start", "prepsal",
+                                                  "poznamka")},
+                    "jina_cteni": nazvy_jinych_cteni(r.get("jina_cteni") or "", ocr),
+                    "model": model_doladeni(r), "pismo": pismo_ruky(meta, r.get("ruka") or ""),
+                    "kniha": k["id"], "nazev": kratky_nazev(k)})
     s_cteni = [k for k in knihy if k["ocr_cteni"]]
     return {
         "knihy": {"celkem": len(knihy), "s_zapisy": sum(1 for k in knihy if k["precteno"]),

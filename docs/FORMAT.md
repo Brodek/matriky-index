@@ -46,6 +46,7 @@ tools/
   kontrola.py     kontrola dat (formát, povinná pole, lhůty pro žijící lidi, doklady výkladů, u pull requestu i body
                   k posouzení); běží u každého pull requestu
   hledej.py       volné hledání slova ve všech knihách (precteno, výklady, OCR s opravami; Levenshtein na začátku slova)
+  tsv.py          čtení tabulek .tsv jedním pravidlem pro uvozovky (viz Uvozovky v tabulkách)
   cteni.py        kdo zápis četl a shoda nebo rozpor čtení různých čtenářů (pro kontrolu, web a hledej.py)
   pruhy.py        čtení skenů: rejstřík po svislých pruzích, kontrast vybledlé strany, mapa knihy z horních okrajů
   mapa.py         body pro Mapu matrik ze zápisů N/O/Z (bez jmen); posílá je workflow mapa.yml po každé změně dat
@@ -237,6 +238,13 @@ a effortu (samotné „Claude“, „ChatGPT“ nebo „agent“) nebo s jinou h
 Jméno člověka stojí na začátku, před modelem a datem (`Jan Novák + claude-opus-5-5/xhigh 2026-11-05`); podle něj web
 počítá přispěvatele. Co je za prvním modelem nebo datem (`…, druhé čtení claude-opus-5-5/xhigh 2026-11-06`), je poznámka;
 výjimkou je jméno za slovem `ověřil`.
+
+## Uvozovky v tabulkách
+
+Ve všech tabulkách `.tsv` je řádek souboru jeden řádek tabulky a uvozovka `"` obyčejný znak: písařovo „totéž co výše“ se
+píše, jak je, i na začátku pole (`" 26ten/28`). Jen pole, které je celé v uvozovkách a uvozovky uvnitř má zdvojené
+(`"Item; ves nejistá (""Tredisena"")"`, tak ho uloží `csv.writer` i Excel), se čte bez obalu a uvnitř s jednou uvozovkou.
+Skripty čtou tabulky přes `tools/tsv.py` a zapisují `csv.writer` s výchozím uvozováním.
 
 ## precteno.tsv – zápisy přečtené očima
 

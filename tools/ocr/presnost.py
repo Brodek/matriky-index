@@ -8,7 +8,6 @@ Model vede, jen když je aspoň o --min-naskok bodů přesnější než každé 
 (400–600 znaků) je jeden bod pár znaků a menší rozdíl je náhoda výběru řádků.
 """
 import argparse
-import csv
 import json
 import sys
 from pathlib import Path
@@ -16,6 +15,8 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows ne
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from spolecne import lev, lev_usek  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import tsv  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("prace")
@@ -47,10 +48,9 @@ if a.index:
         st = kniha / ("stranky.tsv" if jmeno == "pero" else f"stranky-{jmeno}.tsv")
         sirky = {}
         if st.exists():
-            sirky = {int(r["snimek"]): int(r["sirka_obrazku"]) for r in csv.DictReader(open(st, encoding="utf-8"),
-                                                                                         delimiter="\t")}
+            sirky = {int(r["snimek"]): int(r["sirka_obrazku"]) for r in tsv.slovniky(st)}
         po_snimcich = {}
-        for r in csv.DictReader(open(ocr, encoding="utf-8"), delimiter="\t"):
+        for r in tsv.slovniky(ocr):
             po_snimcich.setdefault(int(r["snimek"]), []).append(r)
         cizi[jmeno] = (po_snimcich, sirky)
 

@@ -7,12 +7,12 @@ on:
     paths: ["tools/cteni_*", "tools/cteni_relay/**", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py",
             "web/cist.html", "tools/z_issue.py", "tools/kontrola.py", ".github/workflows/cteni-*.yml",
             ".github/workflows/prosba-*.yml", ".github/workflows/kniha-*.yml", "plugin/**", "tools/zkouska_pluginu.py",
-            "tools/web.py", "tools/statistiky_zapisu.py", "tools/zkouska_webu.py", "web/index.html", "web/en.html"]
+            "tools/web.py", "tools/tsv.py", "tools/statistiky_zapisu.py", "tools/zkouska_webu.py", "web/index.html", "web/en.html"]
   pull_request:
     paths: ["tools/cteni_*", "tools/cteni_relay/**", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py",
             "web/cist.html", "tools/z_issue.py", "tools/kontrola.py", ".github/workflows/cteni-*.yml",
             ".github/workflows/prosba-*.yml", ".github/workflows/kniha-*.yml", "plugin/**", "tools/zkouska_pluginu.py",
-            "tools/web.py", "tools/statistiky_zapisu.py", "tools/zkouska_webu.py", "web/index.html", "web/en.html"]
+            "tools/web.py", "tools/tsv.py", "tools/statistiky_zapisu.py", "tools/zkouska_webu.py", "web/index.html", "web/en.html"]
   workflow_dispatch:
 jobs:
   zkouska:

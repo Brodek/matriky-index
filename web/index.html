@@ -765,12 +765,18 @@ function search(query, opts) {
   });
 }
 
+// Uvozovka je obyčejný znak; jen pole celé v uvozovkách a s uvozovkami uvnitř zdvojenými je zabalené (tools/tsv.py).
+function poleTsv(text) {
+  const m = /^"((?:[^"]|"")*)"$/.exec(text);
+  return m && m[1].includes('""') ? m[1].replace(/""/g, '"') : text;
+}
+
 async function tsv(path) {
   const r = await fetch(path);
   if (!r.ok) return [];
   const lines = (await textSouboru(r)).split(/\r?\n/).filter(Boolean);
   const head = lines.shift().split("\t");
-  return lines.map(l => { const c = l.split("\t"); return Object.fromEntries(head.map((h, i) => [h, c[i] ?? ""])); });
+  return lines.map(l => { const c = l.split("\t").map(poleTsv); return Object.fromEntries(head.map((h, i) => [h, c[i] ?? ""])); });
 }
 
 function overlap(a, b) {
