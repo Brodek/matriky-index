@@ -2,9 +2,9 @@
 
 Stav k 29. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **6076 knih** (matrika 5903, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, urbář 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **6083 knih** (matrika 5910, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, urbář 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **36 531 stran** převedených strojově (PERO OCR), **7 023 805 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **427 019 zápisů přečtených očima**: narození 175521, sňatky 69114, úmrtí 136637, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38059
+- **427 059 zápisů přečtených očima**: narození 175542, sňatky 69131, úmrtí 136639, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38059
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -340,8 +340,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Ledce 29, Matrika narozených Matrika oddaných Matrika zemřelých Index narozených Index oddaných Index zemřelých](https://www.portafontium.eu/register/soap-pn/ledce-29) | matrika |  |  |  | 1 (O 1) |
 | [Letiny 04](https://www.portafontium.eu/register/soap-pn/letiny-04) | matrika | 1784–1883 |  |  | 1 (O 1) |
 | [Letiny 05](https://www.portafontium.eu/register/soap-pn/letiny-05) | matrika | 1784–1883 |  |  | 7 (N 1 O 2 Z 4) |
-| [Letiny 07](https://www.portafontium.eu/register/soap-pn/letiny-07) | matrika |  |  |  | 60 (J 44 N 1 O 5 Z 10) |
-| [Letiny 08](https://www.portafontium.eu/register/soap-pn/letiny-08) | matrika |  | 267 | 29685 | 649 (J 9 N 474 O 17 Z 149) |
+| [Letiny 07](https://www.portafontium.eu/register/soap-pn/letiny-07) | matrika |  |  |  | 63 (J 44 N 3 O 6 Z 10) |
+| [Letiny 08](https://www.portafontium.eu/register/soap-pn/letiny-08) | matrika |  | 267 | 29685 | 656 (J 9 N 478 O 20 Z 149) |
 | [Letiny 11](https://www.portafontium.eu/register/soap-pn/letiny-11) | matrika | 1790–1883 |  |  | 22 (J 22) |
 | [Letiny 12](https://www.portafontium.eu/register/soap-pn/letiny-12) | matrika | 1689–1789 |  |  | 10 (J 10) |
 | [Liblín 01 (Liblín, Bujesily, Chockov, Olešná: N 1822–1843)](https://www.portafontium.eu/register/soap-pn/liblin-01) | matrika | 1822–1843 |  |  | 1 (N 1) |
@@ -495,10 +495,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Plánice 04](https://www.portafontium.eu/register/soap-pn/planice-04) | matrika | 1705–1720 | 59 | 3606 | 315 (J 1 N 50 O 264) |
 | [Plánice 05](https://www.portafontium.eu/register/soap-pn/planice-05) | matrika | 1720–1770 |  |  | 701 (N 5 O 696) |
 | [Plzeň 011, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/plzen-011) | matrika |  |  |  | 1 (N 1) |
-| [Plzeň 017, Matrika narozených](https://www.portafontium.eu/register/soap-pn/plzen-017) | matrika |  |  |  | 1 (N 1) |
+| [Plzeň 017, Matrika narozených](https://www.portafontium.eu/register/soap-pn/plzen-017) | matrika |  |  |  | 9 (N 9) |
 | [Plzeň 018, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/plzen-018) | matrika |  |  |  | 8 (N 8) |
 | [Plzeň 019, Matrika narozených](https://www.portafontium.eu/register/soap-pn/plzen-019) | matrika |  |  |  | 2 (N 2) |
-| [Plzeň 022, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-022) | matrika |  |  |  | 1 (O 1) |
+| [Plzeň 022, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-022) | matrika |  |  |  | 2 (O 2) |
 | [Plzeň 023, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-023) | matrika |  |  |  | 7 (O 7) |
 | [Plzeň 024, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-024) | matrika |  |  |  | 2 (O 2) |
 | [Plzeň 028, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-028) | matrika |  |  |  | 1 (O 1) |
@@ -3858,7 +3858,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [DEJ N7 O4 Z3 1800–1840 – fara Dejvice, Lysolaje](https://katalog.ahmp.cz/pragapublica/permalink?xid=FD11D92A50274F529AC18A0202EB7AD4) | matrika | 1800–1840 |  |  | 1 (N 1) |
 | [Praha Holešovice, kostel sv. Antonína, HOL O4, kniha oddaných 1908–1911](https://katalog.ahmp.cz/pragapublica/permalink?xid=FEB65928A8164A179838C257B63211E9) | matrika | 1908–1911 |  |  | 1 (O 1) |
 
-## Moravský zemský archiv – Acta Publica (1112)
+## Moravský zemský archiv – Acta Publica (1119)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -4203,7 +4203,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Doubravice nad Svitavou, kniha zemřelých 1784–1833, č. 309](https://www.mza.cz/actapublica/matrika/detail/3131) | matrika | 1784–1833 |  |  | 1 (Z 1) |
 | [Doubravice nad Svitavou, kniha zemřelých 1834–1882, č. 310](https://www.mza.cz/actapublica/matrika/detail/3132) | matrika | 1834–1882 |  |  | 1 (Z 1) |
 | [Poštorná, kniha č. 3243: N 1688–1738, O 1688–1738, Z 1688–1738](https://www.mza.cz/actapublica/matrika/detail/3147) | matrika | 1688–1738 |  |  | 5 (N 4 O 1) |
-| [Poštorná, kniha č. 3244: N 1739–1783](https://www.mza.cz/actapublica/matrika/detail/3148) | matrika | 1739–1783 |  |  | 6 (N 6) |
+| [Poštorná, kniha č. 3244: N 1739–1783](https://www.mza.cz/actapublica/matrika/detail/3148) | matrika | 1739–1783 |  |  | 11 (N 11) |
+| [Poštorná a Charvátská Nová Ves, kniha 3245, narození 1784–1826](https://www.mza.cz/actapublica/matrika/detail/3149) | matrika | 1784–1826 |  |  | 1 (N 1) |
+| [Poštorná, Charvátská Nová Ves a Hlohovec, kniha 3257, oddaní 1739–1784](https://www.mza.cz/actapublica/matrika/detail/3159) | matrika | 1739–1784 |  |  | 8 (O 8) |
+| [Poštorná a Charvátská Nová Ves, kniha 3258, oddaní 1784–1840](https://www.mza.cz/actapublica/matrika/detail/3161) | matrika | 1784–1840 |  |  | 2 (O 2) |
+| [Poštorná, Charvátská Nová Ves a Hlohovec, kniha 3264, zemřelí 1739–1783](https://www.mza.cz/actapublica/matrika/detail/3164) | matrika | 1739–1783 |  |  | 2 (Z 2) |
 | [Z, I-Z Napajedla 1879–1909, kniha č. 4462 (děk. Napajedla)](https://www.mza.cz/actapublica/matrika/detail/319) | matrika | 1879–1909 |  |  | 1 (Z 1) |
 | [E 67, kniha 6033, oddaní Žarošice 1873–1931](https://www.mza.cz/actapublica/matrika/detail/32) | matrika | 1873–1931 |  |  | 1 (O 1) |
 | [Křetín, rejstřík narozených 1694–1783 (Acta Publica id 3217, č. knihy 406)](https://www.mza.cz/actapublica/matrika/detail/3217) | matrika |  |  |  | 3 (J 3) |
@@ -4234,7 +4238,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Letovice, kniha č. 497 – Z 1797–1821 (oddíly po obcích)](https://www.mza.cz/actapublica/matrika/detail/3356) | matrika | 1797–1821 |  |  | 2 (Z 2) |
 | [Letovice, kniha č. 502 – Z 1842–1885 (oddíly po obcích; v rejstříku „sv. XII“)](https://www.mza.cz/actapublica/matrika/detail/3359) | matrika | 1842–1885 |  |  | 2 (Z 2) |
 | [O Spytihněv 1905–1921, sign. 4700](https://www.mza.cz/actapublica/matrika/detail/337) | matrika | 1905–1921 |  |  | 1 (O 1) |
+| [Valtice a Hlohovec, kniha 3484, narození 1784–1804](https://www.mza.cz/actapublica/matrika/detail/3398) | matrika | 1784–1804 |  |  | 1 (N 1) |
 | [Valtice (Feldsberg) kn. 3488 – N 1856–1877, římskokatolická farnost Valtice](https://www.mza.cz/actapublica/matrika/detail/3402) | matrika | 1856–1877 |  |  | 1 (N 1) |
+| [Valtice a Hlohovec, kniha 3516, oddaní 1784–1822](https://www.mza.cz/actapublica/matrika/detail/3417) | matrika | 1784–1822 |  |  | 1 (O 1) |
+| [Hlohovec (fara Valtice), kniha 3523, oddaní 1823–1867](https://www.mza.cz/actapublica/matrika/detail/3420) | matrika | 1823–1867 |  |  | 1 (O 1) |
 | [Matriky, kniha č. 573 (fara Lomnice), N 1764-1806](https://www.mza.cz/actapublica/matrika/detail/3449) | matrika |  |  |  | 1 (N 1) |
 | [Matriky, kniha č. 574 (fara Lomnice), N 1806–1813](https://www.mza.cz/actapublica/matrika/detail/3450) | matrika |  |  |  | 1 (N 1) |
 | [Matriky, kniha č. 576 (fara Lomnice), 1820-1831](https://www.mza.cz/actapublica/matrika/detail/3452) | matrika |  |  |  | 1 (N 1) |
