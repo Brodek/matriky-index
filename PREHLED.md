@@ -2,9 +2,9 @@
 
 Stav k 29. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5992 knih** (matrika 5819, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, urbář 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **5996 knih** (matrika 5823, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, urbář 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **36 531 stran** převedených strojově (PERO OCR), **7 023 805 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **426 461 zápisů přečtených očima**: narození 175268, sňatky 68970, úmrtí 136476, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38059
+- **426 521 zápisů přečtených očima**: narození 175322, sňatky 68972, úmrtí 136480, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38059
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -1444,7 +1444,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Sbírka matrik Východočeského kraje, sign.: 6536 (poř.č. 9344), 1834-10.1909](https://aron.vychodoceskearchivy.cz/apu/6e84237c-5176-43f6-a503-42eb7a5986f3) | matrika | 1834–1909 |  |  | 2 (N 2) |
 | [Sbírka matrik Východočeského kraje, sign.: 579 (poř.č. 2334), 1841-1868](https://aron.vychodoceskearchivy.cz/apu/6e9b465a-1684-4731-a890-fc94af1333ea) | matrika | 1841–1868 | 277 | 71875 | 4 (N 4) |
 | [Sbírka matrik Východočeského kraje, sign.: 170-4 (poř.č. 12107), 1753-1784 – římskokatolická matrika NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost (Městec, Nový Dvůr, Ovčárna, Roztoky, Rychnovek, Šestajovice, Velká Jesenice, Veselice, Zvole) + ojediněle lokality z okolí (Běstviny, Blešno, Bohuslavice, Černčice, Česká Skalice, České Meziříčí, Dobruška, Dobříkovec, Doubravice u Čes](https://aron.vychodoceskearchivy.cz/apu/6eb8df2b-e6c8-4d8a-b1d0-97a69ffa4ce0) | matrika | 1753–1784 |  |  | 1 (N 1) |
-| [Sbírka matrik Východočeského kraje, sign.: 4-2 (poř.č. 137), 1746-1752](https://aron.vychodoceskearchivy.cz/apu/6ebf7771-3a4f-469e-a3f5-bb9506bb6f18) | matrika |  |  |  | 500 (N 500) |
+| [Sbírka matrik Východočeského kraje, sign.: 4-2 (poř.č. 137), 1746-1752](https://aron.vychodoceskearchivy.cz/apu/6ebf7771-3a4f-469e-a3f5-bb9506bb6f18) | matrika |  |  |  | 547 (N 547) |
 | [Sbírka matrik Východočeského kraje, sign.: 20-8035 (poř.č. 1145), 1878-7.1928](https://aron.vychodoceskearchivy.cz/apu/6ee096f6-dc6a-4c1f-bcfb-253aa6697b54) | matrika |  |  |  | 1 (O 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 20-18 (poř.č. 1107), 1815-1833](https://aron.vychodoceskearchivy.cz/apu/6f01a487-3a9d-45a9-9255-82305df2fe67) | matrika |  |  |  | 1 (O 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 4940 , 1785-1853](https://aron.vychodoceskearchivy.cz/apu/6fb1350d-8418-4591-a9f4-27617af6256c) | matrika | 1785–1853 |  |  | 1 (O 1) |
@@ -4977,7 +4977,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [596](http://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=596&folium=258) | policejní přihlášky |  |  |  | 4 (S 4) |
 | [Konskripce pražského policejního ředitelství 1850–1914, karton 735 (Národní archiv, Policejní ředitelství Praha I)](https://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=735&folium=84) | policejní přihlášky |  |  |  | 4 (S 4) |
 
-## FamilySearch – digitalizované fondy českých archivů (284)
+## FamilySearch – digitalizované fondy českých archivů (288)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -5146,6 +5146,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matrika narozených Čížová, sv. 11A (XII), 1894–1906](https://www.familysearch.org/search/film/005433345) | matrika | 1894–1906 |  |  | 1 (N 1) |
 | [Lopud: Rođeni 1833–1920, Vjenčani 1858–1920, Umrli 1833–1920 (film 2121882, DGS 5498280)](https://www.familysearch.org/search/film/005498280) | matrika | 1218–1920 |  |  | 14 (N 8 O 2 Z 4) |
 | [České Meziříčí, matrika narozených, oddaných a zemřelých 1636–1718](https://www.familysearch.org/search/film/005651398) | matrika | 1636–1718 |  |  | 13 (N 10 O 2 Z 1) |
+| [Telecí, evangelická církev h. v., Z 1813–1846](https://www.familysearch.org/search/film/005652794) | matrika | 1813–1846 |  |  | 3 (Z 3) |
+| [Telecí, evangelická církev h. v., N, O, Z 1793–1817](https://www.familysearch.org/search/film/005652797) | matrika | 1793–1817 |  |  | 4 (N 3 Z 1) |
+| [Telecí, evangelická církev h. v., N 1815–1835](https://www.familysearch.org/search/film/005652800) | matrika | 1815–1835 |  |  | 4 (N 4) |
+| [Telecí, evangelická církev h. v., O 1815–1852](https://www.familysearch.org/search/film/005652806) | matrika | 1815–1852 |  |  | 2 (O 2) |
 | [České Meziříčí, matrika narozených, oddaných a zemřelých 1713–1744 (sv. 26-3856)](https://www.familysearch.org/search/film/005652926) | matrika | 1713–1744 |  |  | 18 (N 12 O 2 Z 4) |
 | [České Meziříčí, matrika narozených 1744–1783](https://www.familysearch.org/search/film/005652927) | matrika | 1744–1783 |  |  | 1 (N 1) |
 | [České Meziříčí, matrika oddaných a zemřelých 1744–1783](https://www.familysearch.org/search/film/005652933) | matrika | 1744–1783 |  |  | 3 (Z 3) |
