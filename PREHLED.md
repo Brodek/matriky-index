@@ -1,10 +1,10 @@
 # Přehled indexu
 
-Stav k 28. 12. 2026 (generuje `python tools/prehled.py`).
+Stav k 29. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5992 knih** (matrika 5819, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, urbář 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **36 531 stran** převedených strojově (PERO OCR), **7 023 805 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **423 189 zápisů přečtených očima**: narození 173839, sňatky 68970, úmrtí 134633, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38059
+- **426 461 zápisů přečtených očima**: narození 175268, sňatky 68970, úmrtí 136476, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38059
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -391,7 +391,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Milavče 02, Matrika narozených Matrika oddaných Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/milavce-02) | matrika | 1784–1858 |  |  | 7 (N 7) |
 | [Mirošov 01](https://www.portafontium.eu/register/soap-pn/mirosov-01) | matrika | 1685–1718 |  |  | 4440 (N 2507 O 429 Z 1504) |
 | [Mirošov 02](https://www.portafontium.eu/register/soap-pn/mirosov-02) | matrika | 1718–1740 |  |  | 4146 (N 2434 O 436 Z 1276) |
-| [Mirošov 03](https://www.portafontium.eu/register/soap-pn/mirosov-03) | matrika | 1736–1759 | 225 | 28902 | 51 (N 47 Z 4) |
+| [Mirošov 03](https://www.portafontium.eu/register/soap-pn/mirosov-03) | matrika | 1736–1759 | 225 | 28902 | 3323 (N 1476 Z 1847) |
 | [Mirošov 04](https://www.portafontium.eu/register/soap-pn/mirosov-04) | matrika | 1752–1764 | 170 | 19984 | 2501 (N 1641 Z 860) |
 | [Mirošov 05](https://www.portafontium.eu/register/soap-pn/mirosov-05) | matrika | 1740–1811 | 163 | 35352 | 1235 (O 1235) |
 | [Mirošov 06](https://www.portafontium.eu/register/soap-pn/mirosov-06) | matrika | 1765–1845 | 363 | 114480 | 27 (N 27) |
