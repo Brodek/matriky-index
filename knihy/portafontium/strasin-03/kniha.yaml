@@ -23,8 +23,8 @@ ocr:
   nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
   datum: "2026-12-29"
   export: "pf-strasin-03-nz.pagexml.zip"
-  snimky: "4–143, 186–218, 220–234"
-  stranek: 188
+  snimky: "4–143, 186–196, 198–218, 220–234"
+  stranek: 187
   radku: 26998
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
 - soubor: "ocr-pero-czech.tsv"
