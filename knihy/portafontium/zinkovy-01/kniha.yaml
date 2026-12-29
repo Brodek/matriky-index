@@ -7,3 +7,15 @@ roky: "1650–1683"
 obsah: "N a O (oddaní snímky 104–129)"
 url: "https://www.portafontium.eu/register/soap-pn/zinkovy-01"
 poznamka: "oddaní na snímcích 117–129 (19. 1. 1670 – 11. 8. 1680) přečteni všichni, poslední zápis knihy je na sn. 129; snímky 104–116 nečtené"
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "0446d142-57cf-475c-92ce-3d4f561e5492"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-29"
+  export: "pf-zinkovy-01-nz.pagexml.zip"
+  snimky: "3–116"
+  stranek: 114
+  radku: 9724
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
