@@ -15,5 +15,10 @@ precteno_cele:
     cetl: claude-opus-5-6/high 2026-12-29
     poznamka: narození pod písmenem B, sn. 4 vpravo a 5 celý
   - snimky: "40"
+    typ: N
     cetl: claude-opus-5-6/high 2026-12-29
-    poznamka: zemřelí pod V a W 1744–1753 (vlevo) a narození pod W, listy 2–94 (vpravo)
+    poznamka: narození pod W, listy 2–94 (vpravo)
+  - snimky: "40"
+    typ: Z
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: zemřelí pod V a W 1744–1753 (vlevo)
