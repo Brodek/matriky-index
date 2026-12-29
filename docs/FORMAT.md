@@ -266,7 +266,9 @@ první řádek hlavička:
 
 Sloupec `text` je doslovné znění celého zápisu, znak po znaku, jak je napsaný: bez převodu do dnešního pravopisu
 (`cz`, `rz`, `w`, `g` za j, `y`, `ss` zůstanou), zkratky nerozvedené a s tečkou (`Mž.`, `Pokrz.`), dlouhé s jako `s`,
-nejistá místa `[?]`, nepřečtené kusy `…`. **Konec každého řádku zápisu se značí `|`** (bez mezer kolem); slovo
+za nejistým slovem `[?]`, místo nečitelného `…`. Obojí jen tam, kde nepomůže ani zvětšený snímek: zápis se výpustkou
+nezkracuje, u čitelného slova `[?]` nestojí a nejisté slovo se nenahrazuje pravděpodobnějším.
+**Konec každého řádku zápisu se značí `|`** (bez mezer kolem); slovo
 rozdělené na dva řádky se píše s `|` uprostřed (`Gete|nowicz`) a dělicí znaménko se vynechá. Podle `|` se zápis spáruje
 s řádky skenu, takže každý takový zápis poslouží i k doladění čtecího modelu na ruku písaře
 ([CTENI-KNIHY.md](../CTENI-KNIHY.md)), a `tools/hledej.py` v něm najde i jména, která `osoby` a `ostatni` vynechávají.

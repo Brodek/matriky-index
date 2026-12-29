@@ -99,14 +99,17 @@ select, textarea { font: inherit; padding: 8px 10px; border: 2px solid var(--lin
   color: var(--text); width: 100%; }
 pre.zadani { white-space: pre-wrap; max-height: 20em; overflow: auto; margin: 10px 0; padding: 10px 12px; border-radius: 8px;
   background: var(--accent-bg); font: 15px/1.5 ui-monospace, Consolas, monospace; }
-textarea.doslovne { font-family: ui-monospace, Consolas, monospace; font-size: 17px; min-height: 7em; }
+textarea.doslovne { font-family: ui-monospace, Consolas, monospace; font-size: 17px; min-height: 9em; }
 .vyber-knihy button { display: block; width: 100%; text-align: left; margin: 4px 0; background: var(--panel); color: var(--text);
   border: 1px solid var(--line); font-size: 17px; padding: 8px 12px; }
 .davka td, .davka th { text-align: left; vertical-align: top; padding: 4px 8px; border-bottom: 1px solid var(--line); font-size: 16px; }
 .davka { border-collapse: collapse; width: 100%; }
 .obal-vzoru { overflow-x: auto; margin: 8px 0; }
 .vzor-tabulky { border-collapse: collapse; font-size: 15px; white-space: nowrap; }
-.vzor-tabulky td, .vzor-tabulky th { border: 1px solid var(--line); padding: 3px 8px; text-align: left; }
+.vzor-tabulky td, .vzor-tabulky th { border: 1px solid var(--line); padding: 3px 8px; text-align: left; vertical-align: top; }
+.vzor-tabulky td:nth-child(n+5) { white-space: normal; min-width: 9em; }
+.vzor-tabulky td:nth-child(7) { min-width: 0; }
+.vzor-tabulky td:nth-child(8) { min-width: 19em; }
 .vzor-tabulky th { background: var(--accent-bg); }
 .napoveda-pole { font-size: 15px; color: var(--muted); }
 </style>
@@ -916,7 +919,7 @@ Pak mi dej jeden blok kódu:
   5. osoby s rolemi, například „dítě: Jan; otec: Josef Novák, sedlák; matka: Anna“, „ženich: Jan Novák; nevěsta: Anna Malá“ nebo „zemřelý: Jan Novák“
   6. všechno ostatní: kmotři, svědci, věk, příčina smrti
   7. jistota čtení: vysoká, střední nebo nízká; prázdná být nesmí, takže když ji v poznámkách nemám, zeptej se mě jednou na všechny zápisy
-  8. doslovný text zápisu, pokud ho mám, s | na konci každého řádku předlohy
+  8. doslovný text zápisu, pokud ho mám: přesně tak, jak je v poznámkách, starý pravopis ani zkratky neopravuj, a na konec každého řádku předlohy dej |
 Je-li knih víc, dej je do téhož bloku pod sebe, každou s vlastním řádkem s odkazem.
 
 Použij jen to, co je v mých poznámkách. Nic neodhaduj, neopravuj ani nepřidávej. Jména nech tak, jak jsem je napsal(a), a za nejistými slovy nech [?]. Co nemám, nech prázdné, ale TABULÁTOR zachovej.
@@ -939,11 +942,17 @@ function navodPrevodu(otevreny) {
     <pre class="zadani" id="zadani" tabindex="0" translate="no">${esc(ZADANI_PREVODU)}</pre></details>`;
 }
 
-// Hlavička tabulky zápisů; rozeberTabulku ji podle prvního sloupce přeskočí.
+// Hlavička tabulky zápisů; rozeberTabulku ji podle prvního sloupce přeskočí. Vzorové zápisy jsou skutečné, čtení
+// souhlasí se snímky VZOR_KNIHY.
 const SLOUPCE = ["snímek", "datum", "typ", "obec", "osoby", "ostatní", "jistota", "doslovný text"];
+const VZOR_KNIHY = { url: "https://www.portafontium.eu/register/soap-pn/mirosov-01", nazev: "Mirošov 01, N, O, Z 1685–1718" };
 const VZOR_TABULKY = [
-  ["12L", "1790-03-01", "N", "Lhota 7", "dítě: Jan; otec: Josef Novák, sedlák; matka: Anna", "kmotr: Pavel Malý, mlynář", "vysoká", ""],
-  ["40", "1794-02", "O", "Lhota 3", "ženich: Václav Dvořák; nevěsta: Marie Černá", "svědek: Jan Hájek", "střední", ""]];
+  ["45R", "1698-12-29", "N", "Trokavec", "dítě: Jan Tomáš; otec: Petr Boula; matka: Eva", "kmotr: Adam Pastejř; svědci: Řehoř Chalupný, Kateřina Kovářka", "vysoká",
+    "z Trokawcze|dne 29. Decemb: Okržtieno ditie Jan Tomass Gmenem|Otecz Petr Baula, Matka Ewa, Tenens. Adam Pastegrž,|Tes: Ržehorž Chalupneg, a Kateržyna Kowaržka."],
+  ["191L", "1700-02-10", "Z", "Skořice", "zemřelá: Mariana Strnadová", "vdova; věk: okolo 56 let; pohřbena u sv. Václava ve Skořicích", "vysoká",
+    "z Skorzicz.|10. Febr: Vmrzela Maryana Strnadowa Wdowa, starzi okolo 56. leth, a pocho|wana v S: Waczslawa w Skorzicych na Krchowě."]];
+
+const PROC_DOSLOVNE = "Počítač se na něm učí číst ruku písaře, aby pak přečetl i zbytek knihy; opravené, doplněné nebo vynechané slovo by ho naučilo chybu.";
 
 function vicZapisu(prevod) {
   const radek = (bunky, znacka) => `<tr>${bunky.map(b => `<${znacka}>${esc(b)}</${znacka}>`).join("")}</tr>`;
@@ -953,8 +962,13 @@ function vicZapisu(prevod) {
       <li><b>Připravte tabulku.</b> Má vypadat takto: nahoře řádek s odkazem na knihu v archivu, jejím názvem a roky, pod ním každý
         zápis na jednom řádku a sloupce v tomto pořadí.
         <div class="obal-vzoru"><table class="vzor-tabulky" translate="no">
-          <tr><td colspan="${SLOUPCE.length}">https://www.mza.cz/actapublica/matrika/detail/5136 Vacenovice N, O 1790–1850</td></tr>
+          <tr><td colspan="${SLOUPCE.length}">${esc(`${VZOR_KNIHY.url} ${VZOR_KNIHY.nazev}`)}</td></tr>
           ${radek(SLOUPCE, "th")}${VZOR_TABULKY.map(r => radek(r, "td")).join("")}</table></div>
+        <p class="small muted">Oba zápisy jsou skutečné. Chcete-li je porovnat s předlohou,
+          <a href="${esc(VZOR_KNIHY.url)}" target="_blank" rel="noopener">otevřete knihu ↗</a> na snímku 45 a 191.</p>
+        <p><b>Nejcennější je poslední sloupec.</b> Doslovný text opište celý a přesně tak, jak ho napsal písař: starým pravopisem,
+          i se zkratkami a chybami, a na konec každého řádku předlohy dejte |. ${PROC_DOSLOVNE} Když doslovný text nemáte,
+          nechte sloupec prázdný.</p>
         <button class="ghost" id="kopirovat-hlavicku">Zkopírovat hlavičku do Excelu</button>
         <details class="small"><summary><b>Co patří do sloupců</b></summary><ul>
           <li><b>snímek:</b> pořadí v prohlížeči archivu, u dvoustrany za ním L (levá) nebo R (pravá)</li>
@@ -964,7 +978,7 @@ function vicZapisu(prevod) {
           <li><b>osoby</b> s rolemi, oddělené středníkem</li>
           <li><b>ostatní:</b> kmotři, svědci, věk, příčina smrti</li>
           <li><b>jistota</b> čtení: ${JISTOTY.join(", ")}</li>
-          <li><b>doslovný text</b> zápisu, řádek předlohy na řádek v buňce, nebo oddělené | (nepovinný)</li></ul>
+          <li><b>doslovný text</b> zápisu přesně podle písaře; konec řádku předlohy značí |, nebo nový řádek v buňce</li></ul>
           <p>Máte-li zápisy z více knih, dejte je pod sebe, každou s vlastním řádkem s odkazem. Když řádek s odkazem vynecháte,
             zápisy se připojí ke knize, kterou vyberete níže v části Kniha.</p></details>
         ${navodPrevodu(prevod)}</li>
@@ -1004,9 +1018,11 @@ async function formularZapisu(param) {
         rodiny netýkají.</p>
       ${prosba ? `<div class="zprava ok">Čtete zápis k prosbě #${esc(prosba)}. Až čtení správce převezme, žadatel dostane zprávu.</div>` : ""}
       <details class="small"><summary><b>Co sem patří a co ne</b></summary><ul>
-        <li>Jen to, co v zápisu stojí. Kdo osoba ve skutečnosti je a s kým je spřízněná, do indexu nepatří.</li>
+        <li>Jen to, co v zápisu stojí, i s chybami písaře. Kdo osoba ve skutečnosti je a s kým je spřízněná, do indexu nepatří.</li>
         <li>Narození a sčítání lidu starší než 100 let, sňatky a úmrtí starší než 75 let.</li>
-        <li>Nejistá místa označte [?], nepřečtené kusy …</li>
+        <li>Co na skenu přečíst jde, přečtěte celé, často pomůže snímek víc zvětšit. <b>[?]</b> dejte jen za slovo, kterým si
+          ani pak nejste jistí, a <b>…</b> jen místo toho, co přečíst nejde. Zápis jimi nezkracujte a nejisté jméno
+          nenahrazujte pravděpodobnějším.</li>
         <li>Zápisy se zveřejní pod licencí CC BY 4.0 se jménem, které napíšete. Co se s nimi děje dál, popisuje
           <a href="https://github.com/${esc(CONFIG.repo || "pe-pan/matriky-index")}/blob/main/JAK-TO-FUNGUJE.md#poslání-vlastního-čtení">Jak to funguje</a>.</li>
       </ul></details>
@@ -1032,10 +1048,10 @@ async function formularZapisu(param) {
         <label>Ostatní: kmotři, svědci, povolání, věk…<input type="text" id="z-ostatni"></label>
         <label>Jak jistě jste četli<select id="z-jistota"><option>vysoká</option><option selected>střední</option><option>nízká</option></select></label>
       </div>
-      <label>Doslovný text zápisu (nepovinný, ale cenný): každý řádek zápisu na nový řádek, tak jak je na skenu;
-        pravopis písaře, zkratky nerozvedené, slovo rozdělené na konci řádku bez spojovníku
-        <textarea class="doslovne" id="z-text" spellcheck="false"></textarea></label>
-      <p class="small muted">Podle řádků doslovného textu se zápis spáruje s řádky skenu a naučí se na něm číst počítač.</p>
+      <label>Doslovný text zápisu (nepovinný, ale nejcennější): celý zápis přesně tak, jak ho napsal písař, každý řádek skenu
+        na nový řádek; starý pravopis, zkratky nerozvedené, slovo rozdělené na konci řádku bez spojovníku
+        <textarea class="doslovne" id="z-text" spellcheck="false" placeholder="${esc(`Například:\n${VZOR_TABULKY[0].at(-1).replaceAll("|", "\n")}`)}"></textarea></label>
+      <p class="small muted">Proč doslovně: ${PROC_DOSLOVNE.charAt(0).toLowerCase()}${PROC_DOSLOVNE.slice(1)}</p>
       <button id="z-pridat">Přidat zápis do dávky</button>
       <div id="z-chyba" aria-live="polite"></div>
     </div>
