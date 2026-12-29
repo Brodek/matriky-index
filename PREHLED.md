@@ -2,9 +2,9 @@
 
 Stav k 29. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **6083 knih** (matrika 5910, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, urbář 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **6083 knih** (matrika 5906, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, rejstřík 5, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **36 531 stran** převedených strojově (PERO OCR), **7 023 805 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **427 059 zápisů přečtených očima**: narození 175542, sňatky 69131, úmrtí 136639, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38059
+- **427 061 zápisů přečtených očima**: narození 175542, sňatky 69131, úmrtí 136641, převody gruntů 1676, soupisy 5970, katastrální mapy 42, jiné 38059
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -330,7 +330,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kvášňovice 10](https://www.portafontium.eu/register/soap-pn/kvasnovice-10) | matrika |  |  |  | 3 (O 3) |
 | [Kvášňovice 11](https://www.portafontium.eu/register/soap-pn/kvasnovice-11) | matrika |  |  |  | 3 (Z 3) |
 | [Kvášňovice 12](https://www.portafontium.eu/register/soap-pn/kvasnovice-12) | matrika |  |  |  | 7 (N 7) |
-| kvasnovice-13 | matrika |  |  |  | 9 (J 9) |
+| [Kvášňovice 13](https://www.portafontium.eu/register/soap-pn/kvasnovice-13) | rejstřík | 1738–1784 |  |  | 9 (J 9) |
 | [Kvášňovice 20](https://www.portafontium.eu/register/soap-pn/kvasnovice-20) | matrika |  |  |  | 1 (N 1) |
 | [Kvášňovice 21](https://www.portafontium.eu/register/soap-pn/kvasnovice-21) | matrika |  |  |  | 1 (Z 1) |
 | [Kvášňovice 24](https://www.portafontium.eu/register/soap-pn/kvasnovice-24) | matrika |  |  |  | 1 (O 1) |
@@ -1571,7 +1571,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Sbírka matrik Východočeského kraje, sign.: 4390, 1870–1894](https://aron.vychodoceskearchivy.cz/apu/81138826-e9e7-4000-808f-3178559f939a) | matrika | 1870–1894 |  |  | 1 (Z 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 6-2 (poř.č. 235), 1746-1770](https://aron.vychodoceskearchivy.cz/apu/812f56ac-3578-4005-ad29-240cf69de02e) | matrika | 1746–1770 | 335 | 44348 | 731 (N 10 O 713 Z 8) |
 | [Sbírka matrik Východočeského kraje, sign.: 2111, 1725-1785 – Choceň ZEMŘELÝCH](https://aron.vychodoceskearchivy.cz/apu/8149affc-cf2a-4471-8ce7-658bac3111ac) | matrika | 1725–1785 |  |  | 1 (Z 1) |
-| 8149b827 | matrika |  |  |  | 1 (J 1) |
+| [Sbírka matrik Východočeského kraje, sign.: 147-4313 (poř.č. 10364), 1787-1855](https://aron.vychodoceskearchivy.cz/apu/8149b827-4b19-4c27-ac00-0139af19bec9) | rejstřík | 1787–1855 |  |  | 1 (J 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 53-12 (poř.č. 3660), 1785-1824](https://aron.vychodoceskearchivy.cz/apu/814ab462-66d1-40dd-890a-f137899e8efe) | matrika |  |  |  | 1 (N 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 2327 (poř.č. 2430), 1819-1843 – římskokatolická matrika NAROZENÝCH, Havlíčkův Brod fol. 461 židovské zápisy 1826-1847](https://aron.vychodoceskearchivy.cz/apu/8155b685-765c-4594-91e9-f0153734bf3c) | matrika | 1819–1843 |  |  | 1 (N 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 12-4 (poř.č. 457), 6.1784-6.1853](https://aron.vychodoceskearchivy.cz/apu/816b61d4-3bc4-4c30-bf85-e65a7ae148f8) | matrika | 1784–1853 |  |  | 1 (O 1) |
@@ -2420,10 +2420,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Familiantská kniha Čáslavský kraj HBF V/III (Habry, Herálec s Humpolcem)](https://zayt.org/collections/jewish-familiant-books-1811-1848-redux/39) | matrika | 1811–1848 |  |  | 5 (J 5) |
 | [HBF VI/III (Hradecký kraj), Náchod](https://zayt.org/collections/jewish-familiant-books-1811-1848-redux/50) | matrika |  |  |  | 2 (J 2) |
 | [Familiantská kniha Chrudimský kraj (Chrast)](https://zayt.org/collections/jewish-familiant-books-1811-1848-redux/54) | matrika | 1811–1848 |  |  | 9 (J 9) |
-| familianti-55 | matrika |  |  |  | 2 (J 2) |
+| [Familiantská kniha Chrudimský kraj (Chrást, Svobodné Hamry a Dřevíkov)](https://zayt.org/collections/jewish-familiant-books-1811-1848-redux/55) | familianti | 1811–1848 |  |  | 2 (J 2) |
 | [Familiantská kniha Chrudimský kraj (panství Pardubice)](https://zayt.org/collections/jewish-familiant-books-1811-1848-redux/58) | matrika | 1811–1848 |  |  | 3 (J 3) |
 | [Familiantská kniha Chrudimský kraj (panství Pardubice)](https://zayt.org/collections/jewish-familiant-books-1811-1848-redux/59) | matrika | 1811–1848 |  |  | 4 (J 4) |
-| familianti-60 | matrika |  |  |  | 2 (J 2) |
+| [Familiantská kniha Chrudimský kraj (Přestavlky, Předhradí, Rosice a Vejvanovice)](https://zayt.org/collections/jewish-familiant-books-1811-1848-redux/60) | familianti | 1811–1848 |  |  | 2 (J 2) |
 | [Familiantská kniha Kouřimský kraj HBF IX/I: Uhřiněves, Blinka, Český Brod, Český Šternberk, Brandýs n. L. město](https://zayt.org/collections/jewish-familiant-books-1811-1848-redux/72) | matrika |  |  |  | 2 (J 2) |
 | [Familiantská kniha Kouřimský kraj HBF IX/IIB (Chvatěruby, Církvice, Kostelec n. L., Jemniště, Jankov, Panenské Břežany, Komorní Hrádek, Kounice)](https://zayt.org/collections/jewish-familiant-books-1811-1848-redux/74) | matrika | 1811–1848 |  |  | 7 (J 7) |
 | [Familiantská kniha Kouřimský kraj HBF IX/IIIA (Kouřim, Klecany, Kojetice, Kolín, Kunratice u Prahy, Hlaváčova Lhota, Třebovle a Molitorov)](https://zayt.org/collections/jewish-familiant-books-1811-1848-redux/75) | matrika | 1811–1848 |  |  | 3 (J 3) |
@@ -2461,7 +2461,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [inv. č. 178 (FÚ Dříteč, N 1845–1873, O 1849–1850)](https://zayt.org/collections/jewish-control-registers-1780-1911/noz-178) | matrika |  |  |  | 1 (O 1) |
 | [Uhlířské Janovice, rejstřík židovských matrik NOZ 1808–1839 (strojopis, NA inv. 2265)](https://zayt.org/collections/jewish-registers-1784-1949/noz-2265) | matrika |  |  |  | 3 (J 3) |
 | [Hrusice, židovská kontrolní matrika NOZ (O 1847–1856)](https://zayt.org/collections/jewish-control-registers-1780-1911/noz-241) | matrika | 1847–1856 |  |  | 6 (N 2 O 4) |
-| noz-2435 | matrika |  |  |  | 23 (J 2 Z 21) |
+| [Zájezdec, židovská matrika O, N, Z 1789–1838 (NA HBMa inv. 2435)](https://zayt.org/collections/jewish-registers-1784-1949/noz-2435) | matrika | 1789–1838 |  |  | 23 (J 2 Z 21) |
 | [Zájezdec, Přestavlky, Hroubovice – rejstříky NOZ 1789–1839 (NA HBMa inv. 2436)](https://zayt.org/collections/jewish-registers-1784-1949/noz-2436) | matrika | 1789–1839 |  |  | 7 (J 7) |
 | [Zájezdec, Přestavlky – rejstříky NOZ 1839–1895 (NA HBMa inv. 2437)](https://zayt.org/collections/jewish-registers-1784-1949/noz-2437) | matrika | 1839–1895 |  |  | 12 (J 12) |
 | [Praha-Karlín, rejstřík N, O, Z Karlín č. 1 1858–1885 (NA HBMa inv. 2937)](https://zayt.org/collections/jewish-registers-1784-1949/noz-2937) | matrika | 1858–1885 |  |  | 1 (J 1) |
@@ -4679,7 +4679,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matriky, kniha č. 10915 (fara Tasov), N O Z 1734-1784](https://www.mza.cz/actapublica/matrika/detail/6803) | matrika |  |  |  | 4 (N 1 O 3) |
 | [Matriky, kniha č. 10916 (fara Tasov), N 1785-1864](https://www.mza.cz/actapublica/matrika/detail/6804) | matrika |  |  |  | 5 (N 5) |
 | [O Tasov 1785–1870, kniha č. 10920](https://www.mza.cz/actapublica/matrika/detail/6805) | matrika | 1785–1870 |  |  | 5 (O 5) |
-| [Matriky, kniha č. 10924 (fara Tasov), Z 1785-1870](https://www.mza.cz/actapublica/matrika/detail/6806) | matrika |  |  |  | 8 (Z 8) |
+| [Matriky, kniha č. 10924 (fara Tasov), Z 1785-1870](https://www.mza.cz/actapublica/matrika/detail/6806) | matrika |  |  |  | 10 (Z 10) |
 | [N a O Nové Veselí 1634–1698, kniha č. 15949](https://www.mza.cz/actapublica/matrika/detail/6818) | matrika | 1634–1698 |  |  | 9 (N 4 O 5) |
 | [Nové Veselí 1698–1746, kniha č. 15950 (narození 1700–1746, sňatky a úmrtí 1698–1746)](https://www.mza.cz/actapublica/matrika/detail/6819) | matrika | 1698–1746 |  |  | 26 (N 17 O 7 Z 2) |
 | [N Nové Veselí 1747–1784, kniha č. 15951](https://www.mza.cz/actapublica/matrika/detail/6820) | matrika | 1747–1784 |  |  | 6 (N 6) |
