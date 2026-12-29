@@ -38,6 +38,7 @@ ZWSP = "\u200b"
 
 # (archiv, vzor odkazu, složka z id, kanonická url z id). Id je celé id knihy na portálu; složka nové knihy se
 # odvodí z id stejně jako u knih, které už v indexu jsou.
+# Za adresou smí stát název knihy i interpunkce; id knihy ale nesmí být jen začátek delšího slova.
 PORTALY = [
     ("soapraha", re.compile(r"ebadatelna\.soapraha\.cz/(?:d/|pages/MatrikaPage/matrikaId/)(\d+)"),
      lambda i: i, "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/{}"),
@@ -45,9 +46,9 @@ PORTALY = [
      lambda i: i, "https://www.mza.cz/actapublica/matrika/detail/{}"),
     ("familysearch", re.compile(r"familysearch\.org/(?:[a-z]{2}/)?search/film/(\d{6,9})"),
      lambda i: i.zfill(9), "https://www.familysearch.org/search/film/{}"),
-    ("portafontium", re.compile(r"portafontium\.eu/register/(soap-pn/[a-z0-9]+(?:-[a-z0-9]+)*)(?=[/?#]|$)"),
+    ("portafontium", re.compile(r"portafontium\.eu/register/(soap-pn/[a-z0-9]+(?:-[a-z0-9]+)*)(?![\w-])"),
      lambda i: i.split("/")[1], "https://www.portafontium.eu/register/{}"),
-    ("soatrebon", re.compile(r"digi\.ceskearchivy\.cz/(\d+)(?=[/?#]|$)"),
+    ("soatrebon", re.compile(r"digi\.ceskearchivy\.cz/(\d+)(?![\w-])"),
      lambda i: i, "https://digi.ceskearchivy.cz/{}"),
     ("ahmp", re.compile(r"(?:digi|katalog)\.ahmp\.cz/pragapublica/permalink\?xid=([0-9a-f]{32})", re.I),
      lambda i: i[:8].lower(), "https://katalog.ahmp.cz/pragapublica/permalink?xid={}"),

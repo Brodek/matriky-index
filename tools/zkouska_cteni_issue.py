@@ -579,6 +579,17 @@ over({_odkaz(t) for t in (LIT_URL, LIT_URL.replace("permalink", "vysledekDetail"
      and _odkaz("https://digi.soalitomerice.cz/digitalnibadatelna/permalink/14324801-c7de-4efa-93ab-e1a46b95a0dd")[2:]
      == ("14324801", "https://digi.soalitomerice.cz/digitalnibadatelna/permalink/14324801-c7de-4efa-93ab-e1a46b95a0dd"),
      "odkaz SOA Litoměřice: permalink i vysledekDetail, trvalý odkaz /permalink/<id>, interpunkce za adresou")
+_ADRESY = {"soapraha": "https://ebadatelna.soapraha.cz/d/10702", "mza": "https://www.mza.cz/actapublica/matrika/detail/2724",
+           "familysearch": "https://www.familysearch.org/search/film/004911234",
+           "portafontium": "https://www.portafontium.eu/register/soap-pn/lhota-05", "soatrebon": "https://digi.ceskearchivy.cz/8694",
+           "ahmp": f"https://katalog.ahmp.cz/pragapublica/permalink?xid={BEZ_POMLCEK}",
+           "vca": ARON, "zaopava": f"https://digi.archives.cz/da/permalink/{XID}", "soalitomerice": LIT_URL}
+_spatne = [a for a, u in _ADRESY.items() if _odkaz(u)[0] != a or {_odkaz(u + za) for za in (
+    " Lhota 05, narození 1722–1784", "\tLhota", ", Lhota", ") Lhota")} != {_odkaz(u)}]
+over(set(_ADRESY) == {p[0] for p in z_issue.PORTALY + z_issue.PORTALY_S_ID} and not _spatne,
+     f"odkaz na knihu každého archivu se pozná i s názvem knihy za adresou (nepozná se: {_spatne})")
+over({_odkaz(u) for u in (_ADRESY["portafontium"] + "_x", _ADRESY["portafontium"] + "-", _ADRESY["soatrebon"] + "abc")} == {(None,) * 4},
+     "začátek delšího slova v adrese není id knihy")
 over(_odkaz("https://digi.soalitomerice.cz/digitalnibadatelna/") == (None,) * 4
      and _odkaz("https://aron.vychodoceskearchivy.cz/apu/hledani") == (None,) * 4, "adresa portálu bez id knihy nedá knihu")
 
