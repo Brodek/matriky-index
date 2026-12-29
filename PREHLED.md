@@ -2,13 +2,13 @@
 
 Stav k 29. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **6121 knih** (matrika 5942, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, rejstřík 7, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **6123 knih** (matrika 5944, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, rejstřík 7, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **36 531 stran** převedených strojově (PERO OCR), **7 023 805 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **437 345 zápisů přečtených očima**: narození 181200, sňatky 70151, úmrtí 140072, převody gruntů 1679, soupisy 5970, katastrální mapy 42, jiné 38231
+- **437 415 zápisů přečtených očima**: narození 181259, sňatky 70162, úmrtí 140072, převody gruntů 1679, soupisy 5970, katastrální mapy 42, jiné 38231
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
-## SOA Plzeň – Porta fontium (769)
+## SOA Plzeň – Porta fontium (771)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -495,10 +495,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Plánice 04](https://www.portafontium.eu/register/soap-pn/planice-04) | matrika | 1705–1720 | 59 | 3606 | 315 (J 1 N 50 O 264) |
 | [Plánice 05](https://www.portafontium.eu/register/soap-pn/planice-05) | matrika | 1720–1770 |  |  | 701 (N 5 O 696) |
 | [Plzeň 011, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/plzen-011) | matrika |  |  |  | 1 (N 1) |
-| [Plzeň 017, Matrika narozených](https://www.portafontium.eu/register/soap-pn/plzen-017) | matrika |  |  |  | 9 (N 9) |
+| [Plzeň 016, Matrika narozených](https://www.portafontium.eu/register/soap-pn/plzen-016) | matrika | 1648–1713 |  |  | 55 (N 55) |
+| [Plzeň 017, Matrika narozených](https://www.portafontium.eu/register/soap-pn/plzen-017) | matrika |  |  |  | 13 (N 13) |
 | [Plzeň 018, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/plzen-018) | matrika |  |  |  | 8 (N 8) |
 | [Plzeň 019, Matrika narozených](https://www.portafontium.eu/register/soap-pn/plzen-019) | matrika |  |  |  | 2 (N 2) |
-| [Plzeň 022, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-022) | matrika |  |  |  | 2 (O 2) |
+| [Plzeň 021, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-021) | matrika | 1648–1689 |  |  | 8 (O 8) |
+| [Plzeň 022, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-022) | matrika |  |  |  | 5 (O 5) |
 | [Plzeň 023, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-023) | matrika |  |  |  | 7 (O 7) |
 | [Plzeň 024, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-024) | matrika |  |  |  | 2 (O 2) |
 | [Plzeň 028, Matrika oddaných](https://www.portafontium.eu/register/soap-pn/plzen-028) | matrika |  |  |  | 1 (O 1) |
