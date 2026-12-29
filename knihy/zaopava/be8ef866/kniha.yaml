@@ -6,5 +6,9 @@ roky: "1874–1914"
 farnost: "Hukovice"
 url: "https://digi.archives.cz/da/permalink?xid=be8ef866-f13c-102f-8255-0050568c0263"
 mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/za-opava/be8ef866-f13c-102f-8255-0050568c0263.json"
-obsah: "snímek = pořadí snímku na portálu; zatím jen jednotlivé zápisy"
-poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy"
+obsah: "snímek = pořadí snímku na portálu; úplně přečteny snímky 4, 8–11, 17 a 37, jinak jen jednotlivé zápisy"
+poznamka: "zápisy přečtené při práci na rodokmenu"
+precteno_cele:
+  - snimky: "4, 8–11, 17, 37"
+    typ: Z
+    cetl: "claude-opus-5-6/medium 2026-12-29 (z rodokmenu)"
