@@ -11375,234 +11375,118 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 176	vrcen-04_1760-z	R	38	2187	2629	1607	88	0.363	cnr s. Mage Pohylena dowota uera Petra Aidama ſtarzi Petrante neděl.
 176	vrcen-04_1760-z	R	39	2180	2669	1677	109	0.387	der 17 Junij Soleben Waylaw jakmi zJarowa tari 53 Lsta
 176	vrcen-04_1760-z	R	40	2212	2717	320	59	0.305	Con oen Vnct„
-177	vrcen-04_1770-z	L	1	286	132	1754	89	0.427	Prohezben des 21 Augustz Jakub Rucharz starzi 20 letz Newitzik. Con. Com nd
-177	vrcen-04_1770-z	L	2	285	134	1754	90	0.545	Prohezben des 24 Augusti Janub Rucharz starzi 20 let z Newitzik. Con. Cor nd
-177	vrcen-04_1770-z	L	3	286	168	1743	106	0.470	dnr 11 teptz. Polzribena Lycmilla Fibrowa z Garowa Stari 5. 2 lete Dni Com Wnct.
-177	vrcen-04_1770-z	L	4	280	170	1749	103	0.505	dnr 11 Septz. Pohribena Cydmilla Fibrowa z Garowa Stani 5. 2 lete on Com. Wnct.
-177	vrcen-04_1770-z	L	5	280	225	1653	102	0.493	der 21 Oct. Pohrilen Syn ogtech Santora z Michohur Starzi 2 let.
-177	vrcen-04_1770-z	L	6	287	228	1646	98	0.444	Dnr 22 Oct. Pohrilen Syn Wogtech Santora z Mechohup Starzi 2 let.
-177	vrcen-04_1770-z	L	7	299	276	1727	101	0.713	nr 1 Decembri Poleiben Martin Tyn Tomaſſe Rauda z Jerowa 9. rok.
-177	vrcen-04_1770-z	L	8	298	277	1728	99	0.636	er 1 Decembris Poleiben Martin Sen Tomaſſe Rauda z Jerowa 9. rok
-177	vrcen-04_1770-z	L	9	1734	334	34	54	0.121	/1
-177	vrcen-04_1770-z	L	10	757	448	486	130	0.478	Annus Mn SCeV.
-177	vrcen-04_1770-z	L	11	743	454	496	124	0.624	Annus MSCeV.
-177	vrcen-04_1770-z	L	12	685	578	1292	75	0.272	Micholný Pohribena Torota Caupkawa ſtarji bo Let. repventě.
-177	vrcen-04_1770-z	L	13	680	580	1304	74	0.382	Micholny Pohribena Sorota Caupkawa ſtarži 6o Let. repente.
-177	vrcen-04_1770-z	L	14	280	589	393	87	0.403	Pns 10 Januarj
-177	vrcen-04_1770-z	L	15	279	591	403	86	0.388	Pns 10 Januarj z
-177	vrcen-04_1770-z	L	16	682	629	1351	77	0.359	Garowa Pohrzbena dorota Mllotowa star 2 8 let Con Com: Vnei
-177	vrcen-04_1770-z	L	17	281	631	1758	103	0.490	dne 21 Januauj z Garowa Pohyožbena dorota Mllotonua stari 28 let Con:Com: Vnci-
-177	vrcen-04_1770-z	L	18	283	653	394	79	0.299	Dne 21 Januauj 3
-177	vrcen-04_1770-z	L	19	288	671	1724	113	0.534	dns 27 Jan. 3 Garowa Pohržben Jan Milota Starji 8b let. ConiCom: Vnct.
-177	vrcen-04_1770-z	L	20	285	671	1733	113	0.556	dns 27 Jan. 3 Jarowa Pohržben Jan Milota Starii 8b let. niCom: Vnct.
-177	vrcen-04_1770-z	L	21	287	711	1628	125	0.253	der 20 Januarch a Garawa Pohrben Ziezi Milota sarn 75 repente.
-177	vrcen-04_1770-z	L	22	284	712	1633	127	0.532	der 20 Januarch z Garawa Pohzeben Zini Milota sarn 35 ressente.
-177	vrcen-04_1770-z	L	23	281	753	1735	140	0.370	der 15 Jebrari hir zburze Pohržbena Alena Bölfawa 6x tet. son:ſom: un e.
-177	vrcen-04_1770-z	L	24	279	754	1736	140	0.384	der 15 Jebrari wo zHuze Pohržbena Alena Bölfawa 6x tet. Con: ſom: un e.
-177	vrcen-04_1770-z	L	25	278	804	1754	140	0.666	der 2 Martij 3 Garowa Polzezben Toma Syndelarz farzi b3 leta Coni Com: Vnid.
-177	vrcen-04_1770-z	L	26	281	806	1750	137	0.530	der 2 Martij 3 Garowa Polzizben Tomat Syndelarz starzi by leta Coni Com: Vii.
-177	vrcen-04_1770-z	L	27	282	854	1716	137	0.444	dne 2 Martij Garowa Pohrjbena Mariana Czera Aatoziny Bultaſky starzi a leta.
-177	vrcen-04_1770-z	L	28	281	856	1711	135	0.536	Ine 2 Martij Garowa Pohržbena Mariana Cera Aatroziny Bultaſky starzi a leta.
-177	vrcen-04_1770-z	L	29	285	898	1655	144	0.378	Dies 2 Martij Mewotnik Polziiben Mit Rachaiz stargi 26 Aet. sonsom:
-177	vrcen-04_1770-z	L	30	285	898	1656	142	0.452	dies 2 Martii 3 Newotnik Poleiben Mit Kachaiz sturgi 16 At. sonsom:
-177	vrcen-04_1770-z	L	31	287	948	1706	146	0.497	dns 30 Martij Pohebena Hira Markota Witke z Nowstnik stari lrt
-177	vrcen-04_1770-z	L	32	285	949	1706	145	0.481	dnr 30 Martij Pohezbena Hira Marketa Witke z Nawstnik stari Lrt
-177	vrcen-04_1770-z	L	33	291	1004	1704	141	0.367	dne 2o Junij Polejbena Jorota cerg Mondracžky z Maholin ſtani z rok.
-177	vrcen-04_1770-z	L	34	290	1006	1707	136	0.402	dne 2o Junij Polejbana dorota gerg Mondraczky z Maholi ſtani 1 rok.
-177	vrcen-04_1770-z	L	35	291	1052	1726	145	0.351	dne 27 Julyj Pohrbena derote Bladkane Srwstn k Plari 60. Con. Vnc.
-177	vrcen-04_1770-z	L	36	293	1053	1719	140	0.211	dee 27 Julyj Pohyzbena derote Bladkawe & Srwktnnk Prari 65. Con. Vnc.
-177	vrcen-04_1770-z	L	37	294	1109	1736	132	0.139	dzr 1q. Augus Si Pozizken Wacgtaw Sadek 3Neweteik 35, Con Com Vyct
-177	vrcen-04_1770-z	L	38	295	1110	1736	131	0.375	den 44 Augus Si Pozzizken Wacglaw Sadet Iewetnik 35, ConCom Vnct-
-177	vrcen-04_1770-z	L	39	298	1155	1703	127	0.654	der 1 Sentz. Pohzizbana ydmilla Tomaſſe Soppa z garowa ſtari 15 uidel.
-177	vrcen-04_1770-z	L	40	299	1156	1703	124	0.630	der 1 Septz. Pohizbana ydmilla Tomaſſe Soppa z garowa ſtari 15 uidel.
-177	vrcen-04_1770-z	L	41	298	1207	1724	116	0.582	dzes 14 Sept, Polzizbenz Weczlaw Syn Jana Stacnika z Mewotnik starzi 5 Mil
-177	vrcen-04_1770-z	L	42	303	1207	1720	115	0.520	dzes 14 Seppt, Polzizbens Waczlaw Syn Jana Stachnika z Mwotnik starzi 5 Nil
-177	vrcen-04_1770-z	L	43	302	1246	1710	117	0.269	der 30 Ans pozizben Wagien Seyu Pann Mareja Wejclyhe Pffracka starzi 3 des
-177	vrcen-04_1770-z	L	44	304	1248	1707	112	0.362	der 30 Ang zdhizben Wagian Spu Pana Maraja Wejclyhe Pfracka starzi 3 des
-177	vrcen-04_1770-z	L	45	306	1281	1714	125	0.239	der 26 gbris polribirg Syn Pawk Wanzlawe Wördecicey z Mogolin Tarzi 2 dete
-177	vrcen-04_1770-z	L	46	304	1282	1719	127	0.262	des 26 gbris pdhribing Syn Pawd Wanzlawa Wardecizky z Modjolin tarzi a Tate
-177	vrcen-04_1770-z	L	47	936	1353	430	87	0.671	fnnus 1706.
-177	vrcen-04_1770-z	L	48	947	1355	416	91	0.896	Annus 1706.
-177	vrcen-04_1770-z	L	49	306	1389	140	63	0.394	dnr
-177	vrcen-04_1770-z	L	50	308	1390	140	63	0.405	Tur
-177	vrcen-04_1770-z	L	51	536	1426	1474	116	0.652	Januarij pohribena Maxiana Smoleriows z Nowi Wſy starzi 8aoia
-177	vrcen-04_1770-z	L	52	303	1427	1708	129	0.555	dins 12 Januarj pohribena Maxiana Smolirzows z Nowi Wſy starzi 8a0ia
-177	vrcen-04_1770-z	L	53	296	1474	1665	136	0.347	dns 15 Sebruarii poGibena dewigta Rakrzna z Nowi wnſy 48. Sině oi-
-177	vrcen-04_1770-z	L	54	299	1475	1661	132	0.251	dns 15 Sebrnani poGrzbena dewegta Raterzna z Nowi nnſy 46. Sině oi-
-177	vrcen-04_1770-z	L	55	306	1489	218	66	0.427	Des 12
-177	vrcen-04_1770-z	L	56	298	1512	1655	140	0.422	dnr 9 Apnilis pdhriben Wogtech Wazlawa zatey Gnowi alſy steizi 10 dri-
-177	vrcen-04_1770-z	L	57	295	1513	1658	141	0.391	dne 9 Aprilis pchřiben Wogtech Waczlawa zatey Gnowi aſy steizi 10 dri-
-177	vrcen-04_1770-z	L	58	290	1554	1736	140	0.553	dni 2 8 Mage Bozybena Raterzina Sykorowa z Mücholun polet Con som Kant.
-177	vrcen-04_1770-z	L	59	294	1554	1733	136	0.289	dmi 2 8 Mage Bdgybena Raterzina Syborowa z Mücholun golit Con som Knt-
-177	vrcen-04_1770-z	L	60	298	1593	1678	133	0.259	dir 25 July Cotebena Cena ozera Someſt Weniſſ ze zhnois 13 x. del.
-177	vrcen-04_1770-z	L	61	295	1595	1681	133	0.166	dnr 25 Juli Coteibena Aena ozera Someſi Mariſſ ze hurzs 13 n. del-
-177	vrcen-04_1770-z	L	62	303	1632	1640	136	0.419	des 22 Kelgiiti Golegben Wei Syn Jana Tintika z Pradle Mlerzi z lot.
-177	vrcen-04_1770-z	L	63	301	1634	1644	135	0.341	des 22 Kegihti Solegben Kdem Syn Jana Tintika z Pradle Skerzi & lot.
-177	vrcen-04_1770-z	L	64	309	1670	1632	137	0.183	der 2 Sete pozer berzen son Jean adana z Micholin sargis 7 nedil.
-177	vrcen-04_1770-z	L	65	309	1670	1634	134	0.303	der 2 LetenPolen berzen sen Jern Idanca & Micholinx stargs 7 nedil.
-177	vrcen-04_1770-z	L	66	1009	1750	421	59	0.785	Annus Bei 1707.
-177	vrcen-04_1770-z	L	67	1026	1754	410	54	0.848	Aunus Bri 1707.
-177	vrcen-04_1770-z	L	68	310	1833	1580	83	0.549	dne 14 Februari pohrzbena Anna ſladkowa na pral: ſtroi 78 let. ciby ivisa.
-177	vrcen-04_1770-z	L	69	310	1834	1578	81	0.476	dne 14 Februari pohižbena Anna ſladkowa na pral: ſron 78 let. oibyivisa.
-177	vrcen-04_1770-z	L	70	314	1866	1544	94	0.311	des 2 Marty Poziben Waclen sakube sadte nowotnis stagi de edil.
-177	vrcen-04_1770-z	L	71	315	1870	1540	89	0.347	des 2 Marty Pozizben Waclen hakube sadte nowotnik tagi dn Nedil.
-177	vrcen-04_1770-z	L	72	319	1905	1536	96	0.226	dnr 8 Marty polyten Jices Mithalet mieholicx stag. 87 Trt. anf.tin.
-177	vrcen-04_1770-z	L	73	322	1906	1532	93	0.253	dnr 8 Marty polyten Jinet Mitgalek 9 mecholin stag: 87 Trt. anf.tin.
-177	vrcen-04_1770-z	L	74	321	1941	1646	102	0.177	dns 11 merty polažben Maczlan Mladek z neotnik tezi 86 let clby ſvsy
-177	vrcen-04_1770-z	L	75	322	1944	1646	97	0.267	dns 11 merty poležben Maczlau Sladek a neotnik tegi 86 let ciby ſvsy
-177	vrcen-04_1770-z	L	76	331	1984	1637	99	0.256	des 17 Marti &Ftzigben Martin Syn Waniturr zagradncte, Howj wosp A Serdil.
-177	vrcen-04_1770-z	L	77	329	1986	1641	98	0.258	des 17 Martii pdlrigben Martin 5on Wantuor zagradectez Horj wosp A verdil.
-177	vrcen-04_1770-z	L	78	333	2026	1644	99	0.209	dis 11 Apiilis Edzizbena Aaterz.na oder Joeta Karnacn Uovestnit 4 Lrte,
-177	vrcen-04_1770-z	L	79	333	2027	1644	98	0.187	dns 11 Apilis edhizbena Aaterz.na gter Jozeta Rarnaczi norestnik 4 Lrte,
-177	vrcen-04_1770-z	L	80	333	2061	1665	105	0.400	des 25 Hprilis pilibena wina Haiagsnowa z Jarowe star. 27 lete obe ir-
-177	vrcen-04_1770-z	L	81	333	2065	1665	99	0.247	des 25 Hprilis pizyben wina Haiagsnowa z Jarowe stern. 25 lete obe ir
-177	vrcen-04_1770-z	L	82	336	2102	1566	105	0.382	des 25 Aprilis E hiben Anbeg Syn Jana Halagſunz Jarowa stogi O let-
-177	vrcen-04_1770-z	L	83	340	2104	1562	99	0.348	des 25 Aprilis x hizben Anbeg Syn Jana Halagsenz Jarowa stogi O let.
-177	vrcen-04_1770-z	L	84	339	2139	1607	109	0.241	dir 3 Mage Potzezban Rzeher Kufen z Nenotnu stani 21 let siby zwisg
-177	vrcen-04_1770-z	L	85	340	2141	1607	105	0.244	dnr 3 Mags Pothezban Rzehen Kufen z Nenotnu tani T lst siby pwisy
-177	vrcen-04_1770-z	L	86	339	2176	1618	113	0.347	dnn 20 metige Polzeibena dorota Sultaste zu Genern stani so iet abgsvar
-177	vrcen-04_1770-z	L	87	340	2177	1616	111	0.429	dnn 20 metige Polziibena dorota Sultaste zr Hönern sani so irt abgsvar
-177	vrcen-04_1770-z	L	88	333	2214	1632	117	0.330	des 12 Funj poHebee Onderg Nowal micholn ani 5o let. cilg Wira.
-177	vrcen-04_1770-z	L	89	329	2216	1631	117	0.287	des 12 Junj poHebee Onderg Nowal icholn az ho let. cilg Wira.
-177	vrcen-04_1770-z	L	90	314	2291	1626	108	0.431	dne 24. Aug. Pohu tny wit Wlízek. 3 nowi Doſy. ſtaňi 4 b. Let. hmty cibo provisy.
-177	vrcen-04_1770-z	L	91	319	2294	1622	105	0.459	dne 24. Aug. Pohu Any wit Wlizek. 3 nowi Doſy. ſtacži 4 b. Let. hmty cibo provisy.
-177	vrcen-04_1770-z	L	92	1659	2328	164	59	0.123	bi
-177	vrcen-04_1770-z	L	93	308	2351	1557	122	0.316	dia 29. Aug. Polžkuu Syn wit Bartol Krale znowi doſty. staňi juk leta.
-177	vrcen-04_1770-z	L	94	307	2354	1556	119	0.232	dna z9. Auj. Polžluny Syn wit Bartol Arale znowi doſty. slaňi Jul lete.
-177	vrcen-04_1770-z	L	95	1095	2408	174	61		
-177	vrcen-04_1770-z	L	96	286	2428	1694	153	0.434	26. 8b. Zahle umnely Pohybentwawžincn Paldra z
-177	vrcen-04_1770-z	L	97	290	2429	1693	154	0.242	26. 3b. nahle umiely Pohybentwawržincz Waldra zu
-177	vrcen-04_1770-z	L	98	1098	2503	58	73		6
-177	vrcen-04_1770-z	L	99	425	2526	617	140	0.562	Bzj Stayj 36 Leth.
-177	vrcen-04_1770-z	L	100	444	2533	591	125	0.387	bzj Stay 3O Loth.
-177	vrcen-04_1770-z	L	101	397	2606	1597	159	0.586	Gben Gohybena MaranaKralowaz wowy wſy
-177	vrcen-04_1770-z	L	102	395	2607	1600	158	0.529	Gben Wohubena MarnaKralowaz wowy wſy
-177	vrcen-04_1770-z	L	103	377	2710	1091	142	0.154	Skapi 95 Lt. Geiby wwdcha
-177	vrcen-04_1770-z	L	104	672	2713	795	120	0.281	95 Lrth. beibg erwirhe
-177	vrcen-04_1770-z	L	105	376	2745	279	106	0.795	Skagj
-177	vrcen-04_1770-z	R	1	3741	35	120	92	0.399	245
-177	vrcen-04_1770-z	R	2	3741	37	106	92	0.408	21á
-177	vrcen-04_1770-z	R	3	2141	115	1750	144	0.471	10. Kbe Pohybna Maraana Taroſſtaz Mwrteit
-177	vrcen-04_1770-z	R	4	2137	115	1755	140	0.311	10. be. Pohybn Maraana Paroſlaz Mwrteit
-177	vrcen-04_1770-z	R	5	2265	222	1179	108	0.362	Starž 93 Lha. gminliy provita
-177	vrcen-04_1770-z	R	6	2270	225	1173	107	0.372	Starj 93 Leha gminlny provica
-177	vrcen-04_1770-z	R	7	2218	319	1672	129	0.531	Lbr. Pohybny Syu Tomaſſ Martina Aozaa
-177	vrcen-04_1770-z	R	8	2162	320	1733	128	0.633	14 Obe. Pohybeny Syu Tomaſ Martina Rozaka
-177	vrcen-04_1770-z	R	9	2743	393	161	69	0.581	zz
-177	vrcen-04_1770-z	R	10	2801	396	109	64	0.895	zz
-177	vrcen-04_1770-z	R	11	2568	397	142	73		
-177	vrcen-04_1770-z	R	12	2538	401	128	73		0
-177	vrcen-04_1770-z	R	13	2286	418	977	125	0.475	z rowy wſy. Staržj 4 Cete.
-177	vrcen-04_1770-z	R	14	2284	420	971	116	0.458	zrowy wſy. Starži Keta.
-177	vrcen-04_1770-z	R	15	2523	513	55	75		o
-177	vrcen-04_1770-z	R	16	2518	514	62	76		o
-177	vrcen-04_1770-z	R	17	2688	562	374	127	0.637	508
-177	vrcen-04_1770-z	R	18	2618	564	46	112		,
-177	vrcen-04_1770-z	R	19	2712	568	345	121	0.433	508.
-177	vrcen-04_1770-z	R	20	2408	572	164	110	0.617	Pho
-177	vrcen-04_1770-z	R	21	2589	575	31	111		-
-177	vrcen-04_1770-z	R	22	2405	585	76	101		y
-177	vrcen-04_1770-z	R	23	2156	696	1829	110	0.378	neln Februarii p hubena Anna Jana Auama z Mrcholur latstori
-177	vrcen-04_1770-z	R	24	2157	698	1830	107	0.516	nelne Februarij p Hubena Anna Jana Aiama z Mecholun letstoni
-177	vrcen-04_1770-z	R	25	2152	745	1827	109	0.279	dns 4 Febmnarnn lzdmulla wondraiz Towa Micholup bolet oileqwis
-177	vrcen-04_1770-z	R	26	2151	748	1828	106	0.408	dnr 4 February Azdmulla wondraiz Towa micholuch bolet oieqwis
-177	vrcen-04_1770-z	R	27	2149	787	1793	118	0.508	dne 5 Febmarii Wogtech Tomaſi hultaja z Barowa ſtani šíle.
-177	vrcen-04_1770-z	R	28	2341	791	1602	96	0.566	Tebmarij Wogtech Tomaſe Fultaja z Barowa ſani šíle.
-177	vrcen-04_1770-z	R	29	2145	831	1611	125	0.482	dns 24 Febeneryi Jan Jana notra z Olwnji kari z leta-
-177	vrcen-04_1770-z	R	30	2346	833	1449	102	0.320	Febonery Jan Jana notra p Olwnji kaozi 2 leta.
-177	vrcen-04_1770-z	R	31	2152	837	189	68	0.126	Drt 5
-177	vrcen-04_1770-z	R	32	2142	872	1834	136	0.529	dne 2 Martij MarLyba Anna Blackowa z wdotnit 80 let. oiby w
-177	vrcen-04_1770-z	R	33	2336	874	1643	118	0.499	Martij Mar Lyba Anna Elackowa, nrdotnit 80 let. oiby w
-177	vrcen-04_1770-z	R	34	2148	886	194	70	0.121	Aur 24
-177	vrcen-04_1770-z	R	35	2346	916	1594	118	0.223	Martii Anna Tomeſſo Pastyrii Newoteik 15let. vilgud.
-177	vrcen-04_1770-z	R	36	2145	917	1796	138	0.191	Ins 2 Martij Anna Tomaſso Pestyeii Newoteis 15let. oilg u.
-177	vrcen-04_1770-z	R	37	2146	940	192	66	0.422	Dere 4
-177	vrcen-04_1770-z	R	38	2336	957	1606	125	0.316	Mantyi Worsela Tonase Wanists pe Surgi Conrdctny
-177	vrcen-04_1770-z	R	39	2148	961	1796	139	0.184	dur 2 Mantyi Worssela TonasseDauissepe Surii &onräcne
-177	vrcen-04_1770-z	R	40	2145	986	193	68	0.292	Inr 4
-177	vrcen-04_1770-z	R	41	2148	1007	1794	135	0.335	der 14 Martyi Pewel Kanbl, Micholup stari bs Let abgw eng
-177	vrcen-04_1770-z	R	42	2146	1011	1798	134	0.239	der 11 Martyi Pamel Kankl, Micholup starzi bs Lst abgw eng
-177	vrcen-04_1770-z	R	43	2152	1031	184	65	0.427	Fur 2
-177	vrcen-04_1770-z	R	44	2325	1067	1581	109	0.530	Martii Francz Waclawa Sladka z Pradla stage 15 motil.
-177	vrcen-04_1770-z	R	45	2145	1072	1768	125	0.463	dns is Martii Francz Wacylawa Sladka z Pradle stare 15 modil.
-177	vrcen-04_1770-z	R	46	2153	1123	1805	122	0.377	dnr 28 Masty Ratorpina Copora Jana Šanda z Noway 1g sarzi s leta.
-177	vrcen-04_1770-z	R	47	2150	1125	176	68	0.246	dusis
-177	vrcen-04_1770-z	R	48	2152	1126	1810	119	0.283	dns 28 Masty Ratorpina Coora Jana Randa z Nowj Mfy. serzi s leta.
-177	vrcen-04_1770-z	R	49	2142	1164	1775	139	0.216	der 22 Martij Marbyta Kanissowa zr Bhurzi 30 let oily wie
-177	vrcen-04_1770-z	R	50	2146	1165	1769	137	0.383	der 22 Martij Maryta Kaniſſowa zr Bgurzi 30 lst oily wie
-177	vrcen-04_1770-z	R	51	2140	1227	1839	129	0.356	der 9t Aeeilis Waylan Syn wogtecha Gewlckaz Garawe 11 Nda
-177	vrcen-04_1770-z	R	52	2136	1228	1839	126	0.244	der 9t Aeilis Warzlaw Syn wogiecha Gewleka z Garowa 11 Nrdo
-177	vrcen-04_1770-z	R	53	2132	1276	1706	136	0.360	der 1 Mege dorote gena Ptagnikopie, Tarzi 18 cibyjivisa.
-177	vrcen-04_1770-z	R	54	2136	1276	1701	134	0.394	der 1 Mege dorote gane Ptagnikopig, Terzi 18 cicypivise.
-177	vrcen-04_1770-z	R	55	2131	1321	1837	143	0.466	der 20 Mags Weglan Sye Martina Hrubigc- Mecholäp e nidilei
-177	vrcen-04_1770-z	R	56	2132	1321	1835	143	0.610	der 20 Mags Weglan Syn Martina Hrubigc- Mecholäp e nidilei
-177	vrcen-04_1770-z	R	57	2127	1370	1831	141	0.438	der 20 Julii Reytynr Bultaſte g Jasowa sterzi 45 lrt abgewisa
-177	vrcen-04_1770-z	R	58	2125	1373	1833	138	0.374	der 20 Julii Reytyne Bultaſte z Jasowa steri 45 lrt oibg,wisa
-177	vrcen-04_1770-z	R	59	2123	1416	1780	150	0.353	der 21 Julig Mindelina gora P. Matise Veselzno stagi b dei
-177	vrcen-04_1770-z	R	60	2121	1419	1779	148	0.353	der 21 Juliz. Mindeline gora P. Matise Weselzho stagi b dei
-177	vrcen-04_1770-z	R	61	2124	1479	1841	138	0.229	der 23 Juliz Martyte gora Weglawa Randa z Nouzwsy 2 u rdileg
-177	vrcen-04_1770-z	R	62	2123	1480	1844	138	0.281	der 23 Julig Markyte gera Waglewe Randa a Nouzwsy zn odilny
-177	vrcen-04_1770-z	R	63	2124	1512	1780	157	0.350	der 13 Augnrti Waglan Syn Jaua adama z Mecholug stargi 15 nedil
-177	vrcen-04_1770-z	R	64	2124	1515	1803	155	0.307	der 23 Auenrti Waglaw Syn Jaua adama z Mecholup starzi 15 nidie.
-177	vrcen-04_1770-z	R	65	2773	1583	1188	104	0.452	Leberyna, duera martina Crepl. 3 Garowa. 5. Lal.
-177	vrcen-04_1770-z	R	66	2117	1584	1843	155	0.410	dne 15 glip. Polzubena Lateryna, Duera martina Crepl. 3 Garowa. 5. Pal.
-177	vrcen-04_1770-z	R	67	2114	1622	655	118	0.177	due 15. Obig. Poluben
-177	vrcen-04_1770-z	R	68	2120	1627	1842	192	0.327	der 24 gbris Pohřibena lytnilla Adamogiz aMicholup us let očly pw.
-177	vrcen-04_1770-z	R	69	2780	1630	1081	120	0.265	lýt mlla Adamegiz a Micholup 2.8 leť otli
-177	vrcen-04_1770-z	R	70	3850	1645	113	58	0.379	sw.
-177	vrcen-04_1770-z	R	71	2482	1691	288	91	0.832	Wohřžbena
-177	vrcen-04_1770-z	R	72	2124	1718	355	97	0.793	der 24 gbris
-177	vrcen-04_1770-z	R	73	2824	1745	265	112	0.942	A 1709
-177	vrcen-04_1770-z	R	74	2827	1752	272	102	0.793	A 1709.
-177	vrcen-04_1770-z	R	75	2147	1827	1756	178	0.409	Ine z Marty pohržbena Worſſila Raudowa z Kowy wſʒ 30. abgſív
-177	vrcen-04_1770-z	R	76	2146	1828	1754	178	0.470	Ine z Marty pohrjbena Wonſſila Raudowa z Nowy wſž 30. abgſi
-177	vrcen-04_1770-z	R	77	2151	1891	1793	161	0.319	Ine15 Hurilis odhrzben Sſinion: Syn Waylaua Fahradnika 6 let.
-177	vrcen-04_1770-z	R	78	2153	1894	1790	158	0.222	Ius1s Hurilis zdhreben sheiion. Syn Waylawa Fahradnika 6 let.
-177	vrcen-04_1770-z	R	79	2172	1900	44	54		�
-177	vrcen-04_1770-z	R	80	2153	1944	1624	159	0.437	Dne 8 Junij Wawrzincz hieziho Sſatry z Pracla 1 Act.
-177	vrcen-04_1770-z	R	81	2151	1945	1629	159	0.463	Dns 8 Junij Waurzincy hieziho Sſatry z Pracka 1 Act.
-177	vrcen-04_1770-z	R	82	2149	2006	1792	152	0.382	dnr 22 Jnnij Waclaw Merzicta z Pradla 55 let steatzi con. weect-
-177	vrcen-04_1770-z	R	83	2152	2007	1790	147	0.259	dno 22 Jnnij Waglaw Merziczta ,Pradla 55 let stratui con.vemt.
-177	vrcen-04_1770-z	R	84	2150	2059	1702	147	0.478	Iur 23 Gunij Martin Syn Santorogg 3 Mieiholup 5. let.
-177	vrcen-04_1770-z	R	85	2152	2062	1697	143	0.550	Iur 23 Gunij Wartin Sye Santorogg 3 Mieiholup 5. let.
-177	vrcen-04_1770-z	R	86	2791	2113	1158	90	0.672	chora Matar ſe Fuſtegrjs z Pradla z leta.
-177	vrcen-04_1770-z	R	87	2350	2115	1596	126	0.545	Julij Marheta chrra Matar ſe Fuſtegrji z Pradla z leta.
-177	vrcen-04_1770-z	R	88	2151	2143	634	118	0.733	der 3 Juli Marheta
-177	vrcen-04_1770-z	R	89	2152	2167	1724	145	0.759	dei 9 Julij Wotrig Syn damiele Motizi z Micholup. E leta-
-177	vrcen-04_1770-z	R	90	2151	2167	1719	143	0.709	des 9 Julij Wotrig Syn damiele Motizi z Micholup. E leta-
-177	vrcen-04_1770-z	R	91	2152	2185	205	74	0.485	dns 3
-177	vrcen-04_1770-z	R	92	2149	2227	1832	147	0.588	dne 29 Julij. Kateužina nora Petra Cžerwenzhr z Nowy nſy 2 leta
-177	vrcen-04_1770-z	R	93	2351	2230	1631	122	0.417	Julij Katenžina nora zětra Cžerwenzhr z Nowy nſy z leta
-177	vrcen-04_1770-z	R	94	2150	2289	1778	141	0.705	dns 4 Augusti Ratenjina Gruba s Miecholup 10 mnopinate.
-177	vrcen-04_1770-z	R	95	2148	2291	1779	137	0.754	dns 4 Augusti Raterjina Gruba s Miecholup 10 mopinate.
-177	vrcen-04_1770-z	R	96	2154	2298	200	72	0.260	dur 29
-177	vrcen-04_1770-z	R	97	2150	2332	1801	149	0.537	dns 1 Sept. dorota Fakuiba Sladka Mewotnit ſtagi ,dot
-177	vrcen-04_1770-z	R	98	2775	2333	1176	92	0.262	Fakuiba Sladka SMewotnit ſtagi 1 dot
-177	vrcen-04_1770-z	R	99	2145	2366	630	117	0.471	des 1 Septz. dorota
-177	vrcen-04_1770-z	R	100	2757	2390	1155	88	0.380	Rottawa Micholup 84 leta ciby ſika
-177	vrcen-04_1770-z	R	101	2765	2393	1151	87	0.377	Rottawa z Micholup 84 lete ciby swika
-177	vrcen-04_1770-z	R	102	2149	2421	603	106	0.307	dur 1 Obris mariana
-177	vrcen-04_1770-z	R	103	2144	2424	607	104	0.328	dur 1 Obris Mariana
-177	vrcen-04_1770-z	R	104	2752	2447	1101	80	0.323	Trtoncowa z Garowa br. sibypirsa
-177	vrcen-04_1770-z	R	105	2755	2448	1109	81	0.497	Trtoncowa z Garown br. sibypirsa
-177	vrcen-04_1770-z	R	106	2149	2471	595	106	0.398	des 4 gbris lyomilla,
-177	vrcen-04_1770-z	R	107	2149	2471	594	104	0.565	des 4 gbris lydmilla-
-177	vrcen-04_1770-z	R	108	2766	2504	1138	83	0.315	Gewatowa zo Thugi 80 cibgſwien.
-177	vrcen-04_1770-z	R	109	2764	2505	1137	80	0.345	Gawatowa zo Thegi 80 Tibyſien.
-177	vrcen-04_1770-z	R	110	2148	2523	604	107	0.397	dn 12 gbris Ratenzina
-177	vrcen-04_1770-z	R	111	2149	2524	602	108	0.524	dns 13 zbris Raterzina
-177	vrcen-04_1770-z	R	112	2742	2563	1151	88	0.427	Pludkowa z Fradla 40 let aibyzivica.
-177	vrcen-04_1770-z	R	113	2741	2564	1154	88	0.584	Pludkowa z Fradta 40 let cibyzivira.
-177	vrcen-04_1770-z	R	114	2148	2586	586	102	0.141	dur 28 1obiis Anna
-177	vrcen-04_1770-z	R	115	2148	2587	596	100	0.164	dus 28 lobiis Anna
-177	vrcen-04_1770-z	R	116	2808	2647	399	78	0.659	Anno 1910.
-177	vrcen-04_1770-z	R	117	2801	2648	404	77	0.724	Anno 1910.
-177	vrcen-04_1770-z	R	118	2148	2755	1826	117	0.361	dne 14 Febr: pdhezlena Eydmiilla Pastenizka 3 Micholiio 70 let ciby poda
-177	vrcen-04_1770-z	R	119	2148	2756	1823	114	0.379	dne 14 Febs: pdhezlena Eydmeilla Pasteniika 3 Micholiio 40 let ciby poia
-177	vrcen-04_1770-z	R	120	2148	2804	1775	94	0.201	der 13 Merty Metenfs Pasogoi — Fradla 30 let stari umprouise
-177	vrcen-04_1770-z	R	121	2150	2806	1766	90	0.258	Dnr 13 Marty Matanfs Tasogon, Fradla 30 let stari iiprouise
-177	vrcen-04_1770-z	R	122	2184	2850	1715	83	0.203	9 Martoi Mates shn kogliche Trepna , gerowa 15 uodal.
-177	vrcen-04_1770-z	R	123	2189	2852	1702	81	0.323	9 Mareoi Mates syn kogtiche Trepna garowa 15 nodal
+177	vrcen-04_1770-z	L	1	285	134	1754	90	0.545	Prohezben des 24 Augusti Janub Rucharz starzi 20 let z Newitzik. Con. Cor nd
+177	vrcen-04_1770-z	L	2	286	168	1743	106	0.470	dnr 11 teptz. Polzribena Lycmilla Fibrowa z Garowa Stari 5. 2 lete Dni Com Wnct.
+177	vrcen-04_1770-z	L	3	287	228	1646	98	0.444	Dnr 22 Oct. Pohrilen Syn Wogtech Santora z Mechohup Starzi 2 let.
+177	vrcen-04_1770-z	L	4	299	276	1727	101	0.713	nr 1 Decembri Poleiben Martin Tyn Tomaſſe Rauda z Jerowa 9. rok.
+177	vrcen-04_1770-z	L	5	1734	334	34	54	0.121	/1
+177	vrcen-04_1770-z	L	6	757	448	486	130	0.478	Annus Mn SCeV.
+177	vrcen-04_1770-z	L	7	685	578	1292	75	0.272	Micholný Pohribena Torota Caupkawa ſtarji bo Let. repventě.
+177	vrcen-04_1770-z	L	8	280	589	393	87	0.403	Pns 10 Januarj
+177	vrcen-04_1770-z	L	9	682	629	1351	77	0.359	Garowa Pohrzbena dorota Mllotowa star 2 8 let Con Com: Vnei
+177	vrcen-04_1770-z	L	10	283	653	394	79	0.299	Dne 21 Januauj 3
+177	vrcen-04_1770-z	L	11	288	671	1724	113	0.534	dns 27 Jan. 3 Garowa Pohržben Jan Milota Starji 8b let. ConiCom: Vnct.
+177	vrcen-04_1770-z	L	12	287	711	1628	125	0.253	der 20 Januarch a Garawa Pohrben Ziezi Milota sarn 75 repente.
+177	vrcen-04_1770-z	L	13	279	754	1736	140	0.384	der 15 Jebrari wo zHuze Pohržbena Alena Bölfawa 6x tet. Con: ſom: un e.
+177	vrcen-04_1770-z	L	14	281	806	1750	137	0.530	der 2 Martij 3 Garowa Polzizben Tomat Syndelarz starzi by leta Coni Com: Vii.
+177	vrcen-04_1770-z	L	15	282	854	1716	137	0.444	dne 2 Martij Garowa Pohrjbena Mariana Czera Aatoziny Bultaſky starzi a leta.
+177	vrcen-04_1770-z	L	16	285	898	1655	144	0.378	Dies 2 Martij Mewotnik Polziiben Mit Rachaiz stargi 26 Aet. sonsom:
+177	vrcen-04_1770-z	L	17	285	949	1706	145	0.481	dnr 30 Martij Pohezbena Hira Marketa Witke z Nawstnik stari Lrt
+177	vrcen-04_1770-z	L	18	291	1004	1704	141	0.367	dne 2o Junij Polejbena Jorota cerg Mondracžky z Maholin ſtani z rok.
+177	vrcen-04_1770-z	L	19	291	1052	1726	145	0.351	dne 27 Julyj Pohrbena derote Bladkane Srwstn k Plari 60. Con. Vnc.
+177	vrcen-04_1770-z	L	20	294	1109	1736	132	0.139	dzr 1q. Augus Si Pozizken Wacgtaw Sadek 3Neweteik 35, Con Com Vyct
+177	vrcen-04_1770-z	L	21	298	1155	1703	127	0.654	der 1 Sentz. Pohzizbana ydmilla Tomaſſe Soppa z garowa ſtari 15 uidel.
+177	vrcen-04_1770-z	L	22	298	1207	1724	116	0.582	dzes 14 Sept, Polzizbenz Weczlaw Syn Jana Stacnika z Mewotnik starzi 5 Mil
+177	vrcen-04_1770-z	L	23	302	1246	1710	117	0.269	der 30 Ans pozizben Wagien Seyu Pann Mareja Wejclyhe Pffracka starzi 3 des
+177	vrcen-04_1770-z	L	24	304	1282	1719	127	0.262	des 26 gbris pdhribing Syn Pawd Wanzlawa Wardecizky z Modjolin tarzi a Tate
+177	vrcen-04_1770-z	L	25	947	1355	416	91	0.896	Annus 1706.
+177	vrcen-04_1770-z	L	26	306	1389	140	63	0.394	dnr
+177	vrcen-04_1770-z	L	27	303	1427	1708	129	0.555	dins 12 Januarj pohribena Maxiana Smolirzows z Nowi Wſy starzi 8a0ia
+177	vrcen-04_1770-z	L	28	296	1474	1665	136	0.347	dns 15 Sebruarii poGibena dewigta Rakrzna z Nowi wnſy 48. Sině oi-
+177	vrcen-04_1770-z	L	29	295	1513	1658	141	0.391	dne 9 Aprilis pchřiben Wogtech Waczlawa zatey Gnowi aſy steizi 10 dri-
+177	vrcen-04_1770-z	L	30	290	1554	1736	140	0.553	dni 2 8 Mage Bozybena Raterzina Sykorowa z Mücholun polet Con som Kant.
+177	vrcen-04_1770-z	L	31	295	1595	1681	133	0.166	dnr 25 Juli Coteibena Aena ozera Someſi Mariſſ ze hurzs 13 n. del-
+177	vrcen-04_1770-z	L	32	301	1634	1644	135	0.341	des 22 Kegihti Solegben Kdem Syn Jana Tintika z Pradle Skerzi & lot.
+177	vrcen-04_1770-z	L	33	309	1670	1632	137	0.183	der 2 Sete pozer berzen son Jean adana z Micholin sargis 7 nedil.
+177	vrcen-04_1770-z	L	34	1026	1754	410	54	0.848	Aunus Bri 1707.
+177	vrcen-04_1770-z	L	35	310	1833	1580	83	0.549	dne 14 Februari pohrzbena Anna ſladkowa na pral: ſtroi 78 let. ciby ivisa.
+177	vrcen-04_1770-z	L	36	314	1866	1544	94	0.311	des 2 Marty Poziben Waclen sakube sadte nowotnis stagi de edil.
+177	vrcen-04_1770-z	L	37	319	1905	1536	96	0.226	dnr 8 Marty polyten Jices Mithalet mieholicx stag. 87 Trt. anf.tin.
+177	vrcen-04_1770-z	L	38	321	1941	1646	102	0.177	dns 11 merty polažben Maczlan Mladek z neotnik tezi 86 let clby ſvsy
+177	vrcen-04_1770-z	L	39	329	1986	1641	98	0.258	des 17 Martii pdlrigben Martin 5on Wantuor zagradectez Horj wosp A verdil.
+177	vrcen-04_1770-z	L	40	333	2027	1644	98	0.187	dns 11 Apilis edhizbena Aaterz.na gter Jozeta Rarnaczi norestnik 4 Lrte,
+177	vrcen-04_1770-z	L	41	333	2061	1665	105	0.400	des 25 Hprilis pilibena wina Haiagsnowa z Jarowe star. 27 lete obe ir-
+177	vrcen-04_1770-z	L	42	336	2102	1566	105	0.382	des 25 Aprilis E hiben Anbeg Syn Jana Halagſunz Jarowa stogi O let-
+177	vrcen-04_1770-z	L	43	339	2139	1607	109	0.241	dir 3 Mage Potzezban Rzeher Kufen z Nenotnu stani 21 let siby zwisg
+177	vrcen-04_1770-z	L	44	339	2176	1618	113	0.347	dnn 20 metige Polzeibena dorota Sultaste zu Genern stani so iet abgsvar
+177	vrcen-04_1770-z	L	45	329	2216	1631	117	0.287	des 12 Junj poHebee Onderg Nowal icholn az ho let. cilg Wira.
+177	vrcen-04_1770-z	L	46	314	2291	1626	108	0.431	dne 24. Aug. Pohu tny wit Wlízek. 3 nowi Doſy. ſtaňi 4 b. Let. hmty cibo provisy.
+177	vrcen-04_1770-z	L	47	1659	2328	164	59	0.123	bi
+177	vrcen-04_1770-z	L	48	307	2354	1556	119	0.232	dna z9. Auj. Polžluny Syn wit Bartol Arale znowi doſty. slaňi Jul lete.
+177	vrcen-04_1770-z	L	49	286	2428	1694	153	0.434	26. 8b. Zahle umnely Pohybentwawžincn Paldra z
+177	vrcen-04_1770-z	L	50	1098	2503	58	73		6
+177	vrcen-04_1770-z	L	51	425	2526	617	140	0.562	Bzj Stayj 36 Leth.
+177	vrcen-04_1770-z	L	52	397	2606	1597	159	0.586	Gben Gohybena MaranaKralowaz wowy wſy
+177	vrcen-04_1770-z	L	53	672	2713	795	120	0.281	95 Lrth. beibg erwirhe
+177	vrcen-04_1770-z	L	54	376	2745	279	106	0.795	Skagj
+177	vrcen-04_1770-z	R	1	3741	37	106	92	0.408	21á
+177	vrcen-04_1770-z	R	2	2141	115	1750	144	0.471	10. Kbe Pohybna Maraana Taroſſtaz Mwrteit
+177	vrcen-04_1770-z	R	3	2270	225	1173	107	0.372	Starj 93 Leha gminlny provica
+177	vrcen-04_1770-z	R	4	2162	320	1733	128	0.633	14 Obe. Pohybeny Syu Tomaſ Martina Rozaka
+177	vrcen-04_1770-z	R	5	2743	393	161	69	0.581	zz
+177	vrcen-04_1770-z	R	6	2538	401	128	73		0
+177	vrcen-04_1770-z	R	7	2286	418	977	125	0.475	z rowy wſy. Staržj 4 Cete.
+177	vrcen-04_1770-z	R	8	2518	514	62	76		o
+177	vrcen-04_1770-z	R	9	2712	568	345	121	0.433	508.
+177	vrcen-04_1770-z	R	10	2589	575	31	111		-
+177	vrcen-04_1770-z	R	11	2405	585	76	101		y
+177	vrcen-04_1770-z	R	12	2156	696	1829	110	0.378	neln Februarii p hubena Anna Jana Auama z Mrcholur latstori
+177	vrcen-04_1770-z	R	13	2152	745	1827	109	0.279	dns 4 Febmnarnn lzdmulla wondraiz Towa Micholup bolet oileqwis
+177	vrcen-04_1770-z	R	14	2149	787	1793	118	0.508	dne 5 Febmarii Wogtech Tomaſi hultaja z Barowa ſtani šíle.
+177	vrcen-04_1770-z	R	15	2145	831	1611	125	0.482	dns 24 Febeneryi Jan Jana notra z Olwnji kari z leta-
+177	vrcen-04_1770-z	R	16	2142	872	1834	136	0.529	dne 2 Martij MarLyba Anna Blackowa z wdotnit 80 let. oiby w
+177	vrcen-04_1770-z	R	17	2145	917	1796	138	0.191	Ins 2 Martij Anna Tomaſso Pestyeii Newoteis 15let. oilg u.
+177	vrcen-04_1770-z	R	18	2148	961	1796	139	0.184	dur 2 Mantyi Worssela TonasseDauissepe Surii &onräcne
+177	vrcen-04_1770-z	R	19	2146	1011	1798	134	0.239	der 11 Martyi Pamel Kankl, Micholup starzi bs Lst abgw eng
+177	vrcen-04_1770-z	R	20	2145	1072	1768	125	0.463	dns is Martii Francz Wacylawa Sladka z Pradle stare 15 modil.
+177	vrcen-04_1770-z	R	21	2152	1126	1810	119	0.283	dns 28 Masty Ratorpina Coora Jana Randa z Nowj Mfy. serzi s leta.
+177	vrcen-04_1770-z	R	22	2142	1164	1775	139	0.216	der 22 Martij Marbyta Kanissowa zr Bhurzi 30 let oily wie
+177	vrcen-04_1770-z	R	23	2136	1228	1839	126	0.244	der 9t Aeilis Warzlaw Syn wogiecha Gewleka z Garowa 11 Nrdo
+177	vrcen-04_1770-z	R	24	2132	1276	1706	136	0.360	der 1 Mege dorote gena Ptagnikopie, Tarzi 18 cibyjivisa.
+177	vrcen-04_1770-z	R	25	2131	1321	1837	143	0.466	der 20 Mags Weglan Sye Martina Hrubigc- Mecholäp e nidilei
+177	vrcen-04_1770-z	R	26	2125	1373	1833	138	0.374	der 20 Julii Reytyne Bultaſte z Jasowa steri 45 lrt oibg,wisa
+177	vrcen-04_1770-z	R	27	2121	1419	1779	148	0.353	der 21 Juliz. Mindeline gora P. Matise Weselzho stagi b dei
+177	vrcen-04_1770-z	R	28	2123	1480	1844	138	0.281	der 23 Julig Markyte gera Waglewe Randa a Nouzwsy zn odilny
+177	vrcen-04_1770-z	R	29	2124	1515	1803	155	0.307	der 23 Auenrti Waglaw Syn Jaua adama z Mecholup starzi 15 nidie.
+177	vrcen-04_1770-z	R	30	2773	1583	1188	104	0.452	Leberyna, duera martina Crepl. 3 Garowa. 5. Lal.
+177	vrcen-04_1770-z	R	31	2114	1622	655	118	0.177	due 15. Obig. Poluben
+177	vrcen-04_1770-z	R	32	2120	1627	1842	192	0.327	der 24 gbris Pohřibena lytnilla Adamogiz aMicholup us let očly pw.
+177	vrcen-04_1770-z	R	33	2824	1745	265	112	0.942	A 1709
+177	vrcen-04_1770-z	R	34	2147	1827	1756	178	0.409	Ine z Marty pohržbena Worſſila Raudowa z Kowy wſʒ 30. abgſív
+177	vrcen-04_1770-z	R	35	2151	1891	1793	161	0.319	Ine15 Hurilis odhrzben Sſinion: Syn Waylaua Fahradnika 6 let.
+177	vrcen-04_1770-z	R	36	2172	1900	44	54		�
+177	vrcen-04_1770-z	R	37	2151	1945	1629	159	0.463	Dns 8 Junij Waurzincy hieziho Sſatry z Pracka 1 Act.
+177	vrcen-04_1770-z	R	38	2149	2006	1792	152	0.382	dnr 22 Jnnij Waclaw Merzicta z Pradla 55 let steatzi con. weect-
+177	vrcen-04_1770-z	R	39	2150	2059	1702	147	0.478	Iur 23 Gunij Martin Syn Santorogg 3 Mieiholup 5. let.
+177	vrcen-04_1770-z	R	40	2791	2113	1158	90	0.672	chora Matar ſe Fuſtegrjs z Pradla z leta.
+177	vrcen-04_1770-z	R	41	2151	2143	634	118	0.733	der 3 Juli Marheta
+177	vrcen-04_1770-z	R	42	2152	2167	1724	145	0.759	dei 9 Julij Wotrig Syn damiele Motizi z Micholup. E leta-
+177	vrcen-04_1770-z	R	43	2149	2227	1832	147	0.588	dne 29 Julij. Kateužina nora Petra Cžerwenzhr z Nowy nſy 2 leta
+177	vrcen-04_1770-z	R	44	2148	2291	1779	137	0.754	dns 4 Augusti Raterjina Gruba s Miecholup 10 mopinate.
+177	vrcen-04_1770-z	R	45	2775	2333	1176	92	0.262	Fakuiba Sladka SMewotnit ſtagi 1 dot
+177	vrcen-04_1770-z	R	46	2145	2366	630	117	0.471	des 1 Septz. dorota
+177	vrcen-04_1770-z	R	47	2765	2393	1151	87	0.377	Rottawa z Micholup 84 lete ciby swika
+177	vrcen-04_1770-z	R	48	2144	2424	607	104	0.328	dur 1 Obris Mariana
+177	vrcen-04_1770-z	R	49	2755	2448	1109	81	0.497	Trtoncowa z Garown br. sibypirsa
+177	vrcen-04_1770-z	R	50	2149	2471	595	106	0.398	des 4 gbris lyomilla,
+177	vrcen-04_1770-z	R	51	2766	2504	1138	83	0.315	Gewatowa zo Thugi 80 cibgſwien.
+177	vrcen-04_1770-z	R	52	2149	2524	602	108	0.524	dns 13 zbris Raterzina
+177	vrcen-04_1770-z	R	53	2741	2564	1154	88	0.584	Pludkowa z Fradta 40 let cibyzivira.
+177	vrcen-04_1770-z	R	54	2148	2587	596	100	0.164	dus 28 lobiis Anna
+177	vrcen-04_1770-z	R	55	2801	2648	404	77	0.724	Anno 1910.
+177	vrcen-04_1770-z	R	56	2148	2755	1826	117	0.361	dne 14 Febr: pdhezlena Eydmiilla Pastenizka 3 Micholiio 70 let ciby poda
+177	vrcen-04_1770-z	R	57	2148	2804	1775	94	0.201	der 13 Merty Metenfs Pasogoi — Fradla 30 let stari umprouise
+177	vrcen-04_1770-z	R	58	2189	2852	1702	81	0.323	9 Mareoi Mates syn kogtiche Trepna garowa 15 nodal
 179	vrcen-04_1790-z	L	1	199	143	1770	172	0.321	Der 178 May Wohrzben Izr. Ausolh Matige
 179	vrcen-04_1790-z	L	2	223	265	1492	154	0.182	ronte G. Tharze starz. 2 lithe.
 179	vrcen-04_1790-z	L	3	853	320	231	116	0.341	St

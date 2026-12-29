@@ -27,14 +27,3 @@ ocr:
   stranek: 149
   radku: 12068
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
-- soubor: "ocr-pero-czech.tsv"
-  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
-  dokument: "9f167666-e4c7-455a-9931-74226285cd74"
-  model: "Czech Handwritten"
-  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
-  datum: "2026-12-29"
-  export: "pf-vrcen-04-1770-nz.pagexml.zip"
-  snimky: "177"
-  stranek: 1
-  radku: 116
-  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
