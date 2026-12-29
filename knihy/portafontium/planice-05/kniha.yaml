@@ -6,3 +6,15 @@ farnost: "Plánice"
 roky: "1720–1770"
 obsah: "N, O a Z; O snímky 214–335"
 url: "https://www.portafontium.eu/register/soap-pn/planice-05"
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "3c33fc38-b1ba-41ef-916f-f1923eec92e5"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-29"
+  export: "pf-planice-05-nz.pagexml.zip"
+  snimky: "4–213, 297–409"
+  stranek: 323
+  radku: 41930
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
