@@ -5,7 +5,7 @@ farnost: "Hradešice"
 roky: "1663–1689"
 obsah: "N, O a Z v jedné knize (O = snímky 84–108;125–127); strojově čtené jen oddané"
 url: "https://www.portafontium.eu/register/soap-pn/hradesice-01"
-poznamka: "křty 1668 – 1/1670 (snímky 17–27) přečteny očima zápis po zápisu; s celým textem jsou v precteno.tsv jen křty ze vsí fary Malý Bor a okolí (20), z ostatních (asi 140) se četla jen jména; křty 12/1663 – 10/1678 (snímky 3–69) jsou projité očima a s celým textem jsou v precteno.tsv všechny křty z Těchonic a jednotlivé křty z jiných vsí; ze snímků 70–119 a z pohřbů (snímky 128–134) jen jednotlivé zápisy"
+poznamka: "křty 1668 – 1/1670 (snímky 17–27) přečteny očima zápis po zápisu; s celým textem jsou v precteno.tsv jen křty ze vsí fary Malý Bor a okolí (20), z ostatních (asi 140) se četla jen jména; křty 12/1663 – 10/1678 (snímky 3–69) jsou projité očima a s celým textem jsou v precteno.tsv všechny křty z Těchonic a jednotlivé křty z jiných vsí; pohřby 8/1667 – 7/1687 (snímky 129–134) jsou projité očima a s celým textem jsou v precteno.tsv všechny z Nalžov a z Těchonic; ze snímků 70–119 a ze snímku 128 jen jednotlivé zápisy"
 import:
   prefix: "hradesice-01"
 ocr:
