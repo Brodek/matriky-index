@@ -5,7 +5,7 @@ druh: "matrika"
 farnost: "Chrudim"
 signatura: "953"
 roky: "1757–1772"
-obsah: "křty celé farnosti v jedné řadě podle data, latinsky, s obcí, rodiči, vrchností a svědky, nadpisy měsíců; oddaní do 11/1772, fol. 209–225 nemanželské děti 1757–1772. Rejstřík narozených je sign. 979 (vca/2244334b). Folio N je na sn. N + 4 vpravo (líc) a N + 5 vlevo (rub), ověřeno na foliích 42, 43, 67, 69 a 70; podle rejstříku začíná foliem 66 rok 1764"
+obsah: "křty celé farnosti v jedné řadě podle data, latinsky, s obcí, rodiči, vrchností a svědky, nadpisy měsíců; oddaní do 11/1772, fol. 209–225 nemanželské děti 1757–1772. Rejstřík narozených je sign. 979 (vca/2244334b). Folio N je na sn. N + 4 vpravo (líc) a N + 5 vlevo (rub), ověřeno na foliích 42, 43, 67, 69 a 70; podle rejstříku začíná foliem 66 rok 1764. Oddíl zemřelých má vlastní foliaci, folio N zemřelých je na sn. N + 325 vpravo (líc) a N + 326 vlevo (rub), ověřeno na foliích 101 (květen 1765) a 120 (březen 1767); u zemřelých se uvádí věk, obec a kostel pohřbu. Rejstřík zemřelých je sign. 988 (vca/c0126cba)"
 snimku: 556
 url: "https://aron.vychodoceskearchivy.cz/apu/f0c90481-3571-4c2e-8f9c-d5da94db7486"
 poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
@@ -14,3 +14,7 @@ precteno_cele:
     typ: N
     cetl: claude-opus-5-6/high 2026-12-29
     poznamka: všechny křty 9. 7. – 4. 8. 1761 (sn. 46), 4. 8. – 3. 9. 1761 (sn. 47), 13. 1. – 14. 2. 1764 (sn. 71), 13. 3. – 14. 4. 1764 (sn. 73) a 16. 4. – 14. 5. 1764 (sn. 74)
+  - snimky: "426, 445"
+    typ: Z
+    cetl: claude-opus-5-6/high 2026-12-30
+    poznamka: všichni zemřelí 27. 4. – 24. 5. 1765 (sn. 426, folia 100 v a 101 r) a 22. 2. – 19. 3. 1767 (sn. 445, folia 119 v a 120 r)
