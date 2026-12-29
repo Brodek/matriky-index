@@ -4,7 +4,7 @@ Stav k 29. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **6121 knih** (matrika 5942, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, indikační skica stabilního katastru 8, rejstřík 7, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **36 531 stran** převedených strojově (PERO OCR), **7 023 805 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **437 294 zápisů přečtených očima**: narození 181200, sňatky 70151, úmrtí 140021, převody gruntů 1679, soupisy 5970, katastrální mapy 42, jiné 38231
+- **437 345 zápisů přečtených očima**: narození 181200, sňatky 70151, úmrtí 140072, převody gruntů 1679, soupisy 5970, katastrální mapy 42, jiné 38231
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -5651,7 +5651,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O, I-O Březová, Gručovice, Jančí, Jelenice, Leskovec, Lesní Albrechtice 1885–1924, inv. č. 8590, sign. Hr II 18](https://digi.archives.cz/da/permalink/be8ea550-f13c-102f-8255-0050568c0263) | matrika | 1885–1924 |  |  | 2 (O 2) |
 | [N, I-N Těškovice (fara Pustá Polom) 1873–1907, sign. Hr V 13](https://digi.archives.cz/da/permalink/be8ea71c-f13c-102f-8255-0050568c0263) | matrika | 1873–1907 |  |  | 1 (N 1) |
 | [O Hrabová (fara Hrabová / Velká Hrabová) 1875–1911, tom. II](https://digi.archives.cz/da/permalink/be8ee9f2-f13c-102f-8255-0050568c0263) | matrika | 1875–1911 |  |  | 1 (O 1) |
-| [Z Hukovice 1874–1914, sign. NJ IV 5](https://digi.archives.cz/da/permalink?xid=be8ef866-f13c-102f-8255-0050568c0263) | matrika | 1874–1914 |  |  | 1 (Z 1) |
+| [Z Hukovice 1874–1914, sign. NJ IV 5](https://digi.archives.cz/da/permalink?xid=be8ef866-f13c-102f-8255-0050568c0263) | matrika | 1874–1914 |  |  | 52 (Z 52) |
 | [Z, I-Z Francova Lhota, Valašská Senice 1864–1919, sign. VK III 9 (inv. č. 8800), fara Francova Lhota; rejstřík sn. ~360–389](https://digi.archives.cz/da/permalink/be8f0860-f13c-102f-8255-0050568c0263) | matrika | 1864–1919 |  |  | 4 (Z 4) |
 | [Z fara Dolní Lutyně 1865–1915 (Dolní Lutyně, Lutyně, Nová Ves, Skřečoň, Věřňovice), sign. F I 26, inv. č. 8811](https://digi.archives.cz/da/permalink/be8f0e96-f13c-102f-8255-0050568c0263) | matrika | 1865–1915 |  |  | 6 (Z 6) |
 | [O Frýdek, Lískovec, Nové Dvory, Staré Město 1878–1924, ř.-kat. farní úřad Frýdek, sign. Fr VII 24, inv. č. 8815](https://digi.archives.cz/da/permalink?xid=be8f106c-f13c-102f-8255-0050568c0263) | matrika | 1878–1924 |  |  | 5 (O 5) |
