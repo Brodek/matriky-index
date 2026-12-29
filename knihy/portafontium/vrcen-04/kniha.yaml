@@ -16,3 +16,25 @@ ocr:
   stranek: 33
   radku: 2362
   poznamka: "souřadnice v pixelech obrázku (viz stranky-spolecny-1223.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "7608706d-c16a-468a-8e6a-8081535076ef"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-29"
+  export: "pf-vrcen-04-nz.pagexml.zip"
+  snimky: "3–72, 93–118, 120–160, 175–177, 179–187"
+  stranek: 149
+  radku: 12068
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "9f167666-e4c7-455a-9931-74226285cd74"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-29"
+  export: "pf-vrcen-04-1770-nz.pagexml.zip"
+  snimky: "177"
+  stranek: 1
+  radku: 116
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"
