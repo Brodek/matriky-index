@@ -1,0 +1,16 @@
+archiv: "vca"
+kniha: "536083b1"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 146-8 (poř.č. 10314), 1785-1858 – římskokatolický index NAROZENÝCH, Slatina nad Zdobnicí"
+druh: "matrika"
+farnost: "Slatina nad Zdobnicí"
+signatura: "146-8"
+roky: "1785–1858"
+obsah: "rejstřík narozených po počátečních písmenech; sloupce číslo domu, jméno, obec a stránka matriky, u pozdějších zápisů i číslo matriky a rok; bez rodičů. Písmeno A sn. 4 R, B začíná na sn. 5 R"
+snimku: 45
+url: "https://aron.vychodoceskearchivy.cz/apu/536083b1-6d7d-4c57-94a6-24b752643c89"
+poznamka: "řádky rejstříku přečtené při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
+precteno_cele:
+  - snimky: "4, 5"
+    typ: N
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: řádky rejstříku, písmeno A a první strana písmene B
