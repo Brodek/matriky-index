@@ -1,0 +1,16 @@
+archiv: "vca"
+kniha: "3863d3b8"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 12-6 (poř.č. 462), 1723-1784 – římskokatolický index NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost (Boušín, Mečov, Slatina nad Úpou)"
+druh: "rejstřík"
+farnost: "Boušín"
+signatura: "12-6"
+roky: "1723–1784"
+obsah: "rejstřík k matrice 12-1 (vca/c5ec97ef). Narození 1723–1783 podle prvního písmene příjmení a v něm podle roku: příjmení (u dívek přechýlené), jméno dítěte, obec, rok bez tisícovky (756 = 1756) a strana matriky; u každého písmene nová strana s písmenem nahoře. A = sn. 4 R (list 1), B = sn. 5 R (list 2), dál každé písmeno na svém listu v pořadí abecedy (I/J dohromady, V a W zvlášť): W = sn. 24 R – 25 L (list 21), X a Y prázdné (sn. 25 R, 26 R, listy 22 a 23). Další oddíly (oddaní, zemřelí) jsou za narozenými, na kraji mají záložky"
+snimku: 75
+url: "https://aron.vychodoceskearchivy.cz/apu/3863d3b8-7249-475e-945e-92212d50c1b8"
+poznamka: "řádky rejstříku přečtené při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
+precteno_cele:
+  - snimky: "4, 5, 24, 25"
+    typ: N
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: narození pod písmeny A, B a W, všechny řádky 1723–1783
