@@ -8,9 +8,10 @@ typ, obec, osoby, ostatni, jistota. Sloupec cetl je u všech zápisů text pole 
 Pole „Prosba“ (jen z formuláře zápisu na webu) nese číslo prosby o přečtení; popis pull requestu ho uvede, aby po
 sloučení workflow prosba-precteno.yml dal žadateli vědět.
 
-Pole „Chyby písaře“ (jen z formuláře výkladu na webu, místo pole „Knihy a zápisy“): řádek <archiv>/<kniha> a pod ním
-řádky vyklad.tsv té knihy bez sloupce kdo: snimek, datum, udaj, napsano, spravne, doklady, jistota. Každý musí projít
-kontrolou výkladů z kontrola.py; popis pull requestu k němu vypíše, jak vykládaný zápis i doklady v indexu znějí.
+Pole „Chyby písaře“ (jen z formulářů na webu, samotné nebo vedle pole „Knihy a zápisy“): řádek <archiv>/<kniha> a pod ním
+řádky vyklad.tsv té knihy bez sloupce kdo: snimek, datum, udaj, napsano, spravne, doklady, jistota. Kniha z pole „Knihy
+a zápisy“ tu smí být i jako davka/<n>, kde n je její pořadí v něm. Každý řádek musí projít kontrolou výkladů
+z kontrola.py; popis pull requestu k němu vypíše, jak vykládaný zápis i doklady znějí.
 
 Kniha se hledá nejdřív v indexu podle id v odkazu (docs/FORMAT.md, „Kniha podle id v adrese“); složku z id dostane
 jen kniha, která v indexu ještě není.
@@ -144,8 +145,8 @@ def radky_tsv(p):
 
 def nacti(zapisy, znamo):
     """Rozdělí pole „Knihy a zápisy“ na knihy. Vrací ([kniha], [chyba]); kniha = dict archiv, kniha, nova, nazev,
-    roky, url, radky."""
-    knihy, chyby, kniha = [], [], None
+    roky, url, radky, poradi (kolikátý řádek s knihou to je; víckrát uvedená kniha jich má víc)."""
+    knihy, chyby, kniha, poradi = [], [], None, 0
     text = re.sub(r"^```[a-z]*\n|\n```$", "", zapisy.strip())
     for n, radek in enumerate(text.split("\n"), 1):
         if not radek.strip():
@@ -165,6 +166,7 @@ def nacti(zapisy, znamo):
                 kniha["radky"].append([b.strip() for b in bunky])
             continue
         radek = radek.strip()
+        poradi += 1
         if m := ARCHIV_KNIHA.match(radek):
             if not (KNIHY / m[1] / m[2] / "kniha.yaml").exists():
                 chyby.append(f"řádek {n}: kniha {m[0]} v indexu není – u nové knihy napište odkaz na portál archivu")
@@ -206,6 +208,7 @@ def nacti(zapisy, znamo):
             kniha = stejna
         else:
             knihy.append(kniha)
+        kniha.setdefault("poradi", []).append(poradi)
     return knihy, chyby
 
 
@@ -240,16 +243,20 @@ def zapis(knihy, cetl, cislo):
     return vysledek
 
 
-def nacti_vyklady(text, kdo):
-    """Pole „Chyby písaře“. Vrací ([(archiv, kniha, řádek vyklad.tsv)], [chyba])."""
+def nacti_vyklady(text, kdo, knihy=()):
+    """Pole „Chyby písaře“. Vrací ([(archiv, kniha, řádek vyklad.tsv)], [chyba]). knihy = zápisy téže dávky z nacti();
+    kniha davka/<n> je ta na n-tém řádku s knihou v poli „Knihy a zápisy“."""
     vyklady, chyby, kniha = [], [], None
+    z_davky = {str(n): f"{k['archiv']}/{k['kniha']}" for k in knihy for n in k["poradi"]}
+    nove = {(k["archiv"], k["kniha"], *r[:2]) for k in knihy for r in k["radky"]}
+    text = re.sub(r"(?m)(^|\t|; )davka/(\d+)(?=/|$)", lambda m: m[1] + z_davky.get(m[2], f"davka/{m[2]}"), text)
     for n, radek in enumerate(re.sub(r"^```[a-z]*\n|\n```$", "", text.strip()).split("\n"), 1):
         bunky = [b.strip() for b in radek.split("\t")]
         if not any(bunky):
             continue
         if len(bunky) == 1:
             m = ARCHIV_KNIHA.fullmatch(bunky[0])
-            kniha = (m[1], m[2]) if m and (KNIHY / m[1] / m[2] / "kniha.yaml").exists() else None
+            kniha = (m[1], m[2]) if m and (m[0] in z_davky.values() or (KNIHY / m[1] / m[2] / "kniha.yaml").exists()) else None
             if not kniha:
                 chyby.append(f"řádek {n}: kniha {bunky[0][:80]} v indexu není")
         elif len(bunky) != 7:
@@ -258,7 +265,7 @@ def nacti_vyklady(text, kdo):
         elif kniha:
             h = Hlaseni()
             r = [*bunky[:6], kdo, bunky[6]]
-            kontrola_vykladu(KNIHY / kniha[0] / kniha[1] / "vyklad.tsv", r, f"řádek {n}", h)
+            kontrola_vykladu(KNIHY / kniha[0] / kniha[1] / "vyklad.tsv", r, f"chyba písaře, řádek {n}", h, nove)
             chyby += h.chyby
             vyklady.append((*kniha, r))
         elif not chyby:
@@ -276,21 +283,21 @@ def zapis_v_indexu(archiv, kniha, snimek, datum):
     return "<br>".join(f"{bunka_md(r[2])}, {bunka_md(r[3])}: {bunka_md(r[4])}" for r in radky)
 
 
-def preved_vyklady(vyklady, cislo, autor, cetl):
+def preved_vyklady(vyklady):
     """Zapíše výklady do vyklad.tsv; vrací řádky popisu pull requestu."""
-    pr = [f"Chyba písaře z formuláře na webu v issue #{cislo} (přispěvatel: {bezpecne(autor)}), převedená automaticky.", ""]
+    pr = []
     for archiv, kniha, r in vyklady:
         p = KNIHY / archiv / kniha / "vyklad.tsv"
         if p.exists() and any(s[:6] == r[:6] for s in tsv.radky(p)[1:]):
             pr += [f"{archiv}/{kniha} {bunka_md(r[0])}: tento výklad už v indexu je.", ""]
             continue
         pridej(p, r)
-        pr += [f"**{bunka_md(r[2])}**: zapsáno „{bunka_md(r[3])}“, správně „{bunka_md(r[4])}“ (jistota {bunka_md(r[7])})", "",
+        pr += [f"Chyba písaře, **{bunka_md(r[2])}**: zapsáno „{bunka_md(r[3])}“, správně „{bunka_md(r[4])}“ (jistota {bunka_md(r[7])})", "",
                "| | zápis | jak zní v indexu | co dokazuje |", "|---|---|---|---|",
                f"| vykládaný | {archiv}/{kniha}/{bunka_md(r[0])} {bunka_md(r[1])} | {zapis_v_indexu(archiv, kniha, *r[:2])} | |",
                *(f"| doklad | {bunka_md('/'.join(d[:3]))} {bunka_md(d[3])} | {zapis_v_indexu(*d[:4])} | {bunka_md(d[4] or '')} |"
                  for d in rozeber_doklady(r[5])), ""]
-    return [*pr, f"Poslal: {bezpecne(cetl)}", ""]
+    return pr
 
 
 def preved_zapisy(knihy, pole, cislo, autor, cetl):
@@ -320,11 +327,10 @@ def main():
     ven.mkdir(parents=True, exist_ok=True)
     cetl = " ".join(pole.get(POLE_CETL, "").split())
     je_vyklad = POLE_ZAPISY not in pole
-    knihy, vyklady = [], []
-    if je_vyklad:
-        vyklady, chyby = nacti_vyklady(pole[POLE_VYKLAD], cetl)
-    else:
-        knihy, chyby = nacti(pole[POLE_ZAPISY], knihy_v_indexu())
+    knihy, chyby = ([], []) if je_vyklad else nacti(pole[POLE_ZAPISY], knihy_v_indexu())
+    vyklady = []
+    if not chyby:
+        vyklady, chyby = nacti_vyklady(pole.get(POLE_VYKLAD, ""), cetl, knihy)
     if not DATUM.search(cetl):
         chyby.append(f"pole „{POLE_CETL}“ potřebuje jméno, čím se četlo a datum čtení, např. "
                      f"„Jan Novák + claude-opus-5-5/xhigh 2026-11-05“ (je tam: „{cetl[:80]}“)")
@@ -339,8 +345,9 @@ def main():
         return 1
     paticka = [f"<!-- prispevatel-issue: {bezpecne(autor)} -->", f"Closes #{cislo}"]
     titulek = f"Chyba písaře z issue #{cislo}" if je_vyklad else f"Nové čtení z issue #{cislo}"
-    pr = [*(preved_vyklady(vyklady, cislo, autor, cetl) if je_vyklad else preved_zapisy(knihy, pole, cislo, autor, cetl)),
-          *paticka]
+    uvod = [f"Chyba písaře z formuláře na webu v issue #{cislo} (přispěvatel: {bezpecne(autor)}), převedená automaticky.",
+            "", f"Poslal: {bezpecne(cetl)}", ""] if je_vyklad else preved_zapisy(knihy, pole, cislo, autor, cetl)
+    pr = [*uvod, *preved_vyklady(vyklady), *paticka]
     (ven / "pr.md").write_text("\n".join(pr) + "\n", encoding="utf-8")
     (ven / "titulek.txt").write_text(titulek + "\n", encoding="utf-8")
     print("\n".join(pr))

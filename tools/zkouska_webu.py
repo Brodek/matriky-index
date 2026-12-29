@@ -237,7 +237,7 @@ over([(z["kniha"] or z["url"], z["snimek"], z["datum"], z["typ"], z["jistota"], 
      f"tabulka: zápisy ze dvou knih, datum s tečkami i buňka na víc řádků ({d})")
 over(t.get("zbytek", "").split("\n")[0] == f"{FILM} Brod O a Z 1780–1801" and len(t.get("chyby", [])) == 2 and t.get("opraveno") == [1, FILM, 1],
      f"tabulka: chybné řádky zůstanou v poli i s knihou a po opravě projdou ({t.get('chyby')})")
-over(d and t.get("zpet") == d, "tabulka: dávka se z issue přečte zpátky beze změny")
+over(d and [{k: x for k, x in z.items() if k != "id"} for z in t.get("zpet", [])] == d, "tabulka: dávka se z issue přečte zpátky beze změny")
 over(t.get("moc") == [50, 3, 3, 50], f"tabulka: do dávky jen 50 zápisů, ostatní zůstanou v poli ({t.get('moc')})")
 over(t.get("vzor") == [], f"tabulka: vzor na stránce projde i s hlavičkou ({t.get('vzor')})")
 over("odkazem na knihu" in str(t.get("bezKnihy")) and "search/film" in str(t.get("ark")), "tabulka: chybějící kniha a odkaz ark se vysvětlí")
@@ -249,14 +249,29 @@ over(not chyby_issue and [(k["archiv"], len(k["radky"])) for k in knihy_issue] =
 over(f"const CAST_ZAPISU = {web.CAST_ZAPISU};" in cist, "chyba písaře: stejně velké části zápisů jako v tools/web.py")
 vyklad_js = "\n".join((*(re.search(rf"^const {f} = .*$", cist, re.M)[0] for f in ("esc", "norm", "num")), cast,
                        cist[cist.index("// --- chyba písaře"):cist.index("async function formularVykladu")], """
-import { overVyklad, teloVykladu } from %s;
+import { overVyklad, overZapis, teloVykladu, teloZapisu, vykladyDavky } from %s;
+VSECHNY = [{ id: "vca/abc", nazev: "Lhota Z 1784–1800 " + "a".repeat(200) }];
 const zapisy = [["12L", "1790-03-01", "Jan Dvořák"], ["12R", "1790-03-02", "Anna"], ["112", "1791", "Jan Novák"], ["13", "1790 [?]", "Jan"]]
   .map(([snimek, datum, osoby]) => ({ kniha: "vca/abc", snimek, datum, typ: "Z", obec: "Lhota", osoby, ostatni: "" }));
 const najdi = q => najdiZapisy(zapisy, q).map(z => z.snimek);
 const doklady = [{ kniha: "vca/def", snimek: "88R", datum: "1735-02-04", popis: "křest (dvojče)" }, { kniha: "vca/abc", snimek: "13", datum: "1760", popis: "sňatek" }];
 const v = { kniha: "vca/abc", snimek: "12L", datum: "1790-03-01", napsano: "50", spravne: "54", jistota: "střední", doklady };
 const knihy = [4999, 2, 0, 12000].map(precteno => ({ precteno }));
-console.log(JSON.stringify({ casti: knihy.map((_, i) => castiKnihy(knihy, i)), najdi: ["12", "12l", "dvorak", "jan lhota", "", "1791"].map(najdi),
+// dávka: chyba u zápisu z indexové knihy, důkaz ze zápisu nové knihy a z indexu
+const chyba = { udaj: "věk", osoba: "Jan", napsano: "50", spravne: "54", jistota: "vysoká" };
+const nova = { kniha: "", url: "https://www.portafontium.eu/register/soap-pn/lhota-01", nazev: "Lhota N 1700–1750" };
+const spolecne = { obec: "Lhota", ostatni: "", jistota: "vysoká", text: "" };
+const davka = [{ id: "z0", kniha: "vca/abc", url: "", nazev: VSECHNY[0].nazev, ...spolecne, snimek: "12L", datum: "1790-03-01", typ: "Z", osoby: "zemřelý: Jan",
+    vyklady: [{ ...chyba, doklady: [{ zapis: "z1", popis: "křest" }, doklady[0]] }] },
+  { id: "z1", ...nova, ...spolecne, snimek: "7R", datum: "1736-02-01", typ: "N", osoby: "dítě: Jan" }];
+const poslana = davka.map(z => zapisKOdeslani(z, davka)), overena = poslana.map(z => overZapis(z, 2026));
+const kratsi = structuredClone(davka), bezData = structuredClone(davka);
+odeberZDavky(kratsi, 1);
+bezData[1].datum = "";
+console.log(JSON.stringify({ davka: [davka, rozeberDavku(teloZapisu(overena, "Eva Malá 2026-12-28", 0, vykladyDavky(poslana, overena))).zapisy],
+  dlouhyNazev: chybaZapisu(davka[0]), odebrano: kratsi[0].vyklady[0].doklady.length,
+  chybyDavky: [davka, bezData, [{ ...davka[0], vyklady: [{ ...chyba, doklady: [] }] }]].map(x => chybyDavky(x).length),
+  casti: knihy.map((_, i) => castiKnihy(knihy, i)), najdi: ["12", "12l", "dvorak", "jan lhota", "", "1791"].map(najdi),
   dolozit: zapisy.map(jdeDolozit),
   zpet: rozeberVyklad(teloVykladu(overVyklad({ ...v, udaj: "věk zemřelého (Jan Dvořák)" }), "Eva Malá + claude-opus-5-5/xhigh 2026-12-28")),
   ma: { ...v, udaj: "věk zemřelého", osoba: "Jan Dvořák", jmeno: "Eva Malá", model: "claude-opus-5-5/xhigh" },
@@ -272,6 +287,10 @@ over(p.get("najdi") == [["12L", "12R"], ["12L"], ["12L"], ["12L", "112", "13"], 
 over(p.get("dolozit") == [True, True, True, False], "chyba písaře: zápis s nejistým datem důkazem být nemůže")
 over(p and {k: x for k, x in p["zpet"].items()} == p["ma"], f"chyba písaře: z issue se přečte zpátky beze změny ({p.get('zpet')})")
 over(p.get("chyby") == [0, 5], f"chyba písaře: co ve formuláři chybí ({p.get('chyby')})")
+over(p and p["davka"][0] == p["davka"][1], f"chyba písaře v dávce: z issue se přečte zpátky beze změny ({p.get('davka')})")
+over(p.get("dlouhyNazev") == "", f"kniha z indexu s dlouhým názvem do dávky jde ({p.get('dlouhyNazev')})")
+over(p.get("odebrano") == 1 and p.get("chybyDavky") == [0, 1, 1],
+     f"chyba písaře v dávce: odebraný zápis zmizí z důkazů, chybějící důkaz a datum se ohlásí ({p.get('odebrano')}, {p.get('chybyDavky')})")
 over("cist.html#vyklad?" in html and 'h === "vyklad"' in cist, "u zápisu v indexu je odkaz na formulář chyby písaře")
 
 # Kniha, o kterou se žádá: odkaz na formulář zápisu s předvyplněnou knihou.

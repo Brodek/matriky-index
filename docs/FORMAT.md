@@ -326,6 +326,8 @@ Pravidla:
 - **Původní čtení se nemění.** Kdo s výkladem nesouhlasí, přidá vlastní řádek.
 - Bez gitu i bez účtu na GitHubu: odkaz „Písař se spletl?“ u zápisu na webu indexu otevře
   [formulář](https://pe-pan.github.io/matriky-index/cist.html#vyklad), ve kterém se zápis i doklady vybírají z indexu.
+  U nového zápisu se výklad přidá rovnou ve [formuláři zápisů](https://pe-pan.github.io/matriky-index/cist.html#zapis);
+  dokladem smí být i jiný zápis téže dávky.
 - V klonu indexu se přidává nástrojem, který řádek před zápisem zkontroluje:
 
       python tools/vyklad.py <archiv>/<kniha> <snimek> <datum> "<udaj>" "<napsano>" "<spravne>" \

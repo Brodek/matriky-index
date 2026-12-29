@@ -104,6 +104,7 @@ textarea.doslovne { font-family: ui-monospace, Consolas, monospace; font-size: 1
   border: 1px solid var(--line); font-size: 17px; padding: 8px 12px; }
 .davka td, .davka th { text-align: left; vertical-align: top; padding: 4px 8px; border-bottom: 1px solid var(--line); font-size: 16px; }
 .davka { border-collapse: collapse; width: 100%; }
+.davka tr.zapis td { border-bottom: 0; }
 .obal-vzoru { overflow-x: auto; margin: 8px 0; }
 .vzor-tabulky { border-collapse: collapse; font-size: 15px; white-space: nowrap; }
 .vzor-tabulky td, .vzor-tabulky th { border: 1px solid var(--line); padding: 3px 8px; text-align: left; vertical-align: top; }
@@ -834,7 +835,7 @@ function chybaZapisu(z) {
   if (!z.osoby && !z.text) return "vyplňte aspoň osoby nebo doslovný text";
   if (/```|\|/.test(z.obec + z.osoby + z.ostatni)) return "znaky ``` a | do polí nepatří";
   if (!JISTOTY.includes(z.jistota)) return "jistota je vysoká, střední, nebo nízká";
-  for (const [pole, max] of Object.entries(MAX_ZNAKU)) if ((z[pole] || "").length > max) return `${pole}: nejvýš ${max} znaků`;
+  for (const [pole, max] of Object.entries(MAX_ZNAKU)) if ((z[pole] || "").length > max && !(pole === "nazev" && z.kniha)) return `${pole}: nejvýš ${max} znaků`;
   return "";
 }
 
@@ -891,6 +892,8 @@ function pridejTabulku(text, d, vybrana) {
   }
   return { pridano, neveslo, zbytek: zbytek.join("\n"), chyby };
 }
+// Kniha zápisu: id v indexu, u nové knihy odkaz s názvem.
+const klicKnihy = z => z.kniha || `${z.url} ${z.nazev}`;
 const pocetZapisu = n => `${num(n)} ${n === 1 ? "zápis" : n > 1 && n < 5 ? "zápisy" : "zápisů"}`;
 
 // Příspěvek z textu issue, který skládá teloZapisu a teloVykladu v tools/cteni_relay/worker.js.
@@ -903,18 +906,32 @@ function odesilatelZIssue(telo) {
   return { jmeno: cetl ? cetl[1] : "", model: cetl?.[2] || "" };
 }
 function rozeberDavku(telo) {
-  const zapisy = rozeberTabulku(oddilIssue(telo, "Knihy a zápisy")).filter(r => r.zapis && r.kniha).map(r => ({ ...r.kniha, ...r.zapis }));
+  const zapisy = rozeberTabulku(oddilIssue(telo, "Knihy a zápisy")).filter(r => r.zapis && r.kniha).map((r, i) => ({ id: `z${i}`, ...r.kniha, ...r.zapis }));
+  // nová kniha je v chybách písaře jako davka/<pořadí knihy v tabulce zápisů>
+  const knihy = [...new Set(zapisy.map(klicKnihy))];
+  const zDavky = x => zapisy.find(z => z.snimek === x.snimek && z.datum === x.datum
+    && klicKnihy(z) === x.kniha.replace(/^davka\/(\d+)$/, (_, n) => knihy[n - 1]));
+  for (const { kniha, snimek, datum, doklady, ...v } of rozeberVyklady(telo)) {
+    const z = zDavky({ kniha, snimek, datum });
+    if (z) (z.vyklady ??= []).push({ ...v, doklady: doklady.map(d => { const x = zDavky(d); return x ? { zapis: x.id, popis: d.popis } : d; }) });
+  }
   return { zapisy, prosba: oddilIssue(telo, "Prosba"), ...odesilatelZIssue(telo) };
 }
-// Chyba písaře: údaj nese v závorce, koho se týká; doklad má tvar <archiv>/<kniha>/<snimek> <datum> (popis).
-function rozeberVyklad(telo) {
-  const [kniha, radek = ""] = oddilIssue(telo, "Chyby písaře").replace(/^```\n|\n```$/g, "").split("\n");
-  const [snimek, datum, udaj = "", napsano, spravne, doklady = "", jistota] = radek.split("\t");
-  const [, co, osoba = ""] = udaj.match(/^(.*?)(?: \((.*)\))?$/);
-  return { kniha, snimek, datum, udaj: co, osoba, napsano, spravne, jistota, ...odesilatelZIssue(telo),
-    doklady: doklady.split("; ").map(d => d.match(/^([^/\s]+\/[^/\s]+)\/([^/\s]+) (\S+) \((.*)\)$/)).filter(Boolean)
-      .map(([, k, sn, den, popis]) => ({ kniha: k, snimek: sn, datum: den, popis })) };
+// Chyby písaře: údaj nese v závorce, koho se týká; doklad má tvar <archiv>/<kniha>/<snimek> <datum> (popis).
+function rozeberVyklady(telo) {
+  const ven = [];
+  let kniha = "";
+  for (const radek of oddilIssue(telo, "Chyby písaře").replace(/^```\n|\n```$/g, "").split("\n")) {
+    const [snimek, datum, udaj, napsano, spravne, doklady, jistota] = radek.split("\t");
+    if (!jistota) { kniha = radek.trim(); continue; }
+    const [, co, osoba = ""] = udaj.match(/^(.*?)(?: \((.*)\))?$/);
+    ven.push({ kniha, snimek, datum, udaj: co, osoba, napsano, spravne, jistota,
+      doklady: doklady.split("; ").map(d => d.match(/^([^/\s]+\/[^/\s]+)\/([^/\s]+) (\S+) \((.*)\)$/)).filter(Boolean)
+        .map(([, k, sn, den, popis]) => ({ kniha: k, snimek: sn, datum: den, popis })) });
+  }
+  return ven;
 }
+const rozeberVyklad = telo => ({ ...rozeberVyklady(telo)[0], ...odesilatelZIssue(telo) });
 async function teloKOprave(cislo) {
   const r = await fetch(`https://api.github.com/repos/${repo()}/issues/${cislo}`, NOVE);
   if (!r.ok) throw new Error(`nepodařilo se ji načíst z GitHubu (${r.status}), zkuste to prosím za chvíli`);
@@ -1067,7 +1084,12 @@ async function formularZapisu(param) {
       app.innerHTML = `<div class="panel">Dávku teď opravit nejde: ${esc(e.message)}. <a href="#">Úvodní stránka</a></div>`;
       return;
     }
-    if (!ulozene.cti(KLIC, null)) ulozene.pis(KLIC, puvodni.zapisy);
+    if (!ulozene.cti(KLIC, null)) {
+      // issue nese u důkazu z indexu jen snímek a datum; jména se dočtou z indexu
+      for (const v of puvodni.zapisy.flatMap(z => z.vyklady || [])) v.doklady = await Promise.all(v.doklady.map(async d => d.zapis ? d
+        : { ...(await zapisyKnihy(d.kniha).catch(() => [])).find(x => stejnyZapis(x, d)), ...d }));
+      ulozene.pis(KLIC, puvodni.zapisy);
+    }
   }
   const prosba = oprava ? puvodni.prosba : /^\d+$/.test(param.prosba || "") ? param.prosba : "";
   app.innerHTML = `
@@ -1081,7 +1103,8 @@ async function formularZapisu(param) {
       ${prosba ? `<div class="zprava ok">Čtete zápis k prosbě #${esc(prosba)}. Až čtení správce převezme, žadatel dostane zprávu.</div>` : ""}
       <details class="small"><summary><b>Co sem patří a co ne</b></summary><ul>
         <li>Jen to, co v zápisu stojí, i s chybami písaře. Kdo osoba ve skutečnosti je a s kým je spřízněná, do indexu nepatří.
-          Dokazují-li chybu písaře jiné zápisy, pošlete ji zvlášť: <a href="#vyklad">chyba písaře</a>.</li>
+          Dokazují-li chybu písaře jiné zápisy, přidejte ji k zápisu v dávce tlačítkem „Písař se spletl?“; je-li zápis
+          v indexu už teď, <a href="#vyklad">tady</a>.</li>
         <li>Narození a sčítání lidu starší než 100 let, sňatky a úmrtí starší než 75 let.</li>
         <li>Co na skenu přečíst jde, přečtěte celé, často pomůže snímek víc zvětšit. <b>[?]</b> dejte jen za slovo, kterým si
           ani pak nejste jistí, a <b>…</b> jen místo toho, co přečíst nejde. Zápis jimi nezkracujte a nejisté jméno
@@ -1118,6 +1141,7 @@ async function formularZapisu(param) {
       <button id="z-pridat">Přidat zápis do dávky</button>
       <div id="z-chyba" aria-live="polite"></div>
     </div>
+    <div class="panel" id="davka-vyklad" hidden></div>
     <div class="panel" id="davka"></div>`;
 
   // Bez práva ke schránce se text aspoň označí.
@@ -1136,6 +1160,9 @@ async function formularZapisu(param) {
       `<label>${esc(r)}<input type="text" data-role="${esc(r)}"></label>`).join("");
   };
   const davka = () => ulozene.cti(KLIC, []);
+  // Podle id drží zápis svoje chyby písaře a důkazy, i když se dávka upraví.
+  const ulozDavku = d => { for (const z of d) z.id ||= Math.random().toString(36).slice(2, 10); ulozene.pis(KLIC, d); };
+  let rozepsany = null;  // otevřená chyba písaře: { id zápisu, policka }
   let upravovany = -1;  // pořadí zápisu v dávce, který je ve formuláři k úpravě
   // údaje k odeslání, aby překreslení dávky nesmazalo, co už je vyplněné
   const vyplneno = { ...vyplnenyOdesilatel(puvodni), email: "", souhlas: false, souhlasEmail: false };
@@ -1145,12 +1172,19 @@ async function formularZapisu(param) {
       const pole = document.getElementById(id);
       if (pole) vyplneno[klic] = pole.type === "checkbox" ? pole.checked : pole.value;
     }
+    if (rozepsany && !d.some(z => z.id === rozepsany.id)) zavriVyklad();
+    rozepsany?.policka.kresli();
     if (!d.length) { el.innerHTML = `<p class="muted">Dávka je zatím prázdná. Zápisy, které přidáte, si pamatuje tento prohlížeč.</p>`; return; }
     el.innerHTML = `<h3 style="margin-top:0">Dávka k odeslání (${d.length})</h3><div style="overflow-x:auto"><table class="davka">
       <tr><th>kniha</th><th>snímek</th><th>datum</th><th>typ</th><th>obec</th><th>osoby</th><th></th></tr>
-      ${d.map((z, i) => `<tr><td>${jm(z.kniha || z.nazev)}</td><td>${esc(z.snimek)}</td><td>${esc(z.datum)}</td><td>${esc(z.typ)}</td>
+      ${d.map((z, i) => `<tr class="zapis"><td>${jm(z.kniha || z.nazev)}</td><td>${esc(z.snimek)}</td><td>${esc(z.datum)}</td><td>${esc(z.typ)}</td>
         <td>${jm(z.obec)}</td><td>${esc(z.osoby)}</td><td><button class="ghost" data-uprav="${i}">Upravit</button>
-        <button class="ghost" data-smaz="${i}">Odebrat</button></td></tr>`).join("")}</table></div>
+        <button class="ghost" data-smaz="${i}">Odebrat</button></td></tr>
+        <tr><td colspan="7">${(z.vyklady || []).map((v, j) => `<div class="vzor small" style="margin-bottom:6px">Chyba písaře:
+          ${jm(`${v.udaj} (${v.osoba})`)}, zapsáno „${jm(v.napsano)}“, správně „${jm(v.spravne)}“; důkazů: ${v.doklady.length}
+          <div><button class="ghost small" data-vyklad="${i}" data-j="${j}">Upravit chybu</button>
+          <button class="ghost small" data-smaz-vyklad="${i}" data-j="${j}">Odebrat chybu</button></div></div>`).join("")}
+          <button class="ghost small" data-vyklad="${i}">Písař se spletl?</button></td></tr>`).join("")}</table></div>
       <h3>Odeslat</h3>
       ${odesilatelHtml(vyplneno, `Souhlasím se zveřejněním pod CC BY 4.0 a zápisy
         nejsou mladší než 100 let (narození) / 75 let (sňatky, úmrtí).`, "k těmto zápisům")}
@@ -1158,9 +1192,54 @@ async function formularZapisu(param) {
       <div id="z-vysledek" aria-live="polite"></div>`;
     ozivOdesilatele();
     el.querySelectorAll("button[data-smaz]").forEach(b => b.onclick = () => {
-      const x = davka(); x.splice(+b.dataset.smaz, 1); ulozene.pis(KLIC, x); konecUpravy(); kresliDavku(); });
+      const x = davka(); odeberZDavky(x, +b.dataset.smaz); ulozDavku(x); konecUpravy(); kresliDavku(); });
+    el.querySelectorAll("button[data-vyklad]").forEach(b => b.onclick = () => pisVyklad(+b.dataset.vyklad, +(b.dataset.j ?? -1)));
+    el.querySelectorAll("button[data-smaz-vyklad]").forEach(b => b.onclick = () => {
+      const x = davka(); x[+b.dataset.smazVyklad].vyklady.splice(+b.dataset.j, 1); ulozDavku(x); zavriVyklad(); kresliDavku(); });
     el.querySelectorAll("button[data-uprav]").forEach(b => b.onclick = () => uprav(+b.dataset.uprav));
     pripravOdeslani();
+  };
+  const zavriVyklad = () => {
+    const el = document.getElementById("davka-vyklad");
+    rozepsany = null;
+    el.hidden = true;
+    el.innerHTML = "";
+  };
+  // Chyba písaře k zápisu v dávce: j = pořadí té, která se upravuje, -1 nová.
+  const pisVyklad = (i, j) => {
+    const { id, vyklady = [] } = davka()[i], v = vyklady[j] || {}, el = document.getElementById("davka-vyklad");
+    const zapis = () => davka().find(z => z.id === id);
+    el.innerHTML = `<h3 style="margin-top:0">Písař se v zápisu spletl</h3>
+      <p>Farář občas zapsal špatné jméno, věk nebo datum. Zápis nechte, jak je v matrice, i s chybou. Sem napište, co je
+        správně a který jiný zápis to dokazuje; v indexu to pak bude stát vedle něj.</p>
+      <div class="vzor">${zapisHtml(zapis())}</div>
+      <h4>Co je špatně</h4>
+      ${cojeSpatneHtml(v, "Na snímku je opravdu čitelně napsané to, co uvádím jako chybu písaře, a v zápisu to tak je opsané.")}
+      <h4>Který zápis to dokazuje</h4>
+      <p class="small">Třeba křest nebo sňatek téže osoby. Rodinná tradice ani rodokmen důkazem nejsou.</p>
+      ${dukazyHtml(v, true)}
+      <p><button id="v-ulozit">Uložit k zápisu</button> <button class="ghost" id="v-zrusit">Zrušit</button></p>
+      <div id="v-chyba" aria-live="polite"></div>`;
+    el.hidden = false;
+    rozepsany = { id, policka: ozivVyklad({ doklady: v.doklady || [], zapis, davka,
+      chybi: "Není-li zápis v indexu, přidejte ho do dávky formulářem nahoře." }) };
+    document.getElementById("v-overeno").checked = j >= 0;
+    document.getElementById("v-zrusit").onclick = () => { zavriVyklad(); document.getElementById("davka").scrollIntoView(); };
+    document.getElementById("v-ulozit").onclick = () => {
+      const ch = rozepsany.policka.chyby();
+      if (ch.length) {
+        document.getElementById("v-chyba").innerHTML = `<div class="zprava chyba"><ul>${ch.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>`;
+        return;
+      }
+      const d = davka(), z = d.find(x => x.id === id);
+      z.vyklady ??= [];
+      z.vyklady.splice(j < 0 ? z.vyklady.length : j, 1, rozepsany.policka.cti());
+      ulozDavku(d);
+      zavriVyklad();
+      kresliDavku();
+      document.getElementById("davka").scrollIntoView();
+    };
+    el.scrollIntoView();
   };
   let ts = { token: "" };
   const pripravOdeslani = () => {
@@ -1175,13 +1254,15 @@ async function formularZapisu(param) {
       const { chyby: ch, ...o } = ctiOdesilatele();
       const bezTextu = davka().filter(z => !z.text).length;
       if (o.model && bezTextu) ch.push(`doplňte doslovný text, u čtení jazykovým modelem je povinný (chybí: ${pocetZapisu(bezTextu)})`);
+      ch.push(...chybyDavky(davka()));
+      if (rozepsany) ch.push("uložte k zápisu rozepsanou chybu písaře, nebo ji zrušte");
       if (!ts.token) ch.push("počkejte prosím, až se dokončí ověření nad tlačítkem");
       if (ch.length) { v.innerHTML = `<div class="zprava chyba"><ul>${ch.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>`; return; }
       e.target.disabled = true;
       v.innerHTML = "Odesílám…";
       const d = davka();
       try {
-        const odp = await odeslat("/zapis", { zapisy: d, ...o, souhlas: true, prosba: prosba || undefined,
+        const odp = await odeslat("/zapis", { zapisy: d.map(z => zapisKOdeslani(z, d)), ...o, souhlas: true, prosba: prosba || undefined,
           ...(oprava ? { oprava: +oprava, klic: param.klic } : {}), turnstile: ts.token });
         ulozOdeslane(o, { issue: odp.issue, klic: odp.klic, zapisu: d.length, knihy: [...new Set(d.map(z => z.kniha || z.nazev))] });
         if (oprava) localStorage.removeItem(KLIC);
@@ -1240,8 +1321,8 @@ async function formularZapisu(param) {
     if (ch) { el.innerHTML = `<div class="zprava chyba">${esc(ch)}</div>`; return; }
     const d = davka(), uprava = upravovany >= 0;
     if (!uprava && d.length >= MAX_DAVKA) { el.innerHTML = `<div class="zprava chyba">Dávka má ${MAX_DAVKA} zápisů; odešlete ji prosím a začněte novou.</div>`; return; }
-    if (uprava) d[upravovany] = z; else d.push(z);
-    ulozene.pis(KLIC, d);
+    if (uprava) d[upravovany] = { ...z, id: d[upravovany].id, vyklady: d[upravovany].vyklady }; else d.push(z);
+    ulozDavku(d);
     el.innerHTML = `<div class="zprava ok">${uprava ? "Upravený zápis je v dávce." : "Zápis je v dávce. Můžete přidat další ze stejné knihy."}</div>`;
     if (uprava) konecUpravy(); else vycisti();
     kresliDavku();
@@ -1251,7 +1332,7 @@ async function formularZapisu(param) {
     const el = document.getElementById("z-vic-vysledek"), d = davka();
     if (!vic.value.trim()) { el.innerHTML = `<div class="zprava chyba">Vložte prosím tabulku do pole.</div>`; return; }
     const v = pridejTabulku(vic.value, d, kniha());
-    ulozene.pis(KLIC, d);
+    ulozDavku(d);
     vic.value = v.zbytek;
     kresliDavku();
     el.innerHTML = (v.pridano ? `<div class="zprava ok">Přidáno do dávky: ${pocetZapisu(v.pridano)}.
@@ -1265,6 +1346,7 @@ async function formularZapisu(param) {
   };
   let kniha = vyberKnihy(document.getElementById("kniha"), VSECHNY.find(k => k.id === param.kniha) || null, param);
   kresliRole();
+  if (davka().length) ulozDavku(davka());
   kresliDavku();
 }
 
@@ -1303,28 +1385,33 @@ async function zapisyKnihy(id) {
   ZAPISY_KNIH.set(id, zapisy);
   return zapisy;
 }
-const stejnyZapis = (a, b) => a.kniha === b.kniha && a.snimek === b.snimek && a.datum === b.datum;
+const stejnyZapis = (a, b) => klicKnihy(a) === klicKnihy(b) && a.snimek === b.snimek && a.datum === b.datum;
 // V zápisu dokladu odděluje snímek od data mezera a od knihy lomítko.
 const jdeDolozit = z => /^[^/\s]+$/.test(z.snimek) && /^\S+$/.test(z.datum);
 
 function zapisHtml(z) {
   const k = VSECHNY.find(x => x.id === z.kniha), sn = String(z.snimek).match(/^\d+/);
-  const odkaz = k?.url_snimku && sn ? k.url_snimku.replace("{snimek}", sn[0]) : k?.url;
-  return `<b>${jm(k ? k.nazev : z.kniha)}</b><br><span class="small">snímek ${esc(z.snimek)}${z.datum ? ` · ${esc(z.datum)}` : ""} ·
-    ${esc(TYPY_ZAPISU[z.typ] || z.typ)}${z.obec ? ` · ${jm(z.obec)}` : ""}${odkazOk(odkaz)
+  const odkaz = k?.url_snimku && sn ? k.url_snimku.replace("{snimek}", sn[0]) : k?.url || z.url;
+  return `<b>${jm(k ? k.nazev : z.nazev || z.kniha)}</b><br><span class="small">${[`snímek ${esc(z.snimek)}`, esc(z.datum),
+    esc(TYPY_ZAPISU[z.typ] || z.typ), z.obec && jm(z.obec)].filter(Boolean).join(" · ")}${odkazOk(odkaz)
       ? ` · <a href="${esc(odkaz)}" target="_blank" rel="noopener">otevřít v archivu ↗</a>` : ""}</span><br>
-    <span translate="no">${esc(z.osoby)}${z.ostatni ? `<br><span class="small muted">${esc(z.ostatni)}</span>` : ""}</span>`;
+    <span translate="no">${esc(z.osoby || (z.text || "").replaceAll("|", " "))}${z.ostatni ? `<br><span class="small muted">${esc(z.ostatni)}</span>` : ""}</span>`;
 }
 
-// Výběr zápisu z indexu: kniha a v ní zápis podle snímku nebo jména. Vybraný zápis dostane funkce vyber.
+// Výběr zápisu z indexu: kniha a v ní zápis podle snímku nebo jména. Vybraný zápis dostane funkce vyber; chybi je rada
+// (html), co udělat, když v indexu není.
 const MAX_NALEZU = 20;
+// Zápis na výběr; jako důkaz jde jen zápis s úplným datem.
+const volbaZapisu = (z, atribut, doklad) => `<button ${atribut} ${doklad && !jdeDolozit(z) ? "disabled" : ""}><b>${esc(z.snimek)}</b> · ${esc(z.datum || "bez data")} ·
+  ${esc(TYPY_ZAPISU[z.typ] || z.typ)}${z.obec ? ` · ${jm(z.obec)}` : ""}<br><span class="small" translate="no">${esc(z.osoby)}</span>${
+  doklad && !jdeDolozit(z) ? `<br><span class="small muted">nemá úplné datum, jako důkaz ho použít nejde</span>` : ""}</button>`;
 function najdiZapisy(zapisy, dotaz) {
   const q = norm(dotaz).trim();
   if (/^\d+[lr]?$/.test(q)) return zapisy.filter(z => /[lr]$/.test(q) ? norm(z.snimek) === q : z.snimek.match(/^\d+/)?.[0] === q);
   const slova = q.split(/\s+/).filter(Boolean);
   return slova.length ? zapisy.filter(z => { const t = norm(`${z.osoby} ${z.ostatni} ${z.obec} ${z.datum}`); return slova.every(s => t.includes(s)); }) : [];
 }
-function vyberZapisu(el, vyber, { kniha = null, dotaz = "", doklad = false } = {}) {
+function vyberZapisu(el, vyber, { kniha = null, dotaz = "", doklad = false, chybi = "" } = {}) {
   el.innerHTML = `<div data-cast="kniha"></div><div data-cast="hledani" hidden>
     <label>Číslo snímku, nebo jméno ze zápisu<input type="search" value="${esc(dotaz)}"></label><div class="vyber-knihy" aria-live="polite"></div></div>`;
   const hledani = el.querySelector("[data-cast=hledani]"), pole = hledani.querySelector("input"), nalez = hledani.querySelector(".vyber-knihy");
@@ -1333,10 +1420,8 @@ function vyberZapisu(el, vyber, { kniha = null, dotaz = "", doklad = false } = {
     const vse = najdiZapisy(zapisy, pole.value);
     nalezene = vse.slice(0, MAX_NALEZU);
     nalez.innerHTML = !pole.value.trim() ? `<p class="small muted">V indexu je z této knihy ${pocetZapisu(zapisy.length)}.</p>`
-      : !vse.length ? `<p class="small">Nic nenalezeno. Není-li zápis v indexu, nejdřív ho <a href="#zapis">pošlete</a>.</p>`
-      : nalezene.map((z, i) => `<button data-i="${i}" ${doklad && !jdeDolozit(z) ? "disabled" : ""}><b>${esc(z.snimek)}</b> · ${esc(z.datum || "bez data")} ·
-          ${esc(TYPY_ZAPISU[z.typ] || z.typ)}${z.obec ? ` · ${jm(z.obec)}` : ""}<br><span class="small" translate="no">${esc(z.osoby)}</span>${
-          doklad && !jdeDolozit(z) ? `<br><span class="small muted">nemá úplné datum, jako důkaz ho použít nejde</span>` : ""}</button>`).join("")
+      : !vse.length ? `<p class="small">Nic nenalezeno. ${chybi}</p>`
+      : nalezene.map((z, i) => volbaZapisu(z, `data-i="${i}"`, doklad)).join("")
         + (vse.length > MAX_NALEZU ? `<p class="small">A dalších ${num(vse.length - MAX_NALEZU)}; upřesněte jméno nebo snímek.</p>` : "");
   };
   pole.oninput = kresli;
@@ -1367,6 +1452,95 @@ function chybyVykladu({ zapis, udaj, osoba, napsano, spravne, doklady }) {
   if (!doklady.length) ch.push("vyberte aspoň jeden zápis, který chybu dokazuje");
   else if (doklady.some(d => !d.popis.trim())) ch.push("u každého důkazu napište, co dokazuje");
   return ch;
+}
+
+// Důkaz k zobrazení: { zapis: id } je zápis z dávky, ostatní nesou opis zápisu z indexu.
+const rozvinDoklad = (d, davka) => d.zapis ? { ...davka.find(z => z.id === d.zapis), ...d } : d;
+
+// Co chybí chybám písaře u zápisů v dávce, než půjde odeslat.
+const MAX_VYKLADU = 20;
+function chybyDavky(davka) {
+  const ch = davka.flatMap(z => (z.vyklady || []).flatMap(v => {
+    const doklady = v.doklady.map(d => rozvinDoklad(d, davka));
+    return [...chybyVykladu({ ...v, zapis: z }),
+      ...(doklady.some(d => stejnyZapis(d, z)) ? ["důkazem musí být jiný zápis"] : []),
+      ...(doklady.every(jdeDolozit) ? [] : ["zápis, který chybu dokazuje, musí mít datum"])]
+      .map(c => `chyba písaře u snímku ${z.snimek}: ${c}`);
+  }));
+  if (davka.flatMap(z => z.vyklady || []).length > MAX_VYKLADU) ch.push(`dávka pojme nejvýš ${MAX_VYKLADU} chyb písaře`);
+  return ch;
+}
+const opisDokladu = ({ kniha, snimek, datum, popis }) => ({ kniha, snimek, datum, popis });
+const vykladKOdeslani = ({ udaj, osoba, napsano, spravne, jistota }) => ({ udaj: `${udaj} (${osoba})`, napsano, spravne, jistota });
+// Zápis dávky, jak ho čeká prostředník: důkaz z téže dávky je pořadí zápisu v ní.
+function zapisKOdeslani({ id, vyklady, ...z }, davka) {
+  if (!vyklady?.length) return z;
+  return { ...z, vyklady: vyklady.map(v => ({ ...vykladKOdeslani(v),
+    doklady: v.doklady.map(d => d.zapis ? { zapis: davka.findIndex(x => x.id === d.zapis), popis: d.popis } : opisDokladu(d)) })) };
+}
+// Odebere z dávky zápis i odkazy na něj v důkazech ostatních.
+function odeberZDavky(davka, i) {
+  const [pryc] = davka.splice(i, 1);
+  for (const v of davka.flatMap(z => z.vyklady || [])) v.doklady = v.doklady.filter(d => !d.zapis || d.zapis !== pryc.id);
+}
+
+// Políčka chyby písaře a výběr důkazů, stejná u zápisu z indexu i u zápisu v dávce.
+const cojeSpatneHtml = (p, overeno) => `<div class="pole">
+    <label>Který údaj<input type="text" id="v-udaj" list="v-udaje" maxlength="100" placeholder="věk zemřelého" value="${esc(p.udaj || "")}">
+      <datalist id="v-udaje">${UDAJE.map(u => `<option value="${esc(u)}">`).join("")}</datalist></label>
+    <label>Koho se týká (jméno ze zápisu)<input type="text" id="v-osoba" maxlength="95" placeholder="Jan Novák" value="${esc(p.osoba || "")}"></label>
+    <label>Co písař napsal<input type="text" id="v-napsano" maxlength="200" placeholder="50" value="${esc(p.napsano || "")}"></label>
+    <label>Co je správně<input type="text" id="v-spravne" maxlength="200" placeholder="54" value="${esc(p.spravne || "")}"></label>
+  </div>
+  <label class="zaskrt small"><input type="checkbox" id="v-overeno"> ${overeno}</label>`;
+const dukazyHtml = (p, zDavky) => `<div id="v-doklady"></div>
+  <div id="v-pridat"><p class="small">Najděte zápis v indexu${zDavky ? ", nebo vyberte jiný zápis z této dávky" : ""}. Důkazů může být víc, nejvýš ${MAX_DOKLADU}.</p>
+    ${zDavky ? `<h4>Z této dávky</h4><div class="vyber-knihy" id="v-z-davky"></div><h4>Z indexu</h4>` : ""}<div id="v-doklad"></div>
+    <div id="v-doklad-chyba" aria-live="polite"></div></div>
+  <label style="display:block;margin-top:12px;max-width:340px">Jak jisté to je<select id="v-jistota"><option ${p.jistota === "vysoká" ? "selected" : ""}>vysoká</option>
+    <option ${p.jistota === "vysoká" ? "" : "selected"}>střední</option></select></label>`;
+// Oživí políčka; zapis() je zápis s chybou, davka() zápisy rozpracované dávky. Vrací čtení políček a překreslení důkazů.
+function ozivVyklad({ doklady, zapis, davka = () => [], chybi }) {
+  const prvek = id => document.getElementById(id), hod = id => prvek(id).value.trim();
+  const rozvin = d => rozvinDoklad(d, davka());
+  const kresli = () => {
+    const z = zapis(), d = davka();
+    doklady = doklady.filter(x => (!x.zapis || d.some(y => y.id === x.zapis)) && !(z && stejnyZapis(rozvin(x), z)));
+    prvek("v-doklady").innerHTML = doklady.map((x, i) => `<div class="vzor" style="margin:8px 0">${zapisHtml(rozvin(x))}
+      <label style="display:block;margin-top:6px">Co dokazuje<input type="text" data-popis="${i}" maxlength="300"
+        placeholder="křest zemřelého: narozen 1746, bylo mu tedy 54 let" value="${esc(x.popis)}"></label>
+      <button class="ghost small" data-pryc="${i}" style="margin-top:6px">Odebrat</button></div>`).join("");
+    prvek("v-pridat").hidden = doklady.length >= MAX_DOKLADU;
+    prvek("v-doklady").querySelectorAll("input[data-popis]").forEach(x => x.oninput = () => { doklady[+x.dataset.popis].popis = x.value; });
+    prvek("v-doklady").querySelectorAll("button[data-pryc]").forEach(b => b.onclick = () => { doklady.splice(+b.dataset.pryc, 1); kresli(); });
+    const nabidka = prvek("v-z-davky");
+    if (!nabidka) return;
+    const jine = d.filter(y => !stejnyZapis(y, z) && !doklady.some(x => stejnyZapis(rozvin(x), y)));
+    nabidka.innerHTML = jine.map(y => volbaZapisu(y, `data-id="${esc(y.id)}"`, true)).join("")
+      || `<p class="small muted">Další zápis v dávce není. Když ho přidáte formulářem nahoře, objeví se tady.</p>`;
+    nabidka.querySelectorAll("button[data-id]").forEach(b => b.onclick = () => pridej({ zapis: b.dataset.id, popis: "" }));
+  };
+  const pridej = x => {
+    const z = zapis(), novy = rozvin(x);
+    const ch = z && stejnyZapis(novy, z) ? "Tohle je zápis s chybou, důkazem musí být jiný."
+      : doklady.some(d => stejnyZapis(rozvin(d), novy)) ? "Tento zápis už mezi důkazy je." : "";
+    prvek("v-doklad-chyba").innerHTML = ch && `<div class="zprava chyba">${ch}</div>`;
+    if (ch) return false;
+    doklady.push(x);
+    kresli();
+    prvek("v-doklady").querySelector(`input[data-popis="${doklady.length - 1}"]`).focus();
+    return true;
+  };
+  const vyberDoklad = kniha => vyberZapisu(prvek("v-doklad"), z => {
+    if (pridej({ ...z, popis: "" })) vyberDoklad(VSECHNY.find(k => k.id === z.kniha));
+  }, { kniha, doklad: true, chybi });
+  kresli();
+  vyberDoklad(null);
+  const cti = () => ({ udaj: hod("v-udaj"), osoba: hod("v-osoba"), napsano: hod("v-napsano"), spravne: hod("v-spravne"),
+    jistota: hod("v-jistota"), doklady });
+  const chyby = () => [...chybyVykladu({ ...cti(), zapis: zapis() }),
+    ...(prvek("v-overeno").checked ? [] : ["ověřte na snímku, že to tak písař opravdu napsal, a zaškrtněte to"])];
+  return { kresli, cti, chyby };
 }
 
 async function formularVykladu(param) {
@@ -1401,39 +1575,33 @@ async function formularVykladu(param) {
       <ul class="small">
         <li><b>Stojí na snímku něco jiného než v indexu?</b> To se spletl čtenář, ne písař:
           <a id="v-nove-cteni" href="#zapis">pošlete nové čtení zápisu</a>.</li>
+        <li><b>Zápis s chybou v indexu ještě není?</b> <a href="#zapis">Pošlete ho</a> a chybu písaře přidejte v dávce rovnou
+          k němu.</li>
         <li><b>Důkazem je jiný zápis v indexu</b>, třeba křest nebo sňatek téže osoby. Rodinná tradice ani rodokmen důkazem
-          nejsou. Když zápis v indexu chybí, nejdřív ho <a href="#zapis">pošlete</a>.</li>
+          nejsou. Když takový zápis v indexu chybí, nejdřív ho <a href="#zapis">pošlete</a>.</li>
         <li>Pište jen, co je v zápisu chybně. Kdo je čí předek nebo sourozenec, do indexu nepatří.</li>
       </ul></div>
     <div class="panel"><h3 style="margin-top:0">1. Zápis s chybou</h3><div id="v-zapis"></div></div>
     <div class="panel"><h3 style="margin-top:0">2. Co je špatně</h3>
-      <div class="pole">
-        <label>Který údaj<input type="text" id="v-udaj" list="v-udaje" maxlength="100" placeholder="věk zemřelého" value="${esc(p.udaj || "")}">
-          <datalist id="v-udaje">${UDAJE.map(u => `<option value="${esc(u)}">`).join("")}</datalist></label>
-        <label>Koho se týká (jméno ze zápisu)<input type="text" id="v-osoba" maxlength="95" placeholder="Jan Novák" value="${esc(p.osoba || "")}"></label>
-        <label>Co písař napsal<input type="text" id="v-napsano" maxlength="200" placeholder="50" value="${esc(p.napsano || "")}"></label>
-        <label>Co je správně<input type="text" id="v-spravne" maxlength="200" placeholder="54" value="${esc(p.spravne || "")}"></label>
-      </div>
-      <label class="zaskrt small"><input type="checkbox" id="v-overeno"> Na snímku je opravdu čitelně napsané to, co uvádím jako chybu písaře.</label></div>
+      ${cojeSpatneHtml(p, "Na snímku je opravdu čitelně napsané to, co uvádím jako chybu písaře.")}</div>
     <div class="panel"><h3 style="margin-top:0">3. Který zápis to dokazuje</h3>
-      <div id="v-doklady"></div>
-      <div id="v-pridat"><p class="small">Najděte zápis v indexu. Důkazů může být víc, nejvýš ${MAX_DOKLADU}.</p><div id="v-doklad"></div>
-        <div id="v-doklad-chyba" aria-live="polite"></div></div>
-      <label style="display:block;margin-top:12px;max-width:340px">Jak jisté to je<select id="v-jistota"><option ${p.jistota === "vysoká" ? "selected" : ""}>vysoká</option>
-        <option ${p.jistota === "vysoká" ? "" : "selected"}>střední</option></select></label></div>
+      ${dukazyHtml(p)}</div>
     <div class="panel"><h3 style="margin-top:0">4. Odeslat</h3>
       ${odesilatelHtml({ ...vyplnenyOdesilatel(puvodni), email: "" }, "Souhlasím se zveřejněním pod CC BY 4.0.", "k tomuto příspěvku")}
       <button id="v-odeslat">${oprava ? "Odeslat opravu" : "Odeslat chybu písaře"}</button>
       <div id="v-vysledek" aria-live="polite"></div></div>`;
   ozivOdesilatele();
-  const prvek = id => document.getElementById(id), hod = id => prvek(id).value.trim();
+  const prvek = id => document.getElementById(id);
+  const policka = ozivVyklad({ doklady, zapis: () => zapis,
+    chybi: `Není-li zápis v indexu, nejdřív ho <a href="#zapis">pošlete</a>.` });
 
   const kresliZapis = () => {
     const el = prvek("v-zapis");
     prvek("v-nove-cteni").href = "#zapis" + (zapis ? `?${new URLSearchParams({ kniha: zapis.kniha, snimek: zapis.snimek, datum: zapis.datum, typ: zapis.typ, obec: zapis.obec })}` : "");
     if (!zapis) {
-      vyberZapisu(el, z => { zapis = z; doklady = doklady.filter(d => !stejnyZapis(d, z)); kresliZapis(); kresliDoklady(); },
-        { kniha: VSECHNY.find(k => k.id === param.kniha && k.precteno) || null, dotaz: param.snimek || "" });
+      vyberZapisu(el, z => { zapis = z; kresliZapis(); policka.kresli(); },
+        { kniha: VSECHNY.find(k => k.id === param.kniha && k.precteno) || null, dotaz: param.snimek || "",
+          chybi: `Není-li zápis v indexu, <a href="#zapis">pošlete ho</a> a chybu písaře přidejte v dávce rovnou k němu.` });
       return;
     }
     const uz = vyklady.filter(v => VSECHNY[v[0]]?.id === zapis.kniha && v[1] === zapis.snimek && v[2] === zapis.datum);
@@ -1442,28 +1610,7 @@ async function formularVykladu(param) {
       <button class="ghost" id="v-jiny">Vybrat jiný zápis</button>`;
     prvek("v-jiny").onclick = () => { param = { kniha: zapis.kniha }; zapis = null; kresliZapis(); };
   };
-  const kresliDoklady = () => {
-    prvek("v-doklady").innerHTML = doklady.map((d, i) => `<div class="vzor" style="margin:8px 0">${zapisHtml(d)}
-      <label style="display:block;margin-top:6px">Co dokazuje<input type="text" data-popis="${i}" maxlength="300"
-        placeholder="křest zemřelého: narozen 1746, bylo mu tedy 54 let" value="${esc(d.popis)}"></label>
-      <button class="ghost small" data-pryc="${i}" style="margin-top:6px">Odebrat</button></div>`).join("");
-    prvek("v-pridat").hidden = doklady.length >= MAX_DOKLADU;
-    prvek("v-doklady").querySelectorAll("input[data-popis]").forEach(x => x.oninput = () => { doklady[+x.dataset.popis].popis = x.value; });
-    prvek("v-doklady").querySelectorAll("button[data-pryc]").forEach(b => b.onclick = () => { doklady.splice(+b.dataset.pryc, 1); kresliDoklady(); });
-  };
-  const vyberDoklad = kniha => vyberZapisu(prvek("v-doklad"), z => {
-    const ch = zapis && stejnyZapis(z, zapis) ? "Tohle je zápis s chybou, důkazem musí být jiný."
-      : doklady.some(d => stejnyZapis(d, z)) ? "Tento zápis už mezi důkazy je." : "";
-    prvek("v-doklad-chyba").innerHTML = ch && `<div class="zprava chyba">${ch}</div>`;
-    if (ch) return;
-    doklady.push({ ...z, popis: "" });
-    kresliDoklady();
-    vyberDoklad(VSECHNY.find(k => k.id === z.kniha));
-    prvek("v-doklady").querySelector(`input[data-popis="${doklady.length - 1}"]`).focus();
-  }, { kniha, doklad: true });
   kresliZapis();
-  kresliDoklady();
-  vyberDoklad(null);
 
   const v = prvek("v-vysledek");
   if (!odesilaniZapnute()) {
@@ -1475,16 +1622,14 @@ async function formularVykladu(param) {
   overeni(prvek("z-ts")).then(x => { ts = x; }).catch(e => { v.innerHTML = `<div class="zprava chyba">${esc(e.message)}</div>`; });
   prvek("v-odeslat").onclick = async e => {
     const { chyby: osobni, ...o } = ctiOdesilatele();
-    const ch = [...chybyVykladu({ zapis, udaj: hod("v-udaj"), osoba: hod("v-osoba"), napsano: hod("v-napsano"), spravne: hod("v-spravne"), doklady }),
-      ...(prvek("v-overeno").checked ? [] : ["ověřte na snímku, že to tak písař opravdu napsal, a zaškrtněte to"]), ...osobni];
+    const ch = [...policka.chyby(), ...osobni];
     if (!ts.token) ch.push("počkejte prosím, až se dokončí ověření nad tlačítkem");
     if (ch.length) { v.innerHTML = `<div class="zprava chyba"><ul>${ch.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>`; return; }
     e.target.disabled = true;
     v.innerHTML = "Odesílám…";
     try {
       const odp = await odeslat("/vyklad", { vyklad: { kniha: zapis.kniha, snimek: zapis.snimek, datum: zapis.datum,
-        udaj: `${hod("v-udaj")} (${hod("v-osoba")})`, napsano: hod("v-napsano"), spravne: hod("v-spravne"), jistota: hod("v-jistota"),
-        doklady: doklady.map(({ kniha, snimek, datum, popis }) => ({ kniha, snimek, datum, popis })) },
+        ...vykladKOdeslani(policka.cti()), doklady: policka.cti().doklady.map(opisDokladu) },
         ...o, souhlas: true, ...(oprava ? { oprava: +oprava, klic: param.klic } : {}), turnstile: ts.token });
       ulozOdeslane(o, { issue: odp.issue, klic: odp.klic, vyklad: true, zapisu: 1, knihy: [zapis.kniha] });
       app.innerHTML = `<div class="panel"><div class="zprava ok">Děkujeme! ${oprava ? "Oprava je odeslaná" : "Chyba písaře je odeslaná"}

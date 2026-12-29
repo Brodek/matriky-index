@@ -353,6 +353,31 @@ r = await posli("/oznam", { issue: vi.number, udalost: "prijato" }, AUTH);
 over(r.data.odeslano === 1 && posledniEmail().subject === "Chyba písaře, kterou jste našli, je v indexu" && cekajici(vi.number) === 0,
   "přijatá chyba písaře: vlastní zpráva a adresa smazaná");
 
+// Chyba písaře rovnou u zápisu v dávce: důkaz je jiný zápis dávky (i z nové knihy) nebo zápis z indexu.
+env.ZAPISY_ZA_DEN = "20";
+const chybaN = { udaj: "věk (Jan Novák)", napsano: "50", spravne: "54", jistota: "vysoká",
+  doklady: [{ zapis: 1, popis: "křest; Lhota" }, { kniha: "vca/def", snimek: "3", datum: "1760", popis: "sňatek" }] };
+const novaKniha = { ...zapisN, kniha: "", url: "https://www.portafontium.eu/register/soap-pn/lhota-01", nazev: "Lhota N 1700–1750", snimek: "7R", datum: "1736-02-01" };
+r = await posli("/zapis", zapisDat([{ ...zapisN, vyklady: [chybaN] }, { ...novaKniha, vyklady: [{ ...chybaN, doklady: [{ zapis: 0, popis: "úmrtí" }] }] }]));
+const dv = gh.issues[gh.issues.length - 1], klicD = r.data.klic;
+over(r.kod === 200 && dv.title.startsWith("Čtení z webu") && dv.body.includes("### Knihy a zápisy") && dv.body.includes("### Chyby písaře\n\n```\n"
+  + `vca/abc\n${zapisN.snimek}\t${zapisN.datum}\tvěk (Jan Novák)\t50\t54\tdavka/2/7R 1736-02-01 (křest, Lhota); vca/def/3 1760 (sňatek)\tvysoká\n`
+  + `davka/2\n7R\t1736-02-01\tvěk (Jan Novák)\t50\t54\tvca/abc/${zapisN.snimek} ${zapisN.datum} (úmrtí)\tvysoká\n\`\`\`\n\n### Kdo a čím četl`),
+  "dávka s chybami písaře: důkaz z dávky dostane knihu, snímek a datum zápisu");
+pred = pocetIssue();
+const spatneDavky = [];
+for (const doklady of [[{ zapis: 0, popis: "tentýž" }], [{ zapis: 5, popis: "mimo dávku" }], [{ zapis: "length", popis: "nic" }], []]) {
+  spatneDavky.push((await posli("/zapis", zapisDat([{ ...zapisN, vyklady: [{ ...chybaN, doklady }] }, novaKniha]))).kod);
+}
+spatneDavky.push((await posli("/zapis", zapisDat([{ ...zapisN, vyklady: Array(21).fill(chybaN) }, novaKniha]))).kod);
+over(spatneDavky.every(k => k === 400) && pocetIssue() === pred, `dávka s chybami písaře: chybné důkazy se odmítnou (${spatneDavky})`);
+dv.labels.push({ name: "k opravě" });
+r = await posli("/vyklad", vykladDat({}, { oprava: dv.number, klic: klicD }));
+const jinym = r.kod;
+r = await posli("/zapis", zapisDat([zapisN], { oprava: dv.number, klic: klicD }));
+over(jinym === 400 && r.kod === 200 && r.data.issue === dv.number && !dv.body.includes("### Chyby písaře"),
+  "dávku s chybami písaře přepíše jen oprava dávky");
+
 r = await posli("/zapis", zapisDat([zapisN], { email: "eva@example.org", souhlasEmail: 2 }));
 const ni = gh.issues[gh.issues.length - 1];
 env.EMAILY.m.set(`ceka:${ni.number}:prijato:stare`, JSON.stringify({ email: "stary@example.org" }));

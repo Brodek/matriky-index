@@ -333,17 +333,21 @@ export function overZapis(z, letos) {
     nazev, radek };
 }
 
+const POLE_ZAPISY = "Knihy a zápisy";  // nadpis pole v těle issue jako ve formuláři „Nové čtení“ na GitHubu
+// Kniha dávky: id v indexu, u nové knihy odkaz s názvem.
+const klicKnihy = z => z.kniha || `${z.url} ${z.nazev}`;
+
 // Tělo issue ve tvaru, jaký dává formulář „Nové čtení“ na GitHubu; převede ho tools/z_issue.py (cteni-z-issue.yml).
-export function teloZapisu(zapisy, cetl, prosba) {
+export function teloZapisu(zapisy, cetl, prosba, vyklady = []) {
   const knihy = new Map();
   for (const z of zapisy) {
-    const klic = z.kniha || `${z.url} ${z.nazev}`;
+    const klic = klicKnihy(z);
     if (!knihy.has(klic)) knihy.set(klic, []);
     knihy.get(klic).push(z.radek.join("\t"));
   }
   const tabulka = [...knihy].map(([kniha, radky]) => [kniha, ...radky].join("\n")).join("\n");
   return [ZNACKA_ZAPISU, `Zápisy z formuláře na webu indexu, vložené prostředníkem.${prosba ? ` Čtení k prosbě #${prosba}.` : ""}`,
-    "", "### Knihy a zápisy", "", "```", tabulka, "```", "", "### Kdo a čím četl", "", cetl, "",
+    "", `### ${POLE_ZAPISY}`, "", "```", tabulka, "```", "", ...oddilVykladu(vyklady), "### Kdo a čím četl", "", cetl, "",
     ...(prosba ? ["### Prosba", "", String(prosba), ""] : []),
     "### Souhlas", "", `- [X] ${SOUHLAS}`, ""].join("\n");
 }
@@ -368,7 +372,7 @@ async function issueKOprave(env, data, jeVyklad = false) {
   const stitky = (issue?.labels || []).map(l => l.name);
   if (!issue || issue.pull_request || issue.state !== "open" || !String(issue.body || "").startsWith(ZNACKA_ZAPISU)
       || !stitky.includes("nové čtení") || !stitky.includes(STITEK_OPRAVY)
-      || String(issue.body).includes(`\n### ${POLE_VYKLAD}\n`) !== jeVyklad) {
+      || String(issue.body).includes(`\n### ${POLE_ZAPISY}\n`) === jeVyklad) {
     throw new Chyba(400, "tenhle příspěvek už na opravu nečeká");
   }
   return cislo;
@@ -403,6 +407,7 @@ async function zapis(data, env) {
   if (!Array.isArray(data.zapisy) || !data.zapisy.length) throw new Chyba(400, "chybí zápisy");
   if (data.zapisy.length > MAX_ZAPISU) throw new Chyba(400, `nejvýš ${MAX_ZAPISU} zápisů najednou`);
   const zapisy = data.zapisy.map(z => overZapis(z, new Date().getUTCFullYear()));
+  const vyklady = vykladyDavky(data.zapisy, zapisy);
   const knihy = [...new Set(zapisy.map(z => z.kniha || z.url))];
   if (knihy.length > MAX_KNIH) throw new Chyba(400, `nejvýš ${MAX_KNIH} knih najednou`);
   for (const k of knihy.filter(k => KNIHA_INDEXU.test(k))) {
@@ -419,7 +424,7 @@ async function zapis(data, env) {
   const prvni = zapisy[0].kniha || "nová kniha";
   const obsah = {
     title: `Čtení z webu: ${prvni}${knihy.length > 1 ? ` a další (${knihy.length - 1})` : ""}`,
-    body: teloZapisu(zapisy, cetl, prosba),
+    body: teloZapisu(zapisy, cetl, prosba, vyklady),
   };
   const cislo = await vlozCteni(env, obsah, oprava, "Přispěvatel poslal z webu opravenou dávku; text issue je přepsaný.");
   if (adresa) await cekej(env, cislo, "prijato", adresa, {}, 365);
@@ -430,15 +435,17 @@ async function zapis(data, env) {
 
 export const POLE_VYKLAD = "Chyby písaře";  // nadpis pole v těle issue; čte ho tools/z_issue.py
 const MAX_DOKLADU = 5;
+const MAX_VYKLADU = 20;  // v jedné dávce zápisů
 const JISTOTY_VYKLADU = ["vysoká", "střední"];
 // Snímek a datum se jen opisují ze zápisu v indexu, kde mají i volnější tvar (73L-73R; 1784–1830 [?]).
 const SNIMEK_INDEXU = /^[\p{L}\p{N}][\p{L}\p{N} _+,.–-]{0,39}$/u;
 const DATUM_INDEXU = /^[\p{L}\p{N}~\[?][\p{L}\p{N}~\[\]? ,./–-]{0,39}$/u;
 
-// Jeden řádek vyklad.tsv bez sloupce kdo. Že vykládaný zápis i doklady v indexu jsou, ověří až tools/z_issue.py.
-export function overVyklad(v) {
+// Chyba písaře v zápisu { kniha, snimek, datum }: řádek vyklad.tsv bez sloupce kdo a knihy, kterých se týká. Doklad je
+// zápis z indexu, nebo { zapis: pořadí v dávce }. Že zápisy v indexu opravdu jsou, ověří až tools/z_issue.py.
+function radekVykladu(v, zapis, davka = []) {
   if (!v || typeof v !== "object") throw new Chyba(400, "chyba písaře nemá správný tvar");
-  const kniha = String(v.kniha || ""), snimek = String(v.snimek || "").trim(), datum = String(v.datum || "").trim();
+  const kniha = String(zapis.kniha || ""), snimek = String(zapis.snimek || "").trim(), datum = String(zapis.datum || "").trim();
   if (!KNIHA_INDEXU.test(kniha) || !SNIMEK_INDEXU.test(snimek) || (datum && !DATUM_INDEXU.test(datum))) {
     throw new Chyba(400, "vyberte zápis, ve kterém se písař spletl");
   }
@@ -450,10 +457,11 @@ export function overVyklad(v) {
   if (!Array.isArray(v.doklady) || !v.doklady.length) throw new Chyba(400, "vyberte aspoň jeden zápis, který chybu dokazuje");
   if (v.doklady.length > MAX_DOKLADU) throw new Chyba(400, `nejvýš ${MAX_DOKLADU} zápisů jako důkaz`);
   const doklady = v.doklady.map(d => {
-    const k = String(d?.kniha || ""), sn = String(d?.snimek || ""), den = String(d?.datum || "");
+    const z = d?.zapis == null ? d : davka[d.zapis];
+    const k = String(z?.kniha || ""), sn = String(z?.snimek || ""), den = String(z?.datum || "");
     // docs/FORMAT.md: doklad je „<archiv>/<kniha>/<snimek> <datum> (popis)“, doklady odděluje středník
     if (!KNIHA_INDEXU.test(k) || !SNIMEK_INDEXU.test(sn) || !DATUM_INDEXU.test(den) || /\s/.test(sn + den)) {
-      throw new Chyba(400, "důkaz: vyberte zápis z indexu");
+      throw new Chyba(400, "důkaz: vyberte zápis, který má snímek i datum");
     }
     if (k === kniha && sn === snimek && den === datum) throw new Chyba(400, "důkazem nemůže být ten samý zápis");
     const popis = bunka(d.popis, 300, "co zápis dokazuje").replace(/\s*;\s*/g, ", ");
@@ -466,10 +474,24 @@ export function overVyklad(v) {
     radek: [snimek, datum, udaj, napsano, spravne, doklady.map(d => d.text).join("; "), jistota] };
 }
 
+export const overVyklad = v => radekVykladu(v, v || {});
+
+// Chyby písaře u zápisů dávky. Nová kniha id ještě nemá, a tak je v nich jako davka/<pořadí knihy v tabulce zápisů>;
+// id za ni doplní tools/z_issue.py.
+export function vykladyDavky(data, zapisy) {
+  const knihy = [...new Set(zapisy.map(klicKnihy))];
+  const davka = zapisy.map(z => ({ kniha: z.kniha || `davka/${knihy.indexOf(klicKnihy(z)) + 1}`, snimek: z.radek[0], datum: z.radek[1] }));
+  const vyklady = data.flatMap((z, i) => (Array.isArray(z.vyklady) ? z.vyklady : []).map(v => radekVykladu(v, davka[i], davka)));
+  if (vyklady.length > MAX_VYKLADU) throw new Chyba(400, `nejvýš ${MAX_VYKLADU} chyb písaře v dávce`);
+  return vyklady;
+}
+
+const oddilVykladu = vyklady => vyklady.length
+  ? [`### ${POLE_VYKLAD}`, "", "```", ...vyklady.flatMap(v => [v.kniha, v.radek.join("\t")]), "```", ""] : [];
+
 export function teloVykladu(v, cetl) {
-  return [ZNACKA_ZAPISU, "Chyba písaře z formuláře na webu indexu, vložená prostředníkem.", "", `### ${POLE_VYKLAD}`, "",
-    "```", v.kniha, v.radek.join("\t"), "```", "", "### Kdo a čím četl", "", cetl, "", "### Souhlas", "",
-    "- [X] Souhlasím se zveřejněním pod CC BY 4.0.", ""].join("\n");
+  return [ZNACKA_ZAPISU, "Chyba písaře z formuláře na webu indexu, vložená prostředníkem.", "", ...oddilVykladu([v]),
+    "### Kdo a čím četl", "", cetl, "", "### Souhlas", "", "- [X] Souhlasím se zveřejněním pod CC BY 4.0.", ""].join("\n");
 }
 
 async function vyklad(data, env) {

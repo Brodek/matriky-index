@@ -446,6 +446,35 @@ try:
         over(kod == 0 and "už v indexu je" in zprava and len(vyklad_tsv.read_text(encoding="utf-8").splitlines()) == 2,
              "chyba písaře: tentýž výklad podruhé nepřibude")
 
+        # chyba písaře v dávce zápisů: vykládaný zápis i důkaz přibudou týmž pull requestem, důkaz z knihy, která v indexu není
+        davka = [{"kniha": KNIHA, "snimek": "21", "datum": "1801-05-06", "typ": "Z", "obec": "Lhota 7", "osoby": "zemřelý: Jan Novák",
+                  "ostatni": "50 let", "jistota": "vysoká", "text": "Jan Nowak|50 Roku", "vyklady": [
+                      {"udaj": "věk zemřelého (Jan Novák)", "napsano": "50", "spravne": "54", "jistota": "vysoká",
+                       "doklady": [{"zapis": 1, "popis": "křest"}, {"kniha": KNIHA, "snimek": "9L", "datum": "1788-02-02", "popis": "sňatek"}]}]},
+                 {"url": "https://www.familysearch.org/search/film/009999999", "nazev": "Zkušební N 1740–1760", "snimek": "12L",
+                  "datum": "1746-12-28", "typ": "N", "obec": "Lhota", "osoby": "dítě: Jan; otec: Václav Novák", "jistota": "vysoká"}]
+        telo = subprocess.run(["node", "--input-type=module", "-e",
+                               "import { overZapis, vykladyDavky, teloZapisu } from './tools/cteni_relay/worker.js';"
+                               "const d = JSON.parse(process.argv[1]), z = d.map(x => overZapis(x, 2026));"
+                               "process.stdout.write(teloZapisu(z, 'Eva Malá 2026-12-16', 0, vykladyDavky(d, z)));",
+                               json.dumps(davka, ensure_ascii=False)], cwd=INDEX, capture_output=True, text=True, encoding="utf-8")
+        udalost.write_text(json.dumps({"issue": {"number": 133, "user": {"login": "matriky-index-prepis[bot]"},
+                                                 "body": telo.stdout}}, ensure_ascii=False), encoding="utf-8")
+        nova_kniha = INDEX / "knihy" / "familysearch" / "009999999"
+        assert not nova_kniha.exists()
+        try:
+            z = subprocess.run([sys.executable, "-I", str(INDEX / "tools" / "z_issue.py"), str(udalost), str(tmp / "davka")],
+                               capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"})
+            zprava = (tmp / "davka" / ("pr.md" if z.returncode == 0 else "chyby.md")).read_text(encoding="utf-8") if z.returncode < 2 else z.stderr
+            over(z.returncode == 0 and (nova_kniha / "precteno.tsv").exists() and "1801-05-06" in precteno.read_text(encoding="utf-8")
+                 and vyklad_tsv.read_text(encoding="utf-8").splitlines()[-1] == "21\t1801-05-06\tvěk zemřelého (Jan Novák)\t50\t54\t"
+                 f"familysearch/009999999/12L 1746-12-28 (křest); {KNIHA}/9L 1788-02-02 (sňatek)\tEva Malá 2026-12-16\tvysoká"
+                 and "dítě: Jan; otec: Václav Novák | křest" in zprava and "nová kniha: Zkušební N" in zprava
+                 and (tmp / "davka" / "titulek.txt").read_text(encoding="utf-8").strip() == "Nové čtení z issue #133",
+                 f"chyba písaře v dávce: zápisy, nová kniha i výklad jedním převodem ({telo.stderr[:300]}{zprava[:500]})")
+        finally:
+            shutil.rmtree(nova_kniha, ignore_errors=True)
+
         # prosba o přečtení celou cestou: tělo issue od prostředníka → seznam proseb na webu → čtení s číslem prosby
         # → popis pull requestu → číslo prosby pro prosba-precteno.yml
         skript = ("import { overProsbu, teloProsby } from './tools/cteni_relay/worker.js';"

@@ -575,11 +575,12 @@ def rozeber_doklady(text):
     return out
 
 
-def kontrola_vykladu(p, r, kde, h):
+def kontrola_vykladu(p, r, kde, h, nove=frozenset()):
+    """nove = klíče zápisů, které do indexu teprve přibudou spolu s výkladem."""
     archiv, kniha = p.parent.parent.name, p.parent.name
     snimek, datum, udaj, napsano, spravne, doklady, kdo = r[:7]
     jistota = r[7] if len(r) > 7 else ""
-    if (archiv, kniha, snimek, datum) not in zapisy():
+    if (archiv, kniha, snimek, datum) not in zapisy() and (archiv, kniha, snimek, datum) not in nove:
         h.chyba(kde, f"zápis {snimek} {datum} není v precteno.tsv této knihy – vykládaný zápis se přidá nejdřív tam")
     if not (udaj.strip() and napsano.strip() and spravne.strip()):
         h.chyba(kde, "udaj, napsano i spravne musí být vyplněné")
@@ -595,7 +596,7 @@ def kontrola_vykladu(p, r, kde, h):
             for d in rozeber_doklady(doklady):
                 if d[:2] == (archiv, kniha) and d[2:4] == (snimek, datum):
                     h.chyba(kde, "doklad nemůže být vykládaný zápis sám")
-                elif d[:4] not in zapisy():
+                elif d[:4] not in zapisy() and d[:4] not in nove:
                     h.chyba(kde, f"doklad {'/'.join(d[:3])} {d[3]} není v precteno.tsv – přidejte ho tam")
         except ValueError as e:
             h.chyba(kde, str(e))

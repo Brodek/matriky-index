@@ -31,6 +31,9 @@ znovu. Hodí se i zápisy, které se vaší rodiny netýkají.
 napíšete, co je napsáno a co je správně, a z indexu vyberete zápisy, které to dokazují. Zápis zůstane, jak je v matrice,
 a po přijetí u něj bude stát i správný údaj (`vyklad.tsv` knihy). Cesta je dál stejná jako u zápisů.
 
+U zápisu, který teprve posíláte, přidáte chybu písaře tlačítkem „Písař se spletl?“ přímo v dávce. Zápis opište i s chybou;
+důkazem může být jiný zápis z téže dávky nebo zápis z indexu. Všechno přijde správci v jednom pull requestu.
+
 Co se pak stane:
 
 | krok | kdo | jak dlouho | co se stane |
