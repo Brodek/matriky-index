@@ -2,9 +2,9 @@
 
 Stav k 30. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **6271 knih** (matrika 6048, sčítání lidu 111, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **6277 knih** (matrika 6054, sčítání lidu 111, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **40 053 stran** převedených strojově (PERO OCR), **7 408 511 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **460 652 zápisů přečtených očima**: narození 193079, sňatky 73193, úmrtí 148252, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38364
+- **464 544 zápisů přečtených očima**: narození 193094, sňatky 73204, úmrtí 152118, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38364
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -401,7 +401,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Mirošov 10, Matrika narozených](https://www.portafontium.eu/register/soap-pn/mirosov-10) | matrika |  |  |  | 1 (N 1) |
 | [Mirošov 14, Matrika oddaných Index oddaných](https://www.portafontium.eu/register/soap-pn/mirosov-14) | matrika |  |  |  | 1 (O 1) |
 | [Mirošov 17, Matrika zemřelých Index zemřelých](https://www.portafontium.eu/register/soap-pn/mirosov-17) | matrika |  |  |  | 4 (Z 4) |
-| [Mirošov 19, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/mirosov-19) | matrika |  |  |  | 2 (Z 2) |
+| [Mirošov 19, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/mirosov-19) | matrika | 1851–1884 |  |  | 3867 (Z 3867) |
 | [Mirošov 27, Matrika zemřelých Index zemřelých](https://www.portafontium.eu/register/soap-pn/mirosov-27) | matrika |  |  |  | 1 (Z 1) |
 | [Mirošov 33](https://www.portafontium.eu/register/soap-pn/mirosov-33) | matrika | 1656–1685 |  |  | 1144 (N 972 O 170 Z 2) |
 | [Mysliv 01](https://www.portafontium.eu/register/soap-pn/mysliv-01) | matrika | 1643–1690 | 166 | 12365 | 613 (N 353 O 228 S 14 Z 18) |
@@ -5454,7 +5454,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Josefský katastr 1787–1789, Babolky (obec Chlum, panství Letovice, Jihlavský kraj) – DGS 105918481, 121 snímků](https://www.familysearch.org/search/film/105918481) | pozemková kniha | 1787–1789 |  |  | 1 (K 1) |
 | [Babolky, stabilní katastr 1826 (D10, B00036) – protokoly parcel, DGS 106430968, 51 snímků](https://www.familysearch.org/search/film/106430968) | pozemková kniha | 1826 |  |  | 1 (K 1) |
 
-## Zemský archiv v Opavě (805)
+## Zemský archiv v Opavě (811)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -5480,6 +5480,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z, I-Z Horní Lideč 1902–1949, sign. VK IV 32 (inv. č. 18334), fara Lidečko; rejstřík sn. 76–84](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7e8e) | matrika | 1902–1949 |  |  | 5 (Z 5) |
 | [Z, I-Z Francova Lhota, Valašská Senice 1920–1949, sign. VK III 15 (inv. č. 18332), fara Valašská Senice](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7e93) | matrika | 1920–1949 |  |  | 2 (Z 2) |
 | [O, I-O Francova Lhota, Valašská Senice 1920–1949, sign. VK III 14 (inv. č. 18331), fara Valašská Senice](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7e94) | matrika | 1920–1949 |  |  | 1 (O 1) |
+| [O, I-O Prostřední Bečva 1888–1923, sign. VM V 39, inv. č. 13062](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7ea6) | matrika | 1888–1923 |  |  | 2 (O 2) |
+| [N, I-N Prostřední Bečva 1894–1913, sign. VM V 36, inv. č. 13061](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7ea9) | matrika | 1894–1913 |  |  | 1 (N 1) |
 | [O + I-O Nový Hrozenkov 1920–1949 (část obce u fary Halenkov), ř.-kat. fara Halenkov, sign. Vs II 16 (farní sv. IV)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:2c7af293:146ec53500c:-7ec3) | matrika | 1920–1949 |  |  | 1 (O 1) |
 | [O, Z, I-O, I-Z Dlouhomilov 1930–1949, inv. č. 14834, sign. Zá II 10](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:262ea947:14854cd873e:-7eb6) | matrika | 1930–1949 |  |  | 5 (O 1 Z 4) |
 | [O Lesnice (fara) 1908–1939, inv. č. 12328, sign. Zá VI 19](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:262ea947:14854cd873e:-7ebb) | matrika | 1908–1939 |  |  | 1 (O 1) |
@@ -5488,10 +5490,14 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Křelov 1886–1915, sign. Ch V 23, inv. č. 12363](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-2641c770:149084a24a7:-7d65) | matrika |  |  |  | 3 (N 3) |
 | [Svatý Kopeček, VB XII 32, inv. č. 14500, úmrtí 1940–1949, sv. VI](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-2641c770:149084a24a7:-7e1a) | matrika | 1940–1949 |  |  | 1 (Z 1) |
 | [O + I-O Malé Karlovice 1890–1949, ř.-kat. fara Velké Karlovice, sign. Vs IX 24, inv. č. 17989](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-2641c770:149084a24a7:-7ef8) | matrika | 1890–1949 |  |  | 3 (O 3) |
+| [O Křivé 1890–1932, sign. VM I 60 (pův. D), inv. č. 11984](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-2641c770:149084a24a7:-7f64) | matrika | 1890–1932 |  |  | 3 (O 3) |
 | [O Mštěnovice 1800–1917, sign. VM I 54, inv. č. 11978 (fara Valašské Meziříčí)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-2641c770:149084a24a7:-7f6c) | matrika | 1800–1917 |  |  | 7 (O 7) |
+| [O Hrachovec 1903–1949, sign. VM I 86 (pův. K), inv. č. 18144](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-6467383a:14a3e495562:-7f9b) | matrika | 1903–1949 |  |  | 1 (O 1) |
 | [O Bynina 1894–1949, sign. VM I 82, inv. č. 18142](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-6467383a:14a3e495562:-7f9f) | matrika | 1894–1949 |  |  | 1 (O 1) |
 | [O, I-O Příluky 1890–1949, sign. VM VII 17, inv. č. 18106 (fara Lešná)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-6467383a:14a3e495562:-7fcd) | matrika | 1890–1949 |  |  | 1 (O 1) |
 | [O, I-O Lešná 1890–1949, sign. VM VII 11, inv. č. 180102 (fara Lešná)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-6467383a:14a3e495562:-7fd3) | matrika | 1890–1949 |  |  | 1 (O 1) |
+| [O Střítež nad Bečvou 1889–1949, sign. VM XII 23, inv. č. 18118](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:1f1b0d7c:14b5e388d23:-7feb) | matrika | 1889–1949 |  |  | 1 (O 1) |
+| [O Zašová 1895–1919, sign. VM XII 15 (pův. Kniha III), inv. č. 13161](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:1f1b0d7c:14b5e388d23:-7ff3) | matrika | 1895–1919 |  |  | 1 (O 1) |
 | [N, O, Z Štíty, Březná, Březenský Dvůr, Crhov, Písařov, Bukovice, Heroltice, Zborov, Horní Studénky 1688–1737 (opisy konzistoře), sign. Ší I 1 O](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-64ab7bf1:1503c0399c5:-7ff8) | matrika | 1688–1737 |  |  | 60 (N 51 O 9) |
 | [Bu IV 1 O, opisy matrik Guntramovice a Podlesí, N, O 1688–1840, Z 1709–1840](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-64ab7bf1:1503c0399c5:-7ff9) | matrika | 1688–1840 |  |  | 7 (N 6 O 1) |
 | [Pozemková kniha katastrálních gruntů pro Halenkov, díl I, 1820–1885, inv. č. 156, sign. 6908](https://digi.archives.cz/da/permalink/1df393a386fb467e8617b664c57b13b3) | matrika | 1820–1885 |  |  | 3 (P 3) |
@@ -5637,12 +5643,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N, O Valašské Meziříčí (fara, vč. Křivého a Krhové) – N 1723–1769, O 1712–1769, sign. VM I 4, inv. č. 2167](https://digi.archives.cz/da/permalink?xid=be876c18-f13c-102f-8255-0050568c0263) | matrika | 1712–1769 |  |  | 40 (N 25 O 15) |
 | [Z fary Valašské Meziříčí 1718–1784](https://digi.archives.cz/da/permalink/be876da8-f13c-102f-8255-0050568c0263) | matrika | 1718–1784 |  |  | 5 (Z 5) |
 | [Z fary Valašské Meziříčí 1786–1799 (po obcích)](https://digi.archives.cz/da/permalink/be876e2a-f13c-102f-8255-0050568c0263) | matrika | 1786–1799 |  |  | 2 (Z 2) |
-| [N Křivé 1800–1874, sign. VM I 17, inv. č. 2180](https://digi.archives.cz/da/permalink?xid=be87724e-f13c-102f-8255-0050568c0263) | matrika | 1800–1874 |  |  | 10 (N 10) |
+| [N Křivé 1800–1874, sign. VM I 17, inv. č. 2180](https://digi.archives.cz/da/permalink?xid=be87724e-f13c-102f-8255-0050568c0263) | matrika | 1800–1874 |  |  | 14 (N 14) |
 | [N Bynina 1800–1891, sign. VM I 21, inv. č. 2184 (fara Valašské Meziříčí)](https://digi.archives.cz/da/permalink/be877438-f13c-102f-8255-0050568c0263) | matrika | 1800–1891 |  |  | 9 (N 9) |
-| [N Hrachovec 1800–1893, sign. VM I 22, inv. č. 2185](https://digi.archives.cz/da/permalink?xid=be8774a6-f13c-102f-8255-0050568c0263) | matrika | 1800–1893 |  |  | 2 (N 2) |
-| [N Křivé 1875–1911, sign. VM I 27 (Tom XX), inv. č. 2190](https://digi.archives.cz/da/permalink?xid=be8776cc-f13c-102f-8255-0050568c0263) | matrika | 1875–1911 |  |  | 3 (N 3) |
+| [N Hrachovec 1800–1893, sign. VM I 22, inv. č. 2185](https://digi.archives.cz/da/permalink?xid=be8774a6-f13c-102f-8255-0050568c0263) | matrika | 1800–1893 |  |  | 4 (N 4) |
+| [N Křivé 1875–1911, sign. VM I 27 (Tom XX), inv. č. 2190](https://digi.archives.cz/da/permalink?xid=be8776cc-f13c-102f-8255-0050568c0263) | matrika | 1875–1911 |  |  | 6 (N 6) |
 | [N Mštěnovice 1800–1891, sign. VM I 28, inv. č. 2191 (fara Valašské Meziříčí)](https://digi.archives.cz/da/permalink/be87774e-f13c-102f-8255-0050568c0263) | matrika | 1800–1891 |  |  | 26 (N 26) |
-| [O Valašské Meziříčí 1800–1883, sign. VM I 32, inv. č. 2195](https://digi.archives.cz/da/permalink?xid=be87791a-f13c-102f-8255-0050568c0263) | matrika | 1800–1883 |  |  | 1 (O 1) |
+| [O Valašské Meziříčí 1800–1883, sign. VM I 32, inv. č. 2195](https://digi.archives.cz/da/permalink?xid=be87791a-f13c-102f-8255-0050568c0263) | matrika | 1800–1883 |  |  | 2 (O 2) |
 | [O Bynina 1800–1893, sign. VM I 33, inv. č. 2196 (fara Valašské Meziříčí)](https://digi.archives.cz/da/permalink/be877992-f13c-102f-8255-0050568c0263) | matrika | 1800–1893 |  |  | 7 (O 7) |
 | [O Křivé 1800–1889, sign. VM I 40, inv. č. 2203](https://digi.archives.cz/da/permalink?xid=be877cc6-f13c-102f-8255-0050568c0263) | matrika | 1800–1889 |  |  | 9 (O 9) |
 | [O Poličná 1800–1902, sign. VM I 41, inv. č. 2204](https://digi.archives.cz/da/permalink?xid=be877d34-f13c-102f-8255-0050568c0263) | matrika | 1800–1902 |  |  | 1 (O 1) |
@@ -5658,7 +5664,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Hutisko, Prostřední Bečva, Solanec pod Soláněm 1839–1853, sign. VM V 11, inv. č. 2259](https://digi.archives.cz/da/permalink?xid=be8798aa-f13c-102f-8255-0050568c0263) | matrika | 1839–1853 |  |  | 3 (N 3) |
 | [O Hutisko, Prostřední Bečva, Solanec pod Soláněm 1839–1861, sign. VM V 13, inv. č. 2261](https://digi.archives.cz/da/permalink?xid=be8799a4-f13c-102f-8255-0050568c0263) | matrika | 1839–1861 |  |  | 1 (O 1) |
 | [N Solanec pod Soláněm 1854–1879, sign. VM V 20, inv. č. 2268](https://digi.archives.cz/da/permalink?xid=be879d32-f13c-102f-8255-0050568c0263) | matrika | 1854–1879 |  |  | 1 (N 1) |
-| [O Hutisko, Prostřední Bečva, Solanec pod Soláněm 1862–1892, sign. VM V 23, inv. č. 2271](https://digi.archives.cz/da/permalink?xid=be879e90-f13c-102f-8255-0050568c0263) | matrika | 1862–1892 |  |  | 3 (O 3) |
+| [O Hutisko, Prostřední Bečva, Solanec pod Soláněm 1862–1892, sign. VM V 23, inv. č. 2271](https://digi.archives.cz/da/permalink?xid=be879e90-f13c-102f-8255-0050568c0263) | matrika | 1862–1892 |  |  | 4 (O 4) |
 | [Z, I-Z Hutisko, Prostřední Bečva, Solanec pod Soláněm 1865–1889, sign. VM V 24, inv. č. 2272](https://digi.archives.cz/da/permalink?xid=be879f12-f13c-102f-8255-0050568c0263) | matrika | 1865–1889 |  |  | 6 (Z 6) |
 | [N Choryně 1788–1833, sign. VM VI 1, inv. č. 2274](https://digi.archives.cz/da/permalink/be87a066-f13c-102f-8255-0050568c0263) | matrika | 1788–1833 |  |  | 8 (N 8) |
 | [N Choryně 1834–1871, sign. VM VI 2, inv. č. 2275](https://digi.archives.cz/da/permalink/be87a0d4-f13c-102f-8255-0050568c0263) | matrika | 1834–1871 |  |  | 3 (N 3) |
@@ -5670,7 +5676,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N, Z obce Lešná 1794–1889 (VM VII 3)](https://digi.archives.cz/da/permalink/be87a912-f13c-102f-8255-0050568c0263) | matrika | 1794–1889 |  |  | 3 (N 1 Z 2) |
 | [N, Z Příluky 1794–1889, sign. VM VII 5, inv. č. 2293 (fara Lešná)](https://digi.archives.cz/da/permalink/be87a9ee-f13c-102f-8255-0050568c0263) | matrika | 1794–1889 |  |  | 16 (N 9 Z 7) |
 | [N Z O Zašová 1785–1853, sign. VM XII 1, inv. č. 2346](https://digi.archives.cz/da/permalink?xid=be87c5c8-f13c-102f-8255-0050568c0263) | matrika | 1785–1853 |  |  | 4 (N 2 O 2) |
-| [N Střítež nad Bečvou 1846–1902, sign. VM XII 8 (Svazek II), inv. č. 2353](https://digi.archives.cz/da/permalink?xid=be87c8e8-f13c-102f-8255-0050568c0263) | matrika | 1846–1902 |  |  | 1 (N 1) |
+| [N Střítež nad Bečvou 1846–1902, sign. VM XII 8 (Svazek II), inv. č. 2353](https://digi.archives.cz/da/permalink?xid=be87c8e8-f13c-102f-8255-0050568c0263) | matrika | 1846–1902 |  |  | 2 (N 2) |
 | [N, Z, O Zubří 1785–1806, sign. VM XIII 1, inv. č. 2356](https://digi.archives.cz/da/permalink?xid=be87cab4-f13c-102f-8255-0050568c0263) | matrika | 1785–1806 |  |  | 222 (N 46 O 176) |
 | [N Zubří 1807–1841, sign. VM XIII 2, inv. č. 2357](https://digi.archives.cz/da/permalink?xid=be87cb40-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 100 (N 100) |
 | [N Zubří 1866–1881, sign. VM XIII 4](https://digi.archives.cz/da/permalink?xid=be87cc30-f13c-102f-8255-0050568c0263) | matrika | 1866–1881 |  |  | 39 (N 39) |
@@ -5913,8 +5919,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N, Z, O 1715–1759, římskokatolická fara Kojetín (Kojetín, Křenovice, Polkovice, Kojetín II-Popůvky, Uhřičice), sign. Km VI 1, inv. č. 6630 (511 snímků, dvoustrana na snímek). Křty a oddaní mají stránk](https://digi.archives.cz/da/permalink?xid=be95b35e-f13c-102f-8255-0050568c0263) | matrika | 1715–1759 |  |  | 14 (N 10 O 4) |
 | [O Kelč (město) 1840–1871, sign. Ke I 10, inv. č. 6514](https://digi.archives.cz/da/permalink?xid=be95e1bc-f13c-102f-8255-0050568c0263) | matrika | 1840–1871 |  |  | 1 (O 1) |
 | [O Kelč (město) 1785–1839, sign. Ke I 9, inv. č. 6513](https://digi.archives.cz/da/permalink?xid=be95ea68-f13c-102f-8255-0050568c0263) | matrika | 1785–1839 |  |  | 4 (O 4) |
-| [N Kelč (město) 1871–1900, sign. Ke I 8, inv. č. 6512](https://digi.archives.cz/da/permalink?xid=be95ead6-f13c-102f-8255-0050568c0263) | matrika | 1871–1900 |  |  | 1 (N 1) |
-| [N Kelč (město) 1813–1847, sign. Ke I 6 (Tom. III), inv. č. 6510](https://digi.archives.cz/da/permalink?xid=be95ebd0-f13c-102f-8255-0050568c0263) | matrika | 1813–1847 |  |  | 2 (N 2) |
+| [N Kelč (město) 1871–1900, sign. Ke I 8, inv. č. 6512](https://digi.archives.cz/da/permalink?xid=be95ead6-f13c-102f-8255-0050568c0263) | matrika | 1871–1900 |  |  | 2 (N 2) |
+| [N Kelč (město) 1813–1847, sign. Ke I 6 (Tom. III), inv. č. 6510](https://digi.archives.cz/da/permalink?xid=be95ebd0-f13c-102f-8255-0050568c0263) | matrika | 1813–1847 |  |  | 4 (N 4) |
 | [N Kelč (město) 1785–1812, sign. Ke I 5, inv. č. 6509](https://digi.archives.cz/da/permalink?xid=be95ecca-f13c-102f-8255-0050568c0263) | matrika | 1785–1812 |  |  | 2 (N 2) |
 | [N Z O I-N Kelč a obce farnosti 1763–1787, sign. Ke I 4, inv. č. 6508](https://digi.archives.cz/da/permalink?xid=be95ed38-f13c-102f-8255-0050568c0263) | matrika | 1763–1787 |  |  | 2 (N 1 O 1) |
 | [Z Těšetice (Luběnice, Rataje, Skalov, Těšetice, Ústín, Vojnice) 1840–1883, sign. Ch XII 14, inv. č. 6486](https://digi.archives.cz/da/permalink?xid=be95f882-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 3 (Z 3) |
@@ -6164,11 +6170,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Valašské Meziříčí (fara), N, I-N Bynina, Hrachovec, Jarcová, Jasenice, Juřinka, Krásno nad Bečvou, Krhová, Křivé, Mštěnovice, Oznice, Poličná, Valašské Meziříčí 1770–1799, sign. VM I 5, inv. č. 2168](https://digi.archives.cz/da/permalink/be876cae-f13c-102f-8255-0050568c0263) | matrika | 1770–1799 |  |  | 625 (N 625) |
 | [Valašské Meziříčí (fara), O Krhová 1889–1922, sign. VM I 52, inv. č. 8780](https://digi.archives.cz/da/permalink/be8eff1e-f13c-102f-8255-0050568c0263) | matrika | 1889–1922 |  |  | 4 (O 4) |
 | [Valašské Meziříčí (fara), O Krásno nad Bečvou 1890–1929, sign. VM I 58, inv. č. 11985](https://digi.archives.cz/da/permalink/29e3f91ac933f2f4:-2641c770:149084a24a7:-7f66) | matrika | 1890–1929 |  |  | 1 (O 1) |
-| [Valašské Meziříčí (fara), N, I-N Krhová 1886–1912, sign. VM I 59, inv. č. 11982](https://digi.archives.cz/da/permalink/29e3f91ac933f2f4:-2641c770:149084a24a7:-7f65) | matrika | 1886–1912 |  |  | 1 (N 1) |
-| [Valašské Meziříčí (fara), O, I-O Bynina, Hrachovec, Jarcová, Jasenice, Juřinka, Krásno nad Bečvou, Krhová, Mštěnovice, Oznice, Poličná, Valašské Meziříčí 1770–1799, sign. VM I 6, inv. č. 2169; rejstřík I-O 1784–1799 VM I 10 (po obcích)](https://digi.archives.cz/da/permalink/be876d26-f13c-102f-8255-0050568c0263) | matrika | 1770–1799 |  |  | 24 (O 24) |
+| [Valašské Meziříčí (fara), N, I-N Krhová 1886–1912, sign. VM I 59, inv. č. 11982](https://digi.archives.cz/da/permalink/29e3f91ac933f2f4:-2641c770:149084a24a7:-7f65) | matrika | 1886–1912 |  |  | 2 (N 2) |
+| [Valašské Meziříčí (fara), O, I-O Bynina, Hrachovec, Jarcová, Jasenice, Juřinka, Krásno nad Bečvou, Krhová, Mštěnovice, Oznice, Poličná, Valašské Meziříčí 1770–1799, sign. VM I 6, inv. č. 2169; rejstřík I-O 1784–1799 VM I 10 (po obcích)](https://digi.archives.cz/da/permalink/be876d26-f13c-102f-8255-0050568c0263) | matrika | 1770–1799 |  |  | 25 (O 25) |
 | [Valašské Meziříčí (fara), Z, I-Z Bynina 1904–1949, sign. VM I 83, inv. č. 18143](https://digi.archives.cz/da/permalink/29e3f91ac933f2f4:-6467383a:14a3e495562:-7f9e) | matrika | 1904–1949 |  |  | 1 (Z 1) |
 | [Valašské Meziříčí (fara), Z Jarcová 1898–1949, sign. VM I 90, inv. č. 18147](https://digi.archives.cz/da/permalink/29e3f91ac933f2f4:-6467383a:14a3e495562:-7f97) | matrika | 1898–1949 |  |  | 3 (Z 3) |
-| [Valašské Meziříčí (fara), Z Krhová 1897–1949, sign. VM I 97, inv. č. 18152](https://digi.archives.cz/da/permalink/29e3f91ac933f2f4:-6467383a:14a3e495562:-7f90) | matrika | 1897–1949 |  |  | 2 (Z 2) |
+| [Valašské Meziříčí (fara), Z Krhová 1897–1949, sign. VM I 97, inv. č. 18152](https://digi.archives.cz/da/permalink/29e3f91ac933f2f4:-6467383a:14a3e495562:-7f90) | matrika | 1897–1949 |  |  | 3 (Z 3) |
 | [N + I-N Hutisko 1854–1879, ř.-kat. fara Hutisko, sign. VM V 17, inv. č. 2265 (farní Tom. IV)](https://digi.archives.cz/da/permalink?xid=be879ba2-f13c-102f-8255-0050568c0263) | matrika | 1854–1879 |  |  | 2 (N 2) |
 | [Lešná (fara), N, Z Perná 1794–1889, sign. VM VII 4, inv. č. 2292](https://digi.archives.cz/da/permalink/be87a980-f13c-102f-8255-0050568c0263) | matrika | 1794–1889 |  |  | 13 (N 5 Z 8) |
 | [Lešná (fara), O Lešná, Lhotka nad Bečvou, Perná, Příluky, Střítež nad Bečvou, Vysoká 1791–1889, sign. VM VII 8, inv. č. 2296](https://digi.archives.cz/da/permalink/be87ab4c-f13c-102f-8255-0050568c0263) | matrika | 1791–1889 |  |  | 11 (O 11) |
@@ -6313,6 +6319,15 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
+
 ## soalitomerice (32)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -6349,12 +6364,3 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z 1795–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/14](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f10) | matrika | 1795–1837 |  |  | 3 (Z 3) |
 | [O 1785–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/9](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f1b) | matrika | 1785–1837 |  |  | 3 (O 3) |
 | [N 1795–1815, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/2](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f22) | matrika | 1795–1815 |  |  | 1 (N 1) |
-
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
