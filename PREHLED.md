@@ -4,7 +4,7 @@ Stav k 30. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **6196 knih** (matrika 6011, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **40 053 stran** převedených strojově (PERO OCR), **7 408 511 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **442 936 zápisů přečtených očima**: narození 184368, sňatky 71140, úmrtí 141481, převody gruntů 1679, soupisy 5970, katastrální mapy 42, jiné 38256
+- **443 484 zápisů přečtených očima**: narození 184916, sňatky 71140, úmrtí 141481, převody gruntů 1679, soupisy 5970, katastrální mapy 42, jiné 38256
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -5461,7 +5461,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O Klimkovice, Lagnov 1859–1879, inv. č. 302, sign. Bi VI 26](https://digi.archives.cz/da/permalink?xid=be83b4ec-f13c-102f-8255-0050568c0263) | matrika | 1859–1879 |  |  | 1 (O 1) |
 | [Z, I-Z Lagnov 1788–1835, inv. č. 303, sign. Bi VI 27](https://digi.archives.cz/da/permalink?xid=be83b56e-f13c-102f-8255-0050568c0263) | matrika | 1788–1835 |  |  | 707 (Z 707) |
 | [N Klimkovice 1880–1906, inv. č. 305, sign. Bi VI 29](https://digi.archives.cz/da/permalink?xid=be83b686-f13c-102f-8255-0050568c0263) | matrika | 1880–1906 |  |  | 230 (N 230) |
-| [N Lagnov 1881–1906, inv. č. 306, sign. Bi VI 30](https://digi.archives.cz/da/permalink?xid=be83b6f4-f13c-102f-8255-0050568c0263) | matrika | 1881–1906 |  |  | 174 (N 174) |
+| [N Lagnov 1881–1906, inv. č. 306, sign. Bi VI 30](https://digi.archives.cz/da/permalink?xid=be83b6f4-f13c-102f-8255-0050568c0263) | matrika | 1881–1906 |  |  | 722 (N 722) |
 | [Lubojaty, Bítov, Lhotka u Lubojat](https://digi.archives.cz/da/permalink?xid=be83b938-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 5 (N 5) |
 | [O, I-O Bítov, Lhotka, Lubojaty 1784–1884 (fara Lubojaty)](https://digi.archives.cz/da/permalink/be83b9a6-f13c-102f-8255-0050568c0263) | matrika | 1784–1884 |  |  | 2 (O 2) |
 | [Lubojaty, Bítov, Lhotka u Lubojat](https://digi.archives.cz/da/permalink?xid=be83ba1e-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 10 (Z 10) |
@@ -6238,6 +6238,15 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
+
 ## soalitomerice (32)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -6274,12 +6283,3 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z 1795–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/14](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f10) | matrika | 1795–1837 |  |  | 3 (Z 3) |
 | [O 1785–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/9](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f1b) | matrika | 1785–1837 |  |  | 3 (O 3) |
 | [N 1795–1815, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/2](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f22) | matrika | 1795–1815 |  |  | 1 (N 1) |
-
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
