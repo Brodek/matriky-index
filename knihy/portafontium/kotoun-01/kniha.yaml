@@ -1,7 +1,23 @@
 archiv: "portafontium"
 kniha: "kotoun-01"
 nazev: "Kotouň 01"
-farnost: "Kotouň"
-obsah: "snímek = pořadí snímku na portálu; zatím jen jednotlivé zápisy"
+druh: "matrika"
+farnost: "Kotouň (Oselce, Řesanice, Nová Ves, Životice, Podhůří, Kladrubce …)"
+roky: "1662–1679"
+obsah: "61 snímků; snímek = pořadí na portálu (převod na soubory dává snimky.tsv). Sn. 2 titul (kniha založena 6. 5. 1662); O sn. 3R–14L (pag. 1–24): V/1662 – XI/1665, jeden zápis z roku 1666 a jeden z 23. 11. 1670, VI/1673 – X/1679; N sn. 15R–49R (pag. 65–133): V/1662 – 1667 na sn. 15R–28L, XI/1673 – XI/1679 na sn. 28R–49R; Z sn. 50R–59L (pag. 135–152): 1662–1664, jeden zápis z I/1665, I/1674 – XI/1679; sn. 60R latinský soupis kostelního nářadí. Mezery: O 1667 – 5/1673 (kromě 11/1670), N 1668 – 10/1673, Z 2/1665 – 1673. Prázdné strany: 5L (jen přípisek), 6L, 14R, 15L, 20L, 50L, 59R"
 url: "https://www.portafontium.eu/register/soap-pn/kotoun-01"
-poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/soa-plzen/kotoun-01.json"
+poznamka: "Celá kniha přečtena po zápisech s doslovným textem. Na snímcích nejsou pag. 22–23 (oddaní mezi 15. a 29. 10. 1679, mezi sn. 13 a 14), pag. 26–63 (mezi sn. 14 a 15) a pag. 154–173 (mezi sn. 59 a 60). Letopočty v záhlaví stran jsou často připsané dodatečně a někde nesedí: 9L (psáno 1673, podle pořadí jsou zápisy z 27. a 28. 10. z roku 1674), 29L (psáno 1674, první zápis je ze 7. 12. 1673) a 10L (psáno 1676, snad rukou písaře; zápisy ze 17. 10. a 21. 11. stojí mezi únorem 1677 a únorem 1678 a neděle to jsou jen v roce 1677, proto datovány 1677). Na sn. 37 a 38 je vlepený užší list pag. 109–110."
+precteno_cele:
+  - snimky: "15R, 16–19, 20R, 21–49"
+    typ: N
+    cetl: claude-opus-5-6/high 2026-12-30
+    poznamka: všechny křty v knize včetně nedokončených zápisů
+  - snimky: "3R, 4, 5R, 6R, 7–13, 14L"
+    typ: O
+    cetl: claude-opus-5-6/high 2026-12-30
+    poznamka: všechny oddavky v knize; pag. 22–23 na snímcích chybějí
+  - snimky: "50R, 51–58, 59L"
+    typ: Z
+    cetl: claude-opus-5-6/high 2026-12-30
+    poznamka: všichni zemřelí v knize
