@@ -1,0 +1,17 @@
+archiv: "portafontium"
+kniha: "mirosov-33"
+nazev: "Mirošov 33"
+druh: "matrika"
+farnost: "Mirošov"
+roky: "1656–1685"
+obsah: "N 1658–1685, O 1656–1685, Z 1685 (Mirošov, Dobřív, Hrádek, Kolvín, Nevid, Nová Huť, Padrť, Příkosice, Skořice, Štítov, Trokavec, Veselá, Vísky); snímek = pořadí snímku na portálu"
+url: "https://www.portafontium.eu/register/soap-pn/mirosov-33"
+precteno_cele:
+  - snimky: "2–72, 74, 76–78, 80–106, 125"
+    typ: N
+    cetl: chalda + claude-opus-5-6/medium 2026-12-30
+    poznamka: křty 6/1658 – 12/1682, na sn. 106 a 125 zlomky z let 1685–1686; mezi stranami 68 a 69 chybějí listy z roku 1671; některé dvoustrany jsou nasnímané dvakrát (s vloženým lístkem a bez něj), proto na sn. 73, 75, 79 a 117 není nový zápis
+  - snimky: "107–116, 118–124"
+    typ: O
+    cetl: chalda + claude-opus-5-6/medium 2026-12-30
+    poznamka: svatby 1656–1682, roky 1672–1675 v knize skoro chybějí
