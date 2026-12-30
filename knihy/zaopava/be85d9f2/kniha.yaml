@@ -2,5 +2,9 @@ archiv: "zaopava"
 kniha: "be85d9f2"
 nazev: "N Albrechtičky, Nová Horka 1784–1817, sign. P II 1"
 url: "https://digi.archives.cz/da/permalink?xid=be85d9f2-f13c-102f-8255-0050568c0263"
-obsah: "snímek = pořadí snímku na portálu; zatím jen jednotlivé zápisy"
+obsah: "snímek = pořadí snímku na portálu; úplně přečten snímek 2"
 poznamka: "zápisy přečtené při práci na rodokmenu, přišly sběrnou schránkou Mapy matrik; jen vybrané zápisy"
+precteno_cele:
+  - snimky: "2"
+    typ: N
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
