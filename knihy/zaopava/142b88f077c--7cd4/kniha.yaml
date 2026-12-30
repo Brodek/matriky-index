@@ -1,0 +1,17 @@
+archiv: "zaopava"
+kniha: "142b88f077c--7cd4"
+nazev: "O, I-O Josefovice 1936–1949, inv. č. 18284, sign. Bi VI 54"
+signatura: "Bi VI 54"
+druh: "matrika"
+farnost: "Klimkovice"
+roky: "1937–1949"
+url: "https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-5526fd0b:142b88f077c:-7cd4"
+snimku: 33
+obsah: "O 1–23 (svatby 1937–1949, snímek = číslo listu v knize), rejstřík 24–33"
+pismo: "čeština, latinka, předtištěný formulář"
+poznamka: "přečteno z vlastních fotografií knihy, ne ze skenů archivu; doklady a ohlášky v textu nejsou opsané"
+precteno_cele:
+  - snimky: "1–23"
+    typ: O
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-30
+    poznamka: 43 svateb, porovnáno s rejstříkem na konci knihy; rejstřík není zapsaný
