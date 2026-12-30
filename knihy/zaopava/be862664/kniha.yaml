@@ -1,0 +1,13 @@
+archiv: "zaopava"
+kniha: "be862664"
+nazev: "N, Z, O Albrechtičky, Sedlnice, Mošnov, Nová Horka 1750–1784, sign. P XII 7"
+signatura: "P XII 7"
+roky: "1750–1784"
+farnost: "Sedlnice"
+url: "https://digi.archives.cz/da/permalink?xid=be862664-f13c-102f-8255-0050568c0263"
+obsah: "snímek = pořadí snímku na portálu; úplně přečten snímek 202 (oddaní, Albrechtičky 1/1777–1/1780)"
+poznamka: "zápisy přečtené při práci na rodokmenu"
+precteno_cele:
+  - snimky: "202"
+    typ: O
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
