@@ -2,9 +2,9 @@
 
 Stav k 30. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **6269 knih** (matrika 6046, sčítání lidu 111, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **6270 knih** (matrika 6047, sčítání lidu 111, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **40 053 stran** převedených strojově (PERO OCR), **7 408 511 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **456 452 zápisů přečtených očima**: narození 191629, sňatky 72396, úmrtí 146325, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38338
+- **456 495 zápisů přečtených očima**: narození 191629, sňatky 72439, úmrtí 146325, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38338
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -5453,7 +5453,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Josefský katastr 1787–1789, Babolky (obec Chlum, panství Letovice, Jihlavský kraj) – DGS 105918481, 121 snímků](https://www.familysearch.org/search/film/105918481) | pozemková kniha | 1787–1789 |  |  | 1 (K 1) |
 | [Babolky, stabilní katastr 1826 (D10, B00036) – protokoly parcel, DGS 106430968, 51 snímků](https://www.familysearch.org/search/film/106430968) | pozemková kniha | 1826 |  |  | 1 (K 1) |
 
-## Zemský archiv v Opavě (804)
+## Zemský archiv v Opavě (805)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -5468,6 +5468,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Doubrava 1898–1910, sign. F III 6](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:7b5c30ac:13fc235e0b7:-7fc7) | matrika | 1898–1910 |  |  | 1 (N 1) |
 | [O, I-O Heltínov, Luboměř, Spálov 1891–1937, sign. Od XI 22](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-2f6a35b5:1416dd44d60:-7ef8) | matrika | 1891–1937 |  |  | 2 (O 2) |
 | [Z Krásná, Pražmo, Raškovice, Staré Hamry 1859–1949 (fara Morávka)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-2f6a35b5:1416dd44d60:-7fda) | matrika | 1859–1949 |  |  | 2 (Z 2) |
+| [O, I-O Josefovice 1936–1949, inv. č. 18284, sign. Bi VI 54](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-5526fd0b:142b88f077c:-7cd4) | matrika | 1937–1949 |  |  | 43 (O 43) |
 | [N Návsí 1909–1922, evang. a. v., sign. ET IV 16 (inv. č. 13936)](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-5526fd0b:142b88f077c:-7cf8) | matrika | 1909–1922 |  |  | 1 (N 1) |
 | [N Brumovice (Braunsdorf), Kolná, Pocheň, Pustý Mlýn, Úblo 1890–1923, sign. Kr V 12, inv. č. 14 885](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-5526fd0b:142b88f077c:-7eff) | matrika | 1890–1923 |  |  | 1 (N 1) |
 | [Z Dětmarovice, Koukolná 1840–1949, sign. F II 8](https://digi.archives.cz/da/permalink?xid=29e3f91ac933f2f4:-1a4a38d6:146a3b2f907:-7fe0) | matrika | 1840–1949 |  |  | 1 (Z 1) |
