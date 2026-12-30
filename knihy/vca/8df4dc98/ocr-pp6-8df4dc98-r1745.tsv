@@ -187,7 +187,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 79	nh1171_0079	R	36	1400	962	866	70		Anna fitia Wencslaj eislezM. Doroth: lex: Anna filia uxor
 79	nh1171_0079	R	37	1217	973	164	65		Bohdasch 28
 79	nh1171_0079	R	38	1390	1003	914	73		MathisaausondTaulol. Tnieschna relipis & ohdafh:o Buzorsza
-79	nh1171_0079	R	39	1693	1044	457	61		Prafato anno Baptizati\" 97.
+79	nh1171_0079	R	39	1693	1044	457	61		"Prafato anno Baptizati"" 97."
 79	nh1171_0079	R	40	1486	1260	640	164		Annus 1745.
 79	nh1171_0079	R	41	1645	1462	419	111		Januarius
 79	nh1171_0079	R	42	1419	1628	856	93		Josephus Josephi Novak M. Dorothea. lev Jacobus Sucha-
@@ -601,7 +601,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 83	nh1171_0083	R	3	1371	197	904	81		Mathias Jilius Georgij Przibil. M: Rosina. lev: Georgris
 83	nh1171_0083	R	4	1241	232	1054	78		Slavon. Dolezal T: Jacobus Draschar. et Dorothea uxor Wenceslai
 83	nh1171_0083	R	5	1381	271	928	77		Jacubski Sacravio. Baptizans dan: Kintzl Curatus Hradeka.
-83	nh1171_0083	R	6	1246	314	1058	78		\"27eka Maria filia Georgij frimel M. Maria. Lev: Susanna uxor Joanis
+83	nh1171_0083	R	6	1246	314	1058	78		"""27eka Maria filia Georgij frimel M. Maria. Lev: Susanna uxor Joanis"
 83	nh1171_0083	R	7	1539	339	727	72		Anna uxor Wilhelmi Gerni. et franciscu fischer
 83	nh1171_0083	R	8	1366	370	707	65		omnes Hradeka Bap: Daniel Kintzl Curatg lai
 83	nh1171_0083	R	9	1366	414	909	60		Anna filia Marfini Kragak M. Justini. Lev: Barbara uxor
@@ -2206,7 +2206,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 97	nh1171_0097	L	53	486	1637	187	54		ajus.
 97	nh1171_0097	L	54	226	1668	885	67		Bapt: Sub, Condit: Elisabetha filia Wenceslai schtwrteczka M. Anc
 97	nh1171_0097	L	55	63	1673	149	73		Тnieschna
-97	nh1171_0097	L	56	241	1707	846	54		lev. Elisabeta uxor Jacobi schtwrtecz ka T Dorothea uror Josepli\"
+97	nh1171_0097	L	56	241	1707	846	54		"lev. Elisabeta uxor Jacobi schtwrtecz ka T Dorothea uror Josepli"""
 97	nh1171_0097	L	57	231	1739	837	52		Bosch, et Georgius Karnik luzan. B:Daniel Kintzl Curaty
 97	nh1171_0097	R	1	1409	73	703	114		Daptizati to 17506
 97	nh1171_0097	R	2	1241	92	130	88		Prigo
@@ -15229,7 +15229,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 254	nh1171_0254	L	44	77	1162	91	41		ub dite
 254	nh1171_0254	L	45	231	1158	774	76		Tistes de nullitate Jmped: Paran: t Wenceslaus Nicz
 254	nh1171_0254	L	46	72	1199	106	43		lavon
-254	nh1171_0254	L	47	207	1221	904	51		Copula tus Sdavonovy\" Carolus Holij Viduus cum Mra fe lia
+254	nh1171_0254	L	47	207	1221	904	51		"Copula tus Sdavonovy"" Carolus Holij Viduus cum Mra fe lia"
 254	nh1171_0254	L	48	82	1233	96	47		Mezleji
 254	nh1171_0254	L	49	197	1256	905	54		Josepchi diedek Paran: Joys Holes Tetnna uxor Jois Holej et
 254	nh1171_0254	L	50	82	1267	96	42		iotati
@@ -15841,7 +15841,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 289	nh1171_0289	R	78	1491	1381	549	53		Cathanna filia Jois Papesch atati
 289	nh1171_0289	R	79	1323	1385	106	63		M kraw
 289	nh1171_0289	R	80	1491	1412	746	60		Hoannes Andezsch ædituus repentina morte atatis.
-289	nh1171_0289	R	81	2251	1425	63	49		\"
+289	nh1171_0289	R	81	2251	1425	63	49		""""
 289	nh1171_0289	R	82	1318	1433	115	48		Nacheco
 289	nh1171_0289	R	83	1491	1439	736	67		Jnventa pullla Jnlegro Mescefij atatis ciriter
 289	nh1171_0289	R	84	2261	1463	43	44		14
@@ -16701,7 +16701,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 295	nh1171_0295	R	7	1251	247	120	47		Hradek
 295	nh1171_0295	R	8	1429	243	476	62		Sepulta Dorothea filia Jois Przilil æetatis
 295	nh1171_0295	R	9	1265	277	125	45		Hvadek
-295	nh1171_0295	R	10	1424	275	837	63		tpuet us Jues Gzeczetka provisus 00 et et Ben: Papalj\" 67 annorum
+295	nh1171_0295	R	10	1424	275	837	63		"tpuet us Jues Gzeczetka provisus 00 et et Ben: Papalj"" 67 annorum"
 295	nh1171_0295	R	11	1270	311	111	45		Satravi
 295	nh1171_0295	R	12	1424	302	899	61		Sepult Josephus filius Jois Pribil etatis..  22 Septnnanorm
 295	nh1171_0295	R	13	1385	342	462	59		26 Anna filia francisci Pribil aetotis
@@ -18516,7 +18516,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 309	nh1171_0309	R	62	1438	1341	924	54		liabetha ux Wen ccslai Jmola. provisa 48 annorum. Sepul. Hradeka
 309	nh1171_0309	R	63	1294	1359	106	41		niczna
 309	nh1171_0309	R	64	1438	1370	914	54		una filja Mathis schwortz provisa. an: 1 7. Seulta Navonoopi
-309	nh1171_0309	R	65	1222	1387	183	47		\"6. Bohdasti
+309	nh1171_0309	R	65	1222	1387	183	47		"""6. Bohdasti"
 309	nh1171_0309	R	66	1438	1399	924	49		daptigata mox mcrlat proles Jeannis Kopaczek sep: Havoniood
 309	nh1171_0309	R	67	1222	1423	178	39		16. Mezleffi
 309	nh1171_0309	R	68	1429	1427	938	55		Za Atizata  ce dem diemortaa Annafis Josepki Wa uiek„ Sepul: Stavondons

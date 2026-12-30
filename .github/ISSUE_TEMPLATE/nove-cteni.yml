@@ -18,9 +18,11 @@ body:
         Na samostatný řádek odkaz na knihu na portálu archivu; u knihy, která v indexu ještě není, za něj název
         a roky. Pod něj zápisy té knihy, jeden na řádek, sloupce oddělené tabulátorem (tabulka zkopírovaná
         z Excelu): snímek, datum, typ (N/O/Z/P/S/K/J), obec a číslo domu, osoby, ostatní, jistota
-        (vysoká/střední/nízká) a volitelně doslovný text celého zápisu, konec každého řádku zápisu značený |.
-        Pak další kniha a její zápisy. Nejistá místa označte [?]. Formát sloupců je v docs/FORMAT.md (precteno.tsv).
-      placeholder: "https://ebadatelna.soapraha.cz/d/4478/ Bykáň 35, N 1784–1883\n78R\t1815-09-24\tN\tKřesetice 24\tdítě: Antonín; otec: Josef Polák, familiant; matka: Anna\tkmotři Jan Kříž[?] a Anna Kovinická[?]\tstřední\nhttps://www.mza.cz/actapublica/matrika/detail/5136\n333L\t1839-07-01\tN\tVacenovice 74\tdítě: Peter; otec: Joseph Domanský; matka: Josepha\tkmotři Karl Joch, Barbara\tvysoká"
+        (vysoká/střední/nízká) a doslovný text celého zápisu, přesně jak ho napsal písař, konec každého řádku zápisu
+        značený | (nepovinný, ale nejcennější, počítač se na něm učí číst ruku písaře). Pak další kniha a její zápisy.
+        [?] patří jen za slovo, kterým si ani po zvětšení snímku nejste jistí, … jen místo toho, co přečíst nejde.
+        Formát sloupců je v docs/FORMAT.md (precteno.tsv).
+      placeholder: "https://www.portafontium.eu/register/soap-pn/mirosov-01 Mirošov 01, N, O, Z 1685–1718\n45R\t1698-12-29\tN\tTrokavec\tdítě: Jan Tomáš; otec: Petr Boula; matka: Eva\tkmotr: Adam Pastejř; svědci: Řehoř Chalupný, Kateřina Kovářka\tvysoká\tz Trokawcze|dne 29. Decemb: Okržtieno ditie Jan Tomass Gmenem|Otecz Petr Baula, Matka Ewa, Tenens. Adam Pastegrž,|Tes: Ržehorž Chalupneg, a Kateržyna Kowaržka.\nhttps://www.mza.cz/actapublica/matrika/detail/5136\n333L\t1839-07-01\tN\tVacenovice 74\tdítě: Peter; otec: Joseph Domanský; matka: Josepha\tkmotři Karl Joch, Barbara\tvysoká"
     validations:
       required: true
   - type: input

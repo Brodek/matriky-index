@@ -2,9 +2,12 @@ archiv: "zaopava"
 kniha: "be872546"
 nazev: "Z Hukovice 1784–1873, sign. NJ IV 3, inv. č. 2031, s rejstříkem"
 url: "https://digi.archives.cz/da/permalink?xid=be872546-f13c-102f-8255-0050568c0263"
-obsah: "snímek = pořadí snímku na portálu; úplně přečteny snímky 41–56 (10/1841–4/1857), jinak jen jednotlivé zápisy"
+obsah: "snímek = pořadí snímku na portálu; úplně přečteny snímky 37 (6/1837–7/1838) a 41–72 (10/1841–4/1870), jinak jen jednotlivé zápisy"
 poznamka: "zápisy přečtené při práci na rodokmenu, část přišla sběrnou schránkou Mapy matrik; L/R = levá/pravá strana"
 precteno_cele:
   - snimky: "41–56"
     typ: Z
     cetl: "claude-opus-5-6/medium 2026-12-26 (z rodokmenu)"
+  - snimky: "37, 57–66, 67L, 68R, 69–72"
+    typ: Z
+    cetl: "claude-opus-5-6/medium 2026-12-29 (z rodokmenu)"

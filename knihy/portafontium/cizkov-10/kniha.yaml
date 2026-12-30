@@ -7,3 +7,15 @@ roky: "1723–1750"
 obsah: "oddaní (snímky 3–89)"
 url: "https://www.portafontium.eu/register/soap-pn/cizkov-10"
 poznamka: "oddaní (snímky 3–89, 1723 – 1750) přečteni všichni"
+ocr:
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "fae970c8-c03c-4f4d-a7d3-3bcd3221f9d9"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-29"
+  export: "pf-cizkov-10-nz.pagexml.zip"
+  snimky: "3–89"
+  stranek: 87
+  radku: 9248
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"

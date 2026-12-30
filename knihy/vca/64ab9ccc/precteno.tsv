@@ -1,3 +1,5 @@
-snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz
+snimek	datum	typ	obec	osoby	ostatni	jistota	cetl	odkaz	text
 190L	1774-01-29	Z	Brteč [?] 23	zemřelý: Novak Wenceslaus, rusticus	str. 188; katolík; 57 let; pohřben v Knířově; obec „ex Brz…“; rejstřík sign. 2307, N, sn. 96	střední	R. J. + claude-opus-5-5/medium 2026-12-13
 89L	1752-03-12	Z	Lhůta [?]	zemřelá: Rosina, uxor Joannis Tomassek, casarii	str. 87, vlevo nahoře; „ex pago Chuta“; zaopatřena; 60 let; pohřbena v Knířově	střední	R. J. + claude-opus-5-5/medium 2026-12-13
+108R	1758-03-17	Z	Vysoké Mýto	zemřelý: Joannes Roswaržil	str. 106; 77 let; zaopatřen; pohřben u sv. Vavřince; „ex Urbe“; rejstřík sign. 2307, R, sn. 118	vysoká	claude-sonnet-5-6/xhigh 2026-12-29		17 ex Urbe|Obijt piè in Dno Joannes Roswaržil provisus Conf: B: Viatico et extrema|Vnctione Æ: 77 Sepultus ad S: Laurentium.|
+108R	1758-03-20	Z	Vysoké Mýto	zemřelá: Ludmilla; otec: Andreas Turnovsky	str. 106; 27 let; zaopatřena; pohřbena u Nejsvětější Trojice; „ex Urbe“	vysoká	claude-sonnet-5-6/xhigh 2026-12-29		20 ex Urbe|Obijt piè in Dno Ludmilla filia Andreæ Turnovsky provisa Conf: B: Viatico et|extrema Vnctione Æ: 27 Sepulta ad B: Trinitatem.|

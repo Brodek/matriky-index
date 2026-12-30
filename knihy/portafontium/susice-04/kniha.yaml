@@ -16,3 +16,14 @@ ocr:
   stranek: 91
   radku: 11425
   poznamka: "souřadnice v pixelech obrázku (viz stranky-spolecny-1223.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "0f4c0f87-5650-404c-9fb1-b01ae2006606"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-29"
+  export: "pf-susice-04-nz.pagexml.zip"
+  snimky: "5–100, 102–218, 311–410"
+  stranek: 313
+  radku: 48572
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"

@@ -1,0 +1,16 @@
+archiv: "vca"
+kniha: "ade19389"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 169-17 (poř.č. 12099), 1685-1842 – římskokatolický index NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, Veliš"
+druh: "matrika"
+farnost: "Veliš"
+signatura: "169-17"
+roky: "1685–1842"
+obsah: "novodobý rejstřík narozených celé farnosti po počátečních písmenech, uvnitř podle roku (příjmení a jméno, otec, matka, obec, den, rok, číslo matriky a strana); matrika II = sign. 169-2, III = sign. 169-3. Písmeno B: sn. 9 = II/1724 – XII/1732 (fol. 7), 12 = XII/1753 – V/1765 (fol. 10), 13 = I/1765 – VII/1775 (fol. 11); folio tužkou vpravo dole = snímek − 2. Podle popisu archivu narození do 1828, zemřelí do 1748, Slatiny a Liběšice do 1769, Žitětín do 1787"
+snimku: 326
+url: "https://aron.vychodoceskearchivy.cz/apu/ade19389-1a2c-4fb0-880b-fc4d0308352a"
+poznamka: "řádky rejstříku přečtené při práci na rodokmenu; jen tři snímky písmene B, ne celá kniha"
+precteno_cele:
+  - snimky: "9, 12, 13"
+    typ: N
+    cetl: claude-opus-5-6/xhigh 2026-12-29
+    poznamka: řádky rejstříku, písmeno B, 1724–1732 a XII/1753 – VII/1775

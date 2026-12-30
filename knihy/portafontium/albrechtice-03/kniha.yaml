@@ -15,3 +15,14 @@ ocr:
   stranek: 41
   radku: 5512
   poznamka: "souřadnice v pixelech obrázku (viz stranky-spolecny-1223.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "8d137754-a935-4639-ac92-5a5eb262e132"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-29"
+  export: "pf-albrechtice-03-nz.pagexml.zip"
+  snimky: "3–123, 166–221"
+  stranek: 177
+  radku: 26033
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"

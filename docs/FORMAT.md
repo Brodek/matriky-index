@@ -46,6 +46,7 @@ tools/
   kontrola.py     kontrola dat (formát, povinná pole, lhůty pro žijící lidi, doklady výkladů, u pull requestu i body
                   k posouzení); běží u každého pull requestu
   hledej.py       volné hledání slova ve všech knihách (precteno, výklady, OCR s opravami; Levenshtein na začátku slova)
+  tsv.py          čtení tabulek .tsv jedním pravidlem pro uvozovky (viz Uvozovky v tabulkách)
   cteni.py        kdo zápis četl a shoda nebo rozpor čtení různých čtenářů (pro kontrolu, web a hledej.py)
   pruhy.py        čtení skenů: rejstřík po svislých pruzích, kontrast vybledlé strany, mapa knihy z horních okrajů
   mapa.py         body pro Mapu matrik ze zápisů N/O/Z (bez jmen); posílá je workflow mapa.yml po každé změně dat
@@ -238,6 +239,13 @@ Jméno člověka stojí na začátku, před modelem a datem (`Jan Novák + claud
 počítá přispěvatele. Co je za prvním modelem nebo datem (`…, druhé čtení claude-opus-5-5/xhigh 2026-11-06`), je poznámka;
 výjimkou je jméno za slovem `ověřil`.
 
+## Uvozovky v tabulkách
+
+Ve všech tabulkách `.tsv` je řádek souboru jeden řádek tabulky a uvozovka `"` obyčejný znak: písařovo „totéž co výše“ se
+píše, jak je, i na začátku pole (`" 26ten/28`). Jen pole, které je celé v uvozovkách a uvozovky uvnitř má zdvojené
+(`"Item; ves nejistá (""Tredisena"")"`, tak ho uloží `csv.writer` i Excel), se čte bez obalu a uvnitř s jednou uvozovkou.
+Skripty čtou tabulky přes `tools/tsv.py` a zapisují `csv.writer` s výchozím uvozováním.
+
 ## precteno.tsv – zápisy přečtené očima
 
 Každý zápis, který člověk nebo agent při práci přečetl, i když se netýká hledané rodiny. Sloupce oddělené tabulátorem,
@@ -258,7 +266,9 @@ první řádek hlavička:
 
 Sloupec `text` je doslovné znění celého zápisu, znak po znaku, jak je napsaný: bez převodu do dnešního pravopisu
 (`cz`, `rz`, `w`, `g` za j, `y`, `ss` zůstanou), zkratky nerozvedené a s tečkou (`Mž.`, `Pokrz.`), dlouhé s jako `s`,
-nejistá místa `[?]`, nepřečtené kusy `…`. **Konec každého řádku zápisu se značí `|`** (bez mezer kolem); slovo
+za nejistým slovem `[?]`, místo nečitelného `…`. Obojí jen tam, kde nepomůže ani zvětšený snímek: zápis se výpustkou
+nezkracuje, u čitelného slova `[?]` nestojí a nejisté slovo se nenahrazuje pravděpodobnějším.
+**Konec každého řádku zápisu se značí `|`** (bez mezer kolem); slovo
 rozdělené na dva řádky se píše s `|` uprostřed (`Gete|nowicz`) a dělicí znaménko se vynechá. Podle `|` se zápis spáruje
 s řádky skenu, takže každý takový zápis poslouží i k doladění čtecího modelu na ruku písaře
 ([CTENI-KNIHY.md](../CTENI-KNIHY.md)), a `tools/hledej.py` v něm najde i jména, která `osoby` a `ostatni` vynechávají.
@@ -296,7 +306,7 @@ dokáže jinými zápisy, zapíše to do `vyklad.tsv` téže knihy. Sloupce odd�
 | sloupec | obsah |
 |---|---|
 | snimek, datum | vykládaný zápis, přesně jako v `precteno.tsv` téže knihy |
-| udaj | který údaj je chybný: `věk zemřelého`, `jméno matky`, `jméno babičky (matky matky)`, … |
+| udaj | který údaj je chybný: `věk zemřelého`, `jméno matky`, …; je-li na snímku k témuž dni víc zápisů, v závorce i koho se týká: `věk zemřelého (Jan Novák)` |
 | napsano | co je v zápisu čitelně napsáno (`67`, `Anna`), bez `[?]` |
 | spravne | co je správně (`63`, `Rozina`) |
 | doklady | zápisy v indexu, které to dokazují: `<archiv>/<kniha>/<snimek> <datum> (popis)`, víc dokladů oddělených `; ` |
@@ -314,7 +324,11 @@ Pravidla:
 - **Jen čitelně napsaný údaj.** Je-li zapsaná hodnota nejistá (`24 [?]`), může jít o chybu čtení, ne písaře; pak
   patří do `precteno.tsv` nové, lepší čtení zápisu, ne výklad.
 - **Původní čtení se nemění.** Kdo s výkladem nesouhlasí, přidá vlastní řádek.
-- Přidává se nástrojem, který řádek před zápisem zkontroluje:
+- Bez gitu i bez účtu na GitHubu: odkaz „Písař se spletl?“ u zápisu na webu indexu otevře
+  [formulář](https://pe-pan.github.io/matriky-index/cist.html#vyklad), ve kterém se zápis i doklady vybírají z indexu.
+  U nového zápisu se výklad přidá rovnou ve [formuláři zápisů](https://pe-pan.github.io/matriky-index/cist.html#zapis);
+  dokladem smí být i jiný zápis téže dávky.
+- V klonu indexu se přidává nástrojem, který řádek před zápisem zkontroluje:
 
       python tools/vyklad.py <archiv>/<kniha> <snimek> <datum> "<udaj>" "<napsano>" "<spravne>" \
           --doklad "<archiv>/<kniha>/<snimek> <datum> (popis)" --kdo "Jan Novák 2026-11-05" [--jistota střední]

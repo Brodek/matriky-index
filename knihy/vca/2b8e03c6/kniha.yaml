@@ -1,0 +1,16 @@
+archiv: "vca"
+kniha: "2b8e03c6"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 112A-3378 (poř.č. 10349), 1769-1879 – římskokatolický index NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, Slatiny"
+druh: "matrika"
+farnost: "Slatiny"
+signatura: "112A-3378"
+roky: "1769–1879"
+obsah: "rejstřík po počátečních písmenech, v každém písmeni nejdřív narození, pak oddaní (ženich a nevěsta), pak zemřelí, uvnitř po obcích (Slatiny, Liběšice, Žitětín) a podle roku; sloupce příjmení a jméno, obec, den, rok, číslo matriky a strana. A končí na sn. 5, B začíná na sn. 6R (narození Slatiny 1769–1789); folio tužkou = snímek − 2. Podle popisu archivu do 1784 i narození z Butovsi, Milíčevsi, Němičevsi, Tuře a Vitiněvsi"
+snimku: 124
+url: "https://aron.vychodoceskearchivy.cz/apu/2b8e03c6-764f-4c87-9afa-9e6cdbe56e1a"
+poznamka: "řádky rejstříku přečtené při práci na rodokmenu; jen začátek písmene B, ne celá kniha"
+precteno_cele:
+  - snimky: "6R"
+    typ: N
+    cetl: claude-opus-5-6/xhigh 2026-12-29
+    poznamka: řádky rejstříku, začátek písmene B, narození 1769–1789

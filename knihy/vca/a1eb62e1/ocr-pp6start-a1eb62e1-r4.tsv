@@ -258,7 +258,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 113	a1eb62e1_0113	L	51	1361	894	85	68		Ptos
 113	a1eb62e1_0113	L	52	702	893	616	82		Antonin Balaban Meadtunz u for
 113	a1eb62e1_0113	L	53	549	913	128	74		datub
-113	a1eb62e1_0113	L	54	262	922	98	79		kasa\"
+113	a1eb62e1_0113	L	54	262	922	98	79		"kasa"""
 113	a1eb62e1_0113	L	55	390	927	98	73		Jan
 113	a1eb62e1_0113	L	56	116	929	110	91		Subliti
 113	a1eb62e1_0113	L	57	708	945	640	78		sta w Kusalicpch. Jan Brezina zPrar
@@ -336,7 +336,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 113	a1eb62e1_0113	R	15	2148	279	567	71		„miel Syndawida Grö„
 113	a1eb62e1_0113	R	16	1647	274	159	79		Subditi
 113	a1eb62e1_0113	R	17	2740	321	134	52		цпе
-113	a1eb62e1_0113	R	18	2154	323	567	70		\"na, Magdalena Mar
+113	a1eb62e1_0113	R	18	2154	323	567	70		"""na, Magdalena Mar"
 113	a1eb62e1_0113	R	19	1977	328	165	58		Magdan
 113	a1eb62e1_0113	R	20	2740	357	152	52		Or min.
 113	a1eb62e1_0113	R	21	1965	370	170	59		„lena

@@ -4,6 +4,7 @@ a přibližné hledání stránky (web/index.html) v Node; statistiky zápisů (
 
     python tools/zkouska_webu.py
 """
+import csv
 import datetime as dt
 import gzip
 import json
@@ -15,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import statistiky_zapisu as sz  # noqa: E402
+import tsv  # noqa: E402
 import web  # noqa: E402
 import z_issue  # noqa: E402
 
@@ -30,6 +32,26 @@ def over(podminka, popis):
 def pis(cesta, radky):
     cesta.write_text("\n".join("\t".join(map(str, r)) for r in radky) + "\n", encoding="utf-8")
 
+
+# Uvozovky v tabulkách (tools/tsv.py): písařovo „totéž“ na začátku pole nespolkne další řádky a pole zabalené
+# csv.writerem se čte bez obalu, v Pythonu i na stránce knihy (poleTsv ve web/index.html).
+DOSLOVNE = ['" 26ten/28|Xber.|Idem.', 'den 7ten/9|Februar.', '" 23ten/25|August', '"', '""', '"Pannu" škrtnuto', '" oct 28 " "|',
+            '"Letha 1682']
+with tempfile.TemporaryDirectory() as tmp:
+    rucne, zabalene = Path(tmp) / "rucne.tsv", Path(tmp) / "zabalene.tsv"
+    pis(rucne, [["snimek", "text", "odkaz"]] + [[i, t, ""] for i, t in enumerate(DOSLOVNE)])
+    with open(zabalene, "w", encoding="utf-8", newline="") as f:
+        csv.writer(f, delimiter="\t", lineterminator="\n").writerows([["snimek", "text", "odkaz"]]
+                                                                     + [[i, t, ""] for i, t in enumerate(DOSLOVNE)])
+    for soubor in (rucne, zabalene):
+        over(web.read_tsv(soubor) == [[str(i), t, ""] for i, t in enumerate(DOSLOVNE)],
+             f"uvozovky ({soubor.stem}): každý řádek souboru je jeden zápis a text je doslova ({web.read_tsv(soubor)})")
+        over([r["text"] for r in tsv.slovniky(soubor)] == DOSLOVNE, f"uvozovky ({soubor.stem}): totéž podle hlavičky")
+    js = (re.search(r"^function poleTsv\(.*?^}$", (web.REPO / "web" / "index.html").read_text(encoding="utf-8"), re.M | re.S)[0]
+          + "\nconsole.log(JSON.stringify(%s.map(poleTsv)));" % json.dumps(
+              [r.split("\t")[1] for s in (rucne, zabalene) for r in s.read_text(encoding="utf-8").splitlines()[1:]]))
+    vystup = subprocess.run(["node", "-e", js], capture_output=True, text=True, encoding="utf-8")
+    over(json.loads(vystup.stdout or "[]") == DOSLOVNE * 2, f"uvozovky: stránka knihy čte pole stejně ({vystup.stdout or vystup.stderr})")
 
 STRANKY = ["snimek", "soubor", "sirka_obrazku", "vyska_obrazku", "radku"]
 DOLADENI = ["datum", "ruka", "useky", "trenink", "kontrola", "doladeny", "startovni", "tuzka", "jina_cteni", "naskok",
@@ -215,13 +237,71 @@ over([(z["kniha"] or z["url"], z["snimek"], z["datum"], z["typ"], z["jistota"], 
      f"tabulka: zápisy ze dvou knih, datum s tečkami i buňka na víc řádků ({d})")
 over(t.get("zbytek", "").split("\n")[0] == f"{FILM} Brod O a Z 1780–1801" and len(t.get("chyby", [])) == 2 and t.get("opraveno") == [1, FILM, 1],
      f"tabulka: chybné řádky zůstanou v poli i s knihou a po opravě projdou ({t.get('chyby')})")
-over(d and t.get("zpet") == d, "tabulka: dávka se z issue přečte zpátky beze změny")
+over(d and [{k: x for k, x in z.items() if k != "id"} for z in t.get("zpet", [])] == d, "tabulka: dávka se z issue přečte zpátky beze změny")
 over(t.get("moc") == [50, 3, 3, 50], f"tabulka: do dávky jen 50 zápisů, ostatní zůstanou v poli ({t.get('moc')})")
 over(t.get("vzor") == [], f"tabulka: vzor na stránce projde i s hlavičkou ({t.get('vzor')})")
 over("odkazem na knihu" in str(t.get("bezKnihy")) and "search/film" in str(t.get("ark")), "tabulka: chybějící kniha a odkaz ark se vysvětlí")
 knihy_issue, chyby_issue = z_issue.nacti(z_issue.pole_formulare(t.get("telo", ""))["Knihy a zápisy"] if d else "", {("mza", "5136"): "5136"})
 over(not chyby_issue and [(k["archiv"], len(k["radky"])) for k in knihy_issue] == [("mza", 2), ("familysearch", 1)],
      f"tabulka: issue z dávky převod přečte ({chyby_issue})")
+
+# Chyba písaře (web/cist.html): hledání zápisu v částech dat, výběr podle snímku a jména a cesta issue a zpátky.
+over(f"const CAST_ZAPISU = {web.CAST_ZAPISU};" in cist, "chyba písaře: stejně velké části zápisů jako v tools/web.py")
+vyklad_js = "\n".join((*(re.search(rf"^const {f} = .*$", cist, re.M)[0] for f in ("esc", "norm", "num")), cast,
+                       cist[cist.index("// --- chyba písaře"):cist.index("async function formularVykladu")], """
+import { overVyklad, overZapis, teloVykladu, teloZapisu, vykladyDavky } from %s;
+VSECHNY = [{ id: "vca/abc", nazev: "Lhota Z 1784–1800 " + "a".repeat(200) }];
+const zapisy = [["12L", "1790-03-01", "Jan Dvořák"], ["12R", "1790-03-02", "Anna"], ["112", "1791", "Jan Novák"], ["13", "1790 [?]", "Jan"]]
+  .map(([snimek, datum, osoby]) => ({ kniha: "vca/abc", snimek, datum, typ: "Z", obec: "Lhota", osoby, ostatni: "" }));
+const najdi = q => najdiZapisy(zapisy, q).map(z => z.snimek);
+const doklady = [{ kniha: "vca/def", snimek: "88R", datum: "1735-02-04", popis: "křest (dvojče)" }, { kniha: "vca/abc", snimek: "13", datum: "1760", popis: "sňatek" }];
+const v = { kniha: "vca/abc", snimek: "12L", datum: "1790-03-01", napsano: "50", spravne: "54", jistota: "střední", doklady };
+const knihy = [4999, 2, 0, 12000].map(precteno => ({ precteno }));
+// dávka: chyba u zápisu z indexové knihy, důkaz ze zápisu nové knihy a z indexu
+const chyba = { udaj: "věk", osoba: "Jan", napsano: "50", spravne: "54", jistota: "vysoká" };
+const nova = { kniha: "", url: "https://www.portafontium.eu/register/soap-pn/lhota-01", nazev: "Lhota N 1700–1750" };
+const spolecne = { obec: "Lhota", ostatni: "", jistota: "vysoká", text: "" };
+const davka = [{ id: "z0", kniha: "vca/abc", url: "", nazev: VSECHNY[0].nazev, ...spolecne, snimek: "12L", datum: "1790-03-01", typ: "Z", osoby: "zemřelý: Jan",
+    vyklady: [{ ...chyba, doklady: [{ zapis: "z1", popis: "křest" }, doklady[0]] }] },
+  { id: "z1", ...nova, ...spolecne, snimek: "7R", datum: "1736-02-01", typ: "N", osoby: "dítě: Jan" }];
+const poslana = davka.map(z => zapisKOdeslani(z, davka)), overena = poslana.map(z => overZapis(z, 2026));
+const kratsi = structuredClone(davka), bezData = structuredClone(davka);
+odeberZDavky(kratsi, 1);
+bezData[1].datum = "";
+console.log(JSON.stringify({ davka: [davka, rozeberDavku(teloZapisu(overena, "Eva Malá 2026-12-28", 0, vykladyDavky(poslana, overena))).zapisy],
+  dlouhyNazev: chybaZapisu(davka[0]), odebrano: kratsi[0].vyklady[0].doklady.length,
+  chybyDavky: [davka, bezData, [{ ...davka[0], vyklady: [{ ...chyba, doklady: [] }] }]].map(x => chybyDavky(x).length),
+  casti: knihy.map((_, i) => castiKnihy(knihy, i)), najdi: ["12", "12l", "dvorak", "jan lhota", "", "1791"].map(najdi),
+  dolozit: zapisy.map(jdeDolozit),
+  zpet: rozeberVyklad(teloVykladu(overVyklad({ ...v, udaj: "věk zemřelého (Jan Dvořák)" }), "Eva Malá + claude-opus-5-5/xhigh 2026-12-28")),
+  ma: { ...v, udaj: "věk zemřelého", osoba: "Jan Dvořák", jmeno: "Eva Malá", model: "claude-opus-5-5/xhigh" },
+  chyby: [chybyVykladu({ ...v, zapis: zapisy[0], udaj: "věk", osoba: "Jan" }).length, chybyVykladu({ zapis: null, udaj: "", osoba: "", napsano: "", spravne: "", doklady: [] }).length] }));
+""" % json.dumps((Path(__file__).resolve().parent / "cteni_relay" / "worker.js").as_uri())))
+with tempfile.TemporaryDirectory() as tmp:
+    (Path(tmp) / "vyklad.mjs").write_text(vyklad_js, encoding="utf-8")
+    vystup = subprocess.run(["node", str(Path(tmp) / "vyklad.mjs")], capture_output=True, text=True, encoding="utf-8")
+    p = json.loads(vystup.stdout or "{}") or print(vystup.stderr) or {}
+over(p.get("casti") == [[0], [0, 1], [], [1, 2, 3]], f"chyba písaře: části dat, ve kterých kniha leží ({p.get('casti')})")
+over(p.get("najdi") == [["12L", "12R"], ["12L"], ["12L"], ["12L", "112", "13"], [], []],
+     f"chyba písaře: zápis podle snímku, strany a jména ({p.get('najdi')})")
+over(p.get("dolozit") == [True, True, True, False], "chyba písaře: zápis s nejistým datem důkazem být nemůže")
+over(p and {k: x for k, x in p["zpet"].items()} == p["ma"], f"chyba písaře: z issue se přečte zpátky beze změny ({p.get('zpet')})")
+over(p.get("chyby") == [0, 5], f"chyba písaře: co ve formuláři chybí ({p.get('chyby')})")
+over(p and p["davka"][0] == p["davka"][1], f"chyba písaře v dávce: z issue se přečte zpátky beze změny ({p.get('davka')})")
+over(p.get("dlouhyNazev") == "", f"kniha z indexu s dlouhým názvem do dávky jde ({p.get('dlouhyNazev')})")
+over(p.get("odebrano") == 1 and p.get("chybyDavky") == [0, 1, 1],
+     f"chyba písaře v dávce: odebraný zápis zmizí z důkazů, chybějící důkaz a datum se ohlásí ({p.get('odebrano')}, {p.get('chybyDavky')})")
+over("cist.html#vyklad?" in html and 'h === "vyklad"' in cist, "u zápisu v indexu je odkaz na formulář chyby písaře")
+
+# Kniha, o kterou se žádá: odkaz na formulář zápisu s předvyplněnou knihou.
+zadost_js = re.search(r"^function zapisDoKnihy\(.*?^}$", cist, re.M | re.S)[0] + """
+console.log(JSON.stringify([{ kniha: "vca/abc", nazev: "Lhota", useky: [{ typ: "N", obec: "Lhota" }] },
+  { kniha: "vca/abc", useky: [{ typ: "NZ", obec: "Lhota, Brod" }] }, { url: "https://a.cz/1", nazev: "Lhota N 1800–1850", useky: [] }].map(zapisDoKnihy)
+  .map(u => Object.fromEntries(new URLSearchParams(u.split("?")[1])))));"""
+vystup = subprocess.run(["node", "-e", zadost_js], capture_output=True, text=True, encoding="utf-8")
+over(json.loads(vystup.stdout or "[]") == [{"kniha": "vca/abc", "typ": "N", "obec": "Lhota"}, {"kniha": "vca/abc"},
+                                           {"url": "https://a.cz/1", "nazev": "Lhota N 1800–1850"}],
+     f"žádaná kniha: formulář zápisu s předvyplněnou knihou ({vystup.stdout or vystup.stderr})")
 
 # Kdo zápis četl (cteni.kdo_cetl): jméno před prvním modelem nebo datem, poznámka za ním jménem není.
 for cetl, kdo in (("Jan Novák + claude-opus-5-5/xhigh 2026-11-05", "Jan Novák"), ("Jan Novák 2026-11-05", "Jan Novák"),

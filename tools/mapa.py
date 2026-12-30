@@ -13,7 +13,6 @@ souhrn jde na výstup.
 """
 import argparse
 import collections
-import csv
 import datetime
 import json
 import os
@@ -25,6 +24,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cteni import kdo_cetl  # noqa: E402
+import tsv  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 KNIHY = REPO / "knihy"
@@ -205,21 +205,20 @@ def svazky_z_indexu():
             sv["sign"], sv["far"] = sign, far
         sv["zdroje"].add(f"{archiv}/{d.name}")
         sv["roky"] += roky(meta.get("roky")) or roky_nazvu(meta.get("nazev"))
-        with open(p, encoding="utf-8", newline="") as f:
-            for r in list(csv.reader(f, delimiter="\t"))[1:]:
-                if len(r) < 8 or r[2] not in ("N", "O", "Z"):
-                    continue
-                s, ry = snimek(r[0]), roky(r[1])
-                if not s or not ry:
-                    continue
-                kdo = kdo_cetl(r[7])
-                b = sv["body"].setdefault((s, r[2]), {"roky": [], "mesice": set(), "nasi": False})
-                b["roky"] += ry
-                b["nasi"] |= kdo in NASI
-                if len(ry) == 1 and (m := re.match(r"\d{4}-(\d{2})", r[1])):
-                    b["mesice"].add((ry[0], int(m[1])))
-                sv["druhy"].add(r[2])
-                sv["ctenari"][kdo or SPRAVCE] += 1
+        for r in tsv.radky(p)[1:]:
+            if len(r) < 8 or r[2] not in ("N", "O", "Z"):
+                continue
+            s, ry = snimek(r[0]), roky(r[1])
+            if not s or not ry:
+                continue
+            kdo = kdo_cetl(r[7])
+            b = sv["body"].setdefault((s, r[2]), {"roky": [], "mesice": set(), "nasi": False})
+            b["roky"] += ry
+            b["nasi"] |= kdo in NASI
+            if len(ry) == 1 and (m := re.match(r"\d{4}-(\d{2})", r[1])):
+                b["mesice"].add((ry[0], int(m[1])))
+            sv["druhy"].add(r[2])
+            sv["ctenari"][kdo or SPRAVCE] += 1
     return svazky, vynechane
 
 

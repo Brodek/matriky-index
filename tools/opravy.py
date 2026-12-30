@@ -14,6 +14,8 @@ import csv
 import sys
 from pathlib import Path
 
+import tsv
+
 REPO = Path(__file__).resolve().parent.parent
 FIELDS = ["snimek", "soubor", "strana", "x", "y", "sirka", "vyska", "puvodne", "spravne", "kdo", "jistota"]
 
@@ -33,8 +35,7 @@ def book_dir(book):
 def read_tsv(path):
     if not path.exists():
         return []
-    with open(path, encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+    return tsv.slovniky(path)
 
 
 def overlap(a, b):

@@ -1,0 +1,24 @@
+archiv: "vca"
+kniha: "1260532c"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 186-17 (poř.č. 12936), 1688-1770 – římskokatolický index NAROZENÝCH, ODDANÝCH, farnost Žamberk"
+druh: "matrika"
+farnost: "Žamberk"
+signatura: "186-17"
+roky: "1688–1770"
+obsah: "rejstřík celé žamberské farnosti i filiálních obvodů (Kunvald, Pěčín, Rybná nad Zdobnicí, Slatina nad Zdobnicí, Klášterec nad Orlicí do 1761) po počátečních písmenech, uvnitř podle data; sloupce jen jméno, den, rok, číslo matriky a stránka, bez rodičů a bez obce. Nejdřív oddaní podle ženichů (písmeno B sn. 6 = 1700–1730, sn. 7 = VII/1730 – IX/1757, sn. 8 L = IX/1757 – VIII/1770; C od roku 1688 na sn. 8 R, W 1725–1770 na sn. 45, Z od roku 1688 na sn. 46 R; od roku 1750 z matriky III = sign. 186-4), potom narození z matrik I a II: B končí na sn. 59 rokem 1749, C začíná na sn. 60, S 1692–1700 je na sn. 143. Matrika I = sign. 186-2 (1688–1714), II = 186-3 (1715–1749)"
+snimku: 168
+url: "https://aron.vychodoceskearchivy.cz/apu/1260532c-958b-49ad-adb3-6eee5a750a13"
+poznamka: "řádky rejstříku přečtené při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
+precteno_cele:
+  - snimky: "6, 7, 8"
+    typ: O
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: řádky rejstříku, ženiši pod B, 1700 – VIII/1770, a pod C, 1688–1731
+  - snimky: "45, 46"
+    typ: O
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: řádky rejstříku, ženiši pod W 1725–1770 a pod Z 1688–1715
+  - snimky: "58, 59, 60, 143"
+    typ: N
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: řádky rejstříku, B 1739–1749, C 1689–1704, S 1692–1700

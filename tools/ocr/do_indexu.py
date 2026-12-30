@@ -85,7 +85,7 @@ if not ocr:
 
 def zapis(cesta, hlavicka, radky_tsv):
     with open(cesta, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, delimiter="\t", lineterminator="\r\n", quoting=csv.QUOTE_NONE, escapechar="\\")
+        w = csv.writer(f, delimiter="\t", lineterminator="\r\n")
         w.writerow(hlavicka)
         w.writerows(radky_tsv)
 

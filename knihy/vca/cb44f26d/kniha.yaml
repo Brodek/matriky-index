@@ -1,0 +1,24 @@
+archiv: "vca"
+kniha: "cb44f26d"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 51-27 (poř.č. 3543), 1734-1770 – římskokatolický index NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost Hradec Králové a filiální obvody"
+druh: "rejstřík"
+farnost: "Hradec Králové"
+signatura: "51-27"
+roky: "1734–1770"
+obsah: "rejstřík narozených od roku 1753 k matrice 51-8 (vca/f62f7ac6): jen příjmení a jméno dítěte a číslo listu, bez obce a roku; řádky jdou uvnitř písmene podle listů, tedy podle času. Roky u některých řádků dopsala tužkou pozdější ruka (list 88 = 1759, 136 = 1762, 153 = 1763, 218 = 1767, 249 = 1769). List N začíná v matrice na pravé straně snímku N + 2 a pokračuje na levé straně snímku N + 3 (ověřeno na listu 15 = sn. 17). Každé písmeno má za sebou narozené, oddané (Copulati, podle ženichů) a zemřelé (Mortui) 1753–1770 a novější českou rukou připsané zemřelé 1734–1753 s nadpisy let. Písmena: B narození = sn. 4 R – 5 R, konec M narozených, M oddaní a zemřelí = sn. 25, konec T = sn. 39 L, U = sn. 39 R (tam i začátek zemřelých V a W 1735–1744, dál na sn. 40 L), W narození od sn. 40 R (listy 2–94), pokračují na sn. 41. Přečteni jsou narození pod B a U, narození pod W na listech 2–94 a zemřelí V a W 1735–1753"
+snimku: 44
+url: "https://aron.vychodoceskearchivy.cz/apu/cb44f26d-bb8c-40f7-bb6f-fb4e308ba5c6"
+poznamka: "řádky rejstříku přečtené při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
+precteno_cele:
+  - snimky: "4, 5"
+    typ: N
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: narození pod písmenem B, sn. 4 vpravo a 5 celý
+  - snimky: "40"
+    typ: N
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: narození pod W, listy 2–94 (vpravo)
+  - snimky: "40"
+    typ: Z
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: zemřelí pod V a W 1744–1753 (vlevo)

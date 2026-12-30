@@ -134,7 +134,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 200	nh1171_0200	L	11	279	559	803	62		Ha R lozkgbiMatha p. s. Henrici Boss Tiskiv. lopulans Curatus Hradeka
 200	nh1171_0200	L	12	140	601	933	64		S henoviô d„ 15. Novembris Georgius p. f. pos p. d. Joannem Horak Scheno
 200	nh1171_0200	L	13	293	638	785	55		„viensem, nune multo tempore Slawoniovij degens, cum Listibetz
-200	nh1171_0200	L	14	159	673	914	45		Slawonisviô\" f post p. d. Joannem Bielobradek Slawonoviô, ambo cœlibes
+200	nh1171_0200	L	14	159	673	914	45		"Slawonisviô"" f post p. d. Joannem Bielobradek Slawonoviô, ambo cœlibes"
 200	nh1171_0200	L	15	279	709	789	56		præmissis præmittendis in facie Ecclesiæe Slawonioviensis Ma„
 200	nh1171_0200	L	16	269	739	813	64		„t pimonio copulati Sunt. baranz Caspans Schwortz Rohidastinip
 200	nh1171_0200	L	17	322	768	731	59		du Rosina Uxot Jois Sedlavzek et Maria Ejuddem Rosinæ filia amba
@@ -272,7 +272,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 201	nh1171_0201	R	20	1275	953	943	48		Ex Krahulczi Joe huapiensis hatrimonio copulati Sunt. Par. Joannes Btru Hade„
 201	nh1171_0201	R	21	1275	1006	933	48		Bohdassin T. Susanna Uxor Brldakinense. Copulans Curatux Hradeaens
 201	nh1171_0201	R	22	1275	1054	933	67		Dachodie die„ 9. dito Georgis Wolff, cum Magdalena vidna post p. d. Wen„
-201	nh1171_0201	R	23	1275	1117	943	48		Hradekiô\" Coclesis Hradekensis matrimonie copulati Lunt. Par: Joes letraHradz
+201	nh1171_0201	R	23	1275	1117	943	48		"Hradekiô"" Coclesis Hradekensis matrimonie copulati Lunt. Par: Joes letraHradz"
 201	nh1171_0201	R	24	1400	1142	784	66		T Rosina ubor Henrici Przibyl et Elisabeth filia Mathiæ Cxerny
 201	nh1171_0201	R	25	1775	1175	443	43		Copulans Sanmuel Hein schiidz sur.
 201	nh1171_0201	R	26	1280	1180	360	66		MarbeHradekensis.
@@ -338,7 +338,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 202	nh1171_0202	R	3	1236	255	953	60		J radekiv dlie „ 13. Februarij Joannes p. f. post p. d. Martinum Bielobradek
 202	nh1171_0202	R	4	1294	283	890	65		et cum Glisabetha p:f. Georgij Hortma expago Tis, præmisis præmit„
 202	nh1171_0202	R	5	1284	320	905	56		T:scis „tendis in facie Ecclesiæ Hradekensisj matrimonio copulati sunt.
-202	nh1171_0202	R	6	1371	348	823	61		\"Paranummphus Joannes Schoortz. Testes Rosina uxor Martini Womai
+202	nh1171_0202	R	6	1371	348	823	61		"""Paranummphus Joannes Schoortz. Testes Rosina uxor Martini Womai"
 202	nh1171_0202	R	7	1376	377	659	56		„ka, et Maria p.f. Joannis Zerny omnes Hradekenses.
 202	nh1171_0202	R	8	1371	409	72	44		„a,
 202	nh1171_0202	R	9	1559	404	630	59		Copulans den assistens P. Camuel Mein=schmidbes Curchus.
@@ -712,7 +712,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 206	nh1171_0206	R	14	1462	540	756	57		losina filia met prd. Jacobum Girasek ex Rps in Ecclea Hradz copus
 206	nh1171_0206	R	15	1270	570	952	76		ex Rrys Par. Jos Waltera.s: Rosina Uxor Tevrgij Mach et Maria fisTeoppij Martinek nejn
 206	nh1171_0206	R	16	1924	628	289	62		nus
-206	nh1171_0206	R	17	1414	656	770	116		nius„ .\"
+206	nh1171_0206	R	17	1414	656	770	116		"nius„ ."""
 206	nh1171_0206	R	18	1256	743	957	73		Bohdassiniô dieg 9. Januarij Henricus p. f. Caspari Schwoortz cum Maria p.filia
 206	nh1171_0206	R	19	1260	805	958	53		ex Tis Samuelis mattien dissensi priemissys priemittendis in facie Ecclesne
 206	nh1171_0206	R	20	1409	857	823	57		Veronica Uxor Jois Wondzegcz ex Rpy et Insanna Soror Spousæee Ti
@@ -1127,7 +1127,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 211	nh1171_0211	L	20	188	838	904	64		et des. Marcam Nowotny Hradekij copolatz. Par. Joes Waltera Snezna
 211	nh1171_0211	L	21	144	873	962	68		Sniezniâ. T. Anna Mania uxor fois Czizek Kaunoviô  Anna Mar. sis Mat. pezek Kameni
 211	nh1171_0211	L	22	784	933	308	76		נ
-211	nh1171_0211	L	23	250	997	789	103		\" iipius„) ?s„
+211	nh1171_0211	L	23	250	997	789	103		""" iipius„) ?s„"
 211	nh1171_0211	L	24	140	1063	952	83		Slawonoviô d„ 16. Januarij Joannes p. f. Marii Przibyl cun Mariafil Teorngis
 211	nh1171_0211	L	25	255	1112	808	69		Hrndik ceqve Sawonovieasi ibidem præmissispremittendis copulati.
 211	nh1171_0211	L	26	255	1147	818	72		Par: Lucas Fiala Bordassinio. T. Elisabeth uxor Georgij Kastnes, et
@@ -1444,7 +1444,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 215	nh1171_0215	L	8	298	418	760	70		Marti Kiiz et Snsanna fil post p. d. Georgium Kriz omnes Sneznenses
 215	nh1171_0215	L	9	678	457	101	49		6
 215	nh1171_0215	L	10	952	456	130	58		mus
-215	nh1171_0215	L	11	192	503	837	81		wius\" d„
+215	nh1171_0215	L	11	192	503	837	81		"wius"" d„"
 215	nh1171_0215	L	12	130	551	962	80		Mezlessid du 7. Februdrij Wenceslare Jaraibecz viduus dim susanna sis post
 215	nh1171_0215	L	13	298	596	808	66		p. d. Jacobum skoda abinde, in facie Neo: Hradexensis ceeleæ copulati
 215	nh1171_0215	L	14	289	639	808	65		Par. Joes Suchanek Liphino. T. Maria Uxor Jois Dedek et Catha
@@ -1557,7 +1557,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 216	nh1171_0216	L	40	140	1684	57	50		ל
 216	nh1171_0216	L	41	332	1708	625	48		Ascistens omnium nn exceptes sucatus loci.
 216	nh1171_0216	R	1	2198	43	72	57		161
-216	nh1171_0216	R	2	1313	171	900	77		atrimonis copulati A74\"
+216	nh1171_0216	R	2	1313	171	900	77		"atrimonis copulati A74"""
 216	nh1171_0216	R	3	1332	216	905	66		viddj „ 19. Novembz Joes Tomassu oriandus ex page Pulitz Videus cum Dorothea
 216	nh1171_0216	R	4	1217	207	77	81		ا
 216	nh1171_0216	R	5	1621	250	573	55		KTopnlati. Par. Josephus Waczlawik. T. Elisabeth
