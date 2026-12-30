@@ -2,9 +2,9 @@
 
 Stav k 30. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **6196 knih** (matrika 6011, sčítání lidu 73, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **6234 knih** (matrika 6011, sčítání lidu 111, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **40 053 stran** převedených strojově (PERO OCR), **7 408 511 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **443 484 zápisů přečtených očima**: narození 184916, sňatky 71140, úmrtí 141481, převody gruntů 1679, soupisy 5970, katastrální mapy 42, jiné 38256
+- **443 558 zápisů přečtených očima**: narození 184917, sňatky 71140, úmrtí 141481, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38256
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4610,7 +4610,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Bohuslavice u Konice 1786–1812, kniha 8740 (M 861, sv. IV)](https://www.mza.cz/actapublica/matrika/detail/5480) | matrika | 1786–1812 |  |  | 6 (N 6) |
 | [N Bohuslavice u Konice 1811–1828, kniha 8741](https://www.mza.cz/actapublica/matrika/detail/5481) | matrika | 1811–1828 |  |  | 5 (N 5) |
 | [N Bohuslavice u Konice 1828–1845, kniha 8742](https://www.mza.cz/actapublica/matrika/detail/5482) | matrika | 1828–1845 |  |  | 3 (N 3) |
-| [N Bohuslavice u Konice 1856–1887, kniha 8744](https://www.mza.cz/actapublica/matrika/detail/5484) | matrika | 1856–1887 |  |  | 4 (N 4) |
+| [N Bohuslavice u Konice 1856–1887, kniha 8744](https://www.mza.cz/actapublica/matrika/detail/5484) | matrika | 1856–1887 |  |  | 5 (N 5) |
 | [O Bohuslavice u Konice 1786–1827, kniha 8748](https://www.mza.cz/actapublica/matrika/detail/5485) | matrika | 1786–1827 |  |  | 6 (O 6) |
 | [O Bohuslavice u Konice 1828–1853, kniha 8749](https://www.mza.cz/actapublica/matrika/detail/5486) | matrika | 1828–1853 |  |  | 4 (O 4) |
 | [O Bohuslavice u Konice 1854–1887, kniha 8750](https://www.mza.cz/actapublica/matrika/detail/5487) | matrika | 1854–1887 |  |  | 5 (O 5) |
@@ -5092,7 +5092,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [596](http://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=596&folium=258) | policejní přihlášky |  |  |  | 4 (S 4) |
 | [Konskripce pražského policejního ředitelství 1850–1914, karton 735 (Národní archiv, Policejní ředitelství Praha I)](https://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=735&folium=84) | policejní přihlášky |  |  |  | 4 (S 4) |
 
-## FamilySearch – digitalizované fondy českých archivů (288)
+## FamilySearch – digitalizované fondy českých archivů (326)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -5340,6 +5340,40 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Liber mortuorum Stanisławów 1917](https://www.familysearch.org/search/film/007803690) | matrika | 1917 |  |  | 1 (Z 1) |
 | [Liber mortuorum Stanisławów 1922](https://www.familysearch.org/search/film/007803691) | matrika | 1922 |  |  | 1 (Z 1) |
 | [Liber natorum Stanisławów 1909](https://www.familysearch.org/search/film/007813030) | matrika | 1909 |  |  | 1 (N 1) |
+| [Sčítání lidu 1900, Kobylničky, Okresní úřad Prostějov – DGS 100028978](https://www.familysearch.org/search/film/100028978) | sčítání lidu | 1900 |  |  | 2 (S 2) |
+| [Sčítání lidu 1910, Drahany, Okresní úřad Prostějov, sada PV0119 – DGS 100030040](https://www.familysearch.org/search/film/100030040) | sčítání lidu | 1910 |  |  | 1 (S 1) |
+| [Sčítání lidu 1910, Kobylničky, Okresní úřad Prostějov, sada PV0128 – DGS 100031893](https://www.familysearch.org/search/film/100031893) | sčítání lidu | 1910 |  |  | 1 (S 1) |
+| [Sčítání lidu 1869, Ludmírov, sada 227102010-001200-000543-000869-000275-01-OL0735 – DGS 100139380](https://www.familysearch.org/search/film/100139380) | sčítání lidu | 1869 |  |  | 1 (S 1) |
+| [Sčítání lidu 1869, Ladín, sada 227102010-001200-000543-000869-000268-01-OL0727 – DGS 100139383](https://www.familysearch.org/search/film/100139383) | sčítání lidu | 1869 |  |  | 1 (S 1) |
+| [Sčítání lidu 1869, Poníkev, sada 227102010-001200-000543-000869-000304-01-OL0764 – DGS 100139397](https://www.familysearch.org/search/film/100139397) | sčítání lidu | 1869 |  |  | 1 (S 1) |
+| [Sčítání lidu 1857, Rakůvka (Malá Raková), sada 227102010-001200-000543-000869-000188-01-OL0646 – DGS 100139409](https://www.familysearch.org/search/film/100139409) | sčítání lidu | 1857 |  |  | 1 (S 1) |
+| [Sčítání lidu 1857, Poníkev, sada 227102010-001200-000543-000869-000185-01-OL0643 – DGS 100139417](https://www.familysearch.org/search/film/100139417) | sčítání lidu | 1857 |  |  | 1 (S 1) |
+| [Sčítání lidu 1857, Hvozd, sada 227102010-001200-000543-000869-000127-01-OL0584 – DGS 100139437](https://www.familysearch.org/search/film/100139437) | sčítání lidu | 1857 |  |  | 6 (S 6) |
+| [Sčítání lidu 1857, Ludmírov, sada 227102010-001200-000543-000869-000156-01-OL0614 – DGS 100139592](https://www.familysearch.org/search/film/100139592) | sčítání lidu | 1857 |  |  | 1 (S 1) |
+| [Sčítání lidu 1869, Vojtěchov, sada 227102010-001200-000543-000869-000334-01-OL0795 – DGS 100139853](https://www.familysearch.org/search/film/100139853) | sčítání lidu | 1869 |  |  | 3 (S 3) |
+| [Sčítání lidu 1869, Raková u Konice, sada 227102010-001200-000543-000869-000306-01-OL0766 – DGS 100139862](https://www.familysearch.org/search/film/100139862) | sčítání lidu | 1869 |  |  | 1 (S 1) |
+| [Sčítání lidu 1869, Rakůvka (Malá Raková), sada 227102010-001200-000543-000869-000307-01-OL0767 – DGS 100139876](https://www.familysearch.org/search/film/100139876) | sčítání lidu | 1869 |  |  | 1 (S 1) |
+| [Sčítání lidu 1857, Raková u Konice, sada 227102010-001200-000543-000869-000187-01-OL0645 – DGS 100139886](https://www.familysearch.org/search/film/100139886) | sčítání lidu | 1857 |  |  | 1 (S 1) |
+| [Sčítání lidu 1857, Ladín, sada 227102010-001200-000543-000869-000149-01-OL0606 – DGS 100139892](https://www.familysearch.org/search/film/100139892) | sčítání lidu | 1857 |  |  | 1 (S 1) |
+| [Sčítání lidu 1890, Hvozd, sada 227102010-001200-000543-000869-000385-01-OL0955 – DGS 100150774](https://www.familysearch.org/search/film/100150774) | sčítání lidu | 1890 |  |  | 3 (S 3) |
+| [Sčítání lidu 1880, Ladín, sada 227102010-001200-000543-000869-000348-08-OL0851 – DGS 100151028](https://www.familysearch.org/search/film/100151028) | sčítání lidu | 1880 |  |  | 1 (S 1) |
+| [Sčítání lidu 1900, Hvozd, sada 227102010-001200-000543-000869-000478-01-OL1080 – DGS 100151144](https://www.familysearch.org/search/film/100151144) | sčítání lidu | 1900 |  |  | 3 (S 3) |
+| [Sčítání lidu 1890, Raková u Konice, sada 227102010-001200-000543-000869-000435-02-OL1022 – DGS 100151583](https://www.familysearch.org/search/film/100151583) | sčítání lidu | 1890 |  |  | 1 (S 1) |
+| [Sčítání lidu 1880, Ludmírov, sada 227102010-001200-000543-000869-000351-02-OL0859 – DGS 100151640](https://www.familysearch.org/search/film/100151640) | sčítání lidu | 1880 |  |  | 1 (S 1) |
+| [Sčítání lidu 1880, Vojtěchov, sada 227102010-001200-000543-000869-000358-05-OL0920 – DGS 100151660](https://www.familysearch.org/search/film/100151660) | sčítání lidu | 1880 |  |  | 3 (S 3) |
+| [Sčítání lidu 1890, Ladín, sada 227102010-001200-000543-000869-000402-01-OL0975 – DGS 100151676](https://www.familysearch.org/search/film/100151676) | sčítání lidu | 1890 |  |  | 1 (S 1) |
+| [Sčítání lidu 1857, Vojtěchov, sada 227102010-001200-000543-000869-000214-01-OL0673 – DGS 100151680](https://www.familysearch.org/search/film/100151680) | sčítání lidu | 1857 |  |  | 6 (S 6) |
+| [Sčítání lidu 1890, Vojtěchov, sada 227102010-001200-000543-000869-000455-01-OL1050 – DGS 100151692](https://www.familysearch.org/search/film/100151692) | sčítání lidu | 1890 |  |  | 4 (S 4) |
+| [Sčítání lidu 1869, Hvozd, sada 227102010-001200-000543-000869-000247-01-OL0706 – DGS 100160555](https://www.familysearch.org/search/film/100160555) | sčítání lidu | 1869 |  |  | 3 (S 3) |
+| [Sčítání lidu 1880, Raková u Konice, sada 227102010-001200-000543-000869-000354-08-OL0893 – DGS 100160602](https://www.familysearch.org/search/film/100160602) | sčítání lidu | 1880 |  |  | 1 (S 1) |
+| [Sčítání lidu 1880, Rakůvka (Malá Raková), sada 227102010-001200-000543-000869-000354-09-OL0894 – DGS 100160603](https://www.familysearch.org/search/film/100160603) | sčítání lidu | 1880 |  |  | 1 (S 1) |
+| [Sčítání lidu 1880, Poníkev, sada 227102010-001200-000543-000869-000354-04-OL0889 – DGS 100160607](https://www.familysearch.org/search/film/100160607) | sčítání lidu | 1880 |  |  | 1 (S 1) |
+| [Sčítání lidu 1880, Hvozd, sada 227102010-001200-000543-000869-000345-06-OL0833 – DGS 100160633](https://www.familysearch.org/search/film/100160633) | sčítání lidu | 1880 |  |  | 3 (S 3) |
+| [Sčítání lidu 1910, Vojtěchov, sada 227102010-001200-000543-000869-000636-01-OL1292 – DGS 100160710](https://www.familysearch.org/search/film/100160710) | sčítání lidu | 1910 |  |  | 3 (S 3) |
+| [Sčítání lidu 1900, Ladín, sada 227102010-001200-000543-000869-000493-01-OL1098 – DGS 100160771](https://www.familysearch.org/search/film/100160771) | sčítání lidu | 1900 |  |  | 1 (S 1) |
+| [Sčítání lidu 1910, Hvozd, sada 227102010-001200-000543-000869-000570-01-OL1202 – DGS 100160798](https://www.familysearch.org/search/film/100160798) | sčítání lidu | 1910 |  |  | 3 (S 3) |
+| [Sčítání lidu 1910, Ladín, sada 227102010-001200-000543-000869-000584-01-OL1219 – DGS 100160802](https://www.familysearch.org/search/film/100160802) | sčítání lidu | 1910 |  |  | 1 (S 1) |
+| [Sčítání lidu 1900, Vojtěchov, sada 227102010-001200-000543-000869-000546-01-OL1172 – DGS 100171581](https://www.familysearch.org/search/film/100171581) | sčítání lidu | 1900 |  |  | 3 (S 3) |
 | [Sčítání lidu 1869, Skalička (Zábřeh, okr. Šumperk) – DGS 100210554, 160 snímků](https://www.familysearch.org/search/film/100210554) | sčítání lidu | 1869 |  |  | 1 (S 1) |
 | [Sčítání lidu 1857, Skalička (Zábřeh, okr. Šumperk) – DGS 100211436, 200 snímků](https://www.familysearch.org/search/film/100211436) | sčítání lidu | 1857 |  |  | 1 (S 1) |
 | [Sčítání lidu 1900, Skalička (Zábřeh, okr. Šumperk) – DGS 100233116, 184 snímků](https://www.familysearch.org/search/film/100233116) | sčítání lidu | 1900 |  |  | 1 (S 1) |
@@ -5372,6 +5406,10 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Wlkoscher Rustikal Grundbuch I (rustikální gruntovní kniha Vlkoš, panství Milotice), 1783–1882, MZA C 17 sign. 303, DGS 102239833](https://www.familysearch.org/search/film/102239833) | matrika |  |  |  | 4 (P 4) |
 | [Sčítání lidu 1921, obec Chlum, osada Babolky (okr. Boskovice) – DGS 102302026, 36 snímků](https://www.familysearch.org/search/film/102302026) | sčítání lidu | 1921 |  |  | 1 (S 1) |
 | [Sčítání lidu 1890, obec Chlum, osada Babolky (okr. Boskovice) – DGS 102312333, 63 snímků](https://www.familysearch.org/search/film/102312333) | sčítání lidu | 1890 |  |  | 1 (S 1) |
+| [Sčítání lidu 1910, Podivice, okres Vyškov, sada VY0521 – DGS 102471687](https://www.familysearch.org/search/film/102471687) | sčítání lidu | 1910 |  |  | 1 (S 1) |
+| [Sčítání lidu 1869, Podivice, okres Vyškov – DGS 102471932](https://www.familysearch.org/search/film/102471932) | sčítání lidu | 1869 |  |  | 3 (S 3) |
+| [Sčítání lidu 1880, Podivice, okres Vyškov – DGS 102471933](https://www.familysearch.org/search/film/102471933) | sčítání lidu | 1880 |  |  | 2 (S 2) |
+| [Sčítání lidu 1900, Podivice, okres Vyškov – DGS 102471934](https://www.familysearch.org/search/film/102471934) | sčítání lidu | 1900 |  |  | 1 (S 1) |
 | [Urbář panství Mšec (Kornhaus) 1681, DGS 102539826](https://www.familysearch.org/search/film/102539826) | matrika |  |  |  | 1 (S 1) |
 | [Urbariální fase panství Milotice a Svatobořice (sign. 25/H) 1775–1777 (MZA D 5) – FamilySearch, film DGS 104236862](https://www.familysearch.org/search/film/104236862) | soupis poddaných | 1775–1777 |  |  | 215 (S 215) |
 | [Urbariální fase panství Napajedla (sign. H/43) 1775–1777 (MZA D 5) – FamilySearch, film DGS 104236868](https://www.familysearch.org/search/film/104236868) | soupis poddaných | 1775–1777 |  |  | 394 (S 394) |
@@ -6238,15 +6276,6 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
-
 ## soalitomerice (32)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -6283,3 +6312,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z 1795–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/14](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f10) | matrika | 1795–1837 |  |  | 3 (Z 3) |
 | [O 1785–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/9](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f1b) | matrika | 1785–1837 |  |  | 3 (O 3) |
 | [N 1795–1815, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/2](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f22) | matrika | 1795–1815 |  |  | 1 (N 1) |
+
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
