@@ -4,7 +4,7 @@ Stav k 30. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **6257 knih** (matrika 6034, sčítání lidu 111, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **40 053 stran** převedených strojově (PERO OCR), **7 408 511 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **455 272 zápisů přečtených očima**: narození 191290, sňatky 72336, úmrtí 145600, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38282
+- **455 293 zápisů přečtených očima**: narození 191304, sňatky 72343, úmrtí 145600, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38282
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4533,11 +4533,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N 1651 - 1659, O 1651 - 1659, Z 1651 - 1659, kniha č. 5498, původce Kyjov](https://www.mza.cz/actapublica/matrika/detail/5072) | matrika |  |  |  | 3 (N 3) |
 | [N fara Kyjov 1742–1764 (?) (MZA kniha id 5073, č. 5499)](https://www.mza.cz/actapublica/matrika/detail/5073) | matrika |  |  |  | 8 (N 3 O 5) |
 | [N fara Kyjov 1750–1771 (?) (MZA kniha id 5074, č. 5500)](https://www.mza.cz/actapublica/matrika/detail/5074) | matrika |  |  |  | 9 (N 9) |
-| [N fara Kyjov 1782–1819 (Kyjov, Bukovany, Nětčice, Sobůlky, Boršov), kniha č. 5501, s rejstříkem](https://www.mza.cz/actapublica/matrika/detail/5075) | matrika | 1782–1819 |  |  | 11 (N 11) |
+| [N fara Kyjov 1782–1819 (Kyjov, Bukovany, Nětčice, Sobůlky, Boršov), kniha č. 5501, s rejstříkem](https://www.mza.cz/actapublica/matrika/detail/5075) | matrika | 1782–1819 |  |  | 14 (N 14) |
 | [N Kyjov, Boršov, Bukovany, Nětčice, Sobůlky 1843–1863, kniha č. 5503 (rejstřík v knize č. 5547)](https://www.mza.cz/actapublica/matrika/detail/5077) | matrika | 1843–1863 |  |  | 7 (N 7) |
 | [N Bukovany, Boršov, Nětčice, Sobůlky 1864–1883, kniha č. 5505](https://www.mza.cz/actapublica/matrika/detail/5079) | matrika | 1864–1883 |  |  | 4 (N 4) |
 | [N fara Kyjov 1884–1889, kniha č. 5506](https://www.mza.cz/actapublica/matrika/detail/5080) | matrika | 1884–1889 |  |  | 2 (N 2) |
-| [O 1762 - 1830, kniha č. 5519, sv. II, původce Kyjov](https://www.mza.cz/actapublica/matrika/detail/5082) | matrika |  |  |  | 13 (O 13) |
+| [O 1762 - 1830, kniha č. 5519, sv. II, původce Kyjov](https://www.mza.cz/actapublica/matrika/detail/5082) | matrika |  |  |  | 15 (O 15) |
 | [O fara Kyjov 1831–1863 (Kyjov a obce), kniha č. 5520, rejstřík na konci knihy (sn. ≈ 195–210, po písmenech a letech)](https://www.mza.cz/actapublica/matrika/detail/5083) | matrika | 1831–1863 |  |  | 9 (O 9) |
 | [O Kyjov 1890–1905, sign. 5522](https://www.mza.cz/actapublica/matrika/detail/5085) | matrika | 1890–1905 |  |  | 1 (O 1) |
 | [O Bukovany, Boršov, Nětčice, Sobůlky 1863–1889, kniha č. 5526 (rejstřík v knize č. 5549)](https://www.mza.cz/actapublica/matrika/detail/5086) | matrika | 1863–1889 |  |  | 3 (O 3) |
@@ -4552,9 +4552,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Lipov, římskokatolická fara – O 1841–1867 pro obec Lipov, s indexem, kniha č. 5559 (94 snímků)](https://www.mza.cz/actapublica/matrika/detail/5103) | matrika | 1841–1867 |  |  | 6 (O 6) |
 | [Lipov, římskokatolická fara – O 1841–1881 pro obec Louka, s indexem, kniha č. 5562 (76 snímků)](https://www.mza.cz/actapublica/matrika/detail/5104) | matrika | 1841–1881 |  |  | 3 (O 3) |
 | [Lipov, římskokatolická fara – Z 1841–1903 pro obec Louka, kniha č. 5567](https://www.mza.cz/actapublica/matrika/detail/5106) | matrika | 1841–1903 |  |  | 6 (Z 6) |
-| [N/O/Z Lovčice 1740–1781, kniha č. 5571 (narození sn. 2–167, oddaní 168–220, zemřelí 221–330; obce Lovčice, Nechvalín, Ostrovánky, Věteřov)](https://www.mza.cz/actapublica/matrika/detail/5109) | matrika | 1740–1781 |  |  | 2 (N 2) |
-| [N Lovčice 1782–1856, kniha č. 5572 (192 sn.; obce Lovčice, Nechvalín, Ostrovánky, do 1788 i Věteřov)](https://www.mza.cz/actapublica/matrika/detail/5110) | matrika | 1782–1856 |  |  | 3 (N 3) |
-| [N, O, Z Nechvalín 1789–1856 (fara Lovčice), kniha č. 5573 (rejstřík v knize č. 5588)](https://www.mza.cz/actapublica/matrika/detail/5111) | matrika | 1789–1856 |  |  | 17 (N 7 O 9 Z 1) |
+| [N/O/Z Lovčice 1740–1781, kniha č. 5571 (narození sn. 2–167, oddaní 168–220, zemřelí 221–330; obce Lovčice, Nechvalín, Ostrovánky, Věteřov)](https://www.mza.cz/actapublica/matrika/detail/5109) | matrika | 1740–1781 |  |  | 9 (N 6 O 3) |
+| [N Lovčice 1782–1856, kniha č. 5572 (192 sn.; obce Lovčice, Nechvalín, Ostrovánky, do 1788 i Věteřov)](https://www.mza.cz/actapublica/matrika/detail/5110) | matrika | 1782–1856 |  |  | 9 (N 9) |
+| [N, O, Z Nechvalín 1789–1856 (fara Lovčice), kniha č. 5573 (rejstřík v knize č. 5588)](https://www.mza.cz/actapublica/matrika/detail/5111) | matrika | 1789–1856 |  |  | 18 (N 7 O 10 Z 1) |
 | [N fara Lovčice 1857–1881, kniha č. 5575](https://www.mza.cz/actapublica/matrika/detail/5113) | matrika | 1857–1881 |  |  | 1 (N 1) |
 | [O fara Lovčice 1857–1893 (Lovčice, Nechvalín, Ostrovánky), kniha č. 5581](https://www.mza.cz/actapublica/matrika/detail/5115) | matrika | 1857–1893 |  |  | 3 (O 3) |
 | [Mikulčice N 1728–1792, O 1722–1792, Z 1722–1792, kniha č. 5608](https://www.mza.cz/actapublica/matrika/detail/5121) | matrika | 1722–1792 |  |  | 1 (N 1) |
@@ -4619,9 +4619,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N O Z 1758 - 1784, kniha č. 6063, původce Želetice](https://www.mza.cz/actapublica/matrika/detail/5417) | matrika |  |  |  | 2 (N 2) |
 | [N Želetice 1784–1822, kniha č. 6064 (kód B02494; po obcích: Želetice 1786–1822 sn. 16–70 + index 70–79, Strážovice sn. 212–266 + index 266–273, Dražůvky 1786–1822 sn. 274–311 + index 311–315; Dražůvky](https://www.mza.cz/actapublica/matrika/detail/5418) | matrika | 1784–1822 |  |  | 3 (N 3) |
 | [N Želetice 1823–1857, kniha č. 6065 (po obcích: Strážovice sn. 173–241; rejstřík v kn. 6082)](https://www.mza.cz/actapublica/matrika/detail/5419) | matrika | 1823–1857 |  |  | 3 (N 3) |
-| [N fara Želetice 1858–1878, kniha č. 6066](https://www.mza.cz/actapublica/matrika/detail/5420) | matrika | 1858–1878 |  |  | 1 (N 1) |
+| [N fara Želetice 1858–1878, kniha č. 6066](https://www.mza.cz/actapublica/matrika/detail/5420) | matrika | 1858–1878 |  |  | 2 (N 2) |
 | [O 1784 - 1822, kniha č. 6071, sv. IV, původce Želetice](https://www.mza.cz/actapublica/matrika/detail/5422) | matrika |  |  |  | 2 (O 2) |
-| [O fara Želetice 1857–1900, kniha č. 6073](https://www.mza.cz/actapublica/matrika/detail/5424) | matrika | 1857–1900 |  |  | 1 (O 1) |
+| [O fara Želetice 1857–1900, kniha č. 6073](https://www.mza.cz/actapublica/matrika/detail/5424) | matrika | 1857–1900 |  |  | 2 (O 2) |
 | [Z Želetice 1784–1822, kniha č. 6076 (kód B06747; po obcích: Želetice sn. 19–57 + index 58–73, Nenkovice 73–134, Stavěšice 135–187, Strážovice 188–244, Dražůvky 245–273 + index 274–288; Dražůvky 1810–1](https://www.mza.cz/actapublica/matrika/detail/5425) | matrika | 1784–1822 |  |  | 1 (Z 1) |
 | [Matriky, kniha č. 15539 (fara Doubravník), 1785-1857](https://www.mza.cz/actapublica/matrika/detail/5446) | matrika |  |  |  | 1 (O 1) |
 | [N, O, Z Bohuslavice u Konice 1658–1706, kniha 8737](https://www.mza.cz/actapublica/matrika/detail/5477) | matrika | 1658–1706 |  |  | 52 (N 28 O 13 Z 11) |
@@ -6299,6 +6299,15 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
+
 ## soalitomerice (32)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -6335,12 +6344,3 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z 1795–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/14](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f10) | matrika | 1795–1837 |  |  | 3 (Z 3) |
 | [O 1785–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/9](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f1b) | matrika | 1785–1837 |  |  | 3 (O 3) |
 | [N 1795–1815, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/2](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f22) | matrika | 1795–1815 |  |  | 1 (N 1) |
-
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
