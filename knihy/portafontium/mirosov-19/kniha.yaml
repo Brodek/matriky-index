@@ -1,6 +1,13 @@
 archiv: "portafontium"
 kniha: "mirosov-19"
 nazev: "Mirošov 19, Matrika zemřelých"
+druh: "matrika"
+farnost: "Mirošov"
+roky: "1851–1884"
+obsah: "Z 1851–1884 (Mirošov, Dobřív, Hrádek, Kamínky, Myť, Nová Huť, Pavlovsko, Příkosice, Veselá); snímek = pořadí snímku na portálu"
 url: "https://www.portafontium.eu/register/soap-pn/mirosov-19"
-obsah: "snímek = číslo snímku na portálu"
-poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+precteno_cele:
+  - snimky: "3–586"
+    typ: Z
+    cetl: chalda + claude-opus-5-6/medium 2026-12-30
+    poznamka: "mezi sn. 586 a 587 chybí list: 10 zápisů na sn. 586 nemá pravou stranu a její pravá strana (ohledací listy 160–169/1884) patří k zápisům beze jmen, ty v tabulce nejsou; příjmení žen na sn. 216–285 jsou v osobách přechýlená, i když v zápisu nejsou (doslovně v textu)"
