@@ -1,9 +1,21 @@
 archiv: "zaopava"
 kniha: "be83aa4c"
 nazev: "N, Z, O Klimkovice 1758–1794, inv. č. 279, sign. Bi VI 3"
+signatura: "Bi VI 3"
 druh: "matrika"
 farnost: "Klimkovice"
 roky: "1758–1794"
 url: "https://digi.archives.cz/da/permalink?xid=be83aa4c-f13c-102f-8255-0050568c0263"
-obsah: "snímek = pořadové číslo skenu v prohlížeči ZA Opava"
-poznamka: "jen vybrané zápisy, ne celá kniha"
+obsah: "N snímky 1–146, O snímky 147–205 (do 1799), Z snímky 205–300 (do 1795; pořadí listů: po snímku 266 vlevo pokračuje 287 vpravo, po 297 vlevo 266 vpravo, po 287 vlevo 297 vpravo) (Klimkovice, Polanka, Svinov, Lagnov, Hýlov, Janovice, Josefovice, Václavovice); snímek = pořadové číslo skenu v prohlížeči ZA Opava"
+pismo: "latina, latinka 18. st., tabulka"
+poznamka: "celá kniha přečtená; sloupec Religio (od 1771) v přepisu vynechán; snímky 300 vpravo a 301 jsou farní pamětní zápisy"
+precteno_cele:
+  - snimky: "1–146"
+    typ: N
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-29
+  - snimky: "147–205"
+    typ: O
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-29
+  - snimky: "205–300"
+    typ: Z
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-29
