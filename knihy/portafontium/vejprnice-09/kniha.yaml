@@ -7,10 +7,7 @@ roky: "1698–1734"
 obsah: "O 1698–1734, Z 1698–1734 (Vejprnice, Křimice, Líně, Nová Hospoda, Nýřany, Tlučná, Vochov); snímek = pořadí snímku na portálu"
 url: "https://www.portafontium.eu/register/soap-pn/vejprnice-09"
 precteno_cele:
-  - snimky: "3–34"
-    typ: O
-    cetl: chalda + claude-opus-5-6/medium 2026-12-30
-  - snimky: "48–63"
+  - snimky: "3–63"
     typ: O
     cetl: chalda + claude-opus-5-6/medium 2026-12-30
   - snimky: "64–146"
