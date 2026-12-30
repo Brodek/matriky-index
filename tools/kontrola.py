@@ -13,7 +13,6 @@ nesplňují a měnit se nesmějí.
 """
 import argparse
 import collections
-import csv
 import datetime
 import functools
 import re
@@ -26,6 +25,7 @@ import yaml
 # Kontrola běží s -I (nástroje z main na datech pull requestu); sdílené funkce bere ze své vlastní složky.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cteni import MODEL_EFFORT, PRODUKT, _tvar, ctenar, kdo_cetl, lide_v_cetl, muzske_jmeno  # noqa: E402
+import tsv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 KNIHY = ROOT / "knihy"
@@ -410,7 +410,7 @@ def kontrola_precteno_cele(meta, d, kde, h):
         return
     p = d / "precteno.tsv"
     # (číslo snímku, strana, typ) zápisů v indexu; strana je prázdná, když ji zápis neuvádí
-    zapsane = {(int(m[1]), m[2], r[2].strip()) for r in (tsv_radky(p)[1:] if p.exists() else [])
+    zapsane = {(int(m[1]), m[2], r[2].strip()) for r in (tsv.radky(p)[1:] if p.exists() else [])
                if len(r) >= 3 and (m := re.match(r"(\d+)([LR]?)", r[0].strip()))}
     snimku = meta.get("snimku")
     posledni = snimku if isinstance(snimku, int) and snimku > 0 else None
@@ -457,7 +457,7 @@ def snimky_pf(d):
     p = d / "snimky.tsv"
     if not p.exists():
         return None
-    return {(int(m[1]), m[2] or ""): r[0] for r in tsv_radky(p)[1:] if len(r) >= 2 and (m := SOUBOR_PF.search(r[1]))}
+    return {(int(m[1]), m[2] or ""): r[0] for r in tsv.radky(p)[1:] if len(r) >= 2 and (m := SOUBOR_PF.search(r[1]))}
 
 
 def kontrola_snimku_pf(d, h):
@@ -470,7 +470,7 @@ def kontrola_snimku_pf(d, h):
     for p in sorted(d.glob("*.tsv")):
         if p.name == "snimky.tsv":
             continue
-        radky = tsv_radky(p)
+        radky = tsv.radky(p)
         if not radky or "snimek" not in radky[0]:
             continue
         si = radky[0].index("snimek")
@@ -558,10 +558,9 @@ def zapisy():
     if _ZAPISY is None:
         _ZAPISY = set()
         for p in KNIHY.glob("*/*/precteno.tsv"):
-            with open(p, encoding="utf-8", newline="") as f:
-                for r in list(csv.reader(f, delimiter="\t"))[1:]:
-                    if len(r) >= 2:
-                        _ZAPISY.add((p.parent.parent.name, p.parent.name, r[0], r[1]))
+            for r in tsv.radky(p)[1:]:
+                if len(r) >= 2:
+                    _ZAPISY.add((p.parent.parent.name, p.parent.name, r[0], r[1]))
     return _ZAPISY
 
 
@@ -576,11 +575,12 @@ def rozeber_doklady(text):
     return out
 
 
-def kontrola_vykladu(p, r, kde, h):
+def kontrola_vykladu(p, r, kde, h, nove=frozenset()):
+    """nove = klíče zápisů, které do indexu teprve přibudou spolu s výkladem."""
     archiv, kniha = p.parent.parent.name, p.parent.name
     snimek, datum, udaj, napsano, spravne, doklady, kdo = r[:7]
     jistota = r[7] if len(r) > 7 else ""
-    if (archiv, kniha, snimek, datum) not in zapisy():
+    if (archiv, kniha, snimek, datum) not in zapisy() and (archiv, kniha, snimek, datum) not in nove:
         h.chyba(kde, f"zápis {snimek} {datum} není v precteno.tsv této knihy – vykládaný zápis se přidá nejdřív tam")
     if not (udaj.strip() and napsano.strip() and spravne.strip()):
         h.chyba(kde, "udaj, napsano i spravne musí být vyplněné")
@@ -596,7 +596,7 @@ def kontrola_vykladu(p, r, kde, h):
             for d in rozeber_doklady(doklady):
                 if d[:2] == (archiv, kniha) and d[2:4] == (snimek, datum):
                     h.chyba(kde, "doklad nemůže být vykládaný zápis sám")
-                elif d[:4] not in zapisy():
+                elif d[:4] not in zapisy() and d[:4] not in nove:
                     h.chyba(kde, f"doklad {'/'.join(d[:3])} {d[3]} není v precteno.tsv – přidejte ho tam")
         except ValueError as e:
             h.chyba(kde, str(e))
@@ -641,8 +641,7 @@ def kontrola_tsv(p, hlavicka, h, pridane=None):
     """pridane = čísla přidaných řádků (kontrola pull requestu), None = celý index."""
     pridane_rezim = pridane is not None
     pridane = pridane or set()
-    with open(p, encoding="utf-8", newline="") as f:
-        radky = list(csv.reader(f, delimiter="\t"))
+    radky = tsv.radky(p)
     if not radky:
         h.chyba(rel(p), "prázdný soubor")
         return
@@ -655,10 +654,14 @@ def kontrola_tsv(p, hlavicka, h, pridane=None):
     # Prázdné poslední sloupce smí chybět: odkaz, v precteno.tsv i volitelné sloupce za ním.
     nejmene = POVINNE_SLOUPCE - 1 if p.name == "precteno.tsv" else len(hlavicka) - 1
     letos = datetime.date.today().year
+    lomitka = b'\\"' in p.read_bytes()
     for i, r in enumerate(radky[1:], start=2):
         kde = f"{rel(p)}:{i}"
         if not any(r):
+            h.varuj(kde, "prázdný řádek – smažte ho")
             continue
+        if lomitka and any('\\"' in c for c in r):
+            h.varuj(kde, "před uvozovkou je zpětné lomítko (\\\") – pište jen uvozovku (docs/FORMAT.md, Uvozovky v tabulkách)")
         if not nejmene <= len(r) <= len(hlavicka):
             if p.name == "precteno.tsv" and len(hlavicka) < len(r) <= len(plna):
                 h.chyba(kde, f"{len(r)} sloupců: do hlavičky patří i sloupce {', '.join(plna[len(hlavicka):len(r)])} "
@@ -821,11 +824,6 @@ def roky(text):
     return [int(r) for r in re.findall(r"(?<!\d)(1[0-9]{3}|20[0-9]{2})(?!\d)", str(text or ""))]
 
 
-def tsv_radky(p):
-    with open(p, encoding="utf-8", newline="") as f:
-        return list(csv.reader(f, delimiter="\t"))
-
-
 def posouzeni_pr(zaklad, zmeny, pridane, h):
     """Pravidla POSOUDIT nad celým pull requestem: změněné soubory a přidané řádky (h.pridane_zapisy)."""
     archivy = set()
@@ -863,7 +861,7 @@ def posouzeni_pr(zaklad, zmeny, pridane, h):
     znami = set()
     for p in KNIHY.glob("*/*/precteno.tsv"):
         nove = pridane.get(rel(p), set())
-        znami.update(j for i, r in enumerate(tsv_radky(p)[1:], start=2) if i not in nove and len(r) >= 8
+        znami.update(j for i, r in enumerate(tsv.radky(p)[1:], start=2) if i not in nove and len(r) >= 8
                      for j in lide_v_cetl(r[7]))
     nahlaseni, knihy, nizka = set(), {}, 0
     for d, kde, r in zapisy_pr:
@@ -882,7 +880,7 @@ def posouzeni_pr(zaklad, zmeny, pridane, h):
             nove = pridane.get(rel(p), set())
             # Shodné čtení od jiného čtenáře je potvrzení zápisu, ne duplicita (cteni.py).
             stare = {tuple(x.strip() for x in (s[0], s[1], s[2], s[4])) + (kdo_cetl(s[7]) if len(s) >= 8 else "",)
-                     for i, s in enumerate(tsv_radky(p)[1:], start=2) if i not in nove and len(s) >= 5}
+                     for i, s in enumerate(tsv.radky(p)[1:], start=2) if i not in nove and len(s) >= 5}
             knihy[d] = (roky(meta.get("roky") if isinstance(meta, dict) else None), posledni_snimek, stare)
         roky_knihy, posledni, stare = knihy[d]
         for jmeno in lide_v_cetl(cetl):

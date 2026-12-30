@@ -1,18 +1,20 @@
 # Zkouška kroků cesty 3 na GitHubu (tools/cteni_issue.py), prostředníka (tools/cteni_relay), zápisů a proseb z webu
-# (tools/z_issue.py), skriptů pluginu (plugin/skills) a výpočtů webu (tools/web.py) bez GitHubu, bez Cloudflare a bez
-# OCR, při každé jejich změně.
+# (tools/z_issue.py), skriptů pluginu (plugin/skills), výpočtů webu (tools/web.py) a hlídání jeho velikosti
+# (tools/velikost_webu.py) bez GitHubu, bez Cloudflare a bez OCR, při každé jejich změně.
 name: Zkouška čtení z issue
 on:
   push:
     paths: ["tools/cteni_*", "tools/cteni_relay/**", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py",
-            "web/cist.html", "tools/z_issue.py", "tools/kontrola.py", ".github/workflows/cteni-*.yml",
+            "web/cist.html", "tools/z_issue.py", "tools/vyklad.py", "tools/kontrola.py", ".github/workflows/cteni-*.yml",
             ".github/workflows/prosba-*.yml", ".github/workflows/kniha-*.yml", "plugin/**", "tools/zkouska_pluginu.py",
-            "tools/web.py", "tools/statistiky_zapisu.py", "tools/zkouska_webu.py", "web/index.html", "web/en.html"]
+            "tools/web.py", "tools/tsv.py", "tools/statistiky_zapisu.py", "tools/zkouska_webu.py", "web/index.html", "web/en.html",
+            "tools/velikost_webu.py", "tools/zkouska_velikosti.py"]
   pull_request:
     paths: ["tools/cteni_*", "tools/cteni_relay/**", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py",
-            "web/cist.html", "tools/z_issue.py", "tools/kontrola.py", ".github/workflows/cteni-*.yml",
+            "web/cist.html", "tools/z_issue.py", "tools/vyklad.py", "tools/kontrola.py", ".github/workflows/cteni-*.yml",
             ".github/workflows/prosba-*.yml", ".github/workflows/kniha-*.yml", "plugin/**", "tools/zkouska_pluginu.py",
-            "tools/web.py", "tools/statistiky_zapisu.py", "tools/zkouska_webu.py", "web/index.html", "web/en.html"]
+            "tools/web.py", "tools/tsv.py", "tools/statistiky_zapisu.py", "tools/zkouska_webu.py", "web/index.html", "web/en.html",
+            "tools/velikost_webu.py", "tools/zkouska_velikosti.py"]
   workflow_dispatch:
 jobs:
   zkouska:
@@ -31,3 +33,4 @@ jobs:
       - run: node tools/cteni_relay/zkouska.js
       - run: python -I tools/zkouska_pluginu.py
       - run: python tools/zkouska_webu.py
+      - run: python tools/zkouska_velikosti.py

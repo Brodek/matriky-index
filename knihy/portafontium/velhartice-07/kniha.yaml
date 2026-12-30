@@ -16,3 +16,14 @@ ocr:
   stranek: 39
   radku: 4031
   poznamka: "souřadnice v pixelech obrázku (viz stranky-spolecny-1223.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "9c5cc64e-fb0c-4878-889f-488ab76ec9e8"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-29"
+  export: "pf-velhartice-07-nz.pagexml.zip"
+  snimky: "3–59"
+  stranek: 57
+  radku: 7806
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"

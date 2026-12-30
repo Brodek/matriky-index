@@ -393,7 +393,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 22	62112025_0022	L	32	298	859	835	62		næ Anna Maria Elisabetha exLigitimo Thoro filia Mat
 22	62112025_0022	L	33	301	900	808	60		Ihæi Koll et Catharinæ uxoris gus kevans' Eva Rosina
 22	62112025_0022	L	34	304	941	823	61		Wenceslai Hartvig Testes Apollonia uxor Andreæ Ande
-22	62112025_0022	L	35	301	980	667	61		\"tz e natthæus Weltzel omnes Tondorffio
+22	62112025_0022	L	35	301	980	667	61		"""tz e natthæus Weltzel omnes Tondorffio"
 22	62112025_0022	L	36	57	1014	129	66		Desehna
 22	62112025_0022	L	37	301	1023	835	57		Baptisatus est per R: E: Wenceslaum Zernikuosky Capellan
 22	62112025_0022	L	38	301	1069	793	50		Peschneniem in Ecclesia Parochiali S: Mariæ Magdalenæ
@@ -565,7 +565,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 23	62112025_0023	R	4	1424	109	832	50		nisem in Ecclesia Pacochiali S: Mariæ Madalenæ feanciscusfgnalius
 23	62112025_0023	R	5	1424	143	813	50		ex Kecitimo Thorofilins Eliæ Kislich et aAnnæ Rosinæ uxoris eus
 23	62112025_0023	R	6	1424	171	842	56		Keuans hristophoms Leippelt Testes fianciscus Killz Deschna et Elisa
-23	62112025_0023	R	7	1419	213	481	48		\"l Nha uxor nesthei Cohl Michavio
+23	62112025_0023	R	7	1419	213	481	48		"""l Nha uxor nesthei Cohl Michavio"
 23	62112025_0023	R	8	1183	245	130	39		Ex bficina
 23	62112025_0023	R	9	1419	229	871	65		Baptisata est per R: C: Wenceslaum Cernikoosky Capellanuum Deschnense
 23	62112025_0023	R	10	1183	280	125	37		Vtriaria
@@ -673,7 +673,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 24	62112025_0024	L	40	298	992	703	57		nem Lango Tondosfio et Caspurus Postler Cælo-Ribna.
 24	62112025_0024	L	41	67	1011	125	60		Tondorfio
 24	62112025_0024	L	42	298	1026	832	57		Kaptisatus est per R P: Wenceslaum Cernikwosky Capelanum Dis
-24	62112025_0024	L	43	298	1065	818	56		\"chnensem in Ecclesia Parochiali S: apiæ Magdalenæ Tranciscus
+24	62112025_0024	L	43	298	1065	818	56		"""chnensem in Ecclesia Parochiali S: apiæ Magdalenæ Tranciscus"
 24	62112025_0024	L	44	293	1099	842	56		Carolus exlegitimno Thoro filius Jaannis Antonij Junk et Mariæ Elisa
 24	62112025_0024	L	45	293	1137	833	52		bethæ uxoris epus Levans Ignatius filius Andeæi Schrom Testes
 24	62112025_0024	L	46	298	1170	828	53		Franciscus Wolff et Theresia uxor Matthæi Reichel onmes Tondorffio.
@@ -1205,7 +1205,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 28	62112025_0028	L	31	283	832	832	42		Deschnensem in Ecclesia Parochiali S: Mariæ Magdaleuæ Anna
 28	62112025_0028	L	32	286	863	835	45		Maria Josepha ex legitimno Tioro filia Lourentij Ridel etAnnæ
 28	62112025_0028	L	33	289	899	817	48		Mariæ uxoris ejus Zevans. Anna Maria cexor Antouij Mi-
-28	62112025_0028	L	34	289	937	829	49		\"chel Testes Joanna unor Juannis Metichatragaeichonio
+28	62112025_0028	L	34	289	937	829	49		"""chel Testes Joanna unor Juannis Metichatragaeichonio"
 28	62112025_0028	L	35	292	977	390	45		Antonius Piltz Deschna.
 28	62112025_0028	L	36	42	988	135	62		Descha
 28	62112025_0028	L	37	210	994	52	53		ze
@@ -1227,7 +1227,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 28	62112025_0028	L	53	304	1453	811	56		Baptisatus eit pes K: C: Wenceslaum Zemikwoskyj Adminis
 28	62112025_0028	L	54	298	1492	796	58		tratorem Deschneniem p:d: in Ecclesia PorochialiP: Mariæ
 28	62112025_0028	L	55	298	1529	820	54		Magdalenæ, Joannes Henricus exlegitimo Thorofilius : Coli
-28	62112025_0028	L	56	301	1566	802	46		Novok et Elisabthe uxorii gus Levans Joannes Georgin\"
+28	62112025_0028	L	56	301	1566	802	46		"Novok et Elisabthe uxorii gus Levans Joannes Georgin"""
 28	62112025_0028	L	57	298	1598	829	53		Kohl Testis Josephui Pilt eAnna Maria uxor Eliæ zinkel
 28	62112025_0028	L	58	304	1635	222	43		onnes Dis chu
 28	62112025_0028	L	59	57	1636	123	54		Deschna
@@ -1558,7 +1558,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 106	62112025_0106	R	65	1669	1442	154	55		I Aprili
 106	62112025_0106	R	66	1217	1465	130	58		Tondory
 106	62112025_0106	R	67	1453	1479	620	63		Sepulta est ad Ecclesiam filialem S: Matt
-106	62112025_0106	R	68	1448	1514	611	70		\"hai Apostoli et Evangelistæ Sine Sacro,
+106	62112025_0106	R	68	1448	1514	611	70		"""hai Apostoli et Evangelistæ Sine Sacro,"
 106	62112025_0106	R	69	1448	1554	620	68		per R: P: Wenceslaum Gernikooskyj Capelan
 106	62112025_0106	R	70	1448	1587	620	79		Dgschnensem Maria Elisaletha Joannishn
 106	62112025_0106	R	71	1448	1623	183	51		tonijJunz
@@ -3004,7 +3004,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 153	62112025_0153	R	18	1467	592	813	58		bauer 56 Annorum hitendorffio et Joannis Christophori
 153	62112025_0153	R	19	1467	629	818	55		Siebrrth z Annoram incola Tondor ffensi, præmisrispro
 153	62112025_0153	R	20	1467	667	823	56		mulgationiibus 93: 20 et 27 January, Caranimpho Kristo
-153	62112025_0153	R	21	1467	706	818	56		\"phoro Seidel Hutandeoffio Testilzis Eva Rusina axore Joannis
+153	62112025_0153	R	21	1467	706	818	56		"""phoro Seidel Hutandeoffio Testilzis Eva Rusina axore Joannis"
 153	62112025_0153	R	22	1462	750	789	50		Georgij Strekel Deschna, et Martho-felia JosephiReichel
 153	62112025_0153	R	23	1462	788	265	51		hetendorfio -
 153	62112025_0153	R	24	1227	810	115	53		Deschmæ

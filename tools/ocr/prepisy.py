@@ -20,6 +20,8 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from spolecne import INDEX, soubory_snimku  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import tsv  # noqa: E402
 
 SOUBOR = "prepisy-radku.tsv"
 HLAVICKA = ["snimek", "soubor", "strana", "x", "y", "sirka", "vyska", "sirka_obrazku", "vyska_obrazku", "text",
@@ -44,8 +46,7 @@ def zapis(kniha, radky, misto=None):
     p = INDEX / "knihy" / kniha / SOUBOR
     stare = []
     if p.exists():
-        with open(p, encoding="utf-8", newline="") as f:
-            stare = [r for r in list(csv.reader(f, delimiter="\t"))[1:] if any(r)]
+        stare = [r for r in tsv.radky(p)[1:] if any(r)]
     podle_polohy = {(poloha(r), bez_data(r[13])): i for i, r in enumerate(stare) if len(r) >= 14}
     zmeneno = beze_zmeny = 0
     for r in radky:
@@ -69,7 +70,7 @@ def zapis(kniha, radky, misto=None):
             beze_zmeny += 1
     if zmeneno:
         with open(p, "w", encoding="utf-8", newline="") as f:
-            w = csv.writer(f, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
+            w = csv.writer(f, delimiter="\t", lineterminator="\n")
             w.writerow(HLAVICKA)
             w.writerows(stare)
     return zmeneno, beze_zmeny

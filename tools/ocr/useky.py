@@ -19,6 +19,8 @@ import numpy as np
 from scipy.cluster.hierarchy import fcluster, linkage
 import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tsv import slovniky  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("prace")
@@ -32,7 +34,7 @@ BLOK, MIN_BLOKU, PRAH_RUKY = 4, 5, 0.6
 
 roky = collections.defaultdict(list)
 if a.precteno and Path(a.precteno).exists():
-    for r in csv.DictReader(open(a.precteno, encoding="utf-8"), delimiter="\t"):
+    for r in slovniky(a.precteno):
         m = re.match(r"(\d+)", r["snimek"])
         if m and r["datum"][:4].isdigit():
             roky[int(m.group(1))].append(int(r["datum"][:4]))

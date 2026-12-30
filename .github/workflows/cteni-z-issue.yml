@@ -1,4 +1,5 @@
-# Issue z formuláře „Nové čtení“ → větev cteni-issue-<číslo> a pull request; úprava issue je přepíše.
+# Issue z formuláře „Nové čtení“ nebo z formulářů na webu (zápisy, chyba písaře) → větev cteni-issue-<číslo> a pull
+# request; úprava issue je přepíše.
 # Text issue je nedůvěryhodný: čte ho jen tools/z_issue.py (z main, python -I) ze souboru události a píše z něj jen
 # data do knihy/. Výrazy ${{ }} se v příkazech používají jen pro čísla; text issue do příkazů nepatří.
 # Pull request založený tokenem workflow nespustí kontrola-pr.yml, proto kontrolu dat a štítek dělá tento workflow.
@@ -45,7 +46,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add knihy
           if git diff --cached --quiet; then echo "prazdne=1" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git commit -q -m "Nové čtení z issue #$ISSUE"
+          git commit -q -F ../vystup/titulek.txt
           python -I tools/kontrola.py --zmeny origin/main > ../vysledek.txt 2>&1
           echo "kontrola=$?" >> "$GITHUB_OUTPUT"
           cat ../vysledek.txt
@@ -69,14 +70,14 @@ jobs:
             else gh api "repos/$repo/issues/$ISSUE/comments" -F body=@../issue.md --silent; fi
           }
           if [ "$KOD" = 1 ]; then
-            { echo "$znacka"; echo "Formulář se nepodařilo převést na zápisy indexu:"; echo
+            { echo "$znacka"; echo "Formulář se nepodařilo převést na data indexu:"; echo
               cat ../vystup/chyby.md; echo
               echo "Opravte prosím issue (Edit), převod proběhne znovu sám."; } > ../issue.md
             komentuj_issue
             exit 0
           fi
           if [ "$PRAZDNE" = 1 ]; then
-            printf '%s\nVšechny zápisy z formuláře už v indexu jsou, není co přidat. Děkujeme!\n' "$znacka" > ../issue.md
+            printf '%s\nVšechno z formuláře už v indexu je, není co přidat. Děkujeme!\n' "$znacka" > ../issue.md
             komentuj_issue
             exit 0
           fi
@@ -84,7 +85,7 @@ jobs:
           git -c http.extraheader="$hlavicka" push --force origin "HEAD:refs/heads/$vetev"
           pr=$(gh pr list --repo "$repo" --head "$vetev" --state open --json number --jq '.[0].number // empty')
           if [ -z "$pr" ]; then
-            url=$(gh pr create --repo "$repo" --base main --head "$vetev" --title "Nové čtení z issue #$ISSUE" \
+            url=$(gh pr create --repo "$repo" --base main --head "$vetev" --title "$(cat ../vystup/titulek.txt)" \
               --body-file ../vystup/pr.md)
             pr=${url##*/}
           else
@@ -101,9 +102,9 @@ jobs:
           if [ -n "$id" ]; then gh api -X PATCH "repos/$repo/issues/comments/$id" -F body=@../komentar.md --silent
           else gh api "repos/$repo/issues/$pr/comments" -F body=@../komentar.md --silent; fi
           if [ "$KONTROLA" = 0 ]; then
-            stav="Kontrola dat prošla bez chyb. Správce namátkou porovná několik zápisů se skeny a pull request sloučí; issue se pak zavře samo."
+            stav="Kontrola dat prošla bez chyb. Správce příspěvek projde a pull request sloučí; issue se pak zavře samo."
           else
             stav="Kontrola dat našla chyby (výpis je v pull requestu). Opravte je prosím v tomto issue (Edit), pull request se přepíše sám."
           fi
-          printf '%s\nDěkujeme! Zápisy jsou v pull requestu #%s. %s\n' "$znacka" "$pr" "$stav" > ../issue.md
+          printf '%s\nDěkujeme! Příspěvek je v pull requestu #%s. %s\n' "$znacka" "$pr" "$stav" > ../issue.md
           komentuj_issue

@@ -16,6 +16,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      velikost: ${{ steps.velikost.outputs.velikost }}
+      hranice: ${{ steps.velikost.outputs.hranice }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,6 +38,9 @@ jobs:
           gh release download podklady-k-prepisu --repo "$GITHUB_REPOSITORY" -p '*-formular.json' -p '*-snimky.json' \
             -p '*-kontrola.json' -D ../vydani || echo "vydání podkladů zatím není"
           python tools/cteni_issue.py web _site --repo "$GITHUB_REPOSITORY" --vydani ../vydani
+      - name: Velikost webu
+        id: velikost
+        run: python tools/velikost_webu.py zmer _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -47,3 +53,20 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  # Právo zakládat issues má jen tenhle job a běží, jen když web přerostl některou hranici.
+  velikost:
+    needs: build
+    if: needs.build.outputs.hranice != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - name: Upozornění na velikost webu
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VELIKOST: ${{ needs.build.outputs.velikost }}
+        run: python3 tools/velikost_webu.py issue --repo "$GITHUB_REPOSITORY"

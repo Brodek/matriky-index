@@ -16,3 +16,14 @@ ocr:
   stranek: 58
   radku: 3307
   poznamka: "souřadnice v pixelech obrázku (viz stranky-spolecny-1223.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pero-czech.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "8378a220-b72d-40e8-8904-ffd0e702dccf"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-29"
+  export: "pf-mysliv-02-nz.pagexml.zip"
+  snimky: "4–17, 22–31, 36–44, 48–57, 61–69, 73–81, 85–97, 99–109, 114–127, 132–141, 146–156, 159–165, 167–172, 176–178, 180–188"
+  stranek: 145
+  radku: 10580
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky-pero-czech.tsv); text je strojový, nekontrolovaný"

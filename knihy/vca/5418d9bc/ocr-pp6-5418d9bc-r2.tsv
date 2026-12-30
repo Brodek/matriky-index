@@ -2195,7 +2195,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 372	5418d9bc_0372	R	95	1740	1885	403	64		chramu Paně Belskem?
 373	5418d9bc_0373	L	1	241	83	100	54		Locus
 373	5418d9bc_0373	L	2	380	90	68	57		dici
-373	5418d9bc_0373	L	3	1141	103	146	56		Eeta mřsو\"
+373	5418d9bc_0373	L	3	1141	103	146	56		"Eeta mřsو"""
 373	5418d9bc_0373	L	4	1287	110	67	61		י
 373	5418d9bc_0373	L	5	476	125	649	72		Vmřelo djte gmenem Mateg, otepwazlawa
 373	5418d9bc_0373	L	6	224	146	112	52		Zhabřjng
@@ -3627,7 +3627,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 381	5418d9bc_0381	R	49	1785	1382	699	65		Swatostmj Zaopatřemy pohřben Gest
 381	5418d9bc_0381	R	50	1779	1414	689	95		(lřy chramn Paně BohdanezkymS
 381	5418d9bc_0381	R	51	1791	1488	671	65		Vsnul wfanu Vjřjk Syn po tI Janowz Ra
-381	5418d9bc_0381	R	52	1785	1531	375	60		\"lřssowy sousedowy, stařj
+381	5418d9bc_0381	R	52	1785	1531	375	60		"""lřssowy sousedowy, stařj"
 381	5418d9bc_0381	R	53	1528	1530	56	65		ě
 381	5418d9bc_0381	R	54	1779	1574	666	63		pohřbep přy chremu Paně Zjwanjřkym
 381	5418d9bc_0381	R	55	1774	1637	643	74		Vmřelo djtě gmenem Apollena otec
@@ -7821,7 +7821,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 412	5418d9bc_0412	L	23	442	806	677	85		Swatostmj zaopatřen, pohřben gest
 412	5418d9bc_0412	L	24	1326	817	67	80		ř
 412	5418d9bc_0412	L	25	442	856	470	83		pyy chram Panř Bosch:
-412	5418d9bc_0412	L	26	492	899	73	60		\"ř
+412	5418d9bc_0412	L	26	492	899	73	60		"""ř"
 412	5418d9bc_0412	L	27	448	911	649	90		Vsuula aPanu Mařena mmelka
 412	5418d9bc_0412	L	28	213	950	134	75		řřoh daue
 412	5418d9bc_0412	L	29	353	953	61	71		ř.
@@ -8089,7 +8089,7 @@ snimek	soubor	strana	radek	x	y	sirka	vyska	jistota	text
 414	5418d9bc_0414	L	44	280	1453	67	69		sseno
 414	5418d9bc_0414	L	45	476	1467	749	82		„lon Kwasnjzkan sodsedony stogj 18
 414	5418d9bc_0414	L	46	806	1505	140	65		sonsedo
-414	5418d9bc_0414	L	47	246	1509	73	67		\"
+414	5418d9bc_0414	L	47	246	1509	73	67		""""
 414	5418d9bc_0414	L	48	487	1524	744	86		VscseVanu waclaw Kogat sous 45
 414	5418d9bc_0414	L	49	213	1553	112	68		VItem
 414	5418d9bc_0414	L	50	386	1557	73	64		kaden

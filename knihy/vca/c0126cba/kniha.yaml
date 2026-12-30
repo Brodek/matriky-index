@@ -1,0 +1,16 @@
+archiv: "vca"
+kniha: "c0126cba"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 988 (poř.č. 4353), 1659-1784 – římskokatolický index ZEMŘELÝCH, farnost Chrudim a filiální obvod Slatiňany"
+druh: "rejstřík"
+farnost: "Chrudim"
+signatura: "988"
+roky: "1659–1784"
+obsah: "rejstřík zemřelých, latinsky; uvnitř písmene podle let s nadpisy „Anno 1765“, jen příjmení, křestní jméno a folio, bez obce, věku a rodičů. Folia se počítají v každé matrice znovu, od roku 1773 jde o matriku 954 (vca/0b846fb2), předtím o 953 (vca/f0c90481). B: sn. 13 = 1758 – začátek 1765 (do fol. 101), sn. 14 = 1765 (od fol. 101) – 1771, sn. 15 = 1772–1778, sn. 16 = 1778–1784, tam vpravo B končí; starší léta jsou na předchozích snímcích"
+snimku: 158
+url: "https://aron.vychodoceskearchivy.cz/apu/c0126cba-f5ec-4be1-a10c-4db494222bad"
+poznamka: "řádky rejstříku přečtené při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
+precteno_cele:
+  - snimky: "13, 14, 15, 16"
+    typ: Z
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: písmeno B 1758–1784

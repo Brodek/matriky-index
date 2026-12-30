@@ -1,0 +1,16 @@
+archiv: "vca"
+kniha: "e7e7b92b"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 186-6370 (poř.č. 12939), 1771-1937 – římskokatolický index ODDANÝCH, farnost Žamberk"
+druh: "matrika"
+farnost: "Žamberk"
+signatura: "186-6370"
+roky: "1771–1937"
+obsah: "rejstřík oddaných podle ženichů po počátečních písmenech, uvnitř podle data; sloupce jméno, obec, den a rok, číslo matriky a stránka. Pod A do roku 1844 jen rok, od roku 1868 i jméno nevěsty. Písmeno A sn. 4 R – 5 L, B 1771–1802 sn. 6 R (dva sloupce, část druhého zakrývá přelepka). Stránky v letech 1771–1773 odkazují nejspíš na sign. 186-4, od roku 1774 na sign. 186-11, od roku 1785 na knihy jednotlivých obcí"
+snimku: 98
+url: "https://aron.vychodoceskearchivy.cz/apu/e7e7b92b-f49c-4404-aa5d-20e640c8dc3b"
+poznamka: "řádky rejstříku přečtené při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
+precteno_cele:
+  - snimky: "4, 5, 6"
+    typ: O
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: řádky rejstříku, ženiši pod A 1779–1933 a pod B 1771–1802

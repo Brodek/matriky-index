@@ -1,0 +1,20 @@
+archiv: "vca"
+kniha: "76271880"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 186-4 (poř.č. 12896), 1750-1784 – římskokatolická matrika NAROZENÝCH, ODDANÝCH, farnost Žamberk"
+druh: "matrika"
+farnost: "Žamberk"
+signatura: "186-4"
+roky: "1750–1784"
+obsah: "nejdřív narození celé farnosti i filiálních obvodů v jedné řadě podle data (tabulka přes dvoustranu: kostel, den, odkud, rodiče, dítě, tři kmotři, křtící), s. 131 (X–XI/1759) = sn. 140; potom oddaní s vlastním stránkováním (rejstřík 186-17 na ně odkazuje jako na matriku III). Oddaní jdou podle data za celou farnost i filiální obvody, tabulka přes dvoustranu: kostel, den, odkud, svědkové při námluvách, ženich, nevěsta a její otec, svědkové, družba a mládenec, družička a starosvadbí, ohlášky, duchovní. S. 79 (X–XI/1766) = sn. 597, s. 97 (II–V/1770) = sn. 615, tedy snímek = strana + 518"
+snimku: 650
+url: "https://aron.vychodoceskearchivy.cz/apu/76271880-3d66-4e30-9ef1-50f6f761fa09"
+poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané snímky, ne celá kniha"
+precteno_cele:
+  - snimky: "140"
+    typ: N
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: všechny zápisy dvoustrany
+  - snimky: "597, 615"
+    typ: O
+    cetl: claude-opus-5-6/high 2026-12-29
+    poznamka: všechny zápisy dvoustrany

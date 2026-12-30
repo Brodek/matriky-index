@@ -7,9 +7,12 @@ pravopisu a opakované formule („Mž. geho. Kmotrowe“) se mohou přiřadit k
 
     from navrhy import navrhy, napovedy
 """
-import csv
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import tsv  # noqa: E402
 
 # Spřežky a záměny starého pravopisu, které TužkaOCR i čtenáři píšou různě; jen pro párování, do návrhu nejdou.
 ZAMENY = {"w": "v", "y": "i", "j": "i", "ſ": "s", "ß": "ss"}
@@ -76,17 +79,16 @@ def zapisy(precteno):
     vysl = []
     if not precteno or not Path(precteno).exists():
         return vysl
-    with open(precteno, encoding="utf-8") as f:
-        for r in csv.DictReader(f, delimiter="\t"):
-            s = strana_zapisu(r.get("snimek") or "")
-            if s is None:
-                continue
-            popis = f"zápis {r['snimek']} {r.get('datum') or ''}".strip()
-            text = (r.get("text") or "").strip()
-            if "|" in text:
-                vysl.append((s, popis, "text", text))
-            else:
-                vysl += [(s, popis, "citat", q) for q in CITAT.findall(r.get("ostatni") or "")]
+    for r in tsv.slovniky(precteno):
+        s = strana_zapisu(r.get("snimek") or "")
+        if s is None:
+            continue
+        popis = f"zápis {r['snimek']} {r.get('datum') or ''}".strip()
+        text = (r.get("text") or "").strip()
+        if "|" in text:
+            vysl.append((s, popis, "text", text))
+        else:
+            vysl += [(s, popis, "citat", q) for q in CITAT.findall(r.get("ostatni") or "")]
     return vysl
 
 
@@ -168,8 +170,7 @@ def napovedy(precteno, strany):
     vysl = []
     if not precteno or not Path(precteno).exists():
         return vysl
-    with open(precteno, encoding="utf-8") as f:
-        for r in csv.DictReader(f, delimiter="\t"):
-            if strana_zapisu(r.get("snimek") or "") in strany and (r.get("osoby") or "").strip():
-                vysl.append((r["snimek"], r.get("datum") or "", r["osoby"]))
+    for r in tsv.slovniky(precteno):
+        if strana_zapisu(r.get("snimek") or "") in strany and (r.get("osoby") or "").strip():
+            vysl.append((r["snimek"], r.get("datum") or "", r["osoby"]))
     return vysl

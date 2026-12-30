@@ -17,9 +17,11 @@ předky, prohlížíte knihy, mapu čtení a statistiky. Nic se neinstaluje a ú
   [formulář na webu](https://pe-pan.github.io/matriky-index/cist.html#zapis).
 - **Čtení celé knihy** s Claudem, se skripty nebo jen přepisem řádků: [CTENI-KNIHY.md](CTENI-KNIHY.md).
 - **Plugin pro Claude Code** se skilly `do-indexu` (zápisy přečtené při práci na rodokmenu se skillem
-  [rodokmen](https://github.com/sarsonj/rodokmen-skill) do indexu) a `pomoc-indexu` (zbylé tokeny na prosby
-  o přečtení a přepis řádků písaře, bez instalace): v Claude Code `/plugin marketplace add pe-pan/matriky-index`,
-  pak `/plugin install matriky-index@matriky-index`. Skilly jsou v [plugin/skills/](plugin/skills/).
+  [rodokmen](https://github.com/sarsonj/rodokmen-skill) nebo s
+  [Po předcích](https://github.com/lunashirley/rodokmen-matrika), který z něj vychází, do indexu)
+  a `pomoc-indexu` (zbylé tokeny na prosby o přečtení a přepis řádků písaře, bez instalace):
+  v Claude Code `/plugin marketplace add pe-pan/matriky-index`, pak `/plugin install matriky-index@matriky-index`.
+  Skilly jsou v [plugin/skills/](plugin/skills/).
 - **Otázky a nápady:** [Diskuze](../../discussions).
 
 ## Dokumenty

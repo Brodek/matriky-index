@@ -71,7 +71,8 @@ souhlasu s odhadem nic nespouštěj.
 2. Zápis přečti doslovně a připrav řádek podle `docs/FORMAT.md` indexu (oddíl precteno.tsv): `snimek` jako v prosbě,
    `datum` ISO, `typ`, `obec` dnešním názvem, `osoby` s rolemi, `ostatni` (kmotři, svědci, povolání, věk),
    `jistota`, `cetl` (`<jméno> + <model>/<effort> <datum>`), prázdný `odkaz` a `text`: celý zápis doslovně, konec
-   každého řádku zápisu `|`, nejisté `[?]`, nepřečtené `…`. Ukaž uživateli výřez a své čtení.
+   každého řádku zápisu `|`. Nejisté slovo přečti znovu ze zvětšeného výřezu; teprve když nepomůže, patří za ně `[?]`
+   a místo nečitelného `…`. Ukaž uživateli výřez a své čtení.
 3. Odeslání po souhlasu uživatele:
    - **s gitem a `gh`**: řádek do `knihy/<archiv>/<kniha>/precteno.tsv` ve forku indexu, commit, `python tools/kontrola.py
      --zmeny upstream/main` s „chyb: 0“, pull request podle `AGENTS.md` indexu; do popisu samostatný řádek

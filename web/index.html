@@ -90,6 +90,7 @@ td.ostatni { min-width: 220px; color: var(--muted); }
 .vyklad { margin-top: 4px; padding: 4px 8px; border-left: 3px solid var(--warn); background: var(--accent-bg); font-size: 13px; }
 details.verze { margin-top: 4px; font-size: 13px; }
 details.verze summary { cursor: pointer; color: var(--accent); }
+.pisar { font-size: 12px; color: var(--muted); white-space: nowrap; }
 details.verze .old { border-left: 3px solid var(--line); padding-left: 8px; margin: 4px 0; color: var(--muted); }
 .tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 10px 0 0; }
 .tabs button { background: transparent; color: var(--accent); }
@@ -400,7 +401,9 @@ function entryRows(rows, query, showBook) {
     return `<tr>${showBook ? `<td><a href="#kniha/${esc(kniha.id)}">${jm(kniha.nazev)}</a><div class="small muted">${esc(kniha.archiv_nazev)}</div></td>` : ""}
       <td>${linkSnimek(kniha, snimek)}</td><td>${esc(datum)}</td><td class="typ" translate="no" title="${esc(TYP[typ] || typ)}">${esc(typ)}</td>
       <td translate="no">${highlight(obec, query)}</td><td class="osoby">${highlight(osoby, query)}${vyk}</td>
-      <td class="ostatni">${highlight(ostatni, query)}${verze}</td><td class="small">${esc(jistota)}<br><span class="muted">${jm(cetl)}</span>${stavBadge(g[0])}</td></tr>`;
+      <td class="ostatni">${highlight(ostatni, query)}${verze}</td><td class="small">${esc(jistota)}<br><span class="muted">${jm(cetl)}</span>${stavBadge(g[0])}
+      <br><a class="pisar" href="cist.html#vyklad?${esc(new URLSearchParams({ kniha: kniha.id, snimek, datum, osoby: osoby.slice(0, 60) }))}"
+        title="Zapsal písař něco špatně a dokazují to jiné zápisy?">Písař se spletl?</a></td></tr>`;
   }).join("");
   return `<div class="tablewrap"><table>${head}${body}</table></div>`;
 }
@@ -434,7 +437,8 @@ function hlava(cil) {
           <a class="tlacitko" href="cist.html#zapis">Vyplnit formulář</a>
           <details class="vic"><summary>Podrobně</summary><ul>
             <li><b>Co poslat:</b> kniha (odkaz na ni v portálu archivu), snímek, datum, typ zápisu, obec a osoby s rolemi
-              (dítě, otec, kmotr…) a doslovný text zápisu. Co nepřečtete jistě, označte <code>[?]</code>. Uveďte, kdo četl,
+              (dítě, otec, kmotr…) a doslovný text zápisu. <code>[?]</code> patří jen za slovo, kterým si ani po zvětšení
+              snímku nejste jistí. Uveďte, kdo četl,
               a četl-li jazykový model, i který a s jakým effortem.</li>
             <li><b>Formulář na webu</b> nepotřebuje účet: zápisy vyplníte po polích, nebo vložíte tabulku, a pošlete je v dávce
               (nejvýš 50 zápisů). Bot z dávky založí issue „Nové čtení“ a z něj vznikne pull request; stav vidíte v rámečku
@@ -459,8 +463,10 @@ function hlava(cil) {
             na webu</a>.</p>
           <details class="vic"><summary>Podrobně</summary><ul>
             <li><b>Plugin <code>do-indexu</code></b> čte rodokmen vedený skillem
-              <a href="https://github.com/sarsonj/rodokmen-skill">rodokmen</a>. Pošle jen doslovné přepisy a kdo je četl,
-              nikdy závěry o vaší rodině; pull requestem, nebo bez gitu formulářem „Nové čtení“ v Issues.</li>
+              <a href="https://github.com/sarsonj/rodokmen-skill">rodokmen</a> nebo
+              <a href="https://github.com/lunashirley/rodokmen-matrika">Po předcích</a>, který z něj vychází.
+              Pošle jen doslovné přepisy a kdo je četl, nikdy závěry o vaší rodině; pull requestem,
+              nebo bez gitu formulářem „Nové čtení“ v Issues.</li>
             <li><b>Jiný AI agent</b> (Codex…) nebo jiný způsob vedení rodokmenu: agent připraví
               <a href="${gh("CONTRIBUTING.md")}">pull request</a> sám podle <a href="${gh("AGENTS.md")}">AGENTS.md</a>. Stejně ho
               můžete poslat i vy, umíte-li s gitem: nové řádky patří do <code>precteno.tsv</code> knihy.</li>
@@ -765,12 +771,18 @@ function search(query, opts) {
   });
 }
 
+// Uvozovka je obyčejný znak; jen pole celé v uvozovkách a s uvozovkami uvnitř zdvojenými je zabalené (tools/tsv.py).
+function poleTsv(text) {
+  const m = /^"((?:[^"]|"")*)"$/.exec(text);
+  return m && m[1].includes('""') ? m[1].replace(/""/g, '"') : text;
+}
+
 async function tsv(path) {
   const r = await fetch(path);
   if (!r.ok) return [];
   const lines = (await textSouboru(r)).split(/\r?\n/).filter(Boolean);
   const head = lines.shift().split("\t");
-  return lines.map(l => { const c = l.split("\t"); return Object.fromEntries(head.map((h, i) => [h, c[i] ?? ""])); });
+  return lines.map(l => { const c = l.split("\t").map(poleTsv); return Object.fromEntries(head.map((h, i) => [h, c[i] ?? ""])); });
 }
 
 function overlap(a, b) {
