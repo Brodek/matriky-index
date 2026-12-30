@@ -4,7 +4,7 @@ Stav k 30. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **6256 knih** (matrika 6033, sčítání lidu 111, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **40 053 stran** převedených strojově (PERO OCR), **7 408 511 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **454 642 zápisů přečtených očima**: narození 190660, sňatky 72336, úmrtí 145600, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38282
+- **454 675 zápisů přečtených očima**: narození 190693, sňatky 72336, úmrtí 145600, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38282
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -5567,8 +5567,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z, I-Z fary Pustá Polom (Budišovice, Hlubočec, Kyjovice, Podvihov, Pustá Polom, Těškovice) 1795–1864, sign. Hr V 8](https://digi.archives.cz/da/permalink/be8478a0-f13c-102f-8255-0050568c0263) | matrika | 1795–1864 |  |  | 18 (Z 18) |
 | [O, I-O Budišovice, Hlubočec, Kyjovice, Podvihov, Pustá Polom, Těškovice (fara Pustá Polom) 1840–1900, sign. Hr V 9](https://digi.archives.cz/da/permalink/be84790e-f13c-102f-8255-0050568c0263) | matrika | 1840–1900 |  |  | 5 (O 5) |
 | [Z, I-Z • 1865 - 1901 • 686 • Hr V 10 • Pustá Polom, Budišovice, Hlubočec, Kyjovice, Podvihov, Těškovice, sign. Hr V 10](https://digi.archives.cz/da/permalink?xid=be847990-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 7 (Z 7) |
-| [N Albrechtičky, Nová Horka 1784–1817, sign. P II 1](https://digi.archives.cz/da/permalink?xid=be85d9f2-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
-| [N Albrechtičky, Nová Horka 1818–1873, sign. P II 3](https://digi.archives.cz/da/permalink?xid=be85dad8-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
+| [N Albrechtičky, Nová Horka 1784–1817, sign. P II 1](https://digi.archives.cz/da/permalink?xid=be85d9f2-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 14 (N 14) |
+| [N Albrechtičky, Nová Horka 1818–1873, sign. P II 3](https://digi.archives.cz/da/permalink?xid=be85dad8-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 21 (N 21) |
 | [O Albrechtičky, Nová Horka 1835–1882, sign. P II 7](https://digi.archives.cz/da/permalink?xid=be85dcc2-f13c-102f-8255-0050568c0263) | matrika | 1835–1882 |  |  | 6 (O 6) |
 | [Z Albrechtičky 1829–1864, sign. P II 9](https://digi.archives.cz/da/permalink?xid=be85dd9e-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 40 (Z 40) |
 | [N, Z, O Bartošovice, Hukovice 1728–1785, sign. P III 2](https://digi.archives.cz/da/permalink?xid=be85df60-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
