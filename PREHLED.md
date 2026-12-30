@@ -2,9 +2,9 @@
 
 Stav k 30. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **6236 knih** (matrika 6013, sčítání lidu 111, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **6237 knih** (matrika 6014, sčítání lidu 111, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **40 053 stran** převedených strojově (PERO OCR), **7 408 511 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **454 398 zápisů přečtených očima**: narození 190615, sňatky 72213, úmrtí 145524, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38282
+- **454 467 zápisů přečtených očima**: narození 190615, sňatky 72229, úmrtí 145577, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38282
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4780,7 +4780,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Nové Veselí 1784–1833, kniha č. 15952](https://www.mza.cz/actapublica/matrika/detail/6821) | matrika | 1595–1833 |  |  | 10 (N 10) |
 | [N Nové Veselí 1834–1873, kniha č. 15953](https://www.mza.cz/actapublica/matrika/detail/6822) | matrika | 1595–1873 |  |  | 4 (N 4) |
 | [O Nové Veselí 1747–1784, kniha č. 15957](https://www.mza.cz/actapublica/matrika/detail/6823) | matrika | 1747–1784 |  |  | 9 (O 9) |
-| [O Nové Veselí 1784–1874, kniha č. 15958](https://www.mza.cz/actapublica/matrika/detail/6824) | matrika | 1595–1874 |  |  | 8 (O 8) |
+| [O Nové Veselí 1784–1874, kniha č. 15958](https://www.mza.cz/actapublica/matrika/detail/6824) | matrika | 1595–1874 |  |  | 17 (O 17) |
 | [Z Nové Veselí 1747–1784, kniha č. 15961](https://www.mza.cz/actapublica/matrika/detail/6827) | matrika | 1596–1784 |  |  | 4 (Z 4) |
 | [Z Nové Veselí 1784–1848, kniha č. 15962 (po obcích; Markt Neu Wessely)](https://www.mza.cz/actapublica/matrika/detail/6828) | matrika | 1596–1848 |  |  | 8 (Z 8) |
 | [Z Nové Veselí 1848–1901, kniha č. 15963](https://www.mza.cz/actapublica/matrika/detail/6830) | matrika | 1848–1901 |  |  | 1 (Z 1) |
@@ -5425,7 +5425,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Josefský katastr 1787–1789, Babolky (obec Chlum, panství Letovice, Jihlavský kraj) – DGS 105918481, 121 snímků](https://www.familysearch.org/search/film/105918481) | pozemková kniha | 1787–1789 |  |  | 1 (K 1) |
 | [Babolky, stabilní katastr 1826 (D10, B00036) – protokoly parcel, DGS 106430968, 51 snímků](https://www.familysearch.org/search/film/106430968) | pozemková kniha | 1826 |  |  | 1 (K 1) |
 
-## Zemský archiv v Opavě (799)
+## Zemský archiv v Opavě (800)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -5552,7 +5552,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Albrechtičky, Nová Horka 1784–1817, sign. P II 1](https://digi.archives.cz/da/permalink?xid=be85d9f2-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
 | [N Albrechtičky, Nová Horka 1818–1873, sign. P II 3](https://digi.archives.cz/da/permalink?xid=be85dad8-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
 | [O Albrechtičky, Nová Horka 1835–1882, sign. P II 7](https://digi.archives.cz/da/permalink?xid=be85dcc2-f13c-102f-8255-0050568c0263) | matrika | 1835–1882 |  |  | 1 (O 1) |
-| [Z Albrechtičky 1829–1864, sign. P II 9](https://digi.archives.cz/da/permalink?xid=be85dd9e-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 2 (Z 2) |
+| [Z Albrechtičky 1829–1864, sign. P II 9](https://digi.archives.cz/da/permalink?xid=be85dd9e-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 40 (Z 40) |
 | [N, Z, O Bartošovice, Hukovice 1728–1785, sign. P III 2](https://digi.archives.cz/da/permalink?xid=be85df60-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
 | [N/O/Z Frenštát pod Radhoštěm a Trojanovice 1741–1783, sign. P IV 2](https://digi.archives.cz/da/permalink/be85e67c-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
 | [N Frenštát pod Radhoštěm 1823–1833, sign. P IV 8, inv. č. 1397](https://digi.archives.cz/da/permalink/be85e956-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (N 1) |
@@ -5588,6 +5588,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O • inv. č. 1868 • sig. MO V 6 • 1785 - 1852 • Přívoz](https://digi.archives.cz/da/permalink?xid=be86d410-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (O 1) |
 | [N Vítkovice 1784–1842, sign. MO VII 1, inv. č. 1920](https://digi.archives.cz/da/permalink/be86ee50-f13c-102f-8255-0050568c0263) | matrika | 1784–1842 |  |  | 1 (N 1) |
 | [O Vítkovice 1784–1852, sign. MO VII 5](https://digi.archives.cz/da/permalink/be86f026-f13c-102f-8255-0050568c0263) | matrika | 1784–1852 |  |  | 1 (O 1) |
+| [Z Nový Jičín 1861–1896, sign. NJ I 36, inv. č. 2006](https://digi.archives.cz/da/permalink?xid=be871876-f13c-102f-8255-0050568c0263) | matrika | 1861–1896 |  |  | 15 (Z 15) |
 | [N Hukovice 1784–1841, sign. NJ IV 1](https://digi.archives.cz/da/permalink?xid=be87246a-f13c-102f-8255-0050568c0263) | matrika | 1784–1841 |  |  | 3 (N 3) |
 | [Z Hukovice 1784–1873, sign. NJ IV 3, inv. č. 2031, s rejstříkem](https://digi.archives.cz/da/permalink?xid=be872546-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 475 (Z 475) |
 | [O Hukovice 1784–1897, sign. NJ IV 4, inv. č. 2032](https://digi.archives.cz/da/permalink?xid=be8725be-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 5 (O 5) |
@@ -6124,7 +6125,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Valašské Meziříčí (fara), N, I-N Jarcová 1871–1907, sign. VM I 23, inv. č. 2186](https://digi.archives.cz/da/permalink/be877514-f13c-102f-8255-0050568c0263) | matrika | 1871–1907 |  |  | 2 (N 2) |
 | [Valašské Meziříčí (fara), O Hrachovec 1800–1902, sign. VM I 34, inv. č. 2197, německy](https://digi.archives.cz/da/permalink/be877a00-f13c-102f-8255-0050568c0263) | matrika | 1800–1902 |  |  | 6 (O 6) |
 | [Valašské Meziříčí (fara), O Jarcová 1800–1895, sign. VM I 35, inv. č. 2198](https://digi.archives.cz/da/permalink/be877a6e-f13c-102f-8255-0050568c0263) | matrika | 1800–1895 |  |  | 7 (O 7) |
-| [Valašské Meziříčí (fara), O Krhová 1800–1889, sign. VM I 39, inv. č. 2202](https://digi.archives.cz/da/permalink/be877c44-f13c-102f-8255-0050568c0263) | matrika | 1800–1889 |  |  | 120 (O 120) |
+| [Valašské Meziříčí (fara), O Krhová 1800–1889, sign. VM I 39, inv. č. 2202](https://digi.archives.cz/da/permalink/be877c44-f13c-102f-8255-0050568c0263) | matrika | 1800–1889 |  |  | 127 (O 127) |
 | [Valašské Meziříčí (fara), Z Jarcová 1800–1897, sign. VM I 44, inv. č. 2207](https://digi.archives.cz/da/permalink/be877e7e-f13c-102f-8255-0050568c0263) | matrika | 1800–1897 |  |  | 20 (Z 20) |
 | [Valašské Meziříčí (fara), N, I-N Bynina, Hrachovec, Jarcová, Jasenice, Juřinka, Krásno nad Bečvou, Krhová, Křivé, Mštěnovice, Oznice, Poličná, Valašské Meziříčí 1770–1799, sign. VM I 5, inv. č. 2168](https://digi.archives.cz/da/permalink/be876cae-f13c-102f-8255-0050568c0263) | matrika | 1770–1799 |  |  | 625 (N 625) |
 | [Valašské Meziříčí (fara), O Krhová 1889–1922, sign. VM I 52, inv. č. 8780](https://digi.archives.cz/da/permalink/be8eff1e-f13c-102f-8255-0050568c0263) | matrika | 1889–1922 |  |  | 4 (O 4) |
@@ -6278,15 +6279,6 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
-
 ## soalitomerice (32)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -6323,3 +6315,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z 1795–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/14](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f10) | matrika | 1795–1837 |  |  | 3 (Z 3) |
 | [O 1785–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/9](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f1b) | matrika | 1785–1837 |  |  | 3 (O 3) |
 | [N 1795–1815, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/2](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f22) | matrika | 1795–1815 |  |  | 1 (N 1) |
+
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
