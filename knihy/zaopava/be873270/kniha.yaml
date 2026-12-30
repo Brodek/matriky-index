@@ -1,0 +1,35 @@
+archiv: "zaopava"
+kniha: "be873270"
+nazev: "Z Kunín 1836–1876, sign. NJ VI 7, inv. č. 2057"
+signatura: "NJ VI 7"
+roky: "1836–1876"
+farnost: "Kunín"
+url: "https://digi.archives.cz/da/permalink?xid=be873270-f13c-102f-8255-0050568c0263"
+mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/za-opava/be873270-f13c-102f-8255-0050568c0263.json"
+obsah: "snímek = pořadí snímku na portálu; úplně přečteny snímky 47–96"
+poznamka: "zápisy přečtené při práci na rodokmenu"
+precteno_cele:
+  - snimky: "47–54"
+    typ: Z
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
+  - snimky: "55–62"
+    typ: Z
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
+  - snimky: "63–70"
+    typ: Z
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
+  - snimky: "71–78"
+    typ: Z
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
+  - snimky: "79–86"
+    typ: Z
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
+  - snimky: "87–89"
+    typ: Z
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
+  - snimky: "90–92"
+    typ: Z
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
+  - snimky: "93–96"
+    typ: Z
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
