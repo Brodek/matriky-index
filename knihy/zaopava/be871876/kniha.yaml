@@ -1,0 +1,13 @@
+archiv: "zaopava"
+kniha: "be871876"
+nazev: "Z Nový Jičín 1861–1896, sign. NJ I 36, inv. č. 2006"
+signatura: "NJ I 36"
+roky: "1861–1896"
+farnost: "Nový Jičín"
+url: "https://digi.archives.cz/da/permalink?xid=be871876-f13c-102f-8255-0050568c0263"
+obsah: "snímek = pořadí snímku na portálu, jedna strana na snímek (sn. 307 = pag. 306); bez rejstříku; úplně přečten snímek 307"
+poznamka: "zápisy přečtené při práci na rodokmenu"
+precteno_cele:
+  - snimky: "307"
+    typ: Z
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
