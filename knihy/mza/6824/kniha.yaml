@@ -4,4 +4,8 @@ nazev: "O Nové Veselí 1784–1874, kniha č. 15958"
 roky: "1595–1874"
 url: "https://www.mza.cz/actapublica/matrika/detail/6824"
 obsah: "snímek = číslo snímku na portálu"
-poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+poznamka: "zápisy přečtené při práci na rodokmenu; úplně přečten snímek 121 (Březí 2/1862–10/1864), jinak jen vybrané zápisy"
+precteno_cele:
+  - snimky: "121"
+    typ: O
+    cetl: "claude-opus-5-6/medium 2026-12-30 (z rodokmenu)"
