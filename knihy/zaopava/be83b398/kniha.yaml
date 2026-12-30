@@ -1,0 +1,17 @@
+archiv: "zaopava"
+kniha: "be83b398"
+nazev: "N, I-N Lagnov 1788–1820, inv. č. 299, sign. Bi VI 23"
+signatura: "Bi VI 23"
+druh: "matrika"
+farnost: "Klimkovice"
+roky: "1788–1820"
+url: "https://digi.archives.cz/da/permalink?xid=be83b398-f13c-102f-8255-0050568c0263"
+snimku: 46
+obsah: "N 1–34 (narození a křty 1788–1820), jmenný rejstřík od pravé strany snímku 34 do konce; snímek = pořadové číslo skenu v prohlížeči ZA Opava"
+pismo: "němčina, kurent a latinka, tabulka"
+poznamka: "od listopadu 1812 se zapisuje den narození i den křtu, předtím jen jeden den; sloupce náboženství, pohlaví a původ (čárky v tabulce) se ve sloupci text neopisují; + u jmen kmotrů je jejich podpisový křížek"
+precteno_cele:
+  - snimky: "1–34"
+    typ: N
+    cetl: PecaKL + claude-opus-5-6/medium 2026-12-30
+    poznamka: počty zápisů porovnány s ročními součty farářů; rejstřík příjmení na konci knihy není zapsán
