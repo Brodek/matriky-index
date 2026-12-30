@@ -1,6 +1,19 @@
 archiv: "portafontium"
 kniha: "vejprnice-09"
 nazev: "Vejprnice 09, Matrika oddaných Matrika zemřelých"
+druh: "matrika"
+farnost: "Vejprnice"
+roky: "1698–1734"
+obsah: "O 1698–1734, Z 1698–1734 (Vejprnice, Křimice, Líně, Nová Hospoda, Nýřany, Tlučná, Vochov); snímek = pořadí snímku na portálu"
 url: "https://www.portafontium.eu/register/soap-pn/vejprnice-09"
-obsah: "snímek = pořadí snímku na portálu; zatím jen jednotlivé zápisy"
-poznamka: "zápisy přečtené při práci na rodokmenu, přišly sběrnou schránkou Mapy matrik; jen vybrané zápisy"
+precteno_cele:
+  - snimky: "3–34"
+    typ: O
+    cetl: chalda + claude-opus-5-6/medium 2026-12-30
+  - snimky: "48–63"
+    typ: O
+    cetl: chalda + claude-opus-5-6/medium 2026-12-30
+  - snimky: "64–146"
+    typ: Z
+    cetl: chalda + claude-opus-5-6/medium 2026-12-30
+    poznamka: "u zemřelých do roku 1728 je datum většinou den pohřbu; snímky 77 a 78 ukazují tutéž dvoustranu s volným lístkem; příjmení v osobách jsou sjednocená, doslovně jsou v textu"
