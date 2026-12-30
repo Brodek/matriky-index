@@ -2,9 +2,9 @@
 
 Stav k 30. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **6257 knih** (matrika 6034, sčítání lidu 111, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
+- **6259 knih** (matrika 6036, sčítání lidu 111, pozemková kniha 46, soupis poddaných 14, policejní přihlášky 13, rejstřík 13, indikační skica stabilního katastru 8, berní rula 3, noviny 3, urbář 3, kniha smluv 3, familianti 2, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, kronika 1, náhrobky 1)
 - **40 053 stran** převedených strojově (PERO OCR), **7 408 511 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **455 293 zápisů přečtených očima**: narození 191304, sňatky 72343, úmrtí 145600, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38282
+- **456 118 zápisů přečtených očima**: narození 191395, sňatky 72375, úmrtí 146302, převody gruntů 1679, soupisy 6043, katastrální mapy 42, jiné 38282
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -5443,7 +5443,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Josefský katastr 1787–1789, Babolky (obec Chlum, panství Letovice, Jihlavský kraj) – DGS 105918481, 121 snímků](https://www.familysearch.org/search/film/105918481) | pozemková kniha | 1787–1789 |  |  | 1 (K 1) |
 | [Babolky, stabilní katastr 1826 (D10, B00036) – protokoly parcel, DGS 106430968, 51 snímků](https://www.familysearch.org/search/film/106430968) | pozemková kniha | 1826 |  |  | 1 (K 1) |
 
-## Zemský archiv v Opavě (802)
+## Zemský archiv v Opavě (804)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -5609,10 +5609,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Vítkovice 1784–1842, sign. MO VII 1, inv. č. 1920](https://digi.archives.cz/da/permalink/be86ee50-f13c-102f-8255-0050568c0263) | matrika | 1784–1842 |  |  | 1 (N 1) |
 | [O Vítkovice 1784–1852, sign. MO VII 5](https://digi.archives.cz/da/permalink/be86f026-f13c-102f-8255-0050568c0263) | matrika | 1784–1852 |  |  | 1 (O 1) |
 | [Z Nový Jičín 1861–1896, sign. NJ I 36, inv. č. 2006](https://digi.archives.cz/da/permalink?xid=be871876-f13c-102f-8255-0050568c0263) | matrika | 1861–1896 |  |  | 15 (Z 15) |
-| [N Hukovice 1784–1841, sign. NJ IV 1](https://digi.archives.cz/da/permalink?xid=be87246a-f13c-102f-8255-0050568c0263) | matrika | 1784–1841 |  |  | 3 (N 3) |
+| [N Hukovice 1784–1841, sign. NJ IV 1](https://digi.archives.cz/da/permalink?xid=be87246a-f13c-102f-8255-0050568c0263) | matrika | 1784–1841 |  |  | 83 (N 83) |
+| [N Hukovice 1842–1880, sign. NJ IV 2](https://digi.archives.cz/da/permalink?xid=be8724d8-f13c-102f-8255-0050568c0263) | matrika | 1842–1880 |  |  | 11 (N 11) |
 | [Z Hukovice 1784–1873, sign. NJ IV 3, inv. č. 2031, s rejstříkem](https://digi.archives.cz/da/permalink?xid=be872546-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 475 (Z 475) |
-| [O Hukovice 1784–1897, sign. NJ IV 4, inv. č. 2032](https://digi.archives.cz/da/permalink?xid=be8725be-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 5 (O 5) |
+| [O Hukovice 1784–1897, sign. NJ IV 4, inv. č. 2032](https://digi.archives.cz/da/permalink?xid=be8725be-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 37 (O 37) |
 | [O Kunín 1834–1867, sign. NJ VI 5](https://digi.archives.cz/da/permalink?xid=be873180-f13c-102f-8255-0050568c0263) | matrika | 1834–1867 |  |  | 4 (O 4) |
+| [Z Kunín 1836–1876, sign. NJ VI 7, inv. č. 2057](https://digi.archives.cz/da/permalink?xid=be873270-f13c-102f-8255-0050568c0263) | matrika | 1836–1876 |  |  | 702 (Z 702) |
 | [N fara Starý Jičín (Bernartice, Hůrka, Janovice, Jičina, Kojetín, Loučka, Palačov, Petřkovice, Starojická Lhota, Starý Jičín, Straník, Vlčnov) 1676–1763, sign. NJ X 2, inv. č. 2075](https://digi.archives.cz/da/permalink/be873cac-f13c-102f-8255-0050568c0263) | matrika | 1676–1763 |  |  | 1 (N 1) |
 | [N fara Starý Jičín (Bernartice, Hůrka, Janovice, Jičina, Kojetín, Loučka, Palačov, Petřkovice, Starojická Lhota, Starý Jičín, Straník, Vlčnov) 1784–1821, sign. NJ X 6, inv. č. 2079](https://digi.archives.cz/da/permalink/be873ec8-f13c-102f-8255-0050568c0263) | matrika | 1784–1821 |  |  | 3 (N 3) |
 | [O fara Starý Jičín (Bernartice, Hůrka, Janovice, Jičina, Kojetín, Loučka, Palačov, Petřkovice, Starojická Lhota, Starý Jičín, Straník, Vlčnov) 1784–1821, sign. NJ X 7, inv. č. 2080](https://digi.archives.cz/da/permalink/be873f4a-f13c-102f-8255-0050568c0263) | matrika | 1784–1821 |  |  | 4 (O 4) |
@@ -6299,15 +6301,6 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
-
 ## soalitomerice (32)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -6344,3 +6337,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Z 1795–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/14](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f10) | matrika | 1795–1837 |  |  | 3 (Z 3) |
 | [O 1785–1837, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/9](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f1b) | matrika | 1785–1837 |  |  | 3 (O 3) |
 | [N 1795–1815, evangelický reformovaný (h. v.) farní sbor Krabčice, Sbírka matrik Severočeského kraje, sign. N39/2](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:18223211:1295e72213a:-7f22) | matrika | 1795–1815 |  |  | 1 (N 1) |
+
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
